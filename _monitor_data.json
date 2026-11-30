@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 19:06:40",
+  "updated_at": "2026-11-30 02:34:25",
   "summary": {
     "total": 604,
     "bidding": 0,
@@ -426,10 +426,10 @@
       "industry": "其他電子業",
       "emerging_price": 80.01,
       "financials": {
-        "eps": 0.69,
-        "revenue_growth": 34.38,
-        "gross_margin": 28.06,
-        "net_margin": 6.59,
+        "eps": 1.04,
+        "revenue_growth": 8.64,
+        "gross_margin": 29.82,
+        "net_margin": 9.8,
         "available": true
       },
       "recommendation": {
@@ -457,7 +457,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 0.69 元（偏低）、營收成長 34.4%（高成長）",
+          "財務面：EPS 1.04 元（偏低）",
           "11月歷史溢價中位 28%（偏低）",
           "興櫃折扣比 -21.9%（大幅折扣），歷史正報酬率 >82%"
         ],
