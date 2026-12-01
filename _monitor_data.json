@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 09:24:54",
+  "updated_at": "2026-12-01 11:21:44",
   "summary": {
     "total": 611,
     "bidding": 0,
@@ -41,12 +41,12 @@
       "status": "upcoming",
       "category": "初上櫃",
       "industry": "資訊服務業",
-      "emerging_price": 59.68,
+      "emerging_price": 54.8,
       "financials": {
-        "eps": 0.23,
-        "revenue_growth": -24.27,
-        "gross_margin": 48.56,
-        "net_margin": 3.96,
+        "eps": 6.72,
+        "revenue_growth": 10.42,
+        "gross_margin": 53.01,
+        "net_margin": 20.73,
         "available": true
       },
       "recommendation": {
@@ -60,33 +60,33 @@
           "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
         },
         "emerging_rec": {
-          "conservative": 48.94,
-          "moderate": 53.41,
-          "aggressive": 55.5,
+          "conservative": 44.94,
+          "moderate": 49.05,
+          "aggressive": 50.96,
           "discount_p25": 18.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.82,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 59.68,
-          "label": "興櫃價 $59.68，歷史中位折扣 -10.5%",
+          "emerging_price": 54.8,
+          "label": "興櫃價 $54.80，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 0.23 元（偏低）、營收衰退 -24.3%、毛利率 48.6%（高毛利）",
+          "財務面：EPS 6.72 元（優良）、營收成長 10.4%、毛利率 53.0%（高毛利）",
           "競拍張數 1700 張（<=2000張），容易搶高",
-          "興櫃折扣比 -33.0%（大幅折扣），歷史正報酬率 >82%"
+          "興櫃折扣比 -27.0%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -32.98,
+        "discount_ratio": -27.01,
         "hist_premium_ref": {
           "p25": 20.0,
           "p50": 35.0,
           "p75": 53.0,
           "mean": 38.7
         },
-        "emerging_price": 59.68,
+        "emerging_price": 54.8,
         "conservative": 50.0,
         "moderate": 56.0,
         "aggressive": 63.2,
@@ -126,12 +126,12 @@
       "status": "upcoming",
       "category": "初上市",
       "industry": "通信網路業",
-      "emerging_price": 71.78,
+      "emerging_price": 63.64,
       "financials": {
-        "eps": 1.15,
-        "revenue_growth": 2.21,
-        "gross_margin": 56.02,
-        "net_margin": 29.19,
+        "eps": null,
+        "revenue_growth": null,
+        "gross_margin": 56.14,
+        "net_margin": 31.94,
         "available": true
       },
       "recommendation": {
@@ -145,32 +145,32 @@
           "label": "初上市歷史得標溢價統計（16%/30%/48%）"
         },
         "emerging_rec": {
-          "conservative": 60.3,
-          "moderate": 64.6,
-          "aggressive": 67.47,
+          "conservative": 53.46,
+          "moderate": 57.28,
+          "aggressive": 59.82,
           "discount_p25": 16.0,
           "discount_p50": 10.0,
           "discount_p75": 6.0,
           "ratio_p25": 0.84,
           "ratio_p50": 0.9,
           "ratio_p75": 0.94,
-          "emerging_price": 71.78,
-          "label": "興櫃價 $71.78，歷史中位折扣 -10.0%",
+          "emerging_price": 63.64,
+          "label": "興櫃價 $63.64，歷史中位折扣 -10.0%",
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 1.15 元（偏低）、毛利率 56.0%（高毛利）",
-          "興櫃折扣比 -32.3%（大幅折扣），歷史正報酬率 >82%"
+          "財務面：毛利率 56.1%（高毛利）",
+          "興櫃折扣比 -23.6%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -32.29,
+        "discount_ratio": -23.63,
         "hist_premium_ref": {
           "p25": 16.0,
           "p50": 30.0,
           "p75": 48.0,
           "mean": 33.2
         },
-        "emerging_price": 71.78,
+        "emerging_price": 63.64,
         "conservative": 56.38,
         "moderate": 63.18,
         "aggressive": 71.93,
@@ -210,7 +210,7 @@
       "status": "upcoming",
       "category": "初上櫃",
       "industry": "電機機械",
-      "emerging_price": 100.55,
+      "emerging_price": 98.82,
       "financials": {
         "eps": null,
         "revenue_growth": null,
@@ -229,33 +229,33 @@
           "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
         },
         "emerging_rec": {
-          "conservative": 82.45,
-          "moderate": 89.99,
-          "aggressive": 93.51,
+          "conservative": 81.03,
+          "moderate": 88.44,
+          "aggressive": 91.9,
           "discount_p25": 18.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.82,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 100.55,
-          "label": "興櫃價 $100.55，歷史中位折扣 -10.5%",
+          "emerging_price": 98.82,
+          "label": "興櫃價 $98.82，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
           "公開說明書財務資料暫無法取得",
           "競拍張數 5617 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -40.3%（大幅折扣），歷史正報酬率 >82%"
+          "興櫃折扣比 -39.3%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -40.33,
+        "discount_ratio": -39.28,
         "hist_premium_ref": {
           "p25": 20.0,
           "p50": 35.0,
           "p75": 53.0,
           "mean": 38.7
         },
-        "emerging_price": 100.55,
+        "emerging_price": 98.82,
         "conservative": 70.2,
         "moderate": 79.2,
         "aggressive": 90.0,
@@ -295,13 +295,13 @@
       "status": "upcoming",
       "category": "初上市",
       "industry": "半導體業",
-      "emerging_price": 67.82,
+      "emerging_price": 67.55,
       "financials": {
         "eps": null,
         "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "gross_margin": 58.52,
+        "net_margin": 32.62,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -314,32 +314,32 @@
           "label": "初上市歷史得標溢價統計（16%/30%/48%）"
         },
         "emerging_rec": {
-          "conservative": 56.97,
-          "moderate": 61.04,
-          "aggressive": 63.75,
+          "conservative": 56.74,
+          "moderate": 60.8,
+          "aggressive": 63.5,
           "discount_p25": 16.0,
           "discount_p50": 10.0,
           "discount_p75": 6.0,
           "ratio_p25": 0.84,
           "ratio_p50": 0.9,
           "ratio_p75": 0.94,
-          "emerging_price": 67.82,
-          "label": "興櫃價 $67.82，歷史中位折扣 -10.0%",
+          "emerging_price": 67.55,
+          "label": "興櫃價 $67.55，歷史中位折扣 -10.0%",
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
-          "興櫃折扣比 -46.9%（大幅折扣），歷史正報酬率 >82%"
+          "財務面：毛利率 58.5%（高毛利）",
+          "興櫃折扣比 -46.7%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -46.92,
+        "discount_ratio": -46.71,
         "hist_premium_ref": {
           "p25": 16.0,
           "p50": 30.0,
           "p75": 48.0,
           "mean": 33.2
         },
-        "emerging_price": 67.82,
+        "emerging_price": 67.55,
         "conservative": 41.76,
         "moderate": 46.8,
         "aggressive": 53.28,
@@ -379,13 +379,13 @@
       "status": "upcoming",
       "category": "初上市",
       "industry": "電子零組件業",
-      "emerging_price": 690.97,
+      "emerging_price": 661.17,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 11.77,
+        "revenue_growth": 80.02,
+        "gross_margin": 55.89,
+        "net_margin": 29.69,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -398,33 +398,33 @@
           "label": "初上市歷史得標溢價統計（16%/30%/48%）"
         },
         "emerging_rec": {
-          "conservative": 580.41,
-          "moderate": 621.87,
-          "aggressive": 649.51,
+          "conservative": 555.38,
+          "moderate": 595.05,
+          "aggressive": 621.5,
           "discount_p25": 16.0,
           "discount_p50": 10.0,
           "discount_p75": 6.0,
           "ratio_p25": 0.84,
           "ratio_p50": 0.9,
           "ratio_p75": 0.94,
-          "emerging_price": 690.97,
-          "label": "興櫃價 $690.97，歷史中位折扣 -10.0%",
+          "emerging_price": 661.17,
+          "label": "興櫃價 $661.17，歷史中位折扣 -10.0%",
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS 11.77 元（優良）、營收成長 80.0%（高成長）、毛利率 55.9%（高毛利）",
           "競拍張數 5856 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -40.8%（大幅折扣），歷史正報酬率 >82%"
+          "興櫃折扣比 -38.1%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -40.77,
+        "discount_ratio": -38.11,
         "hist_premium_ref": {
           "p25": 16.0,
           "p50": 30.0,
           "p75": 48.0,
           "mean": 33.2
         },
-        "emerging_price": 690.97,
+        "emerging_price": 661.17,
         "conservative": 462.43,
         "moderate": 519.72,
         "aggressive": 593.38,
@@ -464,13 +464,13 @@
       "status": "upcoming",
       "category": "初上櫃",
       "industry": "半導體業",
-      "emerging_price": 36.5,
+      "emerging_price": 39.2,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 0.32,
+        "revenue_growth": -33.13,
+        "gross_margin": 24.1,
+        "net_margin": 6.37,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -483,32 +483,32 @@
           "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
         },
         "emerging_rec": {
-          "conservative": 29.93,
-          "moderate": 32.67,
-          "aggressive": 33.95,
+          "conservative": 32.14,
+          "moderate": 35.08,
+          "aggressive": 36.46,
           "discount_p25": 18.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.82,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 36.5,
-          "label": "興櫃價 $36.50，歷史中位折扣 -10.5%",
+          "emerging_price": 39.2,
+          "label": "興櫃價 $39.20，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
-          "興櫃折扣比 -56.2%（大幅折扣），歷史正報酬率 >82%"
+          "財務面：EPS 0.32 元（偏低）、營收衰退 -33.1%",
+          "興櫃折扣比 -59.2%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -56.16,
+        "discount_ratio": -59.18,
         "hist_premium_ref": {
           "p25": 20.0,
           "p50": 35.0,
           "p75": 53.0,
           "mean": 38.7
         },
-        "emerging_price": 36.5,
+        "emerging_price": 39.2,
         "conservative": 19.2,
         "moderate": 21.6,
         "aggressive": 24.48,
@@ -548,13 +548,13 @@
       "status": "upcoming",
       "category": "初上市",
       "industry": "其他電子業",
-      "emerging_price": 73.76,
+      "emerging_price": 73.45,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 0.69,
+        "revenue_growth": 34.38,
+        "gross_margin": 28.06,
+        "net_margin": 6.59,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -567,32 +567,32 @@
           "label": "初上市歷史得標溢價統計（16%/30%/48%）"
         },
         "emerging_rec": {
-          "conservative": 61.96,
-          "moderate": 66.38,
-          "aggressive": 69.33,
+          "conservative": 61.7,
+          "moderate": 66.11,
+          "aggressive": 69.04,
           "discount_p25": 16.0,
           "discount_p50": 10.0,
           "discount_p75": 6.0,
           "ratio_p25": 0.84,
           "ratio_p50": 0.9,
           "ratio_p75": 0.94,
-          "emerging_price": 73.76,
-          "label": "興櫃價 $73.76，歷史中位折扣 -10.0%",
+          "emerging_price": 73.45,
+          "label": "興櫃價 $73.45，歷史中位折扣 -10.0%",
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
-          "興櫃折扣比 -29.5%（大幅折扣），歷史正報酬率 >82%"
+          "財務面：EPS 0.69 元（偏低）、營收成長 34.4%（高成長）",
+          "興櫃折扣比 -29.2%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -29.5,
+        "discount_ratio": -29.2,
         "hist_premium_ref": {
           "p25": 16.0,
           "p50": 30.0,
           "p75": 48.0,
           "mean": 33.2
         },
-        "emerging_price": 73.76,
+        "emerging_price": 73.45,
         "conservative": 60.32,
         "moderate": 67.6,
         "aggressive": 76.96,
@@ -930,11 +930,11 @@
       "industry": "電機機械",
       "emerging_price": 115.01,
       "financials": {
-        "eps": 3.39,
-        "revenue_growth": -0.65,
-        "gross_margin": 50.85,
-        "net_margin": 39.45,
-        "available": true
+        "eps": null,
+        "revenue_growth": null,
+        "gross_margin": null,
+        "net_margin": null,
+        "available": false
       },
       "recommendation": {
         "base_rec": {
@@ -961,7 +961,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 3.39 元（中等）、營收衰退 -0.7%、毛利率 50.9%（高毛利）",
+          "公開說明書財務資料暫無法取得",
           "競拍張數 5617 張（5000~10000張），籌碼多可保守",
           "興櫃折扣比 -34.8%（大幅折扣），歷史正報酬率 >82%"
         ],
@@ -1015,11 +1015,11 @@
       "industry": "其他電子業",
       "emerging_price": 80.01,
       "financials": {
-        "eps": 0.69,
-        "revenue_growth": 34.38,
-        "gross_margin": 28.06,
-        "net_margin": 6.59,
-        "available": true
+        "eps": null,
+        "revenue_growth": null,
+        "gross_margin": null,
+        "net_margin": null,
+        "available": false
       },
       "recommendation": {
         "base_rec": {
@@ -1046,7 +1046,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 0.69 元（偏低）、營收成長 34.4%（高成長）",
+          "公開說明書財務資料暫無法取得",
           "興櫃折扣比 -21.9%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -7907,7 +7907,7 @@
         "actual_premium": 38.8,
         "actual_min_premium": 33.4
       },
-      "listing_price": 85.9,
+      "listing_price": 92.21,
       "emerging_price": 116.94
     },
     {
@@ -14374,8 +14374,7 @@
         "actual_avg_win": 86.57,
         "actual_premium": 12.7,
         "actual_min_premium": 2.9
-      },
-      "listing_price": 84.4
+      }
     },
     {
       "seq": "105",
