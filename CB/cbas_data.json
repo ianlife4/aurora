@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 18:01:02",
+  "generated_at": "2026-12-02 18:01:00",
   "sources": {
     "富邦": {
       "file": "富邦CB選擇權報價及資料表_20261130.xlsx",
@@ -59,7 +59,7 @@
     },
     "凱基": {
       "file": "朋友 Option報價表 · 凱基 分頁",
-      "date": "2026-11-02",
+      "date": "2026-11-30",
       "via": "friend",
       "date_inferred": false
     },
@@ -70,7 +70,7 @@
   },
   "broker_counts": {
     "富邦": 88,
-    "永豐金": 93,
+    "永豐金": 96,
     "元大": 35,
     "統一證": 95,
     "群益": 86,
@@ -80,7 +80,7 @@
     "大展證": 68,
     "國票": 75,
     "康和": 64,
-    "凱基": 64
+    "凱基": 71
   },
   "bonds": [
     {
@@ -178,7 +178,7 @@
         "遠東新E1永 (亞泥)"
       ],
       "tcri": "TCRI 3",
-      "industry": "傳產-水泥",
+      "industry": "傳產-紡織纖維",
       "guarantee": "無",
       "expiration": "2027-07-25",
       "put_date": "2027-08-08",
@@ -192,8 +192,8 @@
         "統一證",
         "群益",
         "第一金",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -275,6 +275,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "遠東新E1永",
+          "premium_100": 3.48,
+          "premium_ref": 5.43,
+          "discount_rate": 0.0475,
+          "duration": 0.69,
+          "put_date": "2027-08-08",
+          "put_price": 100.0,
+          "conv_price": 40.2,
+          "stock_price": 33.2,
+          "cb_price": 101.95,
+          "parity": 82.58706467661692,
+          "premium_pct": 0.2344109456,
+          "tcri": "3",
+          "industry": "傳產-紡織纖維",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "遠東新E1永",
           "industry": "傳產-水泥",
@@ -294,24 +312,6 @@
           "issue_size": 1000.0,
           "outstanding_ratio": 0.9999,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "遠東新E1永",
-          "premium_100": 2.93,
-          "premium_ref": 6.93,
-          "discount_rate": 0.035,
-          "duration": 0.78,
-          "put_date": "2027-08-08",
-          "put_price": 100.0,
-          "conv_price": 40.2,
-          "stock_price": 38.05,
-          "cb_price": 104.0,
-          "parity": 94.65174129353233,
-          "premium_pct": 0.09878499736,
-          "tcri": "3",
-          "industry": "傳產-紡織纖維",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -330,7 +330,7 @@
         "遠東新E2永 (遠百)"
       ],
       "tcri": "TCRI 3",
-      "industry": "傳產-百貨",
+      "industry": "傳產-紡織纖維",
       "guarantee": "無",
       "expiration": "2027-07-25",
       "put_date": "2027-08-08",
@@ -342,8 +342,8 @@
       "brokers": [
         "富邦",
         "第一金",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -385,6 +385,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "遠東新E2永",
+          "premium_100": 3.48,
+          "premium_ref": 2.93,
+          "discount_rate": 0.0475,
+          "duration": 0.69,
+          "put_date": "2027-08-08",
+          "put_price": 100.0,
+          "conv_price": 30.0,
+          "stock_price": 20.15,
+          "cb_price": 99.45,
+          "parity": 67.16666666666666,
+          "premium_pct": 0.4805716838,
+          "tcri": "3",
+          "industry": "傳產-紡織纖維",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "遠東新E2永",
           "industry": "傳產-百貨",
@@ -404,24 +422,6 @@
           "issue_size": 1500.0,
           "outstanding_ratio": 0.9994666666666667,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "遠東新E2永",
-          "premium_100": 2.93,
-          "premium_ref": 2.73,
-          "discount_rate": 0.035,
-          "duration": 0.78,
-          "put_date": "2027-08-08",
-          "put_price": 100.0,
-          "conv_price": 30.0,
-          "stock_price": 21.85,
-          "cb_price": 99.8,
-          "parity": 72.83333333333334,
-          "premium_pct": 0.3703144309,
-          "tcri": "3",
-          "industry": "傳產-紡織纖維",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -432,6 +432,74 @@
       "stock_vol65": 0.19690000000000002,
       "moneyness": -0.32833333333333337,
       "maturity_date": "2029-08-08"
+    },
+    {
+      "cb_code": "14381",
+      "cb_name": "三地開發一",
+      "cb_name_alt": [],
+      "tcri": "台中",
+      "industry": "傳產-營建",
+      "guarantee": "有，台中商業銀行股份有限公司",
+      "expiration": "2027-12-06",
+      "put_date": "2027-12-19",
+      "put_price": 101.5075,
+      "conv_price": 51.28,
+      "cb_price": 118.9,
+      "stock_price": 21.2,
+      "parity": 41.34165366614664,
+      "brokers": [
+        "凱基",
+        "永豐金"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "三地開發一",
+          "premium_100": 2.63,
+          "premium_ref": 21.53,
+          "discount_rate": 0.0375,
+          "duration": 1.05,
+          "put_date": "2027-12-19",
+          "put_price": 101.5075,
+          "conv_price": 51.28,
+          "stock_price": 21.2,
+          "cb_price": 118.9,
+          "parity": 41.34165366614664,
+          "premium_pct": 1.876149008,
+          "tcri": "台中",
+          "industry": "傳產-營建",
+          "_src": "friend"
+        },
+        {
+          "broker": "永豐金",
+          "cb_name": "三地開發一",
+          "industry": "傳產-營建",
+          "guarantee": "有，台中商業銀行股份有限公司",
+          "tcri": "TCRI 8",
+          "premium_100": 2.46,
+          "premium_ref": 22.160000000000004,
+          "expiration": "2027-12-06",
+          "put_date": "2027-12-19",
+          "put_price": 101.5075,
+          "discount_rate": 0.035,
+          "stock_price": 21.55,
+          "conv_price": 51.28,
+          "parity": 42.02418096723869,
+          "cb_price": 119.7,
+          "premium_pct": 1.8483600928074244,
+          "issue_size": 969.9999999999999,
+          "outstanding_ratio": 1.0,
+          "note": null
+        }
+      ],
+      "guaranteed": true,
+      "guarantor": "台中商業銀行股份有限公司",
+      "cb_advol5": 0.0,
+      "cb_advol20": 0.0,
+      "cb_volume": 0.0,
+      "stock_vol65": 0.21960000000000002,
+      "moneyness": -0.5865834633385336,
+      "maturity_date": "2029-12-19"
     },
     {
       "cb_code": "14664",
@@ -453,8 +521,8 @@
         "台新元富",
         "第一金",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -557,6 +625,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聚隆四",
+          "premium_100": 6.05,
+          "premium_ref": 10.1,
+          "discount_rate": 0.0375,
+          "duration": 1.56,
+          "put_date": "2028-06-20",
+          "put_price": 100.0,
+          "conv_price": 18.6,
+          "stock_price": 13.7,
+          "cb_price": 104.05,
+          "parity": 73.65591397849461,
+          "premium_pct": 0.4125712734,
+          "tcri": "台中",
+          "industry": "傳產-紡織纖維",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "聚隆四",
           "industry": "傳產-紡織纖維",
@@ -576,24 +662,6 @@
           "issue_size": 400.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聚隆四",
-          "premium_100": 5.65,
-          "premium_ref": 9.7,
-          "discount_rate": 0.033,
-          "duration": 1.65,
-          "put_date": "2028-06-20",
-          "put_price": 100.0,
-          "conv_price": 18.6,
-          "stock_price": 14.3,
-          "cb_price": 104.05,
-          "parity": 76.88172043010752,
-          "premium_pct": 0.3534079084,
-          "tcri": "台中",
-          "industry": "傳產-紡織纖維",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -626,8 +694,8 @@
         "群益",
         "台新元富",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -711,6 +779,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "三洋實業二",
+          "premium_100": 1.04,
+          "premium_ref": 7.44,
+          "discount_rate": 0.0375,
+          "duration": 0.49,
+          "put_date": "2027-05-29",
+          "put_price": 101.0025,
+          "conv_price": 91.9,
+          "stock_price": 88.8,
+          "cb_price": 106.4,
+          "parity": 96.62676822633296,
+          "premium_pct": 0.1011073166,
+          "tcri": "台中",
+          "industry": "傳產-營建",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "三洋實業二",
           "industry": "傳產-營建",
@@ -730,24 +816,6 @@
           "issue_size": 300.0,
           "outstanding_ratio": 0.98,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "三洋實業二",
-          "premium_100": 1.09,
-          "premium_ref": 8.04,
-          "discount_rate": 0.032,
-          "duration": 0.59,
-          "put_date": "2027-05-29",
-          "put_price": 101.0025,
-          "conv_price": 91.9,
-          "stock_price": 88.9,
-          "cb_price": 106.95,
-          "parity": 96.73558215451578,
-          "premium_pct": 0.1055406244,
-          "tcri": "台中",
-          "industry": "傳產-營建",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -1082,7 +1150,8 @@
       "brokers": [
         "富邦",
         "台新元富",
-        "第一金"
+        "第一金",
+        "凱基"
       ],
       "quotes": [
         {
@@ -1143,6 +1212,24 @@
           "bond_floor": 93.5733,
           "tcri": "台新銀行",
           "outstanding_ratio": 1.0,
+          "_src": "friend"
+        },
+        {
+          "broker": "凱基",
+          "cb_name": "濱川七",
+          "premium_100": 6.66,
+          "premium_ref": 14.56,
+          "discount_rate": 0.0375,
+          "duration": 1.99,
+          "put_date": "2028-11-25",
+          "put_price": 101.0025,
+          "conv_price": 92.5,
+          "stock_price": 74.3,
+          "cb_price": 107.9,
+          "parity": 80.32432432432432,
+          "premium_pct": 0.343376494,
+          "tcri": "台新",
+          "industry": "電子中游-機殼",
           "_src": "friend"
         }
       ],
@@ -1366,9 +1453,9 @@
         "統一證",
         "元大債券",
         "第一金",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -1449,6 +1536,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "合世三",
+          "premium_100": 3.28,
+          "premium_ref": 4.18,
+          "discount_rate": 0.0375,
+          "duration": 0.82,
+          "put_date": "2027-09-24",
+          "put_price": 100.0,
+          "conv_price": 18.0,
+          "stock_price": 8.11,
+          "cb_price": 100.9,
+          "parity": 45.05555555555556,
+          "premium_pct": 1.239236573,
+          "tcri": "華南",
+          "industry": "傳產-生技",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "合世三",
           "premium_100": 3.2,
@@ -1487,24 +1592,6 @@
           "issue_size": 200.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "合世三",
-          "premium_100": 3.11,
-          "premium_ref": 4.01,
-          "discount_rate": 0.032,
-          "duration": 0.91,
-          "put_date": "2027-09-24",
-          "put_price": 100.0,
-          "conv_price": 18.0,
-          "stock_price": 9.72,
-          "cb_price": 100.9,
-          "parity": 54.0,
-          "premium_pct": 0.8685185185,
-          "tcri": "華南",
-          "industry": "傳產-生技",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -1775,8 +1862,8 @@
       "brokers": [
         "群益",
         "第一金",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -1819,6 +1906,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "汎德永業一",
+          "premium_100": 10.41,
+          "premium_ref": 9.91,
+          "discount_rate": 0.065,
+          "duration": 1.57,
+          "put_date": "2028-06-26",
+          "put_price": 100.0,
+          "conv_price": 273.1,
+          "stock_price": 205.0,
+          "cb_price": 99.5,
+          "parity": 75.06407909190771,
+          "premium_pct": 0.3256061817,
+          "tcri": "4",
+          "industry": "傳產-汽車",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "汎德永業一",
           "industry": "傳產-汽車",
@@ -1838,24 +1943,6 @@
           "issue_size": 1000.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "汎德永業一",
-          "premium_100": 6.46,
-          "premium_ref": 8.31,
-          "discount_rate": 0.0375,
-          "duration": 1.67,
-          "put_date": "2028-06-26",
-          "put_price": 100.0,
-          "conv_price": 273.1,
-          "stock_price": 218.0,
-          "cb_price": 101.85,
-          "parity": 79.82424020505309,
-          "premium_pct": 0.275995991,
-          "tcri": "4",
-          "industry": "傳產-汽車",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -1888,8 +1975,8 @@
         "台新元富",
         "第一金",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -1972,6 +2059,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "汎德永業二",
+          "premium_100": 8.1,
+          "premium_ref": 10.95,
+          "discount_rate": 0.05,
+          "duration": 1.58,
+          "put_date": "2028-06-30",
+          "put_price": 100.0,
+          "conv_price": 264.4,
+          "stock_price": 205.0,
+          "cb_price": 102.85,
+          "parity": 77.53403933434191,
+          "premium_pct": 0.3265832581,
+          "tcri": "4",
+          "industry": "傳產-汽車",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "汎德永業二",
           "industry": "傳產-汽車",
@@ -1991,24 +2096,6 @@
           "issue_size": 1000.0,
           "outstanding_ratio": 0.9994,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "汎德永業二",
-          "premium_100": 6.5,
-          "premium_ref": 9.45,
-          "discount_rate": 0.0375,
-          "duration": 1.68,
-          "put_date": "2028-06-30",
-          "put_price": 100.0,
-          "conv_price": 264.4,
-          "stock_price": 218.0,
-          "cb_price": 102.95,
-          "parity": 82.45083207261726,
-          "premium_pct": 0.2486355367,
-          "tcri": "4",
-          "industry": "傳產-汽車",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -2040,10 +2127,10 @@
         "元大",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -2147,6 +2234,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聯電一",
+          "premium_100": 12.31,
+          "premium_ref": 13.51,
+          "discount_rate": 0.045,
+          "duration": 2.69,
+          "put_date": "2029-08-07",
+          "put_price": 100.0,
+          "conv_price": 146.0,
+          "stock_price": 87.5,
+          "cb_price": 101.2,
+          "parity": 59.93150684931506,
+          "premium_pct": 0.6886367429,
+          "tcri": "3",
+          "industry": "電子上游-IC-代工",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "聯電一",
           "premium_100": 12.5,
@@ -2205,24 +2310,6 @@
           "tcri": "3",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聯電一",
-          "premium_100": 9.93,
-          "premium_ref": 18.73,
-          "discount_rate": 0.035,
-          "duration": 2.78,
-          "put_date": "2029-08-07",
-          "put_price": 100.0,
-          "conv_price": 146.0,
-          "stock_price": 111.5,
-          "cb_price": 108.8,
-          "parity": 76.36986301369863,
-          "premium_pct": 0.4246431845,
-          "tcri": "3",
-          "industry": "電子上游-IC-代工",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -2256,10 +2343,10 @@
         "元大",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -2403,6 +2490,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聯電二",
+          "premium_100": 12.62,
+          "premium_ref": 23.92,
+          "discount_rate": 0.045,
+          "duration": 2.76,
+          "put_date": "2029-09-03",
+          "put_price": 100.0,
+          "conv_price": 130.7,
+          "stock_price": 87.5,
+          "cb_price": 111.3,
+          "parity": 66.94720734506504,
+          "premium_pct": 0.6624346527,
+          "tcri": "3",
+          "industry": "電子上游-IC-代工",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "聯電二",
           "premium_100": 12.83,
@@ -2460,24 +2565,6 @@
           "bond_floor": 90.21,
           "tcri": "3",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聯電二",
-          "premium_100": 10.18,
-          "premium_ref": 34.18,
-          "discount_rate": 0.035,
-          "duration": 2.85,
-          "put_date": "2029-09-03",
-          "put_price": 100.0,
-          "conv_price": 130.7,
-          "stock_price": 111.5,
-          "cb_price": 124.0,
-          "parity": 85.30986993114003,
-          "premium_pct": 0.4535224475,
-          "tcri": "3",
-          "industry": "電子上游-IC-代工",
           "_src": "friend"
         }
       ],
@@ -2865,8 +2952,8 @@
         "富邦",
         "第一金",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -2926,6 +3013,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "美律四",
+          "premium_100": 3.25,
+          "premium_ref": 3.0,
+          "discount_rate": 0.05,
+          "duration": 0.61,
+          "put_date": "2027-07-10",
+          "put_price": 100.0,
+          "conv_price": 122.4,
+          "stock_price": 62.0,
+          "cb_price": 99.75,
+          "parity": 50.65359477124183,
+          "premium_pct": 0.9693978282,
+          "tcri": "3",
+          "industry": "電子下游-消費電子",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "美律四",
           "industry": "電子下游-消費電子",
@@ -2945,24 +3050,6 @@
           "issue_size": 2500.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "美律四",
-          "premium_100": 2.65,
-          "premium_ref": 3.65,
-          "discount_rate": 0.035,
-          "duration": 0.7,
-          "put_date": "2027-07-10",
-          "put_price": 100.0,
-          "conv_price": 122.4,
-          "stock_price": 76.0,
-          "cb_price": 101.0,
-          "parity": 62.091503267973856,
-          "premium_pct": 0.6266709615,
-          "tcri": "3",
-          "industry": "電子下游-消費電子",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -2994,8 +3081,8 @@
         "台新元富",
         "第一金",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -3097,6 +3184,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "美律五",
+          "premium_100": 3.24,
+          "premium_ref": 4.19,
+          "discount_rate": 0.0475,
+          "duration": 0.64,
+          "put_date": "2027-07-22",
+          "put_price": 100.0,
+          "conv_price": 118.9,
+          "stock_price": 62.0,
+          "cb_price": 100.95,
+          "parity": 52.14465937762826,
+          "premium_pct": 0.9361334868,
+          "tcri": "3",
+          "industry": "電子下游-消費電子",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "美律五",
           "industry": "電子下游-消費電子",
@@ -3116,24 +3221,6 @@
           "issue_size": 500.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "美律五",
-          "premium_100": 2.76,
-          "premium_ref": 3.16,
-          "discount_rate": 0.035,
-          "duration": 0.73,
-          "put_date": "2027-07-22",
-          "put_price": 100.0,
-          "conv_price": 118.9,
-          "stock_price": 76.0,
-          "cb_price": 100.4,
-          "parity": 63.91925988225399,
-          "premium_pct": 0.5707133917,
-          "tcri": "3",
-          "industry": "電子下游-消費電子",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -3150,7 +3237,7 @@
       "cb_name": "志聖二",
       "cb_name_alt": [],
       "tcri": "TCRI 5",
-      "industry": "電子上游-PCB-材料設備",
+      "industry": null,
       "guarantee": null,
       "expiration": "2027-12-26",
       "put_date": "2028-01-09",
@@ -3165,8 +3252,7 @@
         "群益",
         "第一金",
         "國票",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -3284,24 +3370,6 @@
           "tcri": "5",
           "outstanding_ratio": 0.2265714286,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "志聖二",
-          "premium_100": 5.0,
-          "premium_ref": 105.0,
-          "discount_rate": 0.04,
-          "duration": 1.2,
-          "put_date": "2028-01-09",
-          "put_price": 100.0,
-          "conv_price": 248.5,
-          "stock_price": 430.0,
-          "cb_price": 200.0,
-          "parity": 173.03822937625753,
-          "premium_pct": 0.1558021267,
-          "tcri": "5",
-          "industry": "電子上游-PCB-材料設備",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -3318,7 +3386,7 @@
       "cb_name": "志聖三",
       "cb_name_alt": [],
       "tcri": "TCRI 5",
-      "industry": "電子上游-PCB-材料設備",
+      "industry": null,
       "guarantee": null,
       "expiration": "2028-01-08",
       "put_date": "2028-01-22",
@@ -3333,8 +3401,7 @@
         "群益",
         "第一金",
         "國票",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -3451,24 +3518,6 @@
           "bond_floor": 95.19,
           "tcri": "5",
           "outstanding_ratio": 0.3095,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "志聖三",
-          "premium_100": 5.16,
-          "premium_ref": 101.16,
-          "discount_rate": 0.04,
-          "duration": 1.24,
-          "put_date": "2028-01-22",
-          "put_price": 100.0,
-          "conv_price": 244.5,
-          "stock_price": 430.0,
-          "cb_price": 196.0,
-          "parity": 175.86912065439674,
-          "premium_pct": 0.114459544,
-          "tcri": "5",
-          "industry": "電子上游-PCB-材料設備",
           "_src": "friend"
         }
       ],
@@ -3787,9 +3836,9 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -3930,6 +3979,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "皇普三",
+          "premium_100": 3.5,
+          "premium_ref": 5.5,
+          "discount_rate": 0.0375,
+          "duration": 1.08,
+          "put_date": "2027-12-31",
+          "put_price": 100.752,
+          "conv_price": 34.9,
+          "stock_price": 16.9,
+          "cb_price": 102.0,
+          "parity": 48.42406876790831,
+          "premium_pct": 1.106567534,
+          "tcri": "元大",
+          "industry": "傳產-營建",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "皇普三",
           "industry": "傳產-營建",
@@ -3969,24 +4036,6 @@
           "tcri": "元大銀",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "皇普三",
-          "premium_100": 3.28,
-          "premium_ref": 5.28,
-          "discount_rate": 0.0325,
-          "duration": 1.18,
-          "put_date": "2027-12-31",
-          "put_price": 100.752,
-          "conv_price": 34.9,
-          "stock_price": 16.8,
-          "cb_price": 102.0,
-          "parity": 48.137535816618914,
-          "premium_pct": 1.118820108,
-          "tcri": "元大",
-          "industry": "傳產-營建",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -4003,7 +4052,7 @@
       "cb_name": "王品一",
       "cb_name_alt": [],
       "tcri": "無，TCRI 4",
-      "industry": "觀光類",
+      "industry": "傳產-觀光",
       "guarantee": "無",
       "expiration": "2028-03-20",
       "put_date": "2028-03-29",
@@ -4017,10 +4066,10 @@
         "群益",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -4101,6 +4150,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "王品一",
+          "premium_100": 6.85,
+          "premium_ref": 14.85,
+          "discount_rate": 0.05,
+          "duration": 1.33,
+          "put_date": "2028-03-29",
+          "put_price": 100.0,
+          "conv_price": 218.2,
+          "stock_price": 229.5,
+          "cb_price": 108.0,
+          "parity": 105.1787351054079,
+          "premium_pct": 0.02681118083,
+          "tcri": "4",
+          "industry": "傳產-觀光",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "王品一",
           "premium_100": 6.38,
@@ -4158,24 +4225,6 @@
           "bond_floor": 94.47,
           "tcri": "4",
           "outstanding_ratio": 0.9998571429,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "王品一",
-          "premium_100": 5.53,
-          "premium_ref": 18.03,
-          "discount_rate": 0.0375,
-          "duration": 1.42,
-          "put_date": "2028-03-29",
-          "put_price": 100.0,
-          "conv_price": 218.2,
-          "stock_price": 246.0,
-          "cb_price": 112.5,
-          "parity": 112.74060494958754,
-          "premium_pct": -0.002128791911,
-          "tcri": "4",
-          "industry": "傳產-觀光",
           "_src": "friend"
         }
       ],
@@ -4281,7 +4330,7 @@
       "cb_name": "八方雲集一",
       "cb_name_alt": [],
       "tcri": "4",
-      "industry": "觀光",
+      "industry": "傳產-觀光",
       "guarantee": "無",
       "expiration": "2028-09-24",
       "put_date": "2028-10-09",
@@ -4292,10 +4341,10 @@
       "parity": 91.14857744994731,
       "brokers": [
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -4315,6 +4364,24 @@
           "bond_floor": 92.3048,
           "tcri": "4",
           "outstanding_ratio": 1.0,
+          "_src": "friend"
+        },
+        {
+          "broker": "凱基",
+          "cb_name": "八方雲集一",
+          "premium_100": 9.5,
+          "premium_ref": 9.6,
+          "discount_rate": 0.05,
+          "duration": 1.86,
+          "put_date": "2028-10-09",
+          "put_price": 100.0,
+          "conv_price": 189.8,
+          "stock_price": 174.0,
+          "cb_price": 100.1,
+          "parity": 91.67544783983139,
+          "premium_pct": 0.09184118674,
+          "tcri": "4",
+          "industry": "傳產-觀光",
           "_src": "friend"
         },
         {
@@ -4376,24 +4443,6 @@
           "tcri": "4",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "八方雲集一",
-          "premium_100": 7.51,
-          "premium_ref": 12.41,
-          "discount_rate": 0.0375,
-          "duration": 1.95,
-          "put_date": "2028-10-09",
-          "put_price": 100.0,
-          "conv_price": 189.8,
-          "stock_price": 180.0,
-          "cb_price": 104.9,
-          "parity": 94.83667017913592,
-          "premium_pct": 0.1060733868,
-          "tcri": "4",
-          "industry": "傳產-觀光",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -4427,10 +4476,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -4533,6 +4582,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "八方雲集二",
+          "premium_100": 9.65,
+          "premium_ref": 19.35,
+          "discount_rate": 0.05,
+          "duration": 1.89,
+          "put_date": "2028-10-20",
+          "put_price": 100.0,
+          "conv_price": 187.9,
+          "stock_price": 174.0,
+          "cb_price": 109.7,
+          "parity": 92.60244811069718,
+          "premium_pct": 0.1846652268,
+          "tcri": "4",
+          "industry": "傳產-觀光",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "八方雲集二",
           "premium_100": 8.91,
@@ -4591,24 +4658,6 @@
           "tcri": "4",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "八方雲集二",
-          "premium_100": 7.63,
-          "premium_ref": 17.58,
-          "discount_rate": 0.0375,
-          "duration": 1.98,
-          "put_date": "2028-10-20",
-          "put_price": 100.0,
-          "conv_price": 187.9,
-          "stock_price": 180.0,
-          "cb_price": 109.95,
-          "parity": 95.79563597658328,
-          "premium_pct": 0.1477035491,
-          "tcri": "4",
-          "industry": "傳產-觀光",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -4643,10 +4692,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -4808,6 +4857,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "晶豪科二",
+          "premium_100": 10.85,
+          "premium_ref": 12.85,
+          "discount_rate": 0.0375,
+          "duration": 2.84,
+          "put_date": "2029-10-02",
+          "put_price": 100.0,
+          "conv_price": 308.0,
+          "stock_price": 184.5,
+          "cb_price": 102.0,
+          "parity": 59.9025974025974,
+          "premium_pct": 0.7028380634,
+          "tcri": "北富銀",
+          "industry": "電子上游-記憶體IC設計",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "晶豪科二",
           "premium_100": 10.29,
@@ -4865,24 +4932,6 @@
           "bond_floor": 90.57,
           "tcri": "富邦銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "晶豪科二",
-          "premium_100": 9.72,
-          "premium_ref": 25.72,
-          "discount_rate": 0.0325,
-          "duration": 2.93,
-          "put_date": "2029-10-02",
-          "put_price": 100.0,
-          "conv_price": 308.0,
-          "stock_price": 277.0,
-          "cb_price": 116.0,
-          "parity": 89.93506493506493,
-          "premium_pct": 0.2897487214,
-          "tcri": "北富銀",
-          "industry": "電子上游-記憶體IC設計",
           "_src": "friend"
         }
       ],
@@ -5283,17 +5332,17 @@
         {
           "broker": "凱基",
           "cb_name": "欣興一",
-          "premium_100": 7.78,
-          "premium_ref": 505.78,
-          "discount_rate": 0.0375,
-          "duration": 2.02,
+          "premium_100": 9.85,
+          "premium_ref": 306.85,
+          "discount_rate": 0.05,
+          "duration": 1.93,
           "put_date": "2028-11-03",
           "put_price": 100.0,
           "conv_price": 163.8,
-          "stock_price": 989.0,
-          "cb_price": 598.0,
-          "parity": 603.7851037851037,
-          "premium_pct": -0.009589426787,
+          "stock_price": 646.0,
+          "cb_price": 397.0,
+          "parity": 394.3833943833944,
+          "premium_pct": 0.006643338912,
           "tcri": "4",
           "industry": "電子上游-ABF",
           "_src": "friend"
@@ -5328,10 +5377,10 @@
         "元大",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -5436,6 +5485,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "台灣大四",
+          "premium_100": 5.47,
+          "premium_ref": 17.92,
+          "discount_rate": 0.0425,
+          "duration": 1.24,
+          "put_date": "2028-02-24",
+          "put_price": 100.0,
+          "conv_price": 113.5,
+          "stock_price": 123.5,
+          "cb_price": 112.45,
+          "parity": 108.81057268722468,
+          "premium_pct": 0.03345280765,
+          "tcri": "2",
+          "industry": "電子下游-電信服務",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "台灣大四",
           "premium_100": 5.32,
@@ -5494,24 +5561,6 @@
           "tcri": "2",
           "outstanding_ratio": 0.9811571429,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "台灣大四",
-          "premium_100": 4.52,
-          "premium_ref": 21.52,
-          "discount_rate": 0.0325,
-          "duration": 1.33,
-          "put_date": "2028-02-24",
-          "put_price": 100.0,
-          "conv_price": 113.5,
-          "stock_price": 133.5,
-          "cb_price": 117.0,
-          "parity": 117.62114537444934,
-          "premium_pct": -0.005271212379,
-          "tcri": "2",
-          "industry": "電子下游-電信服務",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -5544,10 +5593,10 @@
         "元大",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -5672,6 +5721,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "台灣大五",
+          "premium_100": 5.47,
+          "premium_ref": 25.77,
+          "discount_rate": 0.0425,
+          "duration": 1.24,
+          "put_date": "2028-02-25",
+          "put_price": 100.0,
+          "conv_price": 106.9,
+          "stock_price": 123.5,
+          "cb_price": 120.3,
+          "parity": 115.52853133769878,
+          "premium_pct": 0.04128797715,
+          "tcri": "2",
+          "industry": "電子下游-電信服務",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "台灣大五",
           "premium_100": 5.33,
@@ -5730,24 +5797,6 @@
           "tcri": "2",
           "outstanding_ratio": 0.9879333333,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "台灣大五",
-          "premium_100": 4.52,
-          "premium_ref": 28.92,
-          "discount_rate": 0.0325,
-          "duration": 1.33,
-          "put_date": "2028-02-25",
-          "put_price": 100.0,
-          "conv_price": 106.9,
-          "stock_price": 133.5,
-          "cb_price": 124.4,
-          "parity": 124.88306828811973,
-          "premium_pct": -0.003843689942,
-          "tcri": "2",
-          "industry": "電子下游-電信服務",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -5780,10 +5829,10 @@
         "元大債券",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -5906,6 +5955,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聯亞一",
+          "premium_100": 10.33,
+          "premium_ref": 59.33,
+          "discount_rate": 0.0375,
+          "duration": 2.7,
+          "put_date": "2029-08-12",
+          "put_price": 100.0,
+          "conv_price": 1757.9,
+          "stock_price": 1395.0,
+          "cb_price": 149.0,
+          "parity": 79.35604983218613,
+          "premium_pct": 0.8775201613,
+          "tcri": "元大",
+          "industry": "電子上游-半導體元件",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "聯亞一",
           "premium_100": 9.8,
@@ -5963,24 +6030,6 @@
           "bond_floor": 91.01,
           "tcri": "元大銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聯亞一",
-          "premium_100": 9.27,
-          "premium_ref": 88.27,
-          "discount_rate": 0.0325,
-          "duration": 2.79,
-          "put_date": "2029-08-12",
-          "put_price": 100.0,
-          "conv_price": 1757.9,
-          "stock_price": 2370.0,
-          "cb_price": 179.0,
-          "parity": 134.81995562887536,
-          "premium_pct": 0.3276961875,
-          "tcri": "元大",
-          "industry": "電子上游-半導體元件",
           "_src": "friend"
         }
       ],
@@ -6389,9 +6438,9 @@
         "元大債券",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -6514,6 +6563,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "英濟三",
+          "premium_100": 6.01,
+          "premium_ref": 15.71,
+          "discount_rate": 0.0375,
+          "duration": 1.55,
+          "put_date": "2028-06-18",
+          "put_price": 100.0,
+          "conv_price": 41.8,
+          "stock_price": 21.5,
+          "cb_price": 109.7,
+          "parity": 51.4354066985646,
+          "premium_pct": 1.132581649,
+          "tcri": "國泰世華銀",
+          "industry": "電子中游-機殼",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "英濟三",
           "premium_100": 5.77,
@@ -6552,24 +6619,6 @@
           "issue_size": 300.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "英濟三",
-          "premium_100": 5.53,
-          "premium_ref": 25.03,
-          "discount_rate": 0.0325,
-          "duration": 1.64,
-          "put_date": "2028-06-18",
-          "put_price": 100.0,
-          "conv_price": 41.8,
-          "stock_price": 28.1,
-          "cb_price": 119.5,
-          "parity": 67.22488038277513,
-          "premium_pct": 0.7777447188,
-          "tcri": "國泰世華銀",
-          "industry": "電子中游-機殼",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -6601,10 +6650,10 @@
         "群益",
         "元大債券",
         "台新元富",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -6708,6 +6757,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "斐成三",
+          "premium_100": 3.95,
+          "premium_ref": 4.55,
+          "discount_rate": 0.0375,
+          "duration": 1.0,
+          "put_date": "2027-11-29",
+          "put_price": 100.0,
+          "conv_price": 15.7,
+          "stock_price": 7.9,
+          "cb_price": 100.6,
+          "parity": 50.318471337579616,
+          "premium_pct": 0.9992050874,
+          "tcri": "元大",
+          "industry": "傳產-營建",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "斐成三",
           "premium_100": 3.84,
@@ -6766,24 +6833,6 @@
           "tcri": "元大銀",
           "outstanding_ratio": 0.98575,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "斐成三",
-          "premium_100": 3.74,
-          "premium_ref": 8.74,
-          "discount_rate": 0.0325,
-          "duration": 1.09,
-          "put_date": "2027-11-29",
-          "put_price": 100.0,
-          "conv_price": 15.7,
-          "stock_price": 10.05,
-          "cb_price": 105.0,
-          "parity": 64.0127388535032,
-          "premium_pct": 0.6403686924,
-          "tcri": "元大",
-          "industry": "傳產-營建",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -6811,8 +6860,8 @@
       "parity": 110.31538355598403,
       "brokers": [
         "統一證",
-        "大展證",
-        "凱基"
+        "凱基",
+        "大展證"
       ],
       "quotes": [
         {
@@ -6836,6 +6885,24 @@
           "note": "額度有限"
         },
         {
+          "broker": "凱基",
+          "cb_name": "雙鴻五",
+          "premium_100": 2.04,
+          "premium_ref": 27.19,
+          "discount_rate": 0.05,
+          "duration": 0.67,
+          "put_date": "2027-07-31",
+          "put_price": 101.5075,
+          "conv_price": 726.1,
+          "stock_price": 801.0,
+          "cb_price": 125.15,
+          "parity": 110.31538355598403,
+          "premium_pct": 0.1344271211,
+          "tcri": "4",
+          "industry": "電子中游-散熱零組件",
+          "_src": "friend"
+        },
+        {
           "broker": "大展證",
           "cb_name": "雙鴻五",
           "premium_100": 1.24,
@@ -6854,24 +6921,6 @@
           "tcri": "4",
           "outstanding_ratio": 0.7168,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "雙鴻五",
-          "premium_100": 1.47,
-          "premium_ref": 89.47,
-          "discount_rate": 0.0365,
-          "duration": 0.76,
-          "put_date": "2027-07-31",
-          "put_price": 101.5075,
-          "conv_price": 726.1,
-          "stock_price": 1330.0,
-          "cb_price": 188.0,
-          "parity": 183.17036220906212,
-          "premium_pct": 0.02636894688,
-          "tcri": "4",
-          "industry": "電子中游-散熱零組件",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -6888,7 +6937,7 @@
       "cb_name": "雙鴻六",
       "cb_name_alt": [],
       "tcri": "TCRI 4",
-      "industry": "其他電子業",
+      "industry": "電子中游-散熱零組件",
       "guarantee": "無",
       "expiration": "2029-02-16",
       "put_date": "2029-03-02",
@@ -6899,6 +6948,7 @@
       "parity": 72.07774678304688,
       "brokers": [
         "富邦",
+        "凱基",
         "康和",
         "永豐金"
       ],
@@ -6921,6 +6971,24 @@
           "conv_price": 1111.3,
           "stock_price": 801.0,
           "outstanding_ratio": 0.9963
+        },
+        {
+          "broker": "凱基",
+          "cb_name": "雙鴻六",
+          "premium_100": 9.94,
+          "premium_ref": 21.44,
+          "discount_rate": 0.05,
+          "duration": 2.25,
+          "put_date": "2029-03-02",
+          "put_price": 101.5075,
+          "conv_price": 1111.3,
+          "stock_price": 801.0,
+          "cb_price": 111.5,
+          "parity": 72.07774678304688,
+          "premium_pct": 0.5468923418,
+          "tcri": "4",
+          "industry": "電子中游-散熱零組件",
+          "_src": "friend"
         },
         {
           "broker": "康和",
@@ -6977,7 +7045,7 @@
       "cb_name": "雙鴻七",
       "cb_name_alt": [],
       "tcri": "TCRI 4",
-      "industry": "OTC其他電子業",
+      "industry": "電子中游-散熱零組件",
       "guarantee": "無",
       "expiration": "2029-03-02",
       "put_date": "2029-03-16",
@@ -6989,6 +7057,7 @@
       "brokers": [
         "富邦",
         "群益",
+        "凱基",
         "康和",
         "永豐金"
       ],
@@ -7031,6 +7100,24 @@
           "issue_size": 20.0,
           "issue_size_lots": 20000.0,
           "outstanding_ratio": 1.0
+        },
+        {
+          "broker": "凱基",
+          "cb_name": "雙鴻七",
+          "premium_100": 10.14,
+          "premium_ref": 22.24,
+          "discount_rate": 0.05,
+          "duration": 2.29,
+          "put_date": "2029-03-16",
+          "put_price": 101.5075,
+          "conv_price": 1092.5,
+          "stock_price": 801.0,
+          "cb_price": 112.1,
+          "parity": 73.31807780320366,
+          "premium_pct": 0.5289143481,
+          "tcri": "4",
+          "industry": "電子中游-散熱零組件",
+          "_src": "friend"
         },
         {
           "broker": "康和",
@@ -7173,9 +7260,9 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -7316,6 +7403,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "先進光一",
+          "premium_100": 1.78,
+          "premium_ref": 6.58,
+          "discount_rate": 0.0375,
+          "duration": 0.62,
+          "put_date": "2027-07-16",
+          "put_price": 100.75,
+          "conv_price": 249.8,
+          "stock_price": 89.9,
+          "cb_price": 104.8,
+          "parity": 35.98879103282626,
+          "premium_pct": 1.911919978,
+          "tcri": "土銀",
+          "industry": "電子中游-光學鏡片",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "先進光一",
           "premium_100": 1.78,
@@ -7354,24 +7459,6 @@
           "issue_size": 1200.0,
           "outstanding_ratio": 0.99975,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "先進光一",
-          "premium_100": 1.75,
-          "premium_ref": 14.85,
-          "discount_rate": 0.032,
-          "duration": 0.72,
-          "put_date": "2027-07-16",
-          "put_price": 100.75,
-          "conv_price": 249.8,
-          "stock_price": 147.5,
-          "cb_price": 113.1,
-          "parity": 59.04723779023219,
-          "premium_pct": 0.9153259949,
-          "tcri": "土銀",
-          "industry": "電子中游-光學鏡片",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -7402,10 +7489,10 @@
         "群益",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -7489,6 +7576,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "新日興三",
+          "premium_100": 2.34,
+          "premium_ref": 4.34,
+          "discount_rate": 0.05,
+          "duration": 0.73,
+          "put_date": "2027-08-23",
+          "put_price": 101.51,
+          "conv_price": 191.1,
+          "stock_price": 85.7,
+          "cb_price": 102.0,
+          "parity": 44.84563055991628,
+          "premium_pct": 1.274247492,
+          "tcri": "4",
+          "industry": "電子上游-連接元件",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "新日興三",
           "premium_100": 2.17,
@@ -7546,24 +7651,6 @@
           "bond_floor": 98.5,
           "tcri": "4",
           "outstanding_ratio": 0.992125,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "新日興三",
-          "premium_100": 1.68,
-          "premium_ref": 10.53,
-          "discount_rate": 0.0365,
-          "duration": 0.82,
-          "put_date": "2027-08-23",
-          "put_price": 101.51,
-          "conv_price": 191.1,
-          "stock_price": 139.5,
-          "cb_price": 108.85,
-          "parity": 72.99843014128729,
-          "premium_pct": 0.4910958904,
-          "tcri": "4",
-          "industry": "電子上游-連接元件",
           "_src": "friend"
         }
       ],
@@ -8409,9 +8496,9 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -8552,6 +8639,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "皇龍二",
+          "premium_100": 6.15,
+          "premium_ref": 7.65,
+          "discount_rate": 0.0375,
+          "duration": 1.72,
+          "put_date": "2028-08-18",
+          "put_price": 100.5,
+          "conv_price": 20.5,
+          "stock_price": 17.55,
+          "cb_price": 101.5,
+          "parity": 85.60975609756098,
+          "premium_pct": 0.1856091578,
+          "tcri": "一銀",
+          "industry": "傳產-營建",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "皇龍二",
           "industry": "傳產-營建",
@@ -8590,24 +8695,6 @@
           "bond_floor": 94.61,
           "tcri": "第一銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "皇龍二",
-          "premium_100": 5.58,
-          "premium_ref": 8.08,
-          "discount_rate": 0.0325,
-          "duration": 1.81,
-          "put_date": "2028-08-18",
-          "put_price": 100.5,
-          "conv_price": 20.5,
-          "stock_price": 18.9,
-          "cb_price": 102.5,
-          "parity": 92.1951219512195,
-          "premium_pct": 0.1117136659,
-          "tcri": "一銀",
-          "industry": "傳產-營建",
           "_src": "friend"
         }
       ],
@@ -8832,9 +8919,9 @@
         "統一證",
         "台新元富",
         "國票",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -8917,6 +9004,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "柏騰一",
+          "premium_100": 2.86,
+          "premium_ref": 8.16,
+          "discount_rate": 0.0375,
+          "duration": 0.71,
+          "put_date": "2027-08-15",
+          "put_price": 100.0,
+          "conv_price": 34.9,
+          "stock_price": 26.55,
+          "cb_price": 105.3,
+          "parity": 76.07449856733524,
+          "premium_pct": 0.3842513474,
+          "tcri": "台新",
+          "industry": "傳產-其他",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "柏騰一",
           "premium_100": 2.82,
@@ -8955,24 +9060,6 @@
           "issue_size": 300.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "柏騰一",
-          "premium_100": 2.76,
-          "premium_ref": 15.81,
-          "discount_rate": 0.032,
-          "duration": 0.8,
-          "put_date": "2027-08-15",
-          "put_price": 100.0,
-          "conv_price": 34.9,
-          "stock_price": 35.1,
-          "cb_price": 113.05,
-          "parity": 100.57306590257879,
-          "premium_pct": 0.1240926718,
-          "tcri": "台新",
-          "industry": "傳產-其他",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -9026,17 +9113,17 @@
         {
           "broker": "凱基",
           "cb_name": "御嵿一",
-          "premium_100": -0.89,
-          "premium_ref": 0.31,
-          "discount_rate": 0.03,
-          "duration": 0.14,
+          "premium_100": -1.12,
+          "premium_ref": 0.23,
+          "discount_rate": 0.0375,
+          "duration": 0.05,
           "put_date": "2026-12-18",
           "put_price": 101.5075,
           "conv_price": 18.2,
-          "stock_price": 10.65,
-          "cb_price": 101.2,
-          "parity": 58.51648351648352,
-          "premium_pct": 0.7293233083,
+          "stock_price": 9.54,
+          "cb_price": 101.35,
+          "parity": 52.41758241758242,
+          "premium_pct": 0.9334223579,
           "tcri": "兆豐",
           "industry": "傳產-觀光",
           "_src": "friend"
@@ -9201,17 +9288,17 @@
         {
           "broker": "凱基",
           "cb_name": "凡甲六",
-          "premium_100": 1.14,
-          "premium_ref": 30.14,
-          "discount_rate": 0.036000000000000004,
-          "duration": 0.26,
+          "premium_100": 1.08,
+          "premium_ref": 21.03,
+          "discount_rate": 0.055,
+          "duration": 0.16,
           "put_date": "2027-01-29",
           "put_price": 100.0,
           "conv_price": 188.7,
-          "stock_price": 233.0,
-          "cb_price": 129.0,
-          "parity": 123.47641759406467,
-          "premium_pct": 0.04470359572,
+          "stock_price": 198.5,
+          "cb_price": 119.95,
+          "parity": 105.1934287228405,
+          "premium_pct": 0.1403175207,
           "tcri": "5",
           "industry": "電子上游-連接元件",
           "_src": "friend"
@@ -9678,8 +9765,7 @@
         "第一金",
         "國票",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -9820,24 +9906,6 @@
           "bond_floor": 91.77,
           "tcri": "5",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "世禾三",
-          "premium_100": 8.74,
-          "premium_ref": 28.74,
-          "discount_rate": 0.0425,
-          "duration": 2.01,
-          "put_date": "2028-10-28",
-          "put_price": 100.0,
-          "conv_price": 168.8,
-          "stock_price": 169.0,
-          "cb_price": 120.0,
-          "parity": 100.11848341232228,
-          "premium_pct": 0.1985617259,
-          "tcri": "5",
-          "industry": "電子中游-儀器設備工程",
           "_src": "friend"
         }
       ],
@@ -10946,9 +11014,9 @@
         "元大",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -11054,6 +11122,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "碩禾三",
+          "premium_100": 3.01,
+          "premium_ref": 25.46,
+          "discount_rate": 0.0375,
+          "duration": 0.75,
+          "put_date": "2027-08-30",
+          "put_price": 100.0,
+          "conv_price": 113.0,
+          "stock_price": 114.0,
+          "cb_price": 122.45,
+          "parity": 100.88495575221239,
+          "premium_pct": 0.2138183981,
+          "tcri": "上海/合庫等3家聯擔",
+          "industry": "電子下游-太陽能",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "碩禾三",
           "premium_100": 2.96,
@@ -11092,24 +11178,6 @@
           "issue_size": 2000.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "碩禾三",
-          "premium_100": 2.89,
-          "premium_ref": 27.19,
-          "discount_rate": 0.032,
-          "duration": 0.84,
-          "put_date": "2027-08-30",
-          "put_price": 100.0,
-          "conv_price": 118.0,
-          "stock_price": 141.0,
-          "cb_price": 124.3,
-          "parity": 119.4915254237288,
-          "premium_pct": 0.0402544146,
-          "tcri": "上海/合庫等3家聯擔",
-          "industry": "電子下游-太陽能",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -11207,8 +11275,8 @@
       "parity": 108.95953757225433,
       "brokers": [
         "統一證",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -11232,6 +11300,24 @@
           "note": "強制贖回，提前到期，留意停轉期"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聯嘉投控一",
+          "premium_100": 4.26,
+          "premium_ref": 13.26,
+          "discount_rate": 0.04,
+          "duration": 1.14,
+          "put_date": "2028-01-21",
+          "put_price": 100.5,
+          "conv_price": 17.3,
+          "stock_price": 18.85,
+          "cb_price": 109.0,
+          "parity": 108.95953757225433,
+          "premium_pct": 0.0003671071953,
+          "tcri": "安泰",
+          "industry": "電子上游-LED照明及光元件",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "聯嘉投控一",
           "industry": "電子上游-LED照明及光元件",
@@ -11251,24 +11337,6 @@
           "issue_size": 700.0,
           "outstanding_ratio": 0.48857142857142855,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聯嘉投控一",
-          "premium_100": 3.92,
-          "premium_ref": 56.92,
-          "discount_rate": 0.034,
-          "duration": 1.24,
-          "put_date": "2028-01-21",
-          "put_price": 100.5,
-          "conv_price": 17.3,
-          "stock_price": 25.35,
-          "cb_price": 153.0,
-          "parity": 146.53179190751447,
-          "premium_pct": 0.04415478059,
-          "tcri": "安泰",
-          "industry": "電子上游-LED照明及光元件",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -11300,9 +11368,9 @@
         "元大債券",
         "第一金",
         "國票",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -11401,6 +11469,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "晟德六",
+          "premium_100": 5.49,
+          "premium_ref": 8.54,
+          "discount_rate": 0.0375,
+          "duration": 1.41,
+          "put_date": "2028-04-26",
+          "put_price": 100.0,
+          "conv_price": 35.1,
+          "stock_price": 24.75,
+          "cb_price": 103.05,
+          "parity": 70.51282051282051,
+          "premium_pct": 0.4614948234,
+          "tcri": "永豐",
+          "industry": "傳產-生技",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "晟德六",
           "premium_100": 5.27,
@@ -11439,24 +11525,6 @@
           "issue_size": 700.0,
           "outstanding_ratio": 0.9088571428571429,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "晟德六",
-          "premium_100": 5.08,
-          "premium_ref": 10.08,
-          "discount_rate": 0.0325,
-          "duration": 1.5,
-          "put_date": "2028-04-26",
-          "put_price": 100.0,
-          "conv_price": 35.1,
-          "stock_price": 28.55,
-          "cb_price": 105.0,
-          "parity": 81.33903133903134,
-          "premium_pct": 0.2908777969,
-          "tcri": "永豐",
-          "industry": "傳產-生技",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -11489,10 +11557,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -11613,6 +11681,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "醣聯四",
+          "premium_100": 6.95,
+          "premium_ref": 7.45,
+          "discount_rate": 0.0375,
+          "duration": 1.8,
+          "put_date": "2028-09-18",
+          "put_price": 100.0,
+          "conv_price": 23.91,
+          "stock_price": 17.3,
+          "cb_price": 100.5,
+          "parity": 72.35466332078629,
+          "premium_pct": 0.3890808569,
+          "tcri": "土銀",
+          "industry": "傳產-生技",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "醣聯四",
           "premium_100": 6.66,
@@ -11670,24 +11756,6 @@
           "bond_floor": 93.86,
           "tcri": "土銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "醣聯四",
-          "premium_100": 6.38,
-          "premium_ref": 12.88,
-          "discount_rate": 0.0325,
-          "duration": 1.9,
-          "put_date": "2028-09-18",
-          "put_price": 100.0,
-          "conv_price": 23.91,
-          "stock_price": 21.3,
-          "cb_price": 106.5,
-          "parity": 89.08406524466751,
-          "premium_pct": 0.1955545577,
-          "tcri": "土銀",
-          "industry": "傳產-生技",
           "_src": "friend"
         }
       ],
@@ -11764,8 +11832,8 @@
       "brokers": [
         "富邦",
         "元大債券",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -11807,6 +11875,24 @@
           "industry": "生技醫療"
         },
         {
+          "broker": "凱基",
+          "cb_name": "佐登四KY",
+          "premium_100": 5.13,
+          "premium_ref": 3.83,
+          "discount_rate": 0.0375,
+          "duration": 1.58,
+          "put_date": "2028-06-30",
+          "put_price": 101.0,
+          "conv_price": 26.1,
+          "stock_price": 21.75,
+          "cb_price": 98.7,
+          "parity": 83.33333333333333,
+          "premium_pct": 0.1844473779,
+          "tcri": "土銀",
+          "industry": "傳產-生技",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "佐登四KY",
           "industry": "傳產-生技",
@@ -11826,24 +11912,6 @@
           "issue_size": 500.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "佐登四KY",
-          "premium_100": 4.66,
-          "premium_ref": 4.66,
-          "discount_rate": 0.0325,
-          "duration": 1.68,
-          "put_date": "2028-06-30",
-          "put_price": 101.0,
-          "conv_price": 26.1,
-          "stock_price": 23.4,
-          "cb_price": 100.0,
-          "parity": 89.6551724137931,
-          "premium_pct": 0.1153245594,
-          "tcri": "土銀",
-          "industry": "傳產-生技",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -11854,6 +11922,52 @@
       "stock_vol65": 0.1977,
       "moneyness": -0.16666666666666674,
       "maturity_date": "2029-06-30"
+    },
+    {
+      "cb_code": "44163",
+      "cb_name": "三圓三",
+      "cb_name_alt": [],
+      "tcri": "一銀",
+      "industry": "傳產-營建",
+      "guarantee": null,
+      "expiration": null,
+      "put_date": "2027-09-30",
+      "put_price": 102.52,
+      "conv_price": 65.7,
+      "cb_price": 100.5,
+      "stock_price": 7.78,
+      "parity": 11.841704718417047,
+      "brokers": [
+        "凱基"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "三圓三",
+          "premium_100": 0.79,
+          "premium_ref": 1.29,
+          "discount_rate": 0.0375,
+          "duration": 0.83,
+          "put_date": "2027-09-30",
+          "put_price": 102.52,
+          "conv_price": 65.7,
+          "stock_price": 7.78,
+          "cb_price": 100.5,
+          "parity": 11.841704718417047,
+          "premium_pct": 7.488175676,
+          "tcri": "一銀",
+          "industry": "傳產-營建",
+          "_src": "friend"
+        }
+      ],
+      "guaranteed": true,
+      "guarantor": "一銀",
+      "cb_advol5": 0.0,
+      "cb_advol20": 0.0,
+      "cb_volume": 0.0,
+      "stock_vol65": 0.6357,
+      "moneyness": -0.8815829528158295,
+      "maturity_date": "2027-09-30"
     },
     {
       "cb_code": "44383",
@@ -11965,10 +12079,10 @@
         "元大",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -12112,6 +12226,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "晟田五",
+          "premium_100": 10.74,
+          "premium_ref": 19.74,
+          "discount_rate": 0.0375,
+          "duration": 2.81,
+          "put_date": "2029-09-21",
+          "put_price": 100.0,
+          "conv_price": 68.8,
+          "stock_price": 43.0,
+          "cb_price": 109.0,
+          "parity": 62.5,
+          "premium_pct": 0.744,
+          "tcri": "台銀",
+          "industry": "傳產-航運",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "晟田五",
           "premium_100": 10.19,
@@ -12169,24 +12301,6 @@
           "bond_floor": 90.66,
           "tcri": "台銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "晟田五",
-          "premium_100": 9.63,
-          "premium_ref": 24.28,
-          "discount_rate": 0.0325,
-          "duration": 2.9,
-          "put_date": "2029-09-21",
-          "put_price": 100.0,
-          "conv_price": 68.8,
-          "stock_price": 56.5,
-          "cb_price": 114.65,
-          "parity": 82.12209302325581,
-          "premium_pct": 0.3961276181,
-          "tcri": "台銀",
-          "industry": "傳產-航運",
           "_src": "friend"
         }
       ],
@@ -12331,9 +12445,9 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -12474,6 +12588,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "氣立四",
+          "premium_100": 5.94,
+          "premium_ref": 12.04,
+          "discount_rate": 0.0375,
+          "duration": 1.53,
+          "put_date": "2028-06-09",
+          "put_price": 100.0,
+          "conv_price": 42.9,
+          "stock_price": 32.2,
+          "cb_price": 106.1,
+          "parity": 75.05827505827507,
+          "premium_pct": 0.413535838,
+          "tcri": "彰銀",
+          "industry": "傳產-電機",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "氣立四",
           "premium_100": 5.69,
@@ -12511,24 +12643,6 @@
           "tcri": "彰銀",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "氣立四",
-          "premium_100": 5.47,
-          "premium_ref": 13.72,
-          "discount_rate": 0.0325,
-          "duration": 1.62,
-          "put_date": "2028-06-09",
-          "put_price": 100.0,
-          "conv_price": 42.9,
-          "stock_price": 41.35,
-          "cb_price": 108.25,
-          "parity": 96.38694638694639,
-          "premium_pct": 0.1230418093,
-          "tcri": "彰銀",
-          "industry": "傳產-電機",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -12561,9 +12675,9 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -12684,6 +12798,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "寶緯一",
+          "premium_100": 6.76,
+          "premium_ref": 7.26,
+          "discount_rate": 0.0375,
+          "duration": 1.75,
+          "put_date": "2028-08-28",
+          "put_price": 100.0,
+          "conv_price": 29.8,
+          "stock_price": 15.5,
+          "cb_price": 100.5,
+          "parity": 52.013422818791945,
+          "premium_pct": 0.9323207076,
+          "tcri": "華南",
+          "industry": "傳產-其他",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "寶緯一",
           "premium_100": 6.45,
@@ -12722,24 +12854,6 @@
           "issue_size": 300.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "寶緯一",
-          "premium_100": 6.18,
-          "premium_ref": 7.68,
-          "discount_rate": 0.0325,
-          "duration": 1.84,
-          "put_date": "2028-08-28",
-          "put_price": 100.0,
-          "conv_price": 29.8,
-          "stock_price": 17.0,
-          "cb_price": 101.5,
-          "parity": 57.04697986577181,
-          "premium_pct": 0.7791411043,
-          "tcri": "華南",
-          "industry": "傳產-其他",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -13099,10 +13213,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -13264,6 +13378,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "康普四",
+          "premium_100": 7.89,
+          "premium_ref": 20.89,
+          "discount_rate": 0.0375,
+          "duration": 2.05,
+          "put_date": "2028-12-17",
+          "put_price": 100.0,
+          "conv_price": 69.9,
+          "stock_price": 63.5,
+          "cb_price": 113.0,
+          "parity": 90.84406294706723,
+          "premium_pct": 0.2439453985,
+          "tcri": "一銀",
+          "industry": "傳產-化學工業",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "康普四",
           "premium_100": 7.52,
@@ -13321,24 +13453,6 @@
           "bond_floor": 93.07,
           "tcri": "一銀",
           "outstanding_ratio": 0.9941666667,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "康普四",
-          "premium_100": 7.16,
-          "premium_ref": 34.16,
-          "discount_rate": 0.0325,
-          "duration": 2.14,
-          "put_date": "2028-12-17",
-          "put_price": 100.0,
-          "conv_price": 69.9,
-          "stock_price": 74.5,
-          "cb_price": 127.0,
-          "parity": 106.58082975679541,
-          "premium_pct": 0.1915931695,
-          "tcri": "一銀",
-          "industry": "傳產-化學工業",
           "_src": "friend"
         }
       ],
@@ -13543,10 +13657,10 @@
         "元大債券",
         "台新元富",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -13649,6 +13763,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "雙鍵二",
+          "premium_100": 10.25,
+          "premium_ref": 11.75,
+          "discount_rate": 0.0375,
+          "duration": 2.68,
+          "put_date": "2029-08-05",
+          "put_price": 100.0,
+          "conv_price": 331.1,
+          "stock_price": 87.8,
+          "cb_price": 101.5,
+          "parity": 26.51766837813349,
+          "premium_pct": 2.827300151,
+          "tcri": "土銀",
+          "industry": "傳產-化學工業",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "雙鍵二",
           "premium_100": 9.73,
@@ -13706,24 +13838,6 @@
           "bond_floor": 91.07,
           "tcri": "土地銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "雙鍵二",
-          "premium_100": 9.24,
-          "premium_ref": 16.74,
-          "discount_rate": 0.0325,
-          "duration": 2.78,
-          "put_date": "2029-08-05",
-          "put_price": 100.0,
-          "conv_price": 331.1,
-          "stock_price": 146.0,
-          "cb_price": 107.5,
-          "parity": 44.09543944427665,
-          "premium_pct": 1.437641723,
-          "tcri": "土銀",
-          "industry": "傳產-化學工業",
           "_src": "friend"
         }
       ],
@@ -14739,10 +14853,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -14904,6 +15018,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "南良一",
+          "premium_100": 5.11,
+          "premium_ref": 8.71,
+          "discount_rate": 0.0375,
+          "duration": 1.31,
+          "put_date": "2028-03-21",
+          "put_price": 100.0,
+          "conv_price": 17.1,
+          "stock_price": 11.4,
+          "cb_price": 103.6,
+          "parity": 66.66666666666666,
+          "premium_pct": 0.5539223039,
+          "tcri": "土銀",
+          "industry": "傳產-其他",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "南良一",
           "premium_100": 4.92,
@@ -14961,24 +15093,6 @@
           "bond_floor": 95.48,
           "tcri": "土銀",
           "outstanding_ratio": 0.9996,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "南良一",
-          "premium_100": 4.75,
-          "premium_ref": 11.25,
-          "discount_rate": 0.0325,
-          "duration": 1.4,
-          "put_date": "2028-03-21",
-          "put_price": 100.0,
-          "conv_price": 17.1,
-          "stock_price": 14.5,
-          "cb_price": 106.5,
-          "parity": 84.7953216374269,
-          "premium_pct": 0.2558962264,
-          "tcri": "土銀",
-          "industry": "傳產-其他",
           "_src": "friend"
         }
       ],
@@ -15099,9 +15213,9 @@
       "brokers": [
         "富邦",
         "台新元富",
+        "凱基",
         "康和",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -15146,6 +15260,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聖暉二",
+          "premium_100": 8.18,
+          "premium_ref": 9.18,
+          "discount_rate": 0.0475,
+          "duration": 1.68,
+          "put_date": "2028-08-04",
+          "put_price": 100.0,
+          "conv_price": 1178.0,
+          "stock_price": 617.0,
+          "cb_price": 101.0,
+          "parity": 52.37691001697793,
+          "premium_pct": 0.9282168767,
+          "tcri": "3",
+          "industry": "電子中游-儀器設備工程",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "聖暉二",
           "premium_100": 7.96,
@@ -15183,24 +15315,6 @@
           "tcri": "3",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聖暉二",
-          "premium_100": 6.4,
-          "premium_ref": 23.4,
-          "discount_rate": 0.035,
-          "duration": 1.77,
-          "put_date": "2028-08-04",
-          "put_price": 100.0,
-          "conv_price": 1178.0,
-          "stock_price": 760.0,
-          "cb_price": 117.0,
-          "parity": 64.51612903225806,
-          "premium_pct": 0.8133911965,
-          "tcri": "3",
-          "industry": "電子中游-儀器設備工程",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -15230,9 +15344,9 @@
         "富邦",
         "群益",
         "台新元富",
+        "凱基",
         "康和",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -15297,6 +15411,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "聖暉三",
+          "premium_100": 8.37,
+          "premium_ref": 11.37,
+          "discount_rate": 0.0475,
+          "duration": 1.72,
+          "put_date": "2028-08-17",
+          "put_price": 100.0,
+          "conv_price": 1158.0,
+          "stock_price": 617.0,
+          "cb_price": 103.0,
+          "parity": 53.28151986183074,
+          "premium_pct": 0.9331831832,
+          "tcri": "3",
+          "industry": "電子中游-儀器設備工程",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "聖暉三",
           "premium_100": 8.12,
@@ -15334,24 +15466,6 @@
           "tcri": "3",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "聖暉三",
-          "premium_100": 6.54,
-          "premium_ref": 24.44,
-          "discount_rate": 0.035,
-          "duration": 1.81,
-          "put_date": "2028-08-17",
-          "put_price": 100.0,
-          "conv_price": 1158.0,
-          "stock_price": 760.0,
-          "cb_price": 117.9,
-          "parity": 65.63039723661485,
-          "premium_pct": 0.7964345574,
-          "tcri": "3",
-          "industry": "電子中游-儀器設備工程",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -15386,10 +15500,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -15551,6 +15665,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "四維航七",
+          "premium_100": 4.14,
+          "premium_ref": 10.14,
+          "discount_rate": 0.0375,
+          "duration": 1.05,
+          "put_date": "2027-12-17",
+          "put_price": 100.0,
+          "conv_price": 19.3,
+          "stock_price": 14.25,
+          "cb_price": 106.0,
+          "parity": 73.83419689119171,
+          "premium_pct": 0.4357307328,
+          "tcri": "一銀",
+          "industry": "傳產-航運",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "四維航七",
           "premium_100": 4.01,
@@ -15609,24 +15741,6 @@
           "tcri": "一銀",
           "outstanding_ratio": 1.0,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "四維航七",
-          "premium_100": 3.91,
-          "premium_ref": 15.61,
-          "discount_rate": 0.0325,
-          "duration": 1.14,
-          "put_date": "2027-12-17",
-          "put_price": 100.0,
-          "conv_price": 19.3,
-          "stock_price": 16.6,
-          "cb_price": 111.7,
-          "parity": 86.01036269430053,
-          "premium_pct": 0.2986861993,
-          "tcri": "一銀",
-          "industry": "傳產-航運",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -15645,7 +15759,7 @@
         "寬魚一"
       ],
       "tcri": "永豐銀行",
-      "industry": "文化創意",
+      "industry": "傳產-文創娛樂",
       "guarantee": "永豐銀行",
       "expiration": "2028-01-15",
       "put_date": "2028-01-29",
@@ -15658,8 +15772,8 @@
         "富邦",
         "統一證",
         "群益",
-        "康和",
-        "凱基"
+        "凱基",
+        "康和"
       ],
       "quotes": [
         {
@@ -15722,6 +15836,24 @@
           "outstanding_ratio": 0.97
         },
         {
+          "broker": "凱基",
+          "cb_name": "寬魚國際一",
+          "premium_100": 4.55,
+          "premium_ref": 12.5,
+          "discount_rate": 0.0375,
+          "duration": 1.16,
+          "put_date": "2028-01-29",
+          "put_price": 100.0,
+          "conv_price": 36.9,
+          "stock_price": 35.4,
+          "cb_price": 107.95,
+          "parity": 95.9349593495935,
+          "premium_pct": 0.1252996977,
+          "tcri": "永豐",
+          "industry": "傳產-文創娛樂",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "寬魚國際一",
           "premium_100": 4.42,
@@ -15738,24 +15870,6 @@
           "tcri": "twA",
           "guarantee": "永豐銀行",
           "industry": "文化創意",
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "寬魚國際一",
-          "premium_100": 4.3,
-          "premium_ref": 8.2,
-          "discount_rate": 0.0325,
-          "duration": 1.26,
-          "put_date": "2028-01-29",
-          "put_price": 100.0,
-          "conv_price": 36.9,
-          "stock_price": 37.0,
-          "cb_price": 103.9,
-          "parity": 100.27100271002712,
-          "premium_pct": 0.03620225391,
-          "tcri": "永豐",
-          "industry": "傳產-文創娛樂",
           "_src": "friend"
         }
       ],
@@ -15921,10 +16035,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -16086,6 +16200,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "萬旭三",
+          "premium_100": 10.1,
+          "premium_ref": 20.4,
+          "discount_rate": 0.0375,
+          "duration": 2.64,
+          "put_date": "2029-07-20",
+          "put_price": 100.0,
+          "conv_price": 33.8,
+          "stock_price": 24.7,
+          "cb_price": 110.3,
+          "parity": 73.07692307692308,
+          "premium_pct": 0.5093048714,
+          "tcri": "中信銀",
+          "industry": "電子上游-連接元件",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "萬旭三",
           "premium_100": 9.58,
@@ -16143,24 +16275,6 @@
           "bond_floor": 91.2,
           "tcri": "中信銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "萬旭三",
-          "premium_100": 9.07,
-          "premium_ref": 19.02,
-          "discount_rate": 0.0325,
-          "duration": 2.73,
-          "put_date": "2029-07-20",
-          "put_price": 100.0,
-          "conv_price": 33.8,
-          "stock_price": 23.65,
-          "cb_price": 109.95,
-          "parity": 69.97041420118343,
-          "premium_pct": 0.5713877376,
-          "tcri": "中信銀",
-          "industry": "電子上游-連接元件",
           "_src": "friend"
         }
       ],
@@ -16631,8 +16745,8 @@
         "富邦",
         "統一證",
         "元大",
-        "大展證",
-        "凱基"
+        "凱基",
+        "大展證"
       ],
       "quotes": [
         {
@@ -16696,6 +16810,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "天品三",
+          "premium_100": 3.98,
+          "premium_ref": 67.98,
+          "discount_rate": 0.0375,
+          "duration": 1.14,
+          "put_date": "2028-01-20",
+          "put_price": 100.5,
+          "conv_price": 104.6,
+          "stock_price": 173.0,
+          "cb_price": 164.0,
+          "parity": 165.3919694072658,
+          "premium_pct": -0.008404377532,
+          "tcri": "上海",
+          "industry": "傳產-其他",
+          "_src": "friend"
+        },
+        {
           "broker": "大展證",
           "cb_name": "天品三",
           "premium_100": 3.64,
@@ -16713,24 +16845,6 @@
           "bond_floor": 96.51,
           "tcri": "上海商銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "天品三",
-          "premium_100": 3.7,
-          "premium_ref": 56.7,
-          "discount_rate": 0.0325,
-          "duration": 1.23,
-          "put_date": "2028-01-20",
-          "put_price": 100.5,
-          "conv_price": 104.6,
-          "stock_price": 160.5,
-          "cb_price": 153.0,
-          "parity": 153.44168260038242,
-          "premium_pct": -0.002867570386,
-          "tcri": "上海",
-          "industry": "傳產-其他",
           "_src": "friend"
         }
       ],
@@ -16857,10 +16971,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -17001,6 +17115,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "岳豐十",
+          "premium_100": 9.69,
+          "premium_ref": 10.69,
+          "discount_rate": 0.0375,
+          "duration": 2.53,
+          "put_date": "2029-06-10",
+          "put_price": 100.0,
+          "conv_price": 32.4,
+          "stock_price": 20.0,
+          "cb_price": 101.0,
+          "parity": 61.728395061728406,
+          "premium_pct": 0.6361574599,
+          "tcri": "華南",
+          "industry": "電子上游-連接元件",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "岳豐十",
           "premium_100": 9.2,
@@ -17058,24 +17190,6 @@
           "bond_floor": 91.55,
           "tcri": "華南銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "岳豐十",
-          "premium_100": 8.72,
-          "premium_ref": 17.72,
-          "discount_rate": 0.0325,
-          "duration": 2.62,
-          "put_date": "2029-06-10",
-          "put_price": 100.0,
-          "conv_price": 32.4,
-          "stock_price": 24.45,
-          "cb_price": 109.0,
-          "parity": 75.46296296296296,
-          "premium_pct": 0.4444738935,
-          "tcri": "華南",
-          "industry": "電子上游-連接元件",
           "_src": "friend"
         }
       ],
@@ -17287,7 +17401,7 @@
       "cb_name": "台燿六",
       "cb_name_alt": [],
       "tcri": "3",
-      "industry": "電子零組件",
+      "industry": "電子上游-PCB-材料設備",
       "guarantee": "無",
       "expiration": "2029-10-15",
       "put_date": "2029-10-29",
@@ -17299,6 +17413,7 @@
       "brokers": [
         "元大",
         "第一金",
+        "凱基",
         "康和",
         "大展證"
       ],
@@ -17341,6 +17456,24 @@
           "bond_floor": 87.5141,
           "tcri": "3",
           "outstanding_ratio": 1.0,
+          "_src": "friend"
+        },
+        {
+          "broker": "凱基",
+          "cb_name": "台燿六",
+          "premium_100": 16.99,
+          "premium_ref": 15.99,
+          "discount_rate": 0.0575,
+          "duration": 2.92,
+          "put_date": "2029-10-29",
+          "put_price": 100.0,
+          "conv_price": 1655.8,
+          "stock_price": 759.0,
+          "cb_price": 99.0,
+          "parity": 45.83886942867496,
+          "premium_pct": 1.159685864,
+          "tcri": "3",
+          "industry": "電子上游-PCB-材料設備",
           "_src": "friend"
         },
         {
@@ -17890,8 +18023,8 @@
       "brokers": [
         "第一金",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -17932,6 +18065,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "大樹三",
+          "premium_100": 10.99,
+          "premium_ref": 10.19,
+          "discount_rate": 0.065,
+          "duration": 1.66,
+          "put_date": "2028-07-28",
+          "put_price": 100.0,
+          "conv_price": 119.96,
+          "stock_price": 50.6,
+          "cb_price": 99.2,
+          "parity": 42.18072690896966,
+          "premium_pct": 1.35182551,
+          "tcri": "4",
+          "industry": "傳產-生技",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "大樹三",
           "industry": "傳產-生技",
@@ -17951,24 +18102,6 @@
           "issue_size": 1000.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "大樹三",
-          "premium_100": 6.76,
-          "premium_ref": 6.16,
-          "discount_rate": 0.0375,
-          "duration": 1.75,
-          "put_date": "2028-07-28",
-          "put_price": 100.0,
-          "conv_price": 119.96,
-          "stock_price": 62.6,
-          "cb_price": 99.4,
-          "parity": 52.18406135378459,
-          "premium_pct": 0.9049444232,
-          "tcri": "4",
-          "industry": "傳產-生技",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -18243,10 +18376,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -18368,6 +18501,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "穎崴二",
+          "premium_100": 11.15,
+          "premium_ref": 39.15,
+          "discount_rate": 0.05,
+          "duration": 2.19,
+          "put_date": "2029-02-05",
+          "put_price": 100.0,
+          "conv_price": 3520.6,
+          "stock_price": 3290.0,
+          "cb_price": 128.0,
+          "parity": 93.4499801170255,
+          "premium_pct": 0.3697164259,
+          "tcri": "4",
+          "industry": "電子上游-IC-封測",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "穎崴二",
           "premium_100": 10.23,
@@ -18426,24 +18577,6 @@
           "tcri": "4",
           "outstanding_ratio": 0.4744,
           "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "穎崴二",
-          "premium_100": 8.75,
-          "premium_ref": 58.75,
-          "discount_rate": 0.0375,
-          "duration": 2.28,
-          "put_date": "2029-02-05",
-          "put_price": 100.0,
-          "conv_price": 3520.6,
-          "stock_price": 4565.0,
-          "cb_price": 150.0,
-          "parity": 129.66539794353235,
-          "premium_pct": 0.156782602,
-          "tcri": "4",
-          "industry": "電子上游-IC-封測",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -18475,9 +18608,9 @@
         "群益",
         "元大債券",
         "國票",
+        "凱基",
         "康和",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -18577,6 +18710,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "逸達一",
+          "premium_100": 4.65,
+          "premium_ref": 12.7,
+          "discount_rate": 0.0375,
+          "duration": 1.32,
+          "put_date": "2028-03-25",
+          "put_price": 100.500625,
+          "conv_price": 84.3,
+          "stock_price": 69.5,
+          "cb_price": 108.05,
+          "parity": 82.44365361803084,
+          "premium_pct": 0.3106501698,
+          "tcri": "兆豐",
+          "industry": "傳產-生技",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "逸達一",
           "premium_100": 4.46,
@@ -18615,24 +18766,6 @@
           "issue_size": 400.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "逸達一",
-          "premium_100": 4.28,
-          "premium_ref": 17.28,
-          "discount_rate": 0.0325,
-          "duration": 1.41,
-          "put_date": "2028-03-25",
-          "put_price": 100.500625,
-          "conv_price": 84.3,
-          "stock_price": 75.0,
-          "cb_price": 113.0,
-          "parity": 88.96797153024912,
-          "premium_pct": 0.2700910419,
-          "tcri": "兆豐",
-          "industry": "傳產-生技",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -18670,8 +18803,8 @@
           "expiration": "2028-06-22",
           "quoted_at": "2026-07-15",
           "_manual": true,
-          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (139 天前,權利金/利率可能已變動)",
-          "manual_days": 139,
+          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (140 天前,權利金/利率可能已變動)",
+          "manual_days": 140,
           "maturity_date": "2029-07-02",
           "issue_size_lots": 8000.0,
           "outstanding_ratio": 1.0,
@@ -18700,6 +18833,74 @@
       "stock_vol65": 0.7112,
       "moneyness": -0.5807681031955438,
       "maturity_date": "2029-07-02"
+    },
+    {
+      "cb_code": "66241",
+      "cb_name": "萬年清一",
+      "cb_name_alt": [],
+      "tcri": "土銀",
+      "industry": "傳產-綠能環保",
+      "guarantee": "有，臺灣土地銀行股份有限公司",
+      "expiration": "2027-06-21",
+      "put_date": "2027-07-05",
+      "put_price": 100.75,
+      "conv_price": 40.3,
+      "cb_price": 100.2,
+      "stock_price": 37.7,
+      "parity": 93.5483870967742,
+      "brokers": [
+        "凱基",
+        "永豐金"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "萬年清一",
+          "premium_100": 1.66,
+          "premium_ref": 1.86,
+          "discount_rate": 0.0375,
+          "duration": 0.59,
+          "put_date": "2027-07-05",
+          "put_price": 100.75,
+          "conv_price": 40.3,
+          "stock_price": 37.7,
+          "cb_price": 100.2,
+          "parity": 93.5483870967742,
+          "premium_pct": 0.07108498129,
+          "tcri": "土銀",
+          "industry": "傳產-綠能環保",
+          "_src": "friend"
+        },
+        {
+          "broker": "永豐金",
+          "cb_name": "萬年清一",
+          "industry": "傳產-綠能環保",
+          "guarantee": "有，臺灣土地銀行股份有限公司",
+          "tcri": "TCRI 7",
+          "premium_100": 1.45,
+          "premium_ref": 1.6500000000000028,
+          "expiration": "2027-06-21",
+          "put_date": "2027-07-05",
+          "put_price": 100.75,
+          "discount_rate": 0.0325,
+          "stock_price": 35.2,
+          "conv_price": 40.3,
+          "parity": 87.34491315136478,
+          "cb_price": 100.2,
+          "premium_pct": 0.14717613636363613,
+          "issue_size": 100.0,
+          "outstanding_ratio": 0.078,
+          "note": null
+        }
+      ],
+      "guaranteed": true,
+      "guarantor": "臺灣土地銀行股份有限公司",
+      "cb_advol5": 0.0,
+      "cb_advol20": 0.0,
+      "cb_volume": 0.0,
+      "stock_vol65": 0.419,
+      "moneyness": -0.0645161290322579,
+      "maturity_date": "2029-07-05"
     },
     {
       "cb_code": "66451",
@@ -18742,17 +18943,17 @@
         {
           "broker": "凱基",
           "cb_name": "金萬林一創",
-          "premium_100": -1.5,
-          "premium_ref": 0.4,
-          "discount_rate": 0.03,
-          "duration": 0.1,
-          "put_date": "2026-12-04",
-          "put_price": 102.0,
+          "premium_100": 3.99,
+          "premium_ref": 5.49,
+          "discount_rate": 0.0375,
+          "duration": 1.01,
+          "put_date": "2027-12-04",
+          "put_price": 100.0,
           "conv_price": 27.87,
-          "stock_price": 12.85,
-          "cb_price": 101.9,
-          "parity": 46.106925008970215,
-          "premium_pct": 1.209932769,
+          "stock_price": 12.0,
+          "cb_price": 101.5,
+          "parity": 43.05705059203444,
+          "premium_pct": 1.357176033,
           "tcri": "華南",
           "industry": "傳產-生技",
           "_src": "friend"
@@ -19160,6 +19361,52 @@
       "maturity_date": "2027-06-25"
     },
     {
+      "cb_code": "67711",
+      "cb_name": "平和環保一創",
+      "cb_name_alt": [],
+      "tcri": "台中",
+      "industry": "傳產-綠能環保",
+      "guarantee": null,
+      "expiration": null,
+      "put_date": "2027-05-08",
+      "put_price": 101.0025,
+      "conv_price": 47.72,
+      "cb_price": 100.2,
+      "stock_price": 33.85,
+      "parity": 70.93461860854988,
+      "brokers": [
+        "凱基"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "平和環保一創",
+          "premium_100": 0.85,
+          "premium_ref": 1.05,
+          "discount_rate": 0.0375,
+          "duration": 0.44,
+          "put_date": "2027-05-08",
+          "put_price": 101.0025,
+          "conv_price": 47.72,
+          "stock_price": 33.85,
+          "cb_price": 100.2,
+          "parity": 70.93461860854988,
+          "premium_pct": 0.4126603694,
+          "tcri": "台中",
+          "industry": "傳產-綠能環保",
+          "_src": "friend"
+        }
+      ],
+      "guaranteed": true,
+      "guarantor": "台中",
+      "cb_advol5": 0.0,
+      "cb_advol20": 5.0,
+      "cb_volume": 0.0,
+      "stock_vol65": 0.19899999999999998,
+      "moneyness": -0.2906538139145012,
+      "maturity_date": "2028-05-08"
+    },
+    {
       "cb_code": "68541",
       "cb_name": "錼創科技一KY創",
       "cb_name_alt": [],
@@ -19200,17 +19447,17 @@
         {
           "broker": "凱基",
           "cb_name": "錼創科技一KY創",
-          "premium_100": 0.29,
-          "premium_ref": 0.39,
-          "discount_rate": 0.032,
-          "duration": 0.34,
+          "premium_100": 0.1,
+          "premium_ref": 0.6,
+          "discount_rate": 0.0375,
+          "duration": 0.24,
           "put_date": "2027-02-27",
           "put_price": 101.0025,
           "conv_price": 248.3,
-          "stock_price": 84.0,
-          "cb_price": 100.1,
-          "parity": 33.83004430124849,
-          "premium_pct": 1.958912208,
+          "stock_price": 54.8,
+          "cb_price": 100.5,
+          "parity": 22.070076520338297,
+          "premium_pct": 3.553692796,
           "tcri": "中信銀",
           "industry": "電子上游-LED照明及光元件",
           "_src": "friend"
@@ -19517,17 +19764,17 @@
         {
           "broker": "凱基",
           "cb_name": "尖點二",
-          "premium_100": 8.6,
-          "premium_ref": 123.6,
-          "discount_rate": 0.0375,
-          "duration": 2.24,
+          "premium_100": 10.9,
+          "premium_ref": 67.9,
+          "discount_rate": 0.05,
+          "duration": 2.14,
           "put_date": "2029-01-20",
           "put_price": 100.0,
-          "conv_price": 200.4,
-          "stock_price": 418.5,
-          "cb_price": 215.0,
-          "parity": 208.8323353293413,
-          "premium_pct": 0.02954556338,
+          "conv_price": 198.8,
+          "stock_price": 257.5,
+          "cb_price": 157.0,
+          "parity": 129.5271629778672,
+          "premium_pct": 0.2120744229,
           "tcri": "4",
           "industry": "電子上游-PCB-材料設備",
           "_src": "friend"
@@ -19827,7 +20074,7 @@
       "cb_name": "安國一",
       "cb_name_alt": [],
       "tcri": "遠東銀行",
-      "industry": "半導體",
+      "industry": "電子上游-IC-設計",
       "guarantee": "遠東銀行",
       "expiration": "2029-07-08",
       "put_date": "2029-07-22",
@@ -19842,10 +20089,10 @@
         "群益",
         "元大",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -19948,6 +20195,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "安國一",
+          "premium_100": 10.1,
+          "premium_ref": 13.1,
+          "discount_rate": 0.0375,
+          "duration": 2.64,
+          "put_date": "2029-07-22",
+          "put_price": 100.0,
+          "conv_price": 122.4,
+          "stock_price": 55.6,
+          "cb_price": 103.0,
+          "parity": 45.42483660130719,
+          "premium_pct": 1.26772347,
+          "tcri": "遠東",
+          "industry": "電子上游-IC-設計",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "安國一",
           "premium_100": 9.6,
@@ -20005,24 +20270,6 @@
           "bond_floor": 91.19,
           "tcri": "遠東銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "安國一",
-          "premium_100": 9.11,
-          "premium_ref": 18.61,
-          "discount_rate": 0.0325,
-          "duration": 2.74,
-          "put_date": "2029-07-22",
-          "put_price": 100.0,
-          "conv_price": 122.4,
-          "stock_price": 72.4,
-          "cb_price": 109.5,
-          "parity": 59.150326797385624,
-          "premium_pct": 0.8512256974,
-          "tcri": "遠東",
-          "industry": "電子上游-IC-設計",
           "_src": "friend"
         }
       ],
@@ -20358,8 +20605,7 @@
       "parity": 175.41666666666666,
       "brokers": [
         "統一證",
-        "永豐金",
-        "凱基"
+        "永豐金"
       ],
       "quotes": [
         {
@@ -20402,24 +20648,6 @@
           "issue_size": 1000.0,
           "outstanding_ratio": 0.1173,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "博智一",
-          "premium_100": 4.74,
-          "premium_ref": 138.74,
-          "discount_rate": 0.0375,
-          "duration": 1.21,
-          "put_date": "2028-01-10",
-          "put_price": 100.0,
-          "conv_price": 120.0,
-          "stock_price": 275.0,
-          "cb_price": 234.0,
-          "parity": 229.16666666666666,
-          "premium_pct": 0.02107605708,
-          "tcri": "4",
-          "industry": "電子上游-PCB-製造",
-          "_src": "friend"
         }
       ],
       "guaranteed": false,
@@ -20430,6 +20658,98 @@
       "stock_vol65": 0.8079999999999999,
       "moneyness": 0.7541666666666667,
       "maturity_date": "2030-01-10"
+    },
+    {
+      "cb_code": "81552",
+      "cb_name": "博智二",
+      "cb_name_alt": [],
+      "tcri": "4",
+      "industry": "電子上游-PCB-製造",
+      "guarantee": null,
+      "expiration": null,
+      "put_date": "2029-08-03",
+      "put_price": 100.0,
+      "conv_price": 338.0,
+      "cb_price": 101.35,
+      "stock_price": 210.5,
+      "parity": 62.278106508875744,
+      "brokers": [
+        "凱基"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "博智二",
+          "premium_100": 13.6,
+          "premium_ref": 14.95,
+          "discount_rate": 0.05,
+          "duration": 2.68,
+          "put_date": "2029-08-03",
+          "put_price": 100.0,
+          "conv_price": 338.0,
+          "stock_price": 210.5,
+          "cb_price": 101.35,
+          "parity": 62.278106508875744,
+          "premium_pct": 0.6273281952,
+          "tcri": "4",
+          "industry": "電子上游-PCB-製造",
+          "_src": "friend"
+        }
+      ],
+      "guaranteed": null,
+      "guarantor": null,
+      "cb_advol5": 45.0,
+      "cb_advol20": 70.5,
+      "cb_volume": 24.0,
+      "stock_vol65": 0.8079999999999999,
+      "moneyness": -0.3772189349112426,
+      "maturity_date": "2031-08-03"
+    },
+    {
+      "cb_code": "81553",
+      "cb_name": "博智三",
+      "cb_name_alt": [],
+      "tcri": "4",
+      "industry": "電子上游-PCB-製造",
+      "guarantee": null,
+      "expiration": null,
+      "put_date": "2029-08-13",
+      "put_price": 100.0,
+      "conv_price": 318.0,
+      "cb_price": 105.0,
+      "stock_price": 210.5,
+      "parity": 66.19496855345912,
+      "brokers": [
+        "凱基"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "博智三",
+          "premium_100": 13.7,
+          "premium_ref": 18.7,
+          "discount_rate": 0.05,
+          "duration": 2.7,
+          "put_date": "2029-08-13",
+          "put_price": 100.0,
+          "conv_price": 318.0,
+          "stock_price": 210.5,
+          "cb_price": 105.0,
+          "parity": 66.19496855345912,
+          "premium_pct": 0.5863423478,
+          "tcri": "4",
+          "industry": "電子上游-PCB-製造",
+          "_src": "friend"
+        }
+      ],
+      "guaranteed": null,
+      "guarantor": null,
+      "cb_advol5": 17.6,
+      "cb_advol20": 11.15,
+      "cb_volume": 8.0,
+      "stock_vol65": 0.8079999999999999,
+      "moneyness": -0.3380503144654088,
+      "maturity_date": "2031-08-13"
     },
     {
       "cb_code": "82102",
@@ -20644,10 +20964,10 @@
         "台新元富",
         "第一金",
         "國票",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -20749,6 +21069,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "勤誠三",
+          "premium_100": 11.1,
+          "premium_ref": 13.1,
+          "discount_rate": 0.05,
+          "duration": 2.18,
+          "put_date": "2029-02-03",
+          "put_price": 100.0,
+          "conv_price": 975.6,
+          "stock_price": 474.0,
+          "cb_price": 102.0,
+          "parity": 48.58548585485855,
+          "premium_pct": 1.099197366,
+          "tcri": "4",
+          "industry": "電子中游-機殼",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "勤誠三",
           "premium_100": 10.22,
@@ -20806,24 +21144,6 @@
           "bond_floor": 91.66,
           "tcri": "4",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "勤誠三",
-          "premium_100": 8.71,
-          "premium_ref": 24.36,
-          "discount_rate": 0.0375,
-          "duration": 2.27,
-          "put_date": "2029-02-03",
-          "put_price": 100.0,
-          "conv_price": 975.6,
-          "stock_price": 716.0,
-          "cb_price": 115.65,
-          "parity": 73.39073390733907,
-          "premium_pct": 0.5758277695,
-          "tcri": "4",
-          "industry": "電子中游-機殼",
           "_src": "friend"
         }
       ],
@@ -21092,9 +21412,9 @@
         "群益",
         "台新元富",
         "國票",
+        "凱基",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -21178,6 +21498,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "宇瞻一",
+          "premium_100": 12.35,
+          "premium_ref": 18.75,
+          "discount_rate": 0.05,
+          "duration": 2.43,
+          "put_date": "2029-05-05",
+          "put_price": 100.0,
+          "conv_price": 161.4,
+          "stock_price": 146.0,
+          "cb_price": 106.4,
+          "parity": 90.45848822800495,
+          "premium_pct": 0.1762104798,
+          "tcri": "4",
+          "industry": "電子上游-記憶體銷售",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "宇瞻一",
           "industry": "電子上游-記憶體銷售",
@@ -21216,24 +21554,6 @@
           "bond_floor": 90.24,
           "tcri": "4",
           "outstanding_ratio": 0.9999,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "宇瞻一",
-          "premium_100": 9.65,
-          "premium_ref": 26.75,
-          "discount_rate": 0.0375,
-          "duration": 2.52,
-          "put_date": "2029-05-05",
-          "put_price": 100.0,
-          "conv_price": 161.4,
-          "stock_price": 181.5,
-          "cb_price": 117.1,
-          "parity": 112.45353159851301,
-          "premium_pct": 0.04135171187,
-          "tcri": "4",
-          "industry": "電子上游-記憶體銷售",
           "_src": "friend"
         }
       ],
@@ -21631,17 +21951,17 @@
         {
           "broker": "凱基",
           "cb_name": "福貞三KY",
-          "premium_100": 5.17,
-          "premium_ref": 6.22,
-          "discount_rate": 0.0325,
-          "duration": 1.76,
+          "premium_100": 5.71,
+          "premium_ref": 3.96,
+          "discount_rate": 0.0375,
+          "duration": 1.67,
           "put_date": "2028-08-01",
           "put_price": 100.7519,
           "conv_price": 13.2,
-          "stock_price": 11.05,
-          "cb_price": 101.05,
-          "parity": 83.71212121212123,
-          "premium_pct": 0.2071437104,
+          "stock_price": 10.0,
+          "cb_price": 98.25,
+          "parity": 75.75757575757575,
+          "premium_pct": 0.2968585005,
           "tcri": "玉山",
           "industry": "傳產-其他",
           "_src": "friend"
@@ -22005,6 +22325,74 @@
       "maturity_date": "2027-05-30"
     },
     {
+      "cb_code": "84881",
+      "cb_name": "吉源一KY",
+      "cb_name_alt": [],
+      "tcri": "玉山/臺工銀",
+      "industry": "傳產-其他",
+      "guarantee": "有，玉山銀行、王道銀行",
+      "expiration": "2026-12-07",
+      "put_date": "2026-12-19",
+      "put_price": 100.0,
+      "conv_price": 18.4,
+      "cb_price": 99.5,
+      "stock_price": 6.87,
+      "parity": 37.33695652173913,
+      "brokers": [
+        "凱基",
+        "永豐金"
+      ],
+      "quotes": [
+        {
+          "broker": "凱基",
+          "cb_name": "吉源一KY",
+          "premium_100": 0.38,
+          "premium_ref": 0.01,
+          "discount_rate": 0.035,
+          "duration": 0.05,
+          "put_date": "2026-12-19",
+          "put_price": 100.0,
+          "conv_price": 18.4,
+          "stock_price": 6.87,
+          "cb_price": 99.5,
+          "parity": 37.33695652173913,
+          "premium_pct": 1.664702732,
+          "tcri": "玉山/臺工銀",
+          "industry": "傳產-其他",
+          "_src": "friend"
+        },
+        {
+          "broker": "永豐金",
+          "cb_name": "吉源一KY",
+          "industry": "傳產-其他",
+          "guarantee": "有，玉山銀行、王道銀行",
+          "tcri": "TCRI 7",
+          "premium_100": 0.45,
+          "premium_ref": -0.04999999999999999,
+          "expiration": "2026-12-07",
+          "put_date": "2026-12-19",
+          "put_price": 100.0,
+          "discount_rate": 0.0325,
+          "stock_price": 9.01,
+          "conv_price": 18.4,
+          "parity": 48.96739130434783,
+          "cb_price": 99.5,
+          "premium_pct": 1.03196448390677,
+          "issue_size": 300.0,
+          "outstanding_ratio": 1.0,
+          "note": null
+        }
+      ],
+      "guaranteed": true,
+      "guarantor": "玉山銀行、王道銀行",
+      "cb_advol5": 0.0,
+      "cb_advol20": 0.0,
+      "cb_volume": 0.0,
+      "stock_vol65": 0.38200000000000006,
+      "moneyness": -0.6266304347826086,
+      "maturity_date": "2026-12-19"
+    },
+    {
       "cb_code": "84891",
       "cb_name": "三貝德一",
       "cb_name_alt": [],
@@ -22084,17 +22472,17 @@
         {
           "broker": "凱基",
           "cb_name": "三貝德一",
-          "premium_100": 0.36,
-          "premium_ref": 8.36,
-          "discount_rate": 0.03,
-          "duration": 0.12,
-          "put_date": "2026-12-09",
-          "put_price": 100.2001,
+          "premium_100": 4.03,
+          "premium_ref": 4.33,
+          "discount_rate": 0.0375,
+          "duration": 1.02,
+          "put_date": "2027-12-09",
+          "put_price": 100.0,
           "conv_price": 27.9,
-          "stock_price": 21.85,
-          "cb_price": 108.0,
-          "parity": 78.31541218637994,
-          "premium_pct": 0.3789581205,
+          "stock_price": 20.05,
+          "cb_price": 100.3,
+          "parity": 71.86379928315412,
+          "premium_pct": 0.3957695519,
           "tcri": "上海",
           "industry": "傳產-文創娛樂",
           "_src": "friend"
@@ -22126,8 +22514,8 @@
       "brokers": [
         "第一金",
         "國票",
-        "永豐金",
-        "凱基"
+        "凱基",
+        "永豐金"
       ],
       "quotes": [
         {
@@ -22168,6 +22556,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "北基七",
+          "premium_100": 1.36,
+          "premium_ref": 1.36,
+          "discount_rate": 0.0375,
+          "duration": 0.71,
+          "put_date": "2027-08-16",
+          "put_price": 101.5075,
+          "conv_price": 50.01,
+          "stock_price": 13.1,
+          "cb_price": 100.0,
+          "parity": 26.194761047790443,
+          "premium_pct": 2.818251241,
+          "tcri": "合庫",
+          "industry": "傳產-其他",
+          "_src": "friend"
+        },
+        {
           "broker": "永豐金",
           "cb_name": "北基七",
           "industry": "傳產-其他",
@@ -22187,24 +22593,6 @@
           "issue_size": 590.0,
           "outstanding_ratio": 1.0,
           "note": null
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "北基七",
-          "premium_100": 1.25,
-          "premium_ref": 1.25,
-          "discount_rate": 0.032,
-          "duration": 0.8,
-          "put_date": "2027-08-16",
-          "put_price": 101.5075,
-          "conv_price": 50.01,
-          "stock_price": 15.85,
-          "cb_price": 100.0,
-          "parity": 31.693661267746453,
-          "premium_pct": 2.15556958,
-          "tcri": "合庫",
-          "industry": "傳產-其他",
-          "_src": "friend"
         }
       ],
       "guaranteed": true,
@@ -22221,7 +22609,7 @@
       "cb_name": "國統五",
       "cb_name_alt": [],
       "tcri": "台新銀行",
-      "industry": "其他",
+      "industry": "傳產-水泥",
       "guarantee": "台新銀行",
       "expiration": "2028-08-03",
       "put_date": "2028-08-17",
@@ -22236,10 +22624,10 @@
         "群益",
         "元大",
         "第一金",
+        "凱基",
         "康和",
         "永豐金",
-        "大展證",
-        "凱基"
+        "大展證"
       ],
       "quotes": [
         {
@@ -22342,6 +22730,24 @@
           "_src": "friend"
         },
         {
+          "broker": "凱基",
+          "cb_name": "國統五",
+          "premium_100": 6.65,
+          "premium_ref": 9.85,
+          "discount_rate": 0.0375,
+          "duration": 1.72,
+          "put_date": "2028-08-17",
+          "put_price": 100.0,
+          "conv_price": 51.7,
+          "stock_price": 33.3,
+          "cb_price": 103.2,
+          "parity": 64.4100580270793,
+          "premium_pct": 0.6022356777,
+          "tcri": "台新",
+          "industry": "傳產-水泥",
+          "_src": "friend"
+        },
+        {
           "broker": "康和",
           "cb_name": "國統五",
           "premium_100": 6.35,
@@ -22399,24 +22805,6 @@
           "bond_floor": 94.15,
           "tcri": "台新銀",
           "outstanding_ratio": 1.0,
-          "_src": "friend"
-        },
-        {
-          "broker": "凱基",
-          "cb_name": "國統五",
-          "premium_100": 6.08,
-          "premium_ref": 12.28,
-          "discount_rate": 0.0325,
-          "duration": 1.81,
-          "put_date": "2028-08-17",
-          "put_price": 100.0,
-          "conv_price": 51.7,
-          "stock_price": 44.45,
-          "cb_price": 106.2,
-          "parity": 85.97678916827853,
-          "premium_pct": 0.23517097,
-          "tcri": "台新",
-          "industry": "傳產-水泥",
           "_src": "friend"
         }
       ],
@@ -24110,6 +24498,20 @@
       "reason": "配股配息"
     },
     {
+      "code": "22471",
+      "name": "汎德永業一",
+      "start_date": "2026-12-10",
+      "end_date": "2027-01-06",
+      "reason": "配股配息"
+    },
+    {
+      "code": "22472",
+      "name": "汎德永業二",
+      "start_date": "2026-12-10",
+      "end_date": "2027-01-06",
+      "reason": "配股配息"
+    },
+    {
       "code": "27531",
       "name": "八方雲集一",
       "start_date": "2026-12-04",
@@ -24201,7 +24603,7 @@
       "reason": "配股配息"
     }
   ],
-  "close_conversion_date": "115/11/27",
+  "close_conversion_date": "115/12/01",
   "aso_close_conversion": [
     {
       "expiration": "2026-11-27",
@@ -24610,7 +25012,7 @@
       "outstanding_ratio": 1.0,
       "section": "1m",
       "conv_price": 18.5,
-      "stock_price": null
+      "stock_price": 6.87
     },
     {
       "code": "19094",
@@ -24935,35 +25337,6 @@
         "moneyness": -0.6405005688282139,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
-      },
-      {
-        "cb_code": "14381",
-        "cb_name": "三地開發一",
-        "industry": "建材營建",
-        "cb_price": 118.9,
-        "cb_volume": 0.0,
-        "stock_price": 21.0,
-        "conv_price": 51.28,
-        "parity": 40.95163806552262,
-        "issue_date": "2024-12-19",
-        "put_date": "2027-12-19",
-        "put_price": 101.5075,
-        "maturity_date": "2029-12-19",
-        "maturity_price": 102.5251,
-        "ytp": -0.1386795080445207,
-        "ytm": -0.04504280953543689,
-        "tcri": "TCRI 8",
-        "issue_size_lots": 9700.0,
-        "outstanding_lots": 9700.0,
-        "outstanding_ratio": 1.0,
-        "guarantee": "有，台中商業銀行股份有限公司",
-        "cb_advol5": 0.0,
-        "cb_advol20": 0.0,
-        "stock_vol65": 0.21960000000000002,
-        "moneyness": -0.5865834633385336,
-        "guaranteed": true,
-        "guarantor": "台中商業銀行股份有限公司",
         "src": "元大債券+統一證"
       },
       {
@@ -27460,35 +27833,6 @@
         "src": "元大債券+統一證"
       },
       {
-        "cb_code": "44163",
-        "cb_name": "三圓三",
-        "industry": "建材營建",
-        "cb_price": 100.5,
-        "cb_volume": 0.0,
-        "stock_price": 7.77,
-        "conv_price": 65.7,
-        "parity": 11.82648401826484,
-        "issue_date": "2022-09-30",
-        "put_date": "2027-09-30",
-        "put_price": 102.52,
-        "maturity_date": "2027-09-30",
-        "maturity_price": 102.52,
-        "ytp": 0.02405350297691857,
-        "ytm": 0.02405350297691857,
-        "tcri": "TCRI 9",
-        "issue_size_lots": 10000.0,
-        "outstanding_lots": 27.0,
-        "outstanding_ratio": 0.27,
-        "guarantee": "有，第一商業銀行股份有限公司",
-        "cb_advol5": 0.0,
-        "cb_advol20": 0.0,
-        "stock_vol65": 0.6357,
-        "moneyness": -0.8815829528158295,
-        "guaranteed": true,
-        "guarantor": "第一商業銀行股份有限公司",
-        "src": "元大債券+統一證"
-      },
-      {
         "cb_code": "44391",
         "cb_name": "冠星一KY",
         "industry": "紡織纖維",
@@ -29341,36 +29685,6 @@
         "src": "元大債券+統一證"
       },
       {
-        "cb_code": "66241",
-        "cb_name": "萬年清一",
-        "industry": "綠能環保",
-        "cb_price": 100.2,
-        "cb_volume": 0.0,
-        "stock_price": 36.95,
-        "conv_price": 40.3,
-        "parity": 91.68734491315138,
-        "issue_date": "2024-07-05",
-        "put_date": "2027-07-05",
-        "put_price": 100.75,
-        "maturity_date": "2029-07-05",
-        "maturity_price": 100.0,
-        "ytp": 0.0091903349264771,
-        "ytm": -0.0007676953784738419,
-        "tcri": "TCRI 7",
-        "issue_size_lots": 1000.0,
-        "outstanding_lots": 68.0,
-        "outstanding_ratio": 0.068,
-        "guarantee": "有，臺灣土地銀行股份有限公司",
-        "cb_advol5": 0.0,
-        "cb_advol20": 0.0,
-        "stock_vol65": 0.419,
-        "moneyness": -0.0645161290322579,
-        "delist_date": "2026-12-10",
-        "guaranteed": true,
-        "guarantor": "臺灣土地銀行股份有限公司",
-        "src": "元大債券+統一證"
-      },
-      {
         "cb_code": "66292",
         "cb_name": "泰金二KY",
         "industry": "居家生活",
@@ -29573,35 +29887,6 @@
         "moneyness": -0.3795782463928967,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
-      },
-      {
-        "cb_code": "67711",
-        "cb_name": "平和環保一創",
-        "industry": "綠能環保",
-        "cb_price": 100.3,
-        "cb_volume": 0.0,
-        "stock_price": 33.85,
-        "conv_price": 47.72,
-        "parity": 70.93461860854988,
-        "issue_date": "2025-05-08",
-        "put_date": "2027-05-08",
-        "put_price": 101.0025,
-        "maturity_date": "2028-05-08",
-        "maturity_price": 100.0,
-        "ytp": 0.015977847706879322,
-        "ytm": -0.0020755224819836876,
-        "tcri": "TCRI 6",
-        "issue_size_lots": 3500.0,
-        "outstanding_lots": 3500.0,
-        "outstanding_ratio": 1.0,
-        "guarantee": "有，台中商業銀行",
-        "cb_advol5": 0.0,
-        "cb_advol20": 5.0,
-        "stock_vol65": 0.19899999999999998,
-        "moneyness": -0.2906538139145012,
-        "guaranteed": true,
-        "guarantor": "台中商業銀行",
         "src": "元大債券+統一證"
       },
       {
@@ -30821,64 +31106,6 @@
         "src": "元大債券+統一證"
       },
       {
-        "cb_code": "81552",
-        "cb_name": "博智二",
-        "industry": "電子–電子零組件",
-        "cb_price": 101.3,
-        "cb_volume": 1.0,
-        "stock_price": 211.5,
-        "conv_price": 338.0,
-        "parity": 62.57396449704142,
-        "issue_date": "2026-08-03",
-        "put_date": "2029-08-03",
-        "put_price": 100.0,
-        "maturity_date": "2031-08-03",
-        "maturity_price": 100.0,
-        "ytp": -0.004789475065457827,
-        "ytm": -0.0027424511791673037,
-        "tcri": "TCRI 4",
-        "issue_size_lots": 30000.0,
-        "outstanding_lots": 30000.0,
-        "outstanding_ratio": 1.0,
-        "guarantee": "無",
-        "cb_advol5": 45.0,
-        "cb_advol20": 70.5,
-        "stock_vol65": 0.8079999999999999,
-        "moneyness": -0.3772189349112426,
-        "guaranteed": false,
-        "guarantor": null,
-        "src": "元大債券+統一證"
-      },
-      {
-        "cb_code": "81553",
-        "cb_name": "博智三",
-        "industry": "電子–電子零組件",
-        "cb_price": 106.0,
-        "cb_volume": 0.0,
-        "stock_price": 211.5,
-        "conv_price": 318.0,
-        "parity": 66.50943396226415,
-        "issue_date": "2026-08-13",
-        "put_date": "2029-08-13",
-        "put_price": 100.0,
-        "maturity_date": "2031-08-13",
-        "maturity_price": 100.0,
-        "ytp": -0.020911313115881135,
-        "ytm": -0.01202583082566389,
-        "tcri": "TCRI 4",
-        "issue_size_lots": 20000.0,
-        "outstanding_lots": 20000.0,
-        "outstanding_ratio": 1.0,
-        "guarantee": "無",
-        "cb_advol5": 17.6,
-        "cb_advol20": 11.15,
-        "stock_vol65": 0.8079999999999999,
-        "moneyness": -0.3380503144654088,
-        "guaranteed": false,
-        "guarantor": null,
-        "src": "元大債券+統一證"
-      },
-      {
         "cb_code": "81714",
         "cb_name": "天宇四",
         "industry": "綠能環保",
@@ -31282,35 +31509,6 @@
         "moneyness": -0.7201017811704835,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
-      },
-      {
-        "cb_code": "84881",
-        "cb_name": "吉源一KY",
-        "industry": "其他",
-        "cb_price": 99.5,
-        "cb_volume": 0.0,
-        "stock_price": 6.52,
-        "conv_price": 18.4,
-        "parity": 35.434782608695656,
-        "issue_date": "2023-12-19",
-        "put_date": "2026-12-19",
-        "put_price": 100.0,
-        "maturity_date": "2026-12-19",
-        "maturity_price": 100.0,
-        "ytp": 0.09170854271356621,
-        "ytm": 0.09170854271356621,
-        "tcri": "TCRI 7",
-        "issue_size_lots": 3000.0,
-        "outstanding_lots": 3000.0,
-        "outstanding_ratio": 1.0,
-        "guarantee": "有，玉山銀行、王道銀行",
-        "cb_advol5": 0.0,
-        "cb_advol20": 0.0,
-        "stock_vol65": 0.38200000000000006,
-        "moneyness": -0.6266304347826086,
-        "guaranteed": true,
-        "guarantor": "玉山銀行、王道銀行",
         "src": "元大債券+統一證"
       },
       {
