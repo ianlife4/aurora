@@ -1519,10 +1519,10 @@ function _filed(r){ return !!((r.receiveDate || r.effectiveDate || '').toString(
 function _analysisVer(r){ return encodeURIComponent(String(r.cardUpdatedAt || '') + '|' + String(r.analysisUpdatedAt || '')); }
 function renderTermCardSection(r){
   const cb = String(r.cbCode);
-  const btn = `<button type="button" class="btn-force-analyze" title="本地模型重抽條款 (免費,約 1~2 分鐘;會改用 TWSE 最新版說明書)" onclick="event.preventDefault();event.stopPropagation();forceTermcard('${esc(cb)}',this)">${r.hasCard ? '🔄 重產條款卡' : '📋 產生條款卡'}</button>`;
+  const btn = `<button type="button" class="btn-force-analyze" title="本地模型重抽條款 (約 1~2 分鐘;會改用 TWSE 最新版說明書)。有 ⚠ 的欄位會自動交 Opus 重查,約 US$0.02,計入每月 US$15 上限" onclick="event.preventDefault();event.stopPropagation();forceTermcard('${esc(cb)}',this)">${r.hasCard ? '🔄 重產條款卡' : '📋 產生條款卡'}</button>`;
   if (!r.hasCard){
     const msg = _filed(r)
-      ? '📋 尚無條款卡 — 排程每天 08:30 會用本地模型自動產生 (免費);TWSE 已有說明書的話也可以按右側按鈕立即產生。'
+      ? '📋 尚無條款卡 — 排程每天 08:30 會用本地模型自動產生;TWSE 已有說明書的話也可以按右側按鈕立即產生。'
       : '📋 尚未申報 — TWSE 還沒有這檔的公開說明書稿本 (通常董事會後 1~3 個月申報時才上)。申報後排程會自動產生條款卡。';
     return `
       <div class="analysis-section analysis-empty" style="margin:18px 0 8px;padding:10px 12px;background:#fff8e1;border-left:3px solid #b08840;font-size:12.5px;color:#6a4a00;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -1671,7 +1671,7 @@ async function forceOpus(cbCode, btnEl, hasExisting){
   const b = await _opusBudget();
   const bLine = b ? `本月已用 US$${Number(b.spent_usd).toFixed(2)} / US$${Number(b.cap_usd).toFixed(0)} (${b.runs} 次)` : '本月花費讀不到';
   if (b && b.can_run === false){
-    alert(`本月 Opus 已達上限:${bLine}。下個月 1 日自動恢復。條款卡仍可隨時重產 (免費)。`);
+    alert(`本月 Opus 已達上限:${bLine}。下個月 1 日自動恢復。條款卡仍可隨時重產 (本地模型;⚠ 欄的 Opus 重查會等下個月)。`);
     return;
   }
   const warn = hasExisting ? '\n\n⚠ 會用 TWSE 最新版說明書重寫,覆蓋現有的 Opus 報告。' : '';
@@ -4041,7 +4041,7 @@ function renderProspectusQueue(){
     +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(143,179,214,.2);background:#111820;flex-wrap:wrap">'
       +'<div>'
         +'<div style="display:flex;align-items:center;gap:6px;color:#8fb3d6;font-size:13.5px;font-weight:600">📋 待產條款卡 <span style="font-size:11px;padding:1px 7px;background:#5b9bd5;color:#0d1a26;border-radius:4px;font-weight:600">'+ready.length+' 檔可下載</span></div>'
-        +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">TWSE 已有稿本、本站還沒有條款卡 · 勾選後按產生 (本地模型、免費,每檔約 1~2 分鐘;排程每天 08:30 也會自動補)'
+        +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">TWSE 已有稿本、本站還沒有條款卡 · 勾選後按產生 (本地模型,每檔約 1~2 分鐘;⚠ 欄會交 Opus 重查,一檔約 US$0.02;排程每天 08:30 也會自動補)'
           +(notYet?' · 另有 <b style="color:#6b7280">'+notYet+'</b> 檔 TWSE 尚未上稿':'')+'</div>'
       +'</div>'
       +'<div style="display:flex;gap:6px">'
