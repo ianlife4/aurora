@@ -83,10 +83,14 @@ def classify(title):
     #   要有「轉換公司債」:普通公司債的「第N次」推出來的代號會撞到同公司的 CB
     if B.PAT_METHOD_CHANGE.search(title) and '轉換公司債' in title and '海外' not in title:
         return 'method_change'
+    if not M.PAT_BOARD_EXCLUDE.search(title) and D.PAT_BOARD.search(title):
+        return 'board'          # 先判董事會:「修訂章程暨發行國內第五次…轉換公司債」兩者都中時要走新案分支 (審查 12-03)
+    # 「董事會決議修正國內第一次無擔保轉換公司債計畫內容」(熙特爾 11/09 改發行額與承銷商) — 標題沒有「發行」,
+    #   以前整則被忽略。is_plan_revise 已排除更正/海外/資金用途變更。
+    if B.is_plan_revise(title):
+        return 'plan_revise'
     if M.PAT_BOARD_EXCLUDE.search(title):
         return None
-    if D.PAT_BOARD.search(title):
-        return 'board'
     if M.PAT_ACCOUNT.search(title):
         return 'account'
     return None
@@ -309,6 +313,7 @@ def main():
     method_hits = []     # (cb, stock, iso, name) → 「變更承銷方式」公告,進內文抓新方式覆寫
     n_method = 0
     board_hits = []      # (cb, stock, iso) → 之後進內文抓 方式/承銷商/發行額/年期
+    revise_hits = []     # (cb, stock, 公告iso, 董事會iso) → 「修正計畫內容」公告,內文新值覆寫 (board_attrs authoritative)
 
     sess_detail = make_sess()  # 用來抓 detail body 解析轉換價
 
@@ -364,6 +369,8 @@ def main():
                 convprice_hits.append((cb, it['code'], iso, (it['name'] or '')[:10]))
             elif kind == 'method_change' and row:
                 method_hits.append((cb, it['code'], iso, (it['name'] or '')[:10]))
+            elif kind == 'plan_revise' and row and row['fm_board_decision_date']:
+                revise_hits.append((cb, it['code'], iso, row['fm_board_decision_date'][:10]))
 
     # 董事會公告【內文】→ 方式/承銷商/發行額/年期 (2026-09-17 用戶:「華邦電是中國信託承銷,
     #   未來請看資料也要進來看一下」)。以前只看標題,新案進 DB 只有董事會日,要等每週一次的
@@ -414,6 +421,28 @@ def main():
             time.sleep(0.3)
         except Exception as e:
             print(f'  [WARN] {cb} 變更承銷方式解析失敗: {e}')
+
+    # 修正計畫內容 — 董事會月 ±1 ＋ 修正公告那個月一起查,最新一則是修正公告就以它覆寫 (公司修正 = 最高權威)
+    seen_r = set()
+    for cb, stock, iso, bd in revise_hits:
+        if cb in seen_r:
+            continue
+        seen_r.add(cb)
+        _ld = conn.execute('SELECT listing_date FROM issued WHERE cb_code=?', (cb,)).fetchone()
+        _ld = str((_ld[0] if _ld else '') or '')[:10]
+        if _ld and _ld != '未定' and _ld < iso:
+            print(f'  · {cb} 修正計畫公告 {iso}:已於 {_ld} 掛牌,不動 (代號可能推到舊債)')
+            continue
+        try:
+            res = B.fill_from_announcement(conn, sess_detail, cb, stock, bd, dry_run=args.dry_run, verify=True,
+                                           extra_months=[(int(iso[:4]), int(iso[5:7]))])
+            if res.get('note'):
+                n_attr += 1
+                updates.append((cb, '', '修正計畫 ' + res['note']))
+            for w in res.get('warns') or []:
+                print(f'  ⚠ {cb} 修正計畫公告與 DB 不符 → {w} (未覆寫)')
+        except Exception as e:
+            print(f'  [WARN] {cb} 修正計畫內文解析失敗: {e}')
 
     # 訂定轉換價 — 抓 detail body 解析
     seen_conv = set()

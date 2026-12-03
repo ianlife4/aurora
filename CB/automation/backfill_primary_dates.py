@@ -139,6 +139,63 @@ def read_fubon_conv(path):
     return out
 
 
+def read_fubon_put(path):
+    """富邦初級檔 → {cb: (name, 賣回條件原文)},只讀表頭有「賣回」的段 (詢圈競拍段、送件段;董事會段沒有)。
+    原文像「3年(100%)5年(100%)」,最後一年 = 到期還本,不是賣回 (比對時用 put_years 排掉 ≥ 年期)。
+
+    🔴 2026-12-03 聯友金屬二創 76102:統一證寫 YTP(2)=(0%),DB 照抄;富邦寫「3年(100%)」、說明書辦法第十九條
+       也是發行滿三年賣回 → DB 錯了一個月沒人發現 (put_cond 以前完全沒有第二意見)。"""
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    ws = wb['CB初級市場資訊']
+    out, pi, blank = {}, None, 0
+    for r in ws.iter_rows(values_only=True):
+        if all(c is None or str(c).strip() == '' for c in r[:13]):
+            blank += 1
+            if blank >= 40:
+                break
+            continue
+        blank = 0
+        cells = [re.sub(r'\s+', '', str(c or '')) for c in r]
+        c0 = cells[0] if cells else ''
+        if c0 == 'CB代碼':
+            pi = next((i for i, h in enumerate(cells) if '賣回' in h), None)
+            continue
+        if not c0.isdigit():
+            if c0:
+                pi = None                                  # 新段落標題 → 等下一個表頭
+            continue
+        if pi is None or pi >= len(cells) or not cells[pi] or len(c0) < 4:
+            continue
+        out.setdefault(c0, (cells[1] if len(cells) > 1 else '', cells[pi]))   # 前面的段較新
+    wb.close()
+    return out
+
+
+def term_years(term):
+    """'5Y' / '5' / '5年' → 5;認不得 → None。"""
+    m = re.search(r'(\d+)', str(term or ''))
+    return int(m.group(1)) if m else None
+
+
+def put_years(s, term_y):
+    """賣回年 (排除 ≥ 年期 = 到期還本)。吃 'YTP(3)=(0%)'、'YTP(2,3)=(0%)'、'YTP(2.5,5)'、'3年(100%)5年(100%)'、
+    '3年100'、'發行滿3年…';無/空 → []。"""
+    s = str(s or '')
+    ys = {float(x) for g in re.findall(r'YTP\(([\d.,\s]+)\)', s) for x in re.split(r'[,\s]+', g) if x.strip()}
+    ys |= {float(x) for x in re.findall(r'(\d+(?:\.\d+)?)\s*年', s)}
+    return sorted(y for y in ys if not term_y or y < term_y)
+
+
+def card_put(termcard_json):
+    """說明書條款卡的賣回欄原文 (本地模型抽、程式驗過引文);沒卡/沒這欄 → None。"""
+    try:
+        f = (json.loads(termcard_json or '{}').get('fields') or {}).get('put') or {}
+        v = str(f.get('value') or '').strip()
+        return v or None
+    except Exception:
+        return None
+
+
 def bank_short(s):
     """'台新銀行' → '台新銀'、'台新國際商業銀行股份有限公司' → '台新銀'、'中國信託' → '中信銀';多家 '、'/'/' 分隔各自縮。
     跟 issued.underwriter 括號慣例一致 ('凱基證(永豐銀)'、'華南永昌證(土地銀)')。"""
@@ -958,6 +1015,32 @@ def main():
             except Exception as _e:
                 fb_gtor = {}
                 print(f'  [WARN] 富邦初級檔擔保行解析失敗: {_e}')
+            # 賣回:第一個賣回年 DB ≠ 富邦 → 只報。說明書條款卡支持 DB 就不報 (京鼎三 34133:富邦寫 2 年、
+            #   B022 稿本 p191 是滿三年,富邦檔錯)。DB 空 = 待填不算衝突 (格式不同,不自動填)。
+            try:
+                fb_put = read_fubon_put(fb_path)
+            except Exception as _e:
+                fb_put = {}
+                print(f'  [WARN] 富邦初級檔賣回解析失敗: {_e}')
+            for cb0, (nm, put_fb) in fb_put.items():
+                cbx = _cb_from_name(nm, cb0) or cb0
+                cur = conn.execute('''SELECT cb_code, company, listing_date, put_cond, term, termcard_json FROM issued
+                                      WHERE cb_code=? AND COALESCE(is_withdrawn,0)=0 AND COALESCE(is_legacy,0)!=1''',
+                                   (cbx,)).fetchone()
+                if not cur or not _in_flight(cur):
+                    continue
+                dbp = str(cur['put_cond'] or '').strip()
+                ty = term_years(cur['term'])
+                if dbp in _NULLISH or not ty:
+                    continue
+                dy = put_years(dbp, ty)
+                if put_years(put_fb, ty)[:1] == dy[:1]:
+                    continue                                   # 第一個賣回年一致 (富邦常多列幾年,威健八 3/4 年)
+                cv = card_put(cur['termcard_json'])
+                if cv is not None and put_years(cv, ty)[:1] == dy[:1]:
+                    continue                                   # 說明書支持 DB → 富邦檔寫錯
+                _fb_attr_conf(cbx, cur['company'], 'put_cond', '賣回', cur['put_cond'], dbp, put_fb,
+                              hint=f'說明書條款卡:{cv}' if cv else '')
             # 擔保銀行 → underwriter 括號 (系統慣例 '凱基證(永豐銀)';見 read_fubon_guarantee)
             #   括號沒有 / 空 / 佔位 (未定、有擔保、依委任) → 補;括號是【我們上次從富邦補的】(note 標記) → 富邦改口就跟著改、
             #   富邦改寫 TCRI (無擔保) 就撤掉;括號是別的來源/手填的銀行 → 只報不改 (method_conflicts → 夜間 C6 TG)。

@@ -54,6 +54,20 @@ ATTRS = ('method', 'underwriter', 'amount', 'term')
 #   寫法兩種都見過:映興「…公司債變更承銷方式」、華建 10-16「…公司債申請承銷方式由競價拍賣變更為詢價圈購,業經金管會同意備查」
 #   (後者是第 51 款自由格式,沒有第 11 項 → apply_method_change 再用「由X變更為Y」補判)。
 PAT_METHOD_CHANGE = re.compile(r'公司債.{0,20}變更承銷方式|變更.{0,30}公司債.{0,10}承銷方式|公司債.{0,30}承銷方式.{0,20}變更')
+# 「董事會決議修正國內第一次無擔保轉換公司債計畫內容」(熙特爾 7740 115/11/09:發行額 12 億→6.5 億、承銷商 富邦→永豐金)。
+#   標題沒有「發行」→ D.PAT_BOARD 不認,以前整則被忽略,DB 一直掛原始決議的 12 億 (2026-12-03 查出)。
+#   內文格式同董事會公告;公司自己的修正公告 = 最高權威 → 跟 DB 不同就覆寫 (apply_attrs overwrite)。
+PAT_PLAN_REVISE = re.compile(r'(?:修正|修訂|變更).{0,30}轉換公司債.{0,20}(?:計畫|發行條件|內容|辦法)'
+                             r'|轉換公司債.{0,20}(?:計畫|發行條件|內容).{0,10}(?:修正|修訂|變更)')
+# 資金用途變更 (4503、7402、8091 那種) 內文會重述原募集額,不是發行條件修正 → 不算
+_PAT_REVISE_EXCL = re.compile(r'更正|撤銷|停止|終止|廢止|海外|資金|用途|運用|債權人')
+
+
+def is_plan_revise(title):
+    """標題是不是國內 CB 的「修正/修訂計畫內容、發行條件、發行及轉換辦法」公告 (不含變更承銷方式、資金用途變更)。"""
+    t = re.sub(r'\s+', '', title or '')
+    return bool('轉換公司債' in t and PAT_PLAN_REVISE.search(t)
+                and not PAT_METHOD_CHANGE.search(t) and not _PAT_REVISE_EXCL.search(t))
 _PAT_CHANGE_TO = re.compile(r'由(?:競價拍賣|詢價圈購)變更為(詢價圈購|競價拍賣)')
 METHOD_PROTECTED = {'23031', '23032'}          # 手填值保護 (聯電一二),方式永不自動改
 
@@ -95,12 +109,17 @@ def parse_amount_yi(text):
         return None
     v = None
     m = re.search(r'(\d+(?:\.\d+)?)\s*億', t)
+    m_k = re.search(r'(\d+(?:\.\d+)?)\s*[千仟]\s*元', t)
     if m:
         v = float(m.group(1))
         # 「3億5千萬」「3億5000萬」
         m2 = re.search(r'億\s*(\d+(?:\.\d+)?)\s*([千仟]?)\s*萬', t)
         if m2:
             v += float(m2.group(1)) / (10 if m2.group(2) else 10000)
+    elif m_k:
+        # 🔴 2026-12-03:「新台幣2,000,000仟元」「650,000千元」以前解析不出來 → 公司公告的發行額永遠進不了 DB,
+        #    先被券商檔的暫定值 (日電貿二三 統一證 11/08 檔誤植 2/3 億,實為 20/30 億) 填掉,之後又「只填空欄」改不回來。
+        v = float(m_k.group(1)) * 1000 / 1e8
     else:
         m = re.search(r'(\d{9,})\s*元', t)                # 4000000000元
         if m:
@@ -252,6 +271,8 @@ def parse_board_body(body, title='', target_seq=None):
         'method': parse_method(mth_txt, prc_txt),
         'underwriter': norm_underwriter(_field_seq(b, r'(?:承銷或代銷機構|承銷機構|主辦承銷商|承銷商)', target_seq)[0]),
         'is_ecb': ('海外' in (title or '')) or bool(re.search(r'美金|美元|USD', amt_txt)),
+        # 「發行總面額上限…」= 上限不是實際額 (綠茵 68463 上限 3 億、稿本實發 2.5 億)
+        'amount_cap': bool(re.search(r'上限|不超過|以內|為限', amt_txt or '')),
     }
     if attrs['underwriter'] and ('有擔保' in (title or '') or '有擔保' in b[:400]):
         bank = (parse_guarantor_bank(_field(b, r'擔保品[^:：]*'))
@@ -273,16 +294,73 @@ def _same(a, b):
         return str(a).strip() == str(b).strip()
 
 
-def apply_attrs(conn, cb, attrs, dry_run=False):
-    """只填空欄 (手填值如聯電 23031/23032 不動)。回 (note, warns)。
+def _same_attr(k, a, b):
+    if k == 'underwriter':
+        import backfill_primary_dates as _bp
+        return _bp._canon_uw(a) == _bp._canon_uw(b)
+    return _same(a, b)
 
-    warns = 公告內文與 DB 現值【不一致】的欄位。不自動覆寫 — 但一定要印出來,
-    否則像由田那種「DB 5 億、券商檔後來改成 7 億」的舊值會一直掛在畫面上沒人發現。
+
+_BROKER_CACHE = {}
+
+
+def broker_attrs(cb):
+    """最新統一證券商檔裡這檔的 方式/承銷商/發行額/年期 (讀一次快取);讀不到回 {}。"""
+    if 'rows' not in _BROKER_CACHE:
+        try:
+            import backfill_primary_dates as _bp
+            rows = _bp.read_rows(_bp.latest_unisec_xlsx())
+            for it in rows:                        # 先用名稱校正代號再合併 (同 backfill main;十銓五 49674、威剛九 3260)
+                it['cb'] = _bp._cb_from_name(it.get('name'), it['cb']) or it['cb']
+            _BROKER_CACHE['rows'] = {r['cb']: r for r in _bp.merge_dupes(rows)}
+        except Exception as e:
+            print(f'  [WARN] 讀統一證檔失敗 (不做兩源比對): {e}')
+            _BROKER_CACHE['rows'] = {}
+    r = _BROKER_CACHE['rows'].get(cb) or {}
+    return {k: r.get(k) for k in ATTRS if r.get(k) not in (None, '', '未定')}
+
+
+_PAT_AMT_PINNED = re.compile(r'\[(?:發行額|attr fix:[^\]]*amount)[^\]]*(?:手動監督修正|修正計畫公告|公會)')
+
+
+def _amount_pinned(cb, note):
+    """發行額是不是被比董事會公告/券商檔更權威的來源確認過 (手動監督修正、公司修正計畫公告、公會承銷張數、人工確認帳)。"""
+    if _PAT_AMT_PINNED.search(note or ''):
+        return True
+    try:
+        import json as _json
+        cf = _json.loads((HERE / 'logs' / 'method_conflicts.json').read_text(encoding='utf-8'))
+        if cb in set((cf.get('twsa') or {}).get('amount_confirmed') or []):
+            return True
+    except Exception:
+        pass
+    try:
+        import json as _json
+        ver = _json.loads((HERE / 'method_verified.json').read_text(encoding='utf-8'))
+        if isinstance(ver.get(cb), dict) and 'amount' in ver[cb]:
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def apply_attrs(conn, cb, attrs, dry_run=False, authoritative=False, src=''):
+    """空欄直接填 (手填值如聯電 23031/23032 不動)。回 (note, warns)。
+
+    DB 已有值而且跟公告不同時:
+      - authoritative=True (公司的「修正計畫內容」公告,最新、最高權威) → 覆寫。
+      - 【只限發行額】公告跟最新統一證檔一致、DB 差到 5 倍以上 (單位誤植) 而且沒被更權威來源釘住 → 覆寫。
+        (2026-12-03 日電貿二三:公告 20/30 億、統一證後來也改成 20/30,DB 停在統一證 11/08 誤植的 2/3 億)
+        🔴 方式/承銷商/年期不套這條:董事會公告與統一證都可能比 DB 舊 — 華建五 25305 10-16 公告改詢圈、
+           公會詢圈 4 億,統一證到 10-19 還寫競拍/9 億;兩源一致就蓋會每晚把對的值翻回去 (審查 12-03)。
+      - 其他 → 只報 (warns)。原始董事會公告的發行額是「上限」,券商檔可能是後來的實際額 (昇陽半導體 上限 15、券商 7.5),不能單憑公告蓋掉。
+    覆寫會在 issued.note 留 [attr fix …] 標記。
     """
-    row = conn.execute('SELECT method, underwriter, amount, term FROM issued WHERE cb_code=?', (cb,)).fetchone()
+    row = conn.execute('SELECT method, underwriter, amount, term, note FROM issued WHERE cb_code=?', (cb,)).fetchone()
     if not row:
         return None, []
-    sets, vals, notes, warns = [], [], [], []
+    sets, vals, notes, warns, fixes = [], [], [], [], []
+    brk = None
     for k in ATTRS:
         v = attrs.get(k)
         if v is None:
@@ -291,14 +369,50 @@ def apply_attrs(conn, cb, attrs, dry_run=False):
             sets.append(f'{k}=?')
             vals.append(v)
             notes.append(f'{k}={v}')
-        elif not _same(row[k], v):
-            warns.append(f'{k}: 公告={v} / DB={row[k]}')
+        elif not _same_attr(k, row[k], v):
+            why = None
+            # 公告寫的是上限、DB 是上限內的合理實際額 (≥ 上限 3 成) → 兩邊都對,不改也不報。
+            #   低於 3 成 (日電貿 DB 2 億 vs 上限 20 億) 多半是單位誤植 → 照常走兩源規則/報。
+            within_cap = False
+            if k == 'amount' and attrs.get('amount_cap'):
+                try:
+                    within_cap = 0.3 * float(v) <= float(row[k]) < float(v)
+                except (TypeError, ValueError):
+                    pass
+            if cb not in METHOD_PROTECTED:
+                if authoritative and not within_cap:
+                    why = src or '公司修正公告'
+                elif k == 'amount' and not within_cap:
+                    try:
+                        a, b = float(row[k]), float(v)
+                        typo = a > 0 and b > 0 and max(a, b) / min(a, b) >= 5
+                    except (TypeError, ValueError):
+                        typo = False
+                    if typo and not _amount_pinned(cb, row['note']):
+                        brk = broker_attrs(cb) if brk is None else brk
+                        if brk.get(k) is not None and _same_attr(k, brk[k], v):
+                            why = f'{src or "董事會公告"}＋統一證檔一致'
+            if why:
+                sets.append(f'{k}=?')
+                vals.append(v)
+                fixes.append(f'{k} {row[k]}→{v} ({why})')
+            elif not within_cap:
+                warns.append(f'{k}: 公告={v} / DB={row[k]}')
     if sets:
+        now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         sets.append('updated_at=?')
-        vals.append(datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+        vals.append(now)
+        if fixes:
+            sets.append("note=COALESCE(note,'')||?")
+            vals.append(f' [attr fix: {"; ".join(fixes)} · board_attrs @ {now[:16]}]')
+            sets.append('last_status_update=?')
+            vals.append(now)
+            sets.append('last_status_note=?')
+            vals.append('屬性更正 ' + '; '.join(fixes))
         vals.append(cb)
         if not dry_run:
             conn.execute(f'UPDATE issued SET {", ".join(sets)} WHERE cb_code=?', vals)
+    notes += fixes
     return (' / '.join(notes) if notes else None), warns
 
 
@@ -360,28 +474,71 @@ def find_board_items(sess, stock, months, cb_seq):
        回 (國內清單, 海外清單)。"""
     seen, dom, ecb = set(), [], []
     for yy, mm in months:
-        items = P.query_mops_list(sess, stock, yy - 1911, mm)
-        if not items:
-            # MOPS 被擋時回空清單不是例外 (見 scan_cb_disclosures.query_company 的血案);
-            # 上市櫃公司一個月幾乎不可能零公告 → 空 = 多半被擋,等一下重試一次。
-            time.sleep(1.2)
+        mk = (str(stock), yy, mm)
+        items = _LIST_MEMO.get(mk)
+        if items is None:
             items = P.query_mops_list(sess, stock, yy - 1911, mm)
+            if not items:
+                # MOPS 被擋時回空清單不是例外 (見 scan_cb_disclosures.query_company 的血案);
+                # 上市櫃公司一個月幾乎不可能零公告 → 空 = 多半被擋,等一下重試一次。
+                time.sleep(1.2)
+                items = P.query_mops_list(sess, stock, yy - 1911, mm)
+            if items:
+                _LIST_MEMO[mk] = items
+            time.sleep(0.4)
         for it in items:
             key = _key(it)
             if key in seen:
                 continue
             seen.add(key)
             t = re.sub(r'\s+', '', it['title'])
-            if not D.PAT_BOARD.search(t):
+            revise = is_plan_revise(t)
+            if not (D.PAT_BOARD.search(t) or revise):
                 continue
             if re.search(r'更正|撤銷|停止|終止|廢止', t):
                 continue
             seqs = P.parse_cb_seqs(t)
             if cb_seq and seqs and cb_seq not in seqs:
                 continue
+            it = dict(it, _revise=revise)
             (ecb if '海外' in t else dom).append(it)
-        time.sleep(0.4)
     return dom, ecb
+
+
+# 同一行程內 (夜間 --verify 72 檔) 同公司多檔 (30902/30903、37061/37062…) 共用月份清單,少打一半 MOPS。
+#   12-02 夜間跑 22.8 分、11-30/12-01 撞 1800 秒逾時 → 能省就省。
+_LIST_MEMO = {}
+
+
+def _revise_months_cached(stock, board_iso, cb_seq):
+    """董事會月 +2 起到上個月,MOPS 月清單快取 (mops_cache.db,scan 每天全市場掃過) 裡有本檔「修正計畫」公告的月份。
+    零網路:快取沒有/過期就當沒有 (當月的修正公告由 scan_cb_disclosures 的 plan_revise 分類即時處理)。
+    熙特爾 77401:董事會 08/10、修正公告 11/09,只看董事會月 ±1 永遠看不到。"""
+    try:
+        import mops_client as MC
+    except Exception:
+        return []
+    out = []
+    y, m = int(board_iso[:4]), int(board_iso[5:7])
+    today = datetime.now()
+    for k in range(2, 13):
+        yy, mm = y, m + k
+        while mm > 12:
+            mm -= 12
+            yy += 1
+        if (yy, mm) >= (today.year, today.month):
+            break
+        hit = MC.CACHE.get(str(stock), yy - 1911, mm)
+        for it in (hit[0] if hit else []):
+            t = re.sub(r'\s+', '', it.get('title') or '')
+            if not is_plan_revise(t):
+                continue
+            seqs = P.parse_cb_seqs(t)
+            if cb_seq and seqs and cb_seq not in seqs:
+                continue
+            out.append((yy, mm))
+            break
+    return out
 
 
 def _months_around(iso, span):
@@ -406,12 +563,13 @@ def _months_last(n):
     return sorted(set(out))
 
 
-def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, verify=False):
-    """給一檔 CB:找它的董事會公告,抓內文,回填屬性。
+def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, verify=False, extra_months=None):
+    """給一檔 CB:找它的董事會公告 (＋之後的「修正計畫內容」公告),抓內文,回填屬性。
+       extra_months:另外要查的 (西元年, 月),scan 抓到當月修正公告時傳進來。
        回 {'note': 寫了什麼|None, 'warns': [公告與DB不符], 'ecb_only': bool,
            'board_fixed': (舊,新)|None, 'skip': str|None}"""
     out = {'note': None, 'warns': [], 'ecb_only': False, 'board_fixed': None, 'skip': None}
-    row = conn.execute('SELECT method, underwriter, amount, term, fm_board_decision_date FROM issued WHERE cb_code=?',
+    row = conn.execute('SELECT method, underwriter, amount, term, fm_board_decision_date, note FROM issued WHERE cb_code=?',
                        (cb,)).fetchone()
     if not row:
         out['skip'] = '不在 issued'
@@ -422,7 +580,14 @@ def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, veri
         out['skip'] = '屬性已齊'
         return out
     cb_seq = P.cb_code_seq(cb)
-    dom, ecb = find_board_items(sess, stock, _months_around(board_iso, 1), cb_seq)
+    months = _months_around(board_iso, 1)
+    # 以前套用過的修正公告月份 (note 的 [attr fix … MOPS YYYY-MM-DD 修正計畫公告]) 每次都查:當月公告不在月快取、
+    #   快取 20 天也會過期,看不到修正公告 → 最新一則變回原始董事會公告 → 跟 DB 對不上 (審查 12-03)
+    noted = [(int(y), int(m)) for y, m in re.findall(r'MOPS (\d{4})-(\d{2})-\d{2} 修正計畫公告', row['note'] or '')]
+    for ym in list(extra_months or []) + noted + _revise_months_cached(stock, board_iso, cb_seq):
+        if ym not in months:
+            months.append(ym)
+    dom, ecb = find_board_items(sess, stock, months, cb_seq)
     if not dom:
         # 董事會月附近只有海外 (或什麼都沒有) → 放寬到近 12 個月找國內公告 (華邦電四:2 月是 ECB、9 月才國內)
         dom2, ecb2 = find_board_items(sess, stock, _months_last(12), cb_seq)
@@ -440,11 +605,29 @@ def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, veri
         out['skip'] = '內文抓不到'
         return out
     attrs = parse_board_body(body, best['title'], target_seq=cb_seq)
+    if best.get('_revise') and not any(attrs.get(k) is not None for k in ATTRS):
+        # 自由格式的修正公告 (「修訂發行及轉換辦法業經金管會核准」映興 115/09) 解析不出欄位
+        #   → 退回最新一則原始董事會公告,照舊補空欄/比對 (不當權威)
+        orig = [x for x in dom if not x.get('_revise')]
+        if orig:
+            best = sorted(orig, key=lambda x: (str(x.get('spoke_date')), str(x.get('spoke_time'))))[-1]
+            body = P.fetch_mops_detail(sess, best) or ''
+            time.sleep(0.3)
+            attrs = parse_board_body(body, best['title'], target_seq=cb_seq)
     if attrs['is_ecb']:
         out['ecb_only'] = True
         out['skip'] = '內文是外幣 (ECB)'
         return out
-    out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run)
+    _bi = _iso(best.get('spoke_date'))
+    if best.get('_revise') and re.search(r'修正前|變更前|原訂|原計畫|原發行|由.{0,40}(?:修正|變更|調整|調降|調增|改)為', body):
+        # 內文是「修正前/修正後」對照或「由X修正為Y」→ 解析器取到的可能是舊值,不當權威,只報
+        out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run, src=f'MOPS {_bi} 修正計畫公告(對照式)')
+    elif best.get('_revise'):
+        # 最新一則是公司的「修正計畫內容」公告 → 覆寫 (公司修正 = 最高權威;12-03 熙特爾 77401)
+        out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run, authoritative=True,
+                                                src=f'MOPS {_bi} 修正計畫公告')
+    else:
+        out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run, src=f'MOPS {_bi} 董事會公告')
     if not out['note']:
         # 2026-11-03 映興二:公告明寫「採競價拍賣」、DB 也是競拍,這裡卻印「內文無可用屬性」→ 被誤讀成公告沒寫方式。
         #   有解析出值、只是跟 DB 一樣 → 照實說一致。
