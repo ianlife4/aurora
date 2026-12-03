@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 11:04:54",
+  "updated_at": "2026-12-03 00:00:21",
   "summary": {
     "total": 610,
     "bidding": 1,
@@ -14092,7 +14092,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "食品工業",
-      "emerging_price": 43.52,
       "recommendation": {
         "base_rec": {
           "conservative": 30.0,
@@ -14142,7 +14141,8 @@
         "actual_premium": 30.1,
         "actual_min_premium": 22.8
       },
-      "listing_price": 32.5
+      "listing_price": 32.5,
+      "emerging_price": 43.52
     },
     {
       "seq": "102",
