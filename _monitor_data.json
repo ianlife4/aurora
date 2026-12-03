@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-03 00:00:21",
+  "updated_at": "2026-12-03 02:37:26",
   "summary": {
-    "total": 610,
-    "bidding": 1,
-    "upcoming": 6,
+    "total": 609,
+    "bidding": 7,
+    "upcoming": 0,
     "awaiting_result": 2,
-    "closed": 601,
+    "closed": 600,
     "ipo_count": 295,
-    "cb_count": 315
+    "cb_count": 314
   },
   "auctions": [
     {
@@ -38,7 +38,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上櫃",
       "industry": "資訊服務業",
       "emerging_price": 52.23,
@@ -125,7 +125,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上市",
       "industry": "通信網路業",
       "emerging_price": 68.78,
@@ -209,7 +209,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上櫃",
       "industry": "電機機械",
       "emerging_price": 99.59,
@@ -294,7 +294,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上市",
       "industry": "半導體業",
       "emerging_price": 66.44,
@@ -378,7 +378,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上市",
       "industry": "電子零組件業",
       "emerging_price": 632.32,
@@ -463,7 +463,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上櫃",
       "industry": "半導體業",
       "emerging_price": 38.36,
@@ -14092,6 +14092,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "食品工業",
+      "emerging_price": 43.52,
       "recommendation": {
         "base_rec": {
           "conservative": 30.0,
@@ -14141,8 +14142,7 @@
         "actual_premium": 30.1,
         "actual_min_premium": 22.8
       },
-      "listing_price": 32.5,
-      "emerging_price": 43.52
+      "listing_price": 32.5
     },
     {
       "seq": "102",
@@ -34346,38 +34346,6 @@
         "actual_min_premium": 49.2
       },
       "listing_price": 236.0
-    },
-    {
-      "seq": "7",
-      "open_date": "2021/12/09",
-      "name": "榮成四",
-      "code": "19094",
-      "market": "櫃檯買賣",
-      "issue_type": "無擔保轉換公司債",
-      "auction_method": "美國標",
-      "bid_start": "2021/12/03",
-      "bid_end": "2021/12/07",
-      "lot_qty": "5950",
-      "min_bid_price": "102",
-      "min_lot_unit": "1",
-      "max_lot": "595",
-      "margin_pct": "50",
-      "process_fee": "400",
-      "listing_date": "2021/12/20",
-      "underwriter": "台新",
-      "win_total_amt": "646048920",
-      "win_fee_rate": "0.5",
-      "qualified_bids": "720",
-      "qualified_qty": "19387",
-      "min_win_price": "107",
-      "max_win_price": "120",
-      "weighted_avg_price": "108.58",
-      "actual_underwrite_price": "108.5800",
-      "cancelled": "",
-      "is_cb": true,
-      "status": "closed",
-      "category": "轉換公司債",
-      "industry": ""
     }
   ],
   "hist_premium": {
