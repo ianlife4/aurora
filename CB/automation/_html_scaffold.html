@@ -2038,7 +2038,7 @@ const TC_ROWS = [
   ['put','賣回權'],['call','贖回權'],['base_date','訂價基準日'],['base_price','基準價格'],['premium','轉換溢價率'],
   ['est_conv_price','說明書試算轉換價'],['theoretical_value','理論價值 (每張)'],['straight_bond_value','純債價值 (每張)'],
   ['guarantee','擔保'],['conversion_start','可轉換起日 (閉鎖期)'],['lead_underwriter','主辦承銷商']];
-const TC_SRC = {regex:'正則', model:'本地模型', db:'DB', calc:'程式計算'};
+const TC_SRC = {regex:'正則', model:'本地模型', db:'DB', calc:'程式計算', claude:'Opus 重查'};
 function _tcBadge(st){
   if (st === 'ok') return '<span class="tc-ok" title="引文與數字都對得上原文">✓</span>';
   if (st === 'warn') return '<span class="tc-warn" title="有疑點,見說明">⚠</span>';
@@ -2105,7 +2105,8 @@ function renderTermCard(card, r){
   rows.push(`<tr><th>警示訊號</th><td>${sigHtml}</td><td class="tc-st"><div class="tc-src">機器掃描</div></td></tr>`);
   const sel = card.select || {};
   const img = (sel.image_pages || []).length ? `<div class="tc-note">附件 p.${esc(_tcPageRanges(sel.image_pages))} 是掃描影像,讀不到文字;相關條款改用價格計算書的重述。</div>` : '';
-  const foot = `<div class="tc-foot">說明書 ${esc(card.pdf || '')} · ✓ = 引文與數字在原文找得到;⚠ = 有疑點,請點「原文」對照或看說明書該頁。${img}</div>`;
+  const fx = card.fix ? ` · 標紅欄已由 Opus 重查 (${esc(String((card.fix.keys || []).length))} 欄,${esc(String(card.fix.at || '').slice(0,16))};改過或確認的欄位也要引文在原文找得到才打 ✓)` : '';
+  const foot = `<div class="tc-foot">說明書 ${esc(card.pdf || '')} · ✓ = 引文與數字在原文找得到;⚠ = 有疑點,請點「原文」對照或看說明書該頁${fx}。${img}</div>`;
   return `<table class="tc-table">${rows.join('')}</table>${foot}`;
 }
 // ── 同公司舊案疊圖 (方案二 價格日期疊圖 + 方案四 CB 價位卡) ──────────────────────
