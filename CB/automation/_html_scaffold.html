@@ -326,6 +326,34 @@ details.analysis-section .analysis-meta{font-size:11px;color:var(--muted);font-w
 .btn-force-analyze:hover:not(:disabled){background:var(--accent);color:#fff}
 .btn-force-analyze:disabled{cursor:wait;opacity:.7}
 details.analysis-section>summary .btn-force-analyze{margin-left:6px}
+/* 條款卡 (2026-12-03,本地模型抽取 + 程式驗證) */
+.tc-body{padding:12px 16px 14px;font-size:12.5px;color:var(--txt)}
+.tc-table{border-collapse:collapse;width:100%;font-size:12.5px}
+.tc-table th{width:150px;text-align:left;vertical-align:top;padding:6px 10px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border-2);white-space:nowrap}
+.tc-table td{vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--border-2);line-height:1.55;word-break:break-word}
+.tc-table td.tc-st{width:64px;text-align:center;white-space:nowrap}
+.tc-table tr.tc-key td{font-size:13.5px}
+.tc-table tr.tc-row-warn td,.tc-table tr.tc-row-warn th{background:rgba(234,179,8,.07)}
+.tc-ok{color:#22a06b;font-weight:700}
+.tc-warn{color:#d4a017;font-weight:700}
+.tc-none,.tc-muted{color:var(--muted)}
+.tc-src{font-size:10px;color:var(--muted);margin-top:2px}
+.tc-note{font-size:11px;color:#c08a1a;margin-top:2px}
+.tc-q{margin-top:3px;font-size:11px;color:var(--muted)}
+.tc-q>summary{cursor:pointer;display:inline;color:var(--accent);list-style:none}
+.tc-q>summary::-webkit-details-marker{display:none}
+.tc-q[open]>summary{margin-bottom:2px}
+.tc-ul{margin:4px 0 0;padding-left:18px}
+.tc-ul li{margin:2px 0}
+.tc-foot{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.5}
+.opus-stale{margin:0 0 10px;padding:8px 10px;border-left:3px solid #d4a017;background:rgba(234,179,8,.08);font-size:12px;color:#c08a1a}
+@media (max-width:600px){
+  .tc-table th{width:auto;white-space:normal;padding:6px 6px}
+  .tc-table td{padding:6px 6px}
+  .tc-table td.tc-st{width:40px}
+  .tc-body{padding:10px 8px}
+  details.analysis-section>summary{flex-wrap:wrap}
+}
 /* ── 已發行 卡片進度視圖 (法人系統風格) ── */
 #issCards .iss-sec-h{display:flex;align-items:center;gap:8px;padding:13px 4px 7px;cursor:pointer;user-select:none}
 #issCards .iss-ch{font-size:15px;color:var(--muted);transition:transform .15s}
@@ -699,7 +727,7 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
   <div class="subhead"><h3>🔥 拉抬觀察</h3><span class="meta">同公司過去 CB 曾拉抬 ≥20% 的新案 · ⚡≥20 🔥≥30 🚀≥50 · 點列進 CB</span></div>
   <div id="newCaseAlerts"></div>
   <div id="listingWatch" style="display:none"></div>
-  <details id="pqFold" class="pq-fold"><summary id="pqFoldSum">📑 待下載公開說明書</summary><div id="prospectusQueue" style="display:none"></div></details>
+  <details id="pqFold" class="pq-fold"><summary id="pqFoldSum">📋 待產條款卡</summary><div id="prospectusQueue" style="display:none"></div></details>
   <div class="subhead"><h3>多維度切片</h3><span class="meta">PIVOT DIMENSIONS · CLICK 進清單篩選</span></div>
   <div class="dim-grid" id="dimGrid"></div>
   <div class="subhead"><h3>Top 12 產業 · 年度趨勢</h3><span class="meta">INDUSTRY · YEARLY</span></div>
@@ -1477,69 +1505,114 @@ function _renderAnalysisMd(md){
 //   2. r.hasAnalysis 為真但無內文 → placeholder + 懶載 analysis/{cb}.json
 //   3. 兩者皆無                    → 「尚無分析」+ 強制更新鈕
 // ⚠️ 狀態 2 的抓檔**失敗時絕對不能退回狀態 3**。因為狀態 3 那句「此檔尚無公開說明書分析」
-//    會誘導使用者按下強制更新,而 serve.py 的 /api/analyze 寫死 `--force`,
+//    會誘導使用者按下重跑,而 serve.py 的 /api/analyze?kind=opus 寫死 `--force` (而且 Opus 要錢),
 //    auto_analyze_cb.py 收到 --force 就會「覆蓋舊報告」——等於一個暫時性的 404
 //    讓使用者親手洗掉 DB 裡真正存在的分析 (全站最貴的資產:60 檔、每檔約 15KB 中文報告)。
 //    所以失敗時顯示的是「載入失敗,資料是有的」,見 loadLazyAnalysisEl()。
+// 2026-12-03:拆成「條款卡」(本地模型、免費、預設展開) + 「Opus 深度分析」(按鈕觸發、每月 US$15 上限) 兩段。
+//   上面三態規則套用在 Opus 段;條款卡段同樣「載入失敗 ≠ 沒有」(見 loadLazyCardEl)。
 function renderAnalysisSection(r){
   if (!r || !r.cbCode) return '';
+  return renderTermCardSection(r) + renderOpusSection(r);
+}
+function _filed(r){ return !!((r.receiveDate || r.effectiveDate || '').toString().slice(0,10)); }
+function _analysisVer(r){ return encodeURIComponent(String(r.cardUpdatedAt || '') + '|' + String(r.analysisUpdatedAt || '')); }
+function renderTermCardSection(r){
+  const cb = String(r.cbCode);
+  const btn = `<button type="button" class="btn-force-analyze" title="本地模型重抽條款 (免費,約 1~2 分鐘;會改用 TWSE 最新版說明書)" onclick="event.preventDefault();event.stopPropagation();forceTermcard('${esc(cb)}',this)">${r.hasCard ? '🔄 重產條款卡' : '📋 產生條款卡'}</button>`;
+  if (!r.hasCard){
+    const msg = _filed(r)
+      ? '📋 尚無條款卡 — 排程每天 08:30 會用本地模型自動產生 (免費);TWSE 已有說明書的話也可以按右側按鈕立即產生。'
+      : '📋 尚未申報 — TWSE 還沒有這檔的公開說明書稿本 (通常董事會後 1~3 個月申報時才上)。申報後排程會自動產生條款卡。';
+    return `
+      <div class="analysis-section analysis-empty" style="margin:18px 0 8px;padding:10px 12px;background:#fff8e1;border-left:3px solid #b08840;font-size:12.5px;color:#6a4a00;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span>${msg}</span>
+        ${btn}
+      </div>`;
+  }
+  const meta = [r.cardUpdatedAt ? '更新 ' + esc(String(r.cardUpdatedAt).slice(0,16)) : '',
+                r.cardWarn ? `⚠ ${esc(String(r.cardWarn))} 欄待確認` : '全部欄位已對原文'].filter(Boolean).join(' · ');
+  return `
+    <details class="analysis-section" open>
+      <summary>
+        <span>📋 條款卡 <span class="analysis-meta">本地模型抽取・程式對原文驗證 · ${meta}</span></span>
+        ${btn}
+      </summary>
+      <div class="tc-body" data-lazycard="${esc(cb)}" data-v="${_analysisVer(r)}"><span style="color:var(--muted)">⏳ 載入條款卡…</span></div>
+    </details>`;
+}
+function renderOpusSection(r){
   const cb = String(r.cbCode);
   const inlineMd = (r.analysisMd && String(r.analysisMd).trim()) ? String(r.analysisMd) : null;
   const hasAnalysis = !!(inlineMd || r.hasAnalysis);
   const updated = r.analysisUpdatedAt ? `更新 ${esc(r.analysisUpdatedAt)}` : '';
-  const btnHtml = `<button type="button" class="btn-force-analyze" data-cb="${esc(cb)}" title="強制重抓 + 重新分析公開說明書" onclick="event.preventDefault();event.stopPropagation();forceAnalyze('${esc(cb)}',this)">🔄 強制更新</button>`;
+  const btnHtml = `<button type="button" class="btn-force-analyze" data-cb="${esc(cb)}" title="Opus 讀整份說明書寫深度分析 (約 US$1、3~5 分鐘;每月上限 US$15)" onclick="event.preventDefault();event.stopPropagation();forceOpus('${esc(cb)}',this,${hasAnalysis ? 1 : 0})">🧠 ${hasAnalysis ? '重跑 Opus' : 'Opus 深度分析'}</button>`;
   if (!hasAnalysis){
-    // 還沒申報 (沒送件日也沒生效日) 的案子,TWSE 一定還沒有稿本 — 把話講清楚,
-    // 別誘導人去按「強制補抓」然後看到失敗 (2026-09-28 宸曜一)。
-    const filed = !!((r.receiveDate || r.effectiveDate || '').toString().slice(0,10));
-    const msg = filed
-      ? '📑 此檔尚無公開說明書分析 — 若 TWSE 已有新版 B021,可點右側按鈕強制補抓。'
-      : '📑 尚未申報 — TWSE 還沒有這檔的公開說明書稿本 (通常董事會後 1~3 個月申報時才上)。申報後排程會自動補,也可屆時按右側按鈕。';
+    const msg = _filed(r)
+      ? '🧠 尚無 Opus 深度分析 — 轉換價等條款看上面的條款卡;需要一眼判讀、產業與風險分析時再按右側按鈕 (約 US$1,每月上限 US$15)。'
+      : '🧠 Opus 深度分析要等說明書申報後才能跑。';
     return `
-      <div class="analysis-section analysis-empty" style="margin:18px 0 8px;padding:10px 12px;background:#fff8e1;border-left:3px solid #b08840;font-size:12.5px;color:#6a4a00;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div class="analysis-section analysis-empty" style="margin:8px 0 8px;padding:10px 12px;background:#f6f3ec;border-left:3px solid #8a7a5a;font-size:12.5px;color:#5a4a2a;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <span>${msg}</span>
-        ${btnHtml}
+        ${_filed(r) ? btnHtml : ''}
       </div>`;
   }
+  const stale = r.analysisStale ? `<div class="opus-stale">⚠ 這份 Opus 報告用的說明書已過期:${esc(r.analysisStale)}。條款以上面的條款卡為準;要更新報告請按「重跑 Opus」。</div>` : '';
   const bodyHtml = inlineMd
     ? _renderAnalysisMd(inlineMd)
-    : `<span style="color:var(--muted)" data-analysis-ph="1">⏳ 載入公開說明書分析…</span>`;
-  const lazyAttr = inlineMd ? '' : ` data-lazyanalysis="${esc(cb)}"`;
+    : `<span style="color:var(--muted)" data-analysis-ph="1">⏳ 載入 Opus 深度分析…</span>`;
+  const lazyAttr = inlineMd ? '' : ` data-lazyanalysis="${esc(cb)}" data-v="${_analysisVer(r)}"`;
   return `
     <details class="analysis-section">
       <summary>
-        <span>📑 公開說明書分析<span class="analysis-meta">${updated}</span></span>
+        <span>🧠 Opus 深度分析<span class="analysis-meta">${updated}${r.analysisStale ? ' · ⚠ 說明書已過期' : ''}</span></span>
         ${btnHtml}
       </summary>
-      <div class="markdown-body"${lazyAttr}>${bodyHtml}</div>
+      <div class="markdown-body">${stale}<div${lazyAttr}>${bodyHtml}</div></div>
     </details>`;
 }
 
-// 強制補/重新分析某檔 CB:POST /api/analyze?cb=X,輪詢狀態,完成後重整
-async function forceAnalyze(cbCode, btnEl){
+// 說明書工作 (條款卡 / Opus):POST /api/analyze?kind=card|opus&cb=X,輪詢狀態,完成後重整。
+// 2026-12-03:沒帶 kind 時 serve.py 當成 card (免費) — 舊頁面不會不小心花 Opus 的錢;Opus 一定要明講 kind=opus。
+function _apiReachable(){
   const isFile = location.protocol === 'file:';
   const isLocal = ['localhost','127.0.0.1'].includes(location.hostname);
   const isWorker = location.hostname.endsWith('.workers.dev');
   if (isFile || !(isLocal || isWorker)){
-    alert('要強制更新請用 stock-dash dashboard 或本機 start_cb.bat 開的頁面 (要能打到 serve.py)');
-    return;
+    alert('要執行請用 stock-dash dashboard 或本機 start_cb.bat 開的頁面 (要能打到 serve.py)');
+    return false;
   }
-  if (!btnEl) return;
+  return true;
+}
+async function _opusBudget(){
+  try {
+    const j = await fetch('/api/update_status?budget=1', {cache:'no-store'}).then(x => x.json());
+    if (j && j.budget) return j.budget;
+  } catch(_){}
+  return (typeof SEED !== 'undefined' && SEED && SEED.opusBudget) || null;   // build 當下的快照
+}
+async function _runAnalyzeJob(cbCode, btnEl, kind, maxMin){
   const origText = btnEl.textContent;
   btnEl.disabled = true;
   btnEl.textContent = '送出中...';
   try {
-    const r = await fetch('/api/analyze?cb=' + encodeURIComponent(cbCode), {method:'POST'});
+    const r = await fetch('/api/analyze?kind=' + kind + '&cb=' + encodeURIComponent(cbCode), {method:'POST'});
     if (!r.ok){
       let msg = `HTTP ${r.status}`;
-      try { const eb = await r.json(); if (eb.error) msg += ': ' + eb.error + (eb.hint ? '\n→ ' + eb.hint : ''); } catch(_){}
+      try { const eb = await r.json(); if (eb.error) msg = eb.error + (eb.hint ? '\n→ ' + eb.hint : ''); } catch(_){}
+      if (r.status === 402 || r.status === 409){       // 402 = 本月 Opus 上限、409 = 已有一檔 Opus 在跑
+        alert(msg);
+        btnEl.textContent = origText;
+        btnEl.disabled = false;
+        return;
+      }
       throw new Error(msg);
     }
     const j = await r.json();
     const runId = j.run_id;
-    btnEl.textContent = `分析中... (run=${runId.slice(0,6)})`;
-    // poll every 5s 最多 8 分鐘 (分析含 PDF 下載 + Claude API 通常 2-4 分鐘,publish 再 ~30s)
-    const deadline = Date.now() + 8 * 60 * 1000;
+    const label = kind === 'opus' ? 'Opus 分析中' : '產條款卡中';
+    btnEl.textContent = `${label}...`;
+    const deadline = Date.now() + maxMin * 60 * 1000;
     let elapsed = 0;
     while (Date.now() < deadline){
       await new Promise(res => setTimeout(res, 5000));
@@ -1548,26 +1621,36 @@ async function forceAnalyze(cbCode, btnEl){
       try { s = await fetch('/api/update_status?run_id=' + encodeURIComponent(runId)).then(r=>r.json()); }
       catch(_) { continue; }
       if (s.done){
+        const log = s.log || '';
         if (s.exit_code === 0){
           btnEl.textContent = '✓ 完成,重整中...';
           setTimeout(() => location.reload(), 1500);
-        } else if (s.exit_code === 2 && /尚未申報|尚無 B021|無稿本|還沒有 B021/.test(s.log || '')){
-          // 2026-09-28 宸曜一:exit 2 = auto_analyze「指定單檔但沒稿本」的設計值,不是故障。
-          // 該案 8/06 才董事會、還沒申報,TWSE 本來就沒 B021。以前標紅色「✗ 失敗 (exit=2)」
-          // 讓人以為系統壞了。改成中性說明,按鈕留著 (申報後可再按)。
+        } else if (s.exit_code === 2 && /尚未申報|尚無 B021|無稿本|還沒有 B021/.test(log)){
+          // exit 2 = 指定單檔但 TWSE 沒稿本 (還沒申報),不是故障 (2026-09-28 宸曜一)
           btnEl.textContent = '— TWSE 尚無稿本 (還沒申報)';
           btnEl.style.color = '#8a8f98';
           btnEl.disabled = false;
           btnEl.title = '這家公司在 TWSE 還沒有這檔 CB 的公開說明書稿本 (B021)。通常要等董事會後 1~3 個月申報生效才會上。之後再按即可。';
+        } else if (s.exit_code === 5 || /\[BUSY\]/.test(log)){
+          btnEl.textContent = '— 已有另一檔 Opus 在跑';
+          btnEl.disabled = false;
+          alert('已有另一檔 Opus 分析在跑 (同時只准一檔,避免一起超支),等它跑完再按。');
+        } else if (s.exit_code === 4 || /\[BUDGET\]/.test(log)){
+          btnEl.textContent = '— 本月 Opus 已達上限';
+          btnEl.disabled = false;
+          const m = log.match(/\[BUDGET\][^\n]*/);
+          alert(m ? m[0] : '本月 Opus 已達上限 (US$15),下個月 1 日自動恢復。條款卡仍可隨時重產。');
         } else {
           btnEl.textContent = `✗ 失敗 (exit=${s.exit_code})`;
           btnEl.disabled = false;
-          console.error('analyze log:\n' + (s.log || '').slice(-2000));
-          alert('分析失敗,details 看 console。常見原因:Claude API 額度滿、PDF yyyymm 對不上 board ≤6mo (跳 SKIP)、本機 serve.py 沒開。');
+          console.error(kind + ' log:\n' + log.slice(-2000));
+          alert(kind === 'opus'
+            ? 'Opus 分析失敗,細節看 console。常見原因:Claude API 額度滿、PDF 年月對不上董事會 (跳 SKIP)、本機 serve.py 沒開。'
+            : '條款卡失敗,細節看 console。常見原因:本地模型起不來 (看 logs\\llm_server.log)、TWSE 抓不到說明書、本機 serve.py 沒開。');
         }
         return;
       }
-      btnEl.textContent = `分析中... ${elapsed}s`;
+      btnEl.textContent = `${label}... ${elapsed}s`;
     }
     btnEl.textContent = '⌛ 超時,請稍後重整看結果';
     btnEl.disabled = false;
@@ -1577,6 +1660,26 @@ async function forceAnalyze(cbCode, btnEl){
     setTimeout(() => { btnEl.textContent = origText; }, 5000);
   }
 }
+// 條款卡:本地模型、免費。排隊中 (排程正在跑) 會多等幾分鐘 → 前端最多等 15 分鐘
+async function forceTermcard(cbCode, btnEl){
+  if (!btnEl || !_apiReachable()) return;
+  await _runAnalyzeJob(cbCode, btnEl, 'card', 15);
+}
+// Opus 深度分析:要錢 → 先顯示本月花費、確認;上限由 serve.py + auto_analyze_cb 兩層擋 (前端只是提示)
+async function forceOpus(cbCode, btnEl, hasExisting){
+  if (!btnEl || !_apiReachable()) return;
+  const b = await _opusBudget();
+  const bLine = b ? `本月已用 US$${Number(b.spent_usd).toFixed(2)} / US$${Number(b.cap_usd).toFixed(0)} (${b.runs} 次)` : '本月花費讀不到';
+  if (b && b.can_run === false){
+    alert(`本月 Opus 已達上限:${bLine}。下個月 1 日自動恢復。條款卡仍可隨時重產 (免費)。`);
+    return;
+  }
+  const warn = hasExisting ? '\n\n⚠ 會用 TWSE 最新版說明書重寫,覆蓋現有的 Opus 報告。' : '';
+  if (!confirm(`Opus 深度分析 ${cbCode}:約 US$1、3~5 分鐘。\n${bLine},上限到了會自動拒絕。${warn}\n\n確定要跑?`)) return;
+  await _runAnalyzeJob(cbCode, btnEl, 'opus', 10);
+}
+// 舊名相容 (外部若還有人呼叫):一律當 Opus,照樣先確認
+function forceAnalyze(cbCode, btnEl){ return forceOpus(cbCode, btnEl, 1); }
 
 // 同公司歷史 mini-table (Dashboard/競拍清單/已發行 通用)
 // r 必須有 stockCode + cbCode，回傳 HTML string (沒資料時回 '')
@@ -1878,29 +1981,132 @@ async function loadLazySparkEl(el){
   }
   el.innerHTML = '<span style="color:var(--muted);font-size:9px">—</span>';
 }
-// 公開說明書分析懶載 — build_html.py 把 60 檔分析內文寫成 analysis/{cb}.json,
+// 公開說明書分析懶載 — build_html.py 把分析內文寫成 analysis/{cb}.json,
 // SEED 只留 hasAnalysis 旗標 (整份 HTML 因此少掉約 892KB 未壓縮 / 366KB gzip 的中文 markdown)。
-const _lazyAnalysisCache = {};
+// 2026-12-03:同一個檔也放條款卡 (card 欄),SEED 帶 hasCard。網址加 ?v=<更新時間>:重產條款卡/重跑 Opus 後
+//   SEED 的時間變了、網址就變了,不會被 force-cache 留著舊內容 (內容沒變時照樣吃快取)。
+const _lazyAnalysisCache = {};      // key = cb|ver → Promise<json|null>
+function _fetchAnalysisJson(cb, ver){
+  const key = cb + '|' + (ver || '');
+  if (!_lazyAnalysisCache[key]){
+    _lazyAnalysisCache[key] = (async () => {
+      try {
+        const res = await fetch('analysis/' + encodeURIComponent(cb) + '.json' + (ver ? '?v=' + ver : ''), {cache:'force-cache'});
+        return res.ok ? ((await res.json()) || null) : null;
+      } catch(e){ return null; }
+    })();
+  }
+  return _lazyAnalysisCache[key];
+}
 async function loadLazyAnalysisEl(el){
   if (!el || el._loading) return;
   el._loading = true;
   const cb = el.getAttribute('data-lazyanalysis');
-  let md = _lazyAnalysisCache[cb];
-  if (md === undefined){
-    try {
-      const res = await fetch('analysis/' + encodeURIComponent(cb) + '.json', {cache:'force-cache'});
-      md = res.ok ? (((await res.json()) || {}).md || null) : null;
-    } catch(e){ md = null; }
-    _lazyAnalysisCache[cb] = md;
-  }
+  const j = await _fetchAnalysisJson(cb, el.getAttribute('data-v') || '');
+  const md = j && j.md;
   if (md){ el.innerHTML = _renderAnalysisMd(md); return; }
   // ★ 資料安全:這裡**絕對不能**顯示「此檔尚無公開說明書分析」。
   //   會走到這條路的情境:暫時性 404 / 網路失敗 / file:// 直接開檔 (CORS) /
   //   analysis 目錄還沒 publish 上去。這些都不代表資料不存在。
-  //   若誤報成「沒有」,使用者按強制更新 → serve.py 寫死 --force → 覆蓋掉真正的分析。
+  //   若誤報成「沒有」,使用者按重跑 → 覆蓋掉真正的分析 (而且 Opus 要錢)。
   el.innerHTML = '<span style="color:#c0392b">⚠️ 分析內容載入失敗 — <b>資料是存在的</b>,請重新整理再試'
                + (location.protocol === 'file:' ? '(直接開啟本機檔案時無法載入,請走 dashboard 或 start_cb.bat)' : '')
-               + '。<b>請不要按強制更新</b>,那會重跑並覆蓋既有分析。</span>';
+               + '。<b>請不要按「重跑 Opus」</b>,那會花錢重寫並覆蓋既有分析。</span>';
+}
+async function loadLazyCardEl(el){
+  if (!el || el._loading) return;
+  el._loading = true;
+  const cb = el.getAttribute('data-lazycard');
+  const j = await _fetchAnalysisJson(cb, el.getAttribute('data-v') || '');
+  const card = j && j.card;
+  if (card){
+    const r = (state.issuances || []).find(i => String(i.cbCode) === String(cb)) || {};
+    try { el.innerHTML = renderTermCard(card, r); }
+    catch(e){ console.error('termcard render', e); el.innerHTML = '<span style="color:#c0392b">⚠️ 條款卡顯示失敗 (格式不認得),細節看 console</span>'; }
+    return;
+  }
+  el.innerHTML = '<span style="color:#c0392b">⚠️ 條款卡載入失敗 — <b>資料是存在的</b>,請重新整理再試'
+               + (location.protocol === 'file:' ? '(直接開啟本機檔案時無法載入,請走 dashboard 或 start_cb.bat)' : '') + '。</span>';
+}
+
+// ═══════ 條款卡 (本地模型抽取 + 程式對原文驗證,0 API 費) ═══════
+// 資料:analysis/{cb}.json 的 card 欄 (cb_termcard.py → issued.termcard_json → build_html.write_analysis_files)。
+// ✓ = 引文在原文找得到、數字對得上、範圍合理、跟 DB/正則不矛盾;⚠ = 至少一條不過,notes 寫原因。
+//   PoC (2026-12-03,10 檔 170 欄):錯的欄位都有 ⚠,沒有「錯了卻打 ✓」— 所以 ✓ 可以直接信,⚠ 要點原文看。
+const TC_ROWS = [
+  ['issue_amount','發行總面額'],['term','年期'],['coupon','票面利率'],['issue_price','發行價格 / 競拍底標'],
+  ['put','賣回權'],['call','贖回權'],['base_date','訂價基準日'],['base_price','基準價格'],['premium','轉換溢價率'],
+  ['est_conv_price','說明書試算轉換價'],['theoretical_value','理論價值 (每張)'],['straight_bond_value','純債價值 (每張)'],
+  ['guarantee','擔保'],['conversion_start','可轉換起日 (閉鎖期)'],['lead_underwriter','主辦承銷商']];
+const TC_SRC = {regex:'正則', model:'本地模型', db:'DB', calc:'程式計算'};
+function _tcBadge(st){
+  if (st === 'ok') return '<span class="tc-ok" title="引文與數字都對得上原文">✓</span>';
+  if (st === 'warn') return '<span class="tc-warn" title="有疑點,見說明">⚠</span>';
+  return '<span class="tc-none">—</span>';
+}
+function _tcPage(p){ return p ? ' p.' + esc(String(p)) : ''; }
+function _tcCell(f, extra){
+  if (!f || !f.value) return '<span class="tc-muted">說明書未載 / 沒抓到</span>';
+  let h = esc(String(f.value)) + (extra ? ' ' + extra : '');
+  const notes = (f.notes || []).filter(n => !/^引文近似比對$|^頁碼更正|^表格引文對不齊/.test(n));
+  if (notes.length) h += `<div class="tc-note">${esc(notes.join(';'))}</div>`;
+  if (f.quote) h += `<details class="tc-q"><summary>原文${_tcPage(f.page)}</summary>${esc(String(f.quote))}</details>`;
+  return h;
+}
+function _tcPageRanges(ps){
+  const a = [...ps].sort((x, y) => x - y), out = [];
+  for (let i = 0; i < a.length; i++){
+    let j = i;
+    while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+    out.push(i === j ? String(a[i]) : a[i] + '–' + a[j]);
+    i = j;
+  }
+  return out.join(', ');
+}
+function renderTermCard(card, r){
+  if (!card || !card.fields) return '<span class="tc-muted">條款卡格式不認得</span>';
+  const F = card.fields, rows = [];
+  // 實際轉換價:一律以 DB 為準 (說明書是申報時預估),顯示 build 當下的值
+  const cv = (r && r.convPrice != null && r.convPrice !== '') ? Number(r.convPrice) : null;
+  const est = F.est_conv_price && F.est_conv_price.value ? esc(F.est_conv_price.value) : null;
+  rows.push(`<tr class="tc-key"><th>實際轉換價 (DB)</th><td>${cv
+      ? '<b>' + esc(String(cv)) + '</b>' + (r.fmConvPriceSetDate ? ' <span class="tc-muted">訂價 ' + esc(String(r.fmConvPriceSetDate).slice(0,10)) + '</span>' : '')
+      : '<span class="tc-muted">尚未訂價</span>' + (est ? ' · 說明書試算 ' + est : '')}</td><td class="tc-st"><div class="tc-src">DB</div></td></tr>`);
+  // 承銷方式:以 DB 為主 (一本說明書可能同時寫兩次發行,正則可能抓到另一次 — 62854 啟碁四),不同只當註記
+  const dbm = (r && r.method) || '', rxm = card.method || '';
+  if (dbm || rxm){
+    const diff = dbm && rxm && dbm.indexOf(rxm) < 0 ? `<div class="tc-note">說明書正則判為「${esc(rxm)}」(同本若寫兩次發行可能是另一次)</div>` : '';
+    rows.push(`<tr><th>承銷方式</th><td>${esc(dbm || rxm)}${diff}</td><td class="tc-st"><div class="tc-src">${dbm ? 'DB' : '正則'}</div></td></tr>`);
+  }
+  for (const [k, label] of TC_ROWS){
+    const f = F[k] || {};
+    const extra = (k === 'premium' && F.premium_trial && F.premium_trial.value) ? `<span class="tc-muted">(試算採 ${esc(F.premium_trial.value)})</span>` : '';
+    rows.push(`<tr${f.status === 'warn' ? ' class="tc-row-warn"' : ''}><th>${label}</th><td>${_tcCell(f, extra)}</td><td class="tc-st">${_tcBadge(f.status)}<div class="tc-src">${TC_SRC[f.src] || ''}</div></td></tr>`);
+  }
+  // 募資用途 + 還債占比
+  const u = F.use_of_proceeds || {};
+  if ((u.total && u.total.value) || (u.items || []).length){
+    const items = (u.items || []).map(it => `<li>${esc(it.item || '')}${it.amount ? ':' + esc(it.amount) : ''}<span class="tc-muted">${_tcPage(it.page)}</span>`
+      + (it.status === 'warn' ? ` <span class="tc-warn">⚠</span> <span class="tc-note">${esc((it.notes || []).join(';'))}</span>` : '') + '</li>').join('');
+    const tot = u.total && u.total.value ? `總額 ${esc(u.total.value)}<span class="tc-muted">${_tcPage(u.total.page)}</span>` : '';
+    const dr = (u.debt_ratio != null) ? ` · <b>還債占 ${(u.debt_ratio * 100).toFixed(0)}%</b> <span class="tc-muted">(依項目名稱計)</span>` : '';
+    const tn = u.total && (u.total.notes || []).length ? `<div class="tc-note">${esc(u.total.notes.join(';'))}</div>` : '';
+    const st = (u.total && u.total.status === 'warn') || (u.items || []).some(x => x.status === 'warn') ? 'warn' : (u.total && u.total.value ? 'ok' : 'none');
+    rows.push(`<tr${st === 'warn' ? ' class="tc-row-warn"' : ''}><th>募資用途</th><td>${tot}${dr}${tn}<ul class="tc-ul">${items}</ul></td><td class="tc-st">${_tcBadge(st)}<div class="tc-src">本地模型</div></td></tr>`);
+  }
+  // 警示訊號 (機器掃描,含頁碼)
+  const sig = card.signals || [];
+  const sigHtml = sig.length ? '<ul class="tc-ul">' + sig.map(s => {
+      const ic = s.level === 'R' ? '🔴' : s.level === 'Y' ? '🟡' : '🟢';
+      const pg = [...new Set((s.samples || []).map(x => x.page))].map(p => 'p.' + p).join(' ');
+      const ctx = (s.samples || [])[0] ? `<details class="tc-q"><summary>原文 ${esc(pg)}</summary>${esc(s.samples[0].context)}</details>` : '';
+      return `<li>${ic} ${esc(s.name)} <span class="tc-muted">×${esc(String(s.count))}</span>${ctx}</li>`; }).join('') + '</ul>'
+    : '<span class="tc-muted">無命中</span>';
+  rows.push(`<tr><th>警示訊號</th><td>${sigHtml}</td><td class="tc-st"><div class="tc-src">機器掃描</div></td></tr>`);
+  const sel = card.select || {};
+  const img = (sel.image_pages || []).length ? `<div class="tc-note">附件 p.${esc(_tcPageRanges(sel.image_pages))} 是掃描影像,讀不到文字;相關條款改用價格計算書的重述。</div>` : '';
+  const foot = `<div class="tc-foot">說明書 ${esc(card.pdf || '')} · ✓ = 引文與數字在原文找得到;⚠ = 有疑點,請點「原文」對照或看說明書該頁。${img}</div>`;
+  return `<table class="tc-table">${rows.join('')}</table>${foot}`;
 }
 // ── 同公司舊案疊圖 (方案二 價格日期疊圖 + 方案四 CB 價位卡) ──────────────────────
 // 2026-10-04 用戶選定「方案二加四接進 CB管理」(比較頁 claude.ai/artifact/4pXX4cCgydAcAM9UD1boDR)。
@@ -2465,12 +2671,14 @@ if (!window._lazyChartObserver){
         if (n.matches('[data-lazycb]')) loadLazyChartEl(n);
         else if (n.matches('[data-lazyspark]')) loadLazySparkEl(n);
         else if (n.matches('[data-lazyanalysis]')) loadLazyAnalysisEl(n);
+        else if (n.matches('[data-lazycard]')) loadLazyCardEl(n);
         else if (n.matches('[data-lazyovl]')) OVL.load(n);
       }
       if (n.querySelectorAll){
         n.querySelectorAll('[data-lazycb]').forEach(loadLazyChartEl);
         n.querySelectorAll('[data-lazyspark]').forEach(loadLazySparkEl);
         n.querySelectorAll('[data-lazyanalysis]').forEach(loadLazyAnalysisEl);
+        n.querySelectorAll('[data-lazycard]').forEach(loadLazyCardEl);
         n.querySelectorAll('[data-lazyovl]').forEach(el => OVL.load(el));
       }
     }
@@ -3787,7 +3995,8 @@ function pqRows(){
     // 「有沒有分析過」要同時吃兩種 SEED 格式:舊版帶 analysisMd 內文、新版只帶 hasAnalysis 旗標。
     // 只看其中一個 → 本機/aurora 兩份 scaffold 或 build_html.py 沒同步時,
     // 這個佇列會一次假報 60 檔「待下載說明書」,而且是開頁第一眼就看得到的區塊。
-    .filter(i => !i.isLegacy && !i.isWithdrawn && !(i.hasAnalysis || (i.analysisMd && String(i.analysisMd).trim())))
+    // 2026-12-03:有條款卡 (hasCard) 也算「處理過」
+    .filter(i => !i.isLegacy && !i.isWithdrawn && !(i.hasCard || i.hasAnalysis || (i.analysisMd && String(i.analysisMd).trim())))
     .filter(i => (i.fmBoardDecisionDate||'') >= '2025-11-01');
 }
 function renderProspectusQueue(){
@@ -3798,7 +4007,7 @@ function renderProspectusQueue(){
     (b.fmBoardDecisionDate||'').localeCompare(a.fmBoardDecisionDate||''));
   const notYet=all.length-ready.length;
   const _fd=document.getElementById('pqFold'); if(_fd) _fd.style.display=ready.length?'':'none';
-  const _sm=document.getElementById('pqFoldSum'); if(_sm) _sm.textContent='📑 待下載公開說明書 '+ready.length+' 檔 · 流水線已有摘要，點開展開';
+  const _sm=document.getElementById('pqFoldSum'); if(_sm) _sm.textContent='📋 待產條款卡 '+ready.length+' 檔 · 流水線已有摘要，點開展開';
   if(!ready.length){ box.style.display='none'; box.innerHTML=''; return; }
   window._pqReady=ready.map(i=>i.cbCode);
   const rows=ready.map(i=>{
@@ -3830,13 +4039,13 @@ function renderProspectusQueue(){
   box.innerHTML='<div style="border:1.5px solid rgba(143,179,214,.3);border-radius:10px;overflow:hidden;background:#0d1117;margin-bottom:16px">'
     +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(143,179,214,.2);background:#111820;flex-wrap:wrap">'
       +'<div>'
-        +'<div style="display:flex;align-items:center;gap:6px;color:#8fb3d6;font-size:13.5px;font-weight:600">📑 待下載公開說明書 <span style="font-size:11px;padding:1px 7px;background:#5b9bd5;color:#0d1a26;border-radius:4px;font-weight:600">'+ready.length+' 檔可下載</span></div>'
-        +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">TWSE 已有稿本、本站尚未分析 · 勾選後按下載 (每檔約 3 分鐘)'
+        +'<div style="display:flex;align-items:center;gap:6px;color:#8fb3d6;font-size:13.5px;font-weight:600">📋 待產條款卡 <span style="font-size:11px;padding:1px 7px;background:#5b9bd5;color:#0d1a26;border-radius:4px;font-weight:600">'+ready.length+' 檔可下載</span></div>'
+        +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">TWSE 已有稿本、本站還沒有條款卡 · 勾選後按產生 (本地模型、免費,每檔約 1~2 分鐘;排程每天 08:30 也會自動補)'
           +(notYet?' · 另有 <b style="color:#6b7280">'+notYet+'</b> 檔 TWSE 尚未上稿':'')+'</div>'
       +'</div>'
       +'<div style="display:flex;gap:6px">'
         +'<button onclick="pqToggleAll()" style="background:transparent;border:1px solid rgba(143,179,214,.4);color:#8fb3d6;font-size:11.5px;padding:5px 10px;border-radius:6px;cursor:pointer">全選/全不選</button>'
-        +'<button id="pqGoBtn" onclick="pqDownload()" style="background:#1f3b6e;border:1px solid #5b9bd5;color:#cfe3fa;font-size:11.5px;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:600">⬇ 下載選取</button>'
+        +'<button id="pqGoBtn" onclick="pqDownload()" style="background:#1f3b6e;border:1px solid #5b9bd5;color:#cfe3fa;font-size:11.5px;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:600">📋 產生條款卡</button>'
       +'</div>'
     +'</div>'
     +'<div style="max-height:340px;overflow-y:auto">'+rows+'</div>'
@@ -3856,12 +4065,13 @@ function pqToggleAll(){
 //   (b) 3 個 worker 並行吃同一個佇列 (API 支援併發,費用不變)
 //   70 檔:6.1 小時 → 約 1.6 小時。並行數不宜再高 — 每檔輸入 ~11 萬 token,
 //   太多會撞 rate limit (auto_analyze_cb 已加 429 指數退避重試,但仍會拖慢)。
-const PQ_CONCURRENCY = 3;
+// 2026-12-03:改產條款卡 (本地模型一次只跑一檔,serve.py 端也有鎖) → 並行 1;Opus 不再批次跑。
+const PQ_CONCURRENCY = 1;
 async function pqRunOne(cb){
-  const r=await fetch('/api/analyze?defer=1&cb='+encodeURIComponent(cb),{method:'POST'});
+  const r=await fetch('/api/analyze?kind=card&defer=1&cb='+encodeURIComponent(cb),{method:'POST'});
   if(!r.ok) throw new Error('HTTP '+r.status);
   const {run_id}=await r.json();
-  const deadline=Date.now()+12*60*1000;   // 併發時單檔可能被 rate limit 拖長,放寬到 12 分
+  const deadline=Date.now()+15*60*1000;   // 排程正在用本地模型時要排隊,放寬到 15 分
   while(Date.now()<deadline){
     await new Promise(s=>setTimeout(s,5000));
     let st; try{ st=await fetch('/api/update_status?run_id='+encodeURIComponent(run_id)).then(x=>x.json()); }catch(_){ continue; }
@@ -3875,8 +4085,8 @@ async function pqDownload(){
   const isLocal=['localhost','127.0.0.1'].includes(location.hostname);
   const isWorker=location.hostname.endsWith('.workers.dev');
   if(!(isLocal||isWorker)){ alert('要下載請用 stock-dash dashboard 或本機 start_cb.bat 開的頁面 (需連得到 serve.py)'); return; }
-  const mins=Math.ceil(sel.length*5.3/PQ_CONCURRENCY);
-  if(!confirm(sel.length+' 檔,'+PQ_CONCURRENCY+' 檔並行 → 約 '+mins+' 分鐘,且會用掉 Claude API 額度。確定下載?')) return;
+  const mins=Math.ceil(sel.length*1.5/PQ_CONCURRENCY);
+  if(!confirm(sel.length+' 檔條款卡 (本地模型、不花 API 費) → 約 '+mins+' 分鐘。確定產生?')) return;
   const btn=document.getElementById('pqGoBtn'), prog=document.getElementById('pqProgress');
   btn.disabled=true; prog.style.display='';
   const t0=Date.now();
@@ -3886,7 +4096,7 @@ async function pqDownload(){
     const eta = done ? Math.round((el/done)*(sel.length-done)/60) : Math.ceil(mins);
     prog.innerHTML='⏳ 進行中 '+Math.min(started,sel.length)+'/'+sel.length+' · 完成 '+done
       +' (成功 '+ok+' 失敗 '+fail+') · 已用 '+Math.floor(el/60)+' 分 · 預估剩 '+eta+' 分'
-      +'<br><span style="color:#6b7280">'+PQ_CONCURRENCY+' 檔並行 · 可以關掉頁面,後端會繼續跑</span>';
+      +'<br><span style="color:#6b7280">一次一檔 · 關掉頁面會停在目前這檔 (已完成的不受影響)</span>';
   };
   paint();
   const timer=setInterval(paint,3000);
@@ -3901,9 +4111,9 @@ async function pqDownload(){
   await Promise.all(Array.from({length:Math.min(PQ_CONCURRENCY,sel.length)}, worker));
   clearInterval(timer);
   // 全部跑完 → 發布一次
-  prog.innerHTML='📤 分析完成 (成功 '+ok+' 失敗 '+fail+'),發布中…';
+  prog.innerHTML='📤 條款卡完成 (成功 '+ok+' 失敗 '+fail+'),發布中…';
   try{
-    const pr=await fetch('/api/publish',{method:'POST'});
+    const pr=await fetch('/api/analyze?kind=publish',{method:'POST'});   // /api/publish 經 Worker 會 404 (Worker 只轉發 /api/analyze 等三條)
     const {run_id}=await pr.json();
     const dl=Date.now()+6*60*1000;
     while(Date.now()<dl){

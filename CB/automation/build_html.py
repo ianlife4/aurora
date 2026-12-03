@@ -400,6 +400,11 @@ def load_data():
             'isLegacy': bool(get('is_legacy') == 1),  # 老案 (backfill_historical_cb 進來的) — 前端 dashboard 過濾用
             'analysisMd': analysis_md_v,
             'analysisUpdatedAt': analysis_updated_at_v,
+            # 2026-12-03:Opus 報告用的說明書已過期的原因 (check_prospectus_freshness 寫;不再自動重跑 Opus)
+            'analysisStale': get('analysis_stale'),
+            # 條款卡 (cb_termcard.py 本地模型) — write_analysis_files 寫進 analysis/{cb}.json 後從 SEED 拿掉
+            'termcardJson': get('termcard_json'),
+            'cardUpdatedAt': get('termcard_updated_at'),
             # 說明書可下載狀態 (scan_prospectus_avail.py 寫入) — 「待下載說明書」清單用
             'prospectusAvail':     get('prospectus_avail'),
             'prospectusAvailDate': get('prospectus_avail_date'),
@@ -623,27 +628,43 @@ def write_analysis_files(data):
     """
     analysis_dir = os.path.join(os.path.dirname(OUT_PATH), 'analysis')
     os.makedirs(analysis_dir, exist_ok=True)
-    written = total_bytes = 0
+    written = total_bytes = n_card = 0
     for iss in data.get('issuances', []):
         md = iss.get('analysisMd')
-        if not md or not str(md).strip():
-            continue
+        md = md if (md and str(md).strip()) else None
+        # 2026-12-03:條款卡 (本地模型) 也放同一個檔 (card 欄),沿用 analysis/ 的發佈與 GHA git add,不另開目錄
+        card = None
+        tj = iss.pop('termcardJson', None)
+        if tj:
+            try:
+                card = json.loads(tj)
+            except ValueError:
+                print(f'  [WARN] {iss.get("cbCode")} termcard_json 不是合法 JSON,略過')
         cb = iss.get('cbCode')
-        if not cb:
+        if not cb or (md is None and card is None):
+            iss.pop('cardUpdatedAt', None)
             continue
         payload = json.dumps(
-            {'cb': cb, 'md': md, 'updatedAt': iss.get('analysisUpdatedAt') or ''},
+            {'cb': cb, 'md': md, 'updatedAt': iss.get('analysisUpdatedAt') or '',
+             'card': card, 'cardUpdatedAt': iss.get('cardUpdatedAt') or ''},
             ensure_ascii=False, separators=(',', ':'))
         with open(os.path.join(analysis_dir, f'{cb}.json'), 'w', encoding='utf-8') as f:
             f.write(payload)
-        iss['hasAnalysis'] = 1
+        if md is not None:
+            iss['hasAnalysis'] = 1
+        if card is not None:
+            iss['hasCard'] = 1
+            iss['cardWarn'] = card.get('n_warn') or 0
+            n_card += 1
+        else:
+            iss.pop('cardUpdatedAt', None)
         # 內文從 SEED 拿掉 (analysisUpdatedAt 很小,留著給 summary 顯示「更新 xxx」)。
         # 前端 renderAnalysisSection 看到 hasAnalysis 但沒內文 → 產 data-lazyanalysis placeholder,
         # 由 MutationObserver 抓 analysis/{cb}.json 回填。
         iss.pop('analysisMd', None)
         written += 1
         total_bytes += len(payload.encode('utf-8'))
-    print(f'  analysis:  {written} 個公開說明書分析檔 ({total_bytes/1024:.0f} KB) → {analysis_dir}')
+    print(f'  analysis:  {written} 個說明書分析檔 (其中條款卡 {n_card}) ({total_bytes/1024:.0f} KB) → {analysis_dir}')
     return written
 
 
@@ -725,6 +746,12 @@ def main():
     data['currentClosesDate'] = cc['date']
     # 先寫外部分析檔並補 hasAnalysis 旗標,再序列化 (順序不可調換:旗標要進得了 SEED)
     write_analysis_files(data)
+    # 本月 Opus 花費 (opus_budget.py,本機才有帳本;雲端 GHA 重建時沒有就不帶,前端改問 serve.py)
+    try:
+        import opus_budget
+        data['opusBudget'] = opus_budget.status()
+    except Exception:
+        pass
     # 同公司舊案疊圖 — overlay_build.py --inflight 每天產 CB/overlay/{cb}.json,SEED 只帶 hasOverlay 旗標,
     # modal 打開才抓 (同 charts/ analysis/ 的懶載做法)。旗標看【資料夾裡有沒有檔】決定,所以雲端 GHA
     # 重建時讀的是 repo 裡已提交的 CB/overlay/,不會把旗標洗掉。
