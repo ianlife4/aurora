@@ -17,10 +17,16 @@
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Noto Sans TC",system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 
-header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .brand{font-size:24px;font-weight:900;letter-spacing:.06em}
 .brand .dot{color:var(--gold)}
 .sub{color:var(--dim);font-size:13px}
+/* 申請上市櫃 ↔ 準備登錄興櫃 (esb.html) 切換 */
+.views{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px}
+.views a{color:var(--dim);text-decoration:none;font-size:13px;font-weight:700;padding:5px 14px;border-radius:7px;white-space:nowrap}
+.views a:hover{color:var(--text)}
+.views a.on{color:var(--bg);background:var(--gold)}
+.views a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:120px}
 .stat b{display:block;font:600 22px/1.2 var(--mono);margin-top:2px}
@@ -85,6 +91,7 @@ footer b{color:var(--dim)}
   .stat{min-width:96px;padding:8px 12px}
   .stat b{font-size:18px}
   .search{width:118px}
+  .views a{padding:5px 10px}
 }
 </style>
 </head>
@@ -92,6 +99,10 @@ footer b{color:var(--dim)}
 <div class="wrap">
 <header>
   <div class="brand">掛牌雷達<span class="dot">●</span></div>
+  <nav class="views" aria-label="切換清單">
+    <a href="./" class="on" aria-current="page">申請上市櫃</a>
+    <a href="esb.html">準備登錄興櫃</a>
+  </nav>
   <div class="sub" id="sub">載入中…</div>
 </header>
 
@@ -131,7 +142,7 @@ footer b{color:var(--dim)}
 
 <footer>
   <b>資料來源</b>：臺灣證券交易所「申請上市公司」＋ 櫃買中心「申請上櫃公司」（近三年在途與近兩年歷史）·
-  <b>更新</b>：GitHub Actions 每日台灣時間 09:00 / 19:00。<br>
+  <b>更新</b>：GitHub Actions 每日台灣時間約 08:40 / 19:40。<br>
   <b>XQ 匯出</b>：原生 .dsl 格式，匯入後取代同名商品組合「掛牌」不會累積重複；
   代碼後綴依市場：未掛牌（興櫃）為 .TE、已上市櫃為 .TW；勾「含已上市櫃」後已掛牌者一併輸出；撤件不匯出。
 </footer>

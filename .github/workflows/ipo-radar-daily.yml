@@ -8,6 +8,11 @@ on:
     - cron: '37 11 * * *'
   workflow_dispatch:
 
+# 排程常晚好幾小時才起跑, 兩次可能疊在一起 → 排隊, 不要同時改同一批檔案
+concurrency:
+  group: ipo-radar-daily
+  cancel-in-progress: false
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
@@ -30,14 +35,30 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
 
+      # 準備登錄興櫃 (esb.html): 櫃買最近登錄興櫃公司 + 公司概況資料 PDF 的主辦/協辦/認購價格。
+      # 掃描檔 PDF 用 rapidocr (免費本機 OCR); 解析結果快取在 esb_cache.json, 平常一天只處理 0~3 份新 PDF。
+      # continue-on-error: 這段壞掉不能拖累上面掛牌雷達的資料 commit。
+      - name: Fetch emerging-registration data (TPEX esb)
+        continue-on-error: true
+        timeout-minutes: 45     # 卡住也只丟掉這一段, 不拖到整個 job 6 小時逾時 (那樣雷達資料也上不去)
+        run: |
+          pip install pymupdf rapidocr_onnxruntime
+          # rapidocr 會拉 opencv-python (要 libGL); runner 上換成 headless 版, 同樣提供 cv2
+          pip uninstall -y opencv-python && pip install opencv-python-headless
+          python ipo-radar/fetch_esb_register.py
+        env:
+          PYTHONIOENCODING: utf-8
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ipo-radar/data.json
+          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json
           if git diff --cached --quiet; then
             echo "No changes"
           else
             git commit -m "ipo-radar: daily data update"
+            # 同 repo 還有 CB / 競拍的 GHA 在推; 興櫃那段跑得比較久, 推之前先接上別人的 commit
+            git pull --rebase origin main
             git push
           fi

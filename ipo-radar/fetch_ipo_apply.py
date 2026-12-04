@@ -21,10 +21,11 @@ urllib3.disable_warnings()
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ipo-radar/1.0"}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
+TW = datetime.timezone(datetime.timedelta(hours=8))   # GHA 在 UTC 跑; 更新時間要印台灣時間 (原本慢 8 小時)
 
 
 def roc_today_year():
-    return datetime.date.today().year - 1911
+    return datetime.datetime.now(TW).date().year - 1911
 
 
 def fetch_twse():
@@ -180,7 +181,7 @@ def main():
     rows.sort(key=lambda r: roc_key(r["apply"]), reverse=True)
     twse, tpex = [r for r in rows if r["market"] == "twse"], [r for r in rows if r["market"] == "tpex"]
 
-    payload = {"updated": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+    payload = {"updated": datetime.datetime.now(TW).strftime("%Y-%m-%d %H:%M"),
                "twse": len(twse), "tpex": len(tpex), "rows": rows}
     new = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     old = ""
