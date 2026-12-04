@@ -2078,21 +2078,23 @@ function renderTermCard(card, r){
     const diff = dbm && rxm && dbm.indexOf(rxm) < 0 ? `<div class="tc-note">說明書正則判為「${esc(rxm)}」(同本若寫兩次發行可能是另一次)</div>` : '';
     rows.push(`<tr><th>承銷方式</th><td>${esc(dbm || rxm)}${diff}</td><td class="tc-st"><div class="tc-src">${dbm ? 'DB' : '正則'}</div></td></tr>`);
   }
+  // 募資用途 + 還債占比:使用者最常看的,放在轉換價、承銷方式下面 (2026-12-04 從卡片最下面移上來)
+  const u = F.use_of_proceeds || {};
+  if ((u.total && u.total.value) || (u.items || []).length){
+    const items = (u.items || []).map(it => `<li>${esc(it.item || '')}${it.amount ? ':' + esc(it.amount) : ''}<span class="tc-muted">${_tcPage(it.page)}</span>`
+      + (it.repay_via ? ` <span class="tc-muted">→ 原文寫明供子公司還債${_tcPage(it.repay_via.page)}</span>` : '')
+      + (it.status === 'warn' ? ` <span class="tc-warn">⚠</span> <span class="tc-note">${esc((it.notes || []).join(';'))}</span>` : '') + '</li>').join('');
+    const tot = u.total && u.total.value ? `總額 ${esc(u.total.value)}<span class="tc-muted">${_tcPage(u.total.page)}</span>` : '';
+    const dr = (u.debt_ratio != null) ? ` · <b>還債占 ${(u.debt_ratio * 100).toFixed(0)}%</b> <span class="tc-muted">(依計畫項目金額計)</span>`
+      : (u.debt_ratio_note ? ` · <span class="tc-muted">還債占比:${esc(u.debt_ratio_note)}</span>` : '');
+    const tn = u.total && (u.total.notes || []).length ? `<div class="tc-note">${esc(u.total.notes.join(';'))}</div>` : '';
+    const st = (u.total && u.total.status === 'warn') || (u.items || []).some(x => x.status === 'warn') ? 'warn' : (u.total && u.total.value ? 'ok' : 'none');
+    rows.push(`<tr class="tc-key${st === 'warn' ? ' tc-row-warn' : ''}"><th>募資用途 / 還債占比</th><td>${tot}${dr}${tn}<ul class="tc-ul">${items}</ul></td><td class="tc-st">${_tcBadge(st)}<div class="tc-src">本地模型</div></td></tr>`);
+  }
   for (const [k, label] of TC_ROWS){
     const f = F[k] || {};
     const extra = (k === 'premium' && F.premium_trial && F.premium_trial.value) ? `<span class="tc-muted">(試算採 ${esc(F.premium_trial.value)})</span>` : '';
     rows.push(`<tr${f.status === 'warn' ? ' class="tc-row-warn"' : ''}><th>${label}</th><td>${_tcCell(f, extra)}</td><td class="tc-st">${_tcBadge(f.status)}<div class="tc-src">${TC_SRC[f.src] || ''}</div></td></tr>`);
-  }
-  // 募資用途 + 還債占比
-  const u = F.use_of_proceeds || {};
-  if ((u.total && u.total.value) || (u.items || []).length){
-    const items = (u.items || []).map(it => `<li>${esc(it.item || '')}${it.amount ? ':' + esc(it.amount) : ''}<span class="tc-muted">${_tcPage(it.page)}</span>`
-      + (it.status === 'warn' ? ` <span class="tc-warn">⚠</span> <span class="tc-note">${esc((it.notes || []).join(';'))}</span>` : '') + '</li>').join('');
-    const tot = u.total && u.total.value ? `總額 ${esc(u.total.value)}<span class="tc-muted">${_tcPage(u.total.page)}</span>` : '';
-    const dr = (u.debt_ratio != null) ? ` · <b>還債占 ${(u.debt_ratio * 100).toFixed(0)}%</b> <span class="tc-muted">(依項目名稱計)</span>` : '';
-    const tn = u.total && (u.total.notes || []).length ? `<div class="tc-note">${esc(u.total.notes.join(';'))}</div>` : '';
-    const st = (u.total && u.total.status === 'warn') || (u.items || []).some(x => x.status === 'warn') ? 'warn' : (u.total && u.total.value ? 'ok' : 'none');
-    rows.push(`<tr${st === 'warn' ? ' class="tc-row-warn"' : ''}><th>募資用途</th><td>${tot}${dr}${tn}<ul class="tc-ul">${items}</ul></td><td class="tc-st">${_tcBadge(st)}<div class="tc-src">本地模型</div></td></tr>`);
   }
   // 警示訊號 (機器掃描,含頁碼)
   const sig = card.signals || [];
@@ -6783,8 +6785,9 @@ function motiveChip(r){
            '混合型':['混合','background:#2a2a2e;color:#9ca3af'],
            'PDF未揭露用途':['未揭露','background:#242428;color:#6b7280']};
   const d=M[t]; if(!d) return '';
-  const pct = (r.repayPct!=null&&r.expandPct!=null)
-    ? ` 還${Math.round(r.repayPct)}/擴${Math.round(r.expandPct)}` : '';
+  // 還債比例來自條款卡募資用途 (2026-12-04 起有 Opus 報告的也補)。只顯示「還X%」:
+  //   轉投資/併購、沒抓到金額的項目不算擴產,顯示「擴Y」反而誤導 (川湖全數轉投資會變「還0/擴0」);明細在 tooltip
+  const pct = (r.repayPct!=null) ? ` 還${Math.round(r.repayPct)}%` : '';
   const cheap = (r.repayRateLo!=null && r.repayRateLo<1.5 && (r.repayPct||0)>=50)
     ? `<span class="iss-chip" style="background:#3d2020;color:#f08080" title="要還的借款利率僅 ${r.repayRateLo}% — 用 0% CB 換掉省不了息,恐為美化負債比/騰銀行額度">⚠${r.repayRateLo}%</span>` : '';
   const qf = ISS_QUICK.some(c=>c.g==='motive'&&c.k===t) ? ` class="iss-chip qf" onclick="event.stopPropagation();issQuickToggle('motive','${esc(t)}')"` : ' class="iss-chip"';
