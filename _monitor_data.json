@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 10:51:45",
+  "updated_at": "2026-12-05 19:20:52",
   "summary": {
     "total": 610,
     "bidding": 6,
@@ -5665,6 +5665,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "電子零組件業",
+      "emerging_price": 375.72,
       "recommendation": {
         "base_rec": {
           "conservative": 139.63,
@@ -5714,8 +5715,7 @@
         "actual_premium": 173.1,
         "actual_min_premium": 158.9
       },
-      "listing_price": 298.1,
-      "emerging_price": 375.72
+      "listing_price": 298.1
     },
     {
       "seq": "106",
