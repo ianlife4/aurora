@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 05:49:52",
+  "updated_at": "2026-12-07 08:41:29",
   "summary": {
     "total": 610,
     "bidding": 7,
@@ -6131,7 +6131,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "居家生活",
-      "emerging_price": 50.26,
       "recommendation": {
         "base_rec": {
           "conservative": 34.76,
@@ -6181,7 +6180,8 @@
         "actual_premium": 28.1,
         "actual_min_premium": 20.8
       },
-      "listing_price": 39.72
+      "listing_price": 39.72,
+      "emerging_price": 50.26
     },
     {
       "seq": "113",
@@ -32308,7 +32308,7 @@
         "actual_premium": 20.5,
         "actual_min_premium": 14.0
       },
-      "listing_price": 618.0
+      "listing_price": 212.5
     },
     {
       "seq": "66",
