@@ -2050,7 +2050,8 @@ function _tcCell(f, extra){
   let h = esc(String(f.value)) + (extra ? ' ' + extra : '');
   const notes = (f.notes || []).filter(n => !/^引文近似比對$|^頁碼更正|^表格引文對不齊/.test(n));
   if (notes.length) h += `<div class="tc-note">${esc(notes.join(';'))}</div>`;
-  if (f.quote) h += `<details class="tc-q"><summary>原文${_tcPage(f.page)}</summary>${esc(String(f.quote))}</details>`;
+  // f.ocr:引文出自掃描影像頁,文字是本機模型 OCR 轉的 (2026-12-07)
+  if (f.quote) h += `<details class="tc-q"><summary>原文${_tcPage(f.page)}${f.ocr ? '<span class="tc-muted" title="這頁是掃描影像,文字由本機模型 OCR 轉出;數字已對 OCR 文字核過,公式或有疑問請看說明書原圖">·OCR</span>' : ''}</summary>${esc(String(f.quote))}</details>`;
   return h;
 }
 function _tcPageRanges(ps){
@@ -2106,7 +2107,8 @@ function renderTermCard(card, r){
     : '<span class="tc-muted">無命中</span>';
   rows.push(`<tr><th>警示訊號</th><td>${sigHtml}</td><td class="tc-st"><div class="tc-src">機器掃描</div></td></tr>`);
   const sel = card.select || {};
-  const img = (sel.image_pages || []).length ? `<div class="tc-note">附件 p.${esc(_tcPageRanges(sel.image_pages))} 是掃描影像,讀不到文字;相關條款改用價格計算書的重述。</div>` : '';
+  const img = ((sel.ocr_pages || []).length ? `<div class="tc-note">附件 p.${esc(_tcPageRanges(sel.ocr_pages))} 是掃描影像,文字由本機模型 OCR 轉出 (欄位原文標「OCR」);公式或數字有疑問請看說明書原圖。</div>` : '')
+    + ((sel.image_pages || []).length ? `<div class="tc-note">附件 p.${esc(_tcPageRanges(sel.image_pages))} 是掃描影像,讀不到文字;相關條款改用價格計算書的重述。</div>` : '');
   const fx = card.fix ? ` · 標紅欄已由 Opus 重查 (${esc(String((card.fix.keys || []).length))} 欄,${esc(String(card.fix.at || '').slice(0,16))};改過或確認的欄位也要引文在原文找得到才打 ✓)` : '';
   const foot = `<div class="tc-foot">說明書 ${esc(card.pdf || '')} · ✓ = 引文與數字在原文找得到;⚠ = 有疑點,請點「原文」對照或看說明書該頁${fx}。${img}</div>`;
   return `<table class="tc-table">${rows.join('')}</table>${foot}`;
