@@ -937,9 +937,15 @@ def fetch_b05_conv_price(stock_code, eff_date, cb_code=None):
 
 def get_targets(conn, force=False, cb_codes=None, also_missing_dates=False, months_window=6):
     cur = conn.cursor()
+    # 撤回列不抓訂價 (2026-12-07 審查:新案訂價寫進撤回列 → 新案被藏、withdrawn_redecision 還會誤判成舊案自己的日期;
+    #   9 檔海外 ECB 誤收列以前每輪白抓)
+    _wd = {r[0] for r in cur.execute('SELECT cb_code FROM issued WHERE COALESCE(is_withdrawn,0)=1').fetchall()}
     if cb_codes:
         out = []
         for cb in cb_codes:
+            if cb in _wd:
+                print(f'  · {cb} DB 標撤回 → 不抓訂價')
+                continue
             r = cur.execute('SELECT cb_code, stock_code, conv_price, eff_date FROM issued WHERE cb_code=?', (cb,)).fetchone()
             if r: out.append(r)
         return out
@@ -974,7 +980,7 @@ def get_targets(conn, force=False, cb_codes=None, also_missing_dates=False, mont
         rows.extend(cur.fetchall())
     seen = set(); out = []
     for cb, sc, cp, ef in rows:
-        if cb in seen: continue
+        if cb in seen or cb in _wd: continue
         seen.add(cb)
         if not force and cp and cp > 0 and not also_missing_dates: continue
         out.append((cb, sc, cp, ef))

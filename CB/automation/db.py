@@ -7,7 +7,7 @@ Tables: issued（已發行1）, auctions（CB競拍結果）, stocks（個股）
 import re
 import sqlite3
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 
 DB_PATH = Path(__file__).parent / 'cb_data.db'
 
@@ -340,6 +340,11 @@ def upsert_issued(records: list[dict]) -> int:
         if existing:
             # merge: 對每個欄位，若 DB 為 NULL/空字串/0 而新資料有值，就填進去
             ex = dict(existing)
+            # 2026-12-07:券商檔還列著「已撤回」的舊案 (統一證到 12 月仍列 2023 撤回的聯德五 49125),DB 這列卻已是
+            #   新案 (revive_withdrawn_code 撤回後重新決議 / retire_reused_code 代號重用,note 有標記) → 整筆不併,
+            #   否則新案的空欄會被補回舊案的生效日、承銷商、評等。(不能用 is_withdrawn=0 判斷:899 列本來就寫 0)
+            if r.get('is_withdrawn') and is_revived_row(ex.get('note')):
+                continue
             sets, vals = [], []
             for src_key, db_col in field_map.items():
                 if src_key not in r:
@@ -635,6 +640,192 @@ def resolve_new_cb_code(cx, stock, derived, event_date, source=''):
         got = next_cb_code(cx, stock)
     print(f'  🔀 {derived} 撞到舊債 (代號依「第N次」推會撞;櫃買代號=累計第幾檔) → 用 {got} [{source}]')
     return got
+
+
+# ── 已撤回的列又看到董事會決議 (2026-12-07 聯德控股五KY 49125) ─────────────────────────────
+# 🔴 公司撤回第N次後重新決議,新案還是叫「第N次」(撤回那次沒發出來,櫃買代號末碼=累計第幾檔 → 同一個代號)。
+#    49125:2023「第五次」(4 億/富邦證/生效 2023-08-29) 自行撤回 → is_withdrawn=1;115/11/11 董事會決議「境內第五次」
+#    (5 億/凱基證/詢圈)。scan 只把新董事會日填進舊列,旗標沒清、2023 屬性也沒換 → twsa、board_attrs、在途清單、
+#    儀表板全把它當撤回案跳過,新案三週沒人看到。ECB 誤收的列 (board_attrs 標 is_withdrawn=1) 之後出現同序號
+#    國內公告是同一件事。
+#    判斷只看日期:新決議日比舊案【每個】日期都晚 REVIVE_GAP_DAYS 以上 (ECB 誤收列不設間隔) 才算重新決議;
+#    舊案有日期在它之後/同天 = 舊案自己的董事會公告 → 不動。分不出來的印出來給人看,不動資料。
+REVIVE_GAP_DAYS = 60
+REVIVE_MARK = '撤回後重新決議'
+_ATTEMPT_DATE_COLS = ('fm_board_decision_date', 'receipt_date', 'eff_date', 'fm_bid_start_date', 'fm_bid_end_date',
+                      'fm_account_setup_date', 'fm_conv_price_set_date', 'fm_eff_close_date',
+                      'listing_date', 'fm_cb_first_date')
+_DATE_COMPANIONS = {'fm_conv_price_set_date': ('conv_price',), 'fm_cb_first_date': ('fm_cb_first_close', 'fm_cb_vs100'),
+                    'fm_eff_close_date': ('fm_eff_close',), 'fm_bid_start_date': ('bid_period',),
+                    'listing_date': ('fm_listing_stk_close', 'fm_listing_stk_date')}
+
+
+def is_revived_row(note):
+    """這列的舊案已被換掉 (撤回後重新決議 / 代號重用封存) → 券商檔裡標「撤回」的那列是舊案的,不能拿來補這列。"""
+    n = str(note or '')
+    return REVIVE_MARK in n or '代號重用' in n
+
+
+WITHDRAWN_PENDING = Path(__file__).parent / 'logs' / 'withdrawn_pending.json'
+
+
+def note_withdrawn_pending(cb, event_date, why, source):
+    """撤回列看到新案跡象、程式判不準 (withdrawn_redecision=unsure、TWSE 在排、券商檔有掛牌/生效) → 記進
+    logs/withdrawn_pending.json,audit C8 讀來發 TG (審查 12-07:以前只印進 log 沒人看)。寫檔失敗不影響呼叫端。"""
+    import json
+    import os
+    try:
+        try:
+            d = json.loads(WITHDRAWN_PENDING.read_text(encoding='utf-8'))
+        except (FileNotFoundError, ValueError):
+            d = {}
+        now = datetime.now().strftime('%Y-%m-%d %H:%M')
+        cut = (datetime.now() - timedelta(days=60)).strftime('%Y-%m-%d')
+        d = {k: v for k, v in d.items() if isinstance(v, dict) and str(v.get('last_seen', ''))[:10] >= cut}
+        e = d.get(str(cb)) or {'first_seen': now}
+        e.update({'event_date': _iso10(event_date) or str(event_date or ''), 'why': str(why)[:200],
+                  'source': str(source)[:80], 'last_seen': now})
+        d[str(cb)] = e
+        WITHDRAWN_PENDING.parent.mkdir(exist_ok=True)
+        tmp = WITHDRAWN_PENDING.with_suffix('.tmp')
+        tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+        os.replace(tmp, WITHDRAWN_PENDING)
+    except Exception as e:
+        print(f'  [WARN] withdrawn_pending.json 寫入失敗: {e}')
+
+
+def withdrawn_redecision(cx, cb, board_date):
+    """已撤回的列看到一則董事會決議 → 回 (判斷, 說明)。判斷:
+         None     不是已撤回列 (照一般流程);
+         'revive' 撤回後重新決議 → 呼叫 revive_withdrawn_code;
+         'same'   是舊案自己的董事會公告 → 不動;
+         'unsure' 分不出來 (重複代號列、舊列沒日期、間隔太短、舊列已掛牌) → 不動,說明印出來給人看。
+    任何例外 (例如 DB 裡有 2026-02-30 這種日期) 都回 unsure,不讓 scan/rescan 整輪中斷 (審查 12-07)。"""
+    try:
+        return _withdrawn_redecision(cx, cb, board_date)
+    except Exception as e:
+        return 'unsure', f'判斷時出錯 ({type(e).__name__}: {str(e)[:60]})'
+
+
+def _withdrawn_redecision(cx, cb, board_date):
+    bd = _iso10(board_date)
+    cols = {r[1] for r in cx.execute('PRAGMA table_info(issued)').fetchall()}
+    sel = [c for c in _ATTEMPT_DATE_COLS if c in cols]
+    row = cx.execute(f'SELECT is_withdrawn, withdrawn_note, {", ".join(sel)} FROM issued WHERE cb_code=?',
+                     (cb,)).fetchone()
+    if not row or not bd:
+        return None, ''
+    try:
+        if int(row[0] or 0) != 1:
+            return None, ''
+    except (TypeError, ValueError):
+        return None, ''
+    wnote = str(row[1] or '')
+    if '重複' in wnote:
+        return 'unsure', f'這列是重複代號 ({wnote[:30]})'
+    dates = {c: _iso10(v) for c, v in zip(sel, row[2:]) if _iso10(v)}
+    ecb = '海外' in wnote or 'ECB' in wnote
+    # 舊版 scan 已經把這次的董事會日填進舊列 (49125 就是) → 那個日期不算舊案的
+    others = {c: d for c, d in dates.items() if not (c == 'fm_board_decision_date' and d == bd)}
+    before = {c: d for c, d in others.items() if d < bd}           # 比這次決議早 = 舊案的
+    after = sorted(d for d in others.values() if d >= bd)          # 同天/之後 = 這次決議那一案的 (或舊案自己的後續)
+    if not before:
+        if after:
+            return 'same', f'舊案有 {after[-1]} 在這次決議之後/同天'
+        if dates.get('fm_board_decision_date') == bd:
+            if ecb:
+                return 'same', '海外CB誤收列,這就是它的公告日'
+            # 舊版 scan 填進來的、還是舊案自己的?分不出來 → 交給人 (audit C8 會報)
+            return 'unsure', '舊列只剩這個董事會日,分不出是舊案還是新決議'
+        return 'unsure', '舊列沒有任何日期可比'
+    for c in ('listing_date', 'fm_cb_first_date'):
+        if c in before:
+            return 'unsure', f'舊列已掛牌/有首日成交 ({before[c]}),不是單純撤回案'
+    last = max(before.values())
+    gap = (datetime.strptime(bd, '%Y-%m-%d') - datetime.strptime(last, '%Y-%m-%d')).days
+    if not ecb and gap < REVIVE_GAP_DAYS:
+        return 'unsure', f'舊案最後日期 {last} 只早 {gap} 天,可能是同一案改決議'
+    # 舊案日期都早 REVIVE_GAP_DAYS 以上。同時有晚於/同於這次決議的日期 = 新案的專戶/送件/投標日在 revive 之前就被
+    #   寫進這列 (scan 判 unsure 那幾天、TWSE 同步、券商檔回填) → 照樣是重新決議,revive 會保留這些新日期 (審查 12-07)
+    why = f'舊案是海外CB誤收 ({last})' if ecb else f'舊案最後日期 {last},早 {gap} 天'
+    return 'revive', why + (f';新案日期 {after[0]}~{after[-1]} 已先寫進來' if after else '')
+
+
+def revive_withdrawn_code(cx, cb, board_date, source=''):
+    """撤回後重新決議:舊案整列 (＋競拍結果) 封存到 issued_reused_archive,舊案欄位清空 (公司/股票/股本留著;
+    比新決議日晚或同天的日期欄是新案已經進來的,也留著),清撤回旗標 (寫 0 不是 NULL:upsert_issued 只填空欄,
+    券商檔還列著的舊撤回列才不會把旗標/舊值補回來),寫上新董事會日;舊案摘要記在 note。
+    呼叫端先用 withdrawn_redecision 判斷。寫入包在 SAVEPOINT 裡:失敗只退這檔並 raise;呼叫端已在交易中就不 commit,
+    沒開交易時 RELEASE 等於 commit。不是撤回列回 None,否則回 note。"""
+    import json
+    bd = _iso10(board_date)
+    cols = [r[1] for r in cx.execute('PRAGMA table_info(issued)').fetchall()]
+    row = cx.execute('SELECT * FROM issued WHERE cb_code=?', (cb,)).fetchone()
+    if not row or not bd:
+        return None
+    old = dict(zip(cols, row))
+    if str(old.get('is_withdrawn') or '0').strip() != '1':
+        return None              # 已經不是撤回列 (手動 rescan --fix 跟 pulse 同時跑時別再封存一次、清掉剛補的屬性)
+    acols = [r[1] for r in cx.execute('PRAGMA table_info(auctions)').fetchall()]
+    arow = cx.execute('SELECT * FROM auctions WHERE cb_code=?', (cb,)).fetchone()
+    if arow:
+        _a = dict(zip(acols, arow))
+        if (_iso10(_a.get('auction_date')) or _iso10(_a.get('bid_date')) or '') >= bd:
+            arow = None          # 開標結果是新案的 (晚於這次決議) → 留著、不封存 (審查 12-07)
+    # SAVEPOINT:中途出錯只退這一檔自己的寫入 (scan 整輪最後才 commit,呼叫端用 rollback 會連前面別檔的更新一起丟)
+    cx.execute('SAVEPOINT revive_wd')
+    try:
+        note = _revive_writes(cx, cb, bd, cols, old, acols, arow, source)
+    except Exception:
+        cx.execute('ROLLBACK TO revive_wd')
+        cx.execute('RELEASE revive_wd')
+        raise
+    cx.execute('RELEASE revive_wd')
+    # 舊案的走勢圖檔 (modal 懶載 charts/{cb}.json):同 retire_reused_code,publish_cb 會順手刪線上那份
+    try:
+        f = Path(__file__).parent.parent / 'charts' / f'{cb}.json'
+        if f.exists():
+            f.unlink()
+    except OSError:
+        pass
+    return note
+
+
+def _revive_writes(cx, cb, bd, cols, old, acols, arow, source):
+    """revive_withdrawn_code 的寫入部分 (在 SAVEPOINT 裡跑)。回 note。"""
+    import json
+    now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    old_dates = sorted(d for d in (_iso10(old.get(c)) for c in _ATTEMPT_DATE_COLS if c in cols) if d and d < bd)
+    old_last = old_dates[-1] if old_dates else None
+    cx.execute('''CREATE TABLE IF NOT EXISTS issued_reused_archive (
+        cb_code TEXT, archived_at TEXT, old_name TEXT, old_listing_date TEXT, new_event_date TEXT,
+        source TEXT, issued_json TEXT, auction_json TEXT)''')
+    cx.execute('INSERT INTO issued_reused_archive VALUES (?,?,?,?,?,?,?,?)',
+               (cb, now, old.get('company'), old_last, bd, f'{REVIVE_MARK} {source}'.strip(),
+                json.dumps(old, ensure_ascii=False),
+                json.dumps(dict(zip(acols, arow)), ensure_ascii=False) if arow else None))
+    if arow:
+        cx.execute('DELETE FROM auctions WHERE cb_code=?', (cb,))
+    keep = {'cb_code', 'stock_code', 'capital', 'company'}
+    keep |= {c for c in _ATTEMPT_DATE_COLS if c in cols and (_iso10(old.get(c)) or '') >= bd}
+    # 留下來的新案日期,配套的值也留 (訂價日留了轉換價卻清掉 → 兩欄對不上;審查 12-07)
+    for _dc, _vals in _DATE_COMPANIONS.items():
+        if _dc in keep:
+            keep |= {c for c in _vals if c in cols}
+    cx.execute(f'UPDATE issued SET {", ".join(f"{c}=NULL" for c in cols if c not in keep)} WHERE cb_code=?', (cb,))
+    yr = old_last[:4] if old_last else '舊'
+    summ = ' / '.join(f'{lbl} {old.get(c)}' for c, lbl in (
+        ('method', '方式'), ('amount', '額'), ('underwriter', '承銷'), ('term', '年期'), ('receipt_date', '送件'),
+        ('eff_date', '生效'), ('fm_board_decision_date', '董事會'))
+        if str(old.get(c) or '').strip() and not (c == 'fm_board_decision_date' and _iso10(old.get(c)) == bd))
+    why = str(old.get('withdrawn_note') or '').strip()
+    note = (f' [{REVIVE_MARK} {bd}:{yr} 舊案已撤回 ({"; ".join(x for x in (why, summ) if x)}),'
+            f'整列封存到 issued_reused_archive · {source or "?"} @ {now[:16]}]')
+    cx.execute('''UPDATE issued SET is_withdrawn=0, withdrawn_note=NULL, is_legacy=0, fm_board_decision_date=?,
+                  fm_mops_updated_at=?, note=?, updated_at=?, last_status_update=?, last_status_note=? WHERE cb_code=?''',
+               (bd, now, note, now, now, f'🆕 重新決議 {bd} (舊案 {yr} 撤回)', cb))
+    print(f'  ♻ {cb} {old.get("company") or ""}:{yr} 舊案已撤回、{bd} 重新決議 → 舊案封存、清撤回旗標 [{source}]')
+    return note.strip()
 
 
 def adopt_official_code(cx, official, stock, event_date, company=None, source='TWSE'):
@@ -1092,6 +1283,43 @@ def conv_unconfirmed(note, set_date, conv) -> bool:
        聯亞一 30811 印成基準價 1665、欣大健康 41981 45→54.6),B05/MOPS 後來的正確值因為「DB 已有值」進不來,
        一路錯到掛牌。兩家券商檔的值都只算「未確認」,權威來源出現就確認或蓋掉。"""
     return conv_provisional(note, set_date, conv) or uni_conv_own(note, set_date, conv)
+
+
+# ── 說明書分析的關鍵條款簽章 (2026-11-17) ──
+# check_prospectus_freshness 原本「線上有新版說明書就重跑分析」,11 月 63 次重跑有 61 次是【同一次發行】只是
+# 稿本→定價版→生效版,內容大多重複 (轉換價變動另有規則),每次約 US$1。改成只有條款真的變了才重跑:
+# auto_analyze_cb 分析成功時記下當時的簽章 (issued.analysis_terms_sig),之後拿現值比。
+def analysis_terms_sig(method, amount, term, put_cond) -> str:
+    """發行方式 / 發行額 (億) / 年期 / 賣回年限 → JSON 簽章。
+    put_cond 各來源寫法很亂 (YTP(2)=(0.5%)、2年100、3年100~100.752、YTM(3)=(0%)) → 只取賣回年限;
+    YTM(n) 是到期殖利率、不是賣回 → 記 None。"""
+    import json
+
+    def _num(v):
+        try:
+            return round(float(str(v).replace(',', '')), 2)
+        except (TypeError, ValueError):
+            return None
+
+    m = re.search(r'\d+', str(term or ''))
+    s = str(put_cond or '')
+    pm = re.search(r'YTP\((\d+)\)', s) or (None if 'YTM' in s else re.search(r'(\d+)\s*年', s))
+    return json.dumps({'m': str(method or '').strip() or None, 'a': _num(amount),
+                       't': int(m.group()) if m else None, 'p': int(pm.group(1)) if pm else None},
+                      sort_keys=True, ensure_ascii=False)
+
+
+TERMS_LABEL = {'m': '發行方式', 'a': '發行額', 't': '年期', 'p': '賣回年限'}
+
+
+def terms_changed(old_sig, new_sig) -> list:
+    """兩個簽章哪些欄位變了 (回欄位代號)。兩邊都有值才比 — 從空變有值是資料補齊,不是條款改了。"""
+    import json
+    try:
+        a, b = json.loads(old_sig), json.loads(new_sig)
+    except (TypeError, ValueError):
+        return []
+    return [k for k in ('m', 'a', 't', 'p') if a.get(k) is not None and b.get(k) is not None and a[k] != b[k]]
 
 
 if __name__ == '__main__':

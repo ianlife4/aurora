@@ -183,10 +183,19 @@ def sync_issued_dates(c, cb, bid_start, bid_end, listing, now_str, today_str, so
     if cancelled:
         return False, []
     row = c.execute('''SELECT fm_bid_start_date, fm_bid_end_date, listing_date, bid_period,
-                              fm_cb_first_close, fm_cb_first_date FROM issued WHERE cb_code=?''', (cb,)).fetchone()
+                              fm_cb_first_close, fm_cb_first_date, is_withdrawn FROM issued WHERE cb_code=?''',
+                    (cb,)).fetchone()
     if not row:
         return False, []
-    cur_bs, cur_be, cur_ld, cur_bp, first_close, first_date = row
+    cur_bs, cur_be, cur_ld, cur_bp, first_close, first_date, wd = row
+    if str(wd or 0).strip() == '1':
+        # DB 標撤回的列不寫日期 (2026-12-07 聯德五 49125:撤回列被補新案日期 → 新案在所有在途清單都看不到)。
+        #   TWSE 卻在排這檔 = 撤回後重新決議沒接上或撤回標錯 → 只報;scan 的 withdrawn_redecision / audit C8 處理
+        print(f'  ⚠ {cb} DB 標撤回,{source} 卻有投標/撥券日 → 不同步,請人工確認是不是撤回後重新決議')
+        _dbm.note_withdrawn_pending(cb, _d10(bid_start) or _d10(listing),
+                                    f'{source} 在排投標/撥券 ({_d10(bid_start) or "-"}~{_d10(bid_end) or "-"},'
+                                    f'撥券 {_d10(listing) or "-"})', 'fetch_twse_upcoming')
+        return False, []
     ld10 = _d10(cur_ld)
     cutoff = (datetime.strptime(today_str, '%Y-%m-%d') - timedelta(days=3)).strftime('%Y-%m-%d')
     in_flight = (first_close is None) and _empty(first_date) and (_empty(cur_ld) or ld10 >= cutoff)

@@ -159,6 +159,7 @@ def get_targets(force_all: bool, limit: int | None) -> list[dict]:
             FROM issued
             WHERE stock_code IS NOT NULL AND stock_code != ''
               AND (is_legacy IS NULL OR is_legacy != 1)  -- 排除 2004-2010 回填老案 (MOPS 無其公告,白抓 773 筆害 Step 2 逾時)
+              AND COALESCE(is_withdrawn,0) != 1          -- 撤回列不抓 (2026-12-07 聯德五 49125:舊撤回列被寫進新案日期)
               AND (
                 fm_mops_updated_at IS NULL
                 OR (substr(listing_date,1,10) >= ? AND substr(listing_date,1,10) <= '2099-12-31')
@@ -351,7 +352,9 @@ def main():
         conn = sqlite3.connect(str(DB_PATH))
         conn.row_factory = sqlite3.Row
         ph = ','.join('?' for _ in codes)
-        rows = conn.execute(f'SELECT cb_code, company, stock_code, eff_date, listing_date, fm_board_decision_date, fm_account_setup_date FROM issued WHERE cb_code IN ({ph})', codes).fetchall()
+        # --cbs (cron_pulse 批次) 排除撤回列;--cb 單檔 debug 照抓
+        _wd = ' AND COALESCE(is_withdrawn,0) != 1' if args.cbs and not args.cb else ''
+        rows = conn.execute(f'SELECT cb_code, company, stock_code, eff_date, listing_date, fm_board_decision_date, fm_account_setup_date FROM issued WHERE cb_code IN ({ph}){_wd}', codes).fetchall()
         conn.close()
         if not rows:
             print(f'cb_code {codes} 不存在')

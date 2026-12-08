@@ -43,7 +43,11 @@ ZH_NUM = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':
 PAT_BOARD = re.compile(r'董事會.*?(?:決議|通過|同意).*?發行.*?(?:可轉換|轉換)\s*公司債|決議發行.*?(?:可轉換|轉換)\s*公司債')
 PAT_CB_NUM = re.compile(r'第\s*([一二三四五六七八九十壹貳參肆伍陸柒捌玖拾\d]+)\s*次')
 EXCLUDE_KW = ['轉換普通股','轉換結果','轉換為普通股','債權人異議','更正','提前贖回',
-              '收回註銷','註銷','撤銷','停止','轉換比率','終止','員工認股權']
+              '收回註銷','註銷','撤銷','停止','轉換比率','終止','員工認股權',
+              # 2026-09-17:海外轉換公司債 (ECB) 的「第N次」會撞國內代號 → 華邦電四 23444 的
+              # 董事會日被 2/10「海外第四次」寫成 02-10 (國內第四次其實 09-16 才決議);
+              # 貿聯 36657「第七次海外」、和碩 49382「海外第二次」整檔都是 ECB 混進 issued。
+              '海外']
 
 
 def to_iso(roc):
@@ -183,8 +187,9 @@ def main():
         for cb in cb_codes:
             if cb in existing_cbs:
                 # 已知 cb_code,但檢查 fm_board_decision_date 是否已寫;若沒寫就 update
-                r = conn.execute('SELECT fm_board_decision_date FROM issued WHERE cb_code=?', (cb,)).fetchone()
-                if r and not r['fm_board_decision_date']:
+                r = conn.execute('SELECT fm_board_decision_date, is_withdrawn FROM issued WHERE cb_code=?', (cb,)).fetchone()
+                # 撤回列不補 (2026-12-07 聯德五 49125);撤回後重新決議由 scan_cb_disclosures 處理
+                if r and not r['fm_board_decision_date'] and str(r['is_withdrawn'] or 0).strip() != '1':
                     if not args.dry_run:
                         conn.execute('UPDATE issued SET fm_board_decision_date=?, fm_mops_updated_at=? WHERE cb_code=?',
                                      (to_iso(it['date_roc']), now, cb))

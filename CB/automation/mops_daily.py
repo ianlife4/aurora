@@ -254,14 +254,15 @@ def main():
         cmd = [PYTHON, 'fill_missing_stocks.py']
         run_step('2.45 補 stocks 表缺漏個股 (FinMind)', cmd, required=False)
 
-    # Step 2.5: auto_analyze_cb.py (用 Claude API 自動寫公開說明書分析 .md)
+    # Step 2.5: 說明書條款卡 (本地模型,0 API 費)
+    # 2026-12-03:原本叫 auto_analyze_cb (Opus)。改成本地條款卡;Opus 只在網頁按鈕觸發、月上限 US$15。
     if args.skip_analyze:
-        log('SKIP auto_analyze_cb')
+        log('SKIP cb_termcard')
     else:
-        cmd = [PYTHON, 'auto_analyze_cb.py', '--limit', str(args.analyze_limit)]
-        ok, _ = run_step('2.5 自動產 CB 公開說明書分析 (Claude API)', cmd, required=False)
+        cmd = [PYTHON, 'cb_termcard.py', '--limit', str(args.analyze_limit), '--max-minutes', '20']   # run_step 逾時 25 分鐘
+        ok, _ = run_step('2.5 說明書條款卡 (本地模型)', cmd, required=False)
         if not ok:
-            log('  -> auto_analyze_cb 失敗,繼續產 HTML')
+            log('  -> cb_termcard 失敗,繼續產 HTML')
 
     # Step 2.6: fetch_premium_rally.py --in-progress (個股走勢 + rally% 每日刷新)
     # 全量 rally 只在 weekly self_update 跑;但待上市/剛上市 CB 的個股走勢天天在動,

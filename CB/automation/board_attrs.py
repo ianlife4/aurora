@@ -66,8 +66,10 @@ _PAT_REVISE_EXCL = re.compile(r'更正|撤銷|停止|終止|廢止|海外|資金
 def is_plan_revise(title):
     """標題是不是國內 CB 的「修正/修訂計畫內容、發行條件、發行及轉換辦法」公告 (不含變更承銷方式、資金用途變更)。"""
     t = re.sub(r'\s+', '', title or '')
+    # 2026-12-07:私募/代子公司的修正公告也排掉 — 標題常沒寫第幾次,會配到同公司任何一檔公開案,而且這條是權威覆寫
     return bool('轉換公司債' in t and PAT_PLAN_REVISE.search(t)
-                and not PAT_METHOD_CHANGE.search(t) and not _PAT_REVISE_EXCL.search(t))
+                and not PAT_METHOD_CHANGE.search(t) and not _PAT_REVISE_EXCL.search(t)
+                and not _PAT_PRIVATE.search(t) and not _PAT_SUBSID.search(t))
 _PAT_CHANGE_TO = re.compile(r'由(?:競價拍賣|詢價圈購)變更為(詢價圈購|競價拍賣)')
 METHOD_PROTECTED = {'23031', '23032'}          # 手填值保護 (聯電一二),方式永不自動改
 
@@ -493,14 +495,18 @@ def find_board_items(sess, stock, months, cb_seq):
             seen.add(key)
             t = re.sub(r'\s+', '', it['title'])
             revise = is_plan_revise(t)
-            if not (D.PAT_BOARD.search(t) or revise):
+            # 2026-12-07:跟 scan 同一套判讀 (board_title_kind) — 以前 PAT_BOARD 命中就收,私募 (「董事會決議發行
+            #   國內第一次私募…」會配到公開的第一次)、代子公司、增資基準日、PAT_BOARD_EXCLUDE 的字都沒排;
+            #   「董事會決議辦理/募集…」(沒有「發行」) 也要收。海外照收、下面分到 ecb 判「純海外」。
+            kind = board_title_kind(t, overseas_ok=True)
+            if not (kind or revise):
                 continue
-            if re.search(r'更正|撤銷|停止|終止|廢止', t):
+            if _PAT_NOT_BOARD.search(t):
                 continue
             seqs = P.parse_cb_seqs(t)
             if cb_seq and seqs and cb_seq not in seqs:
                 continue
-            it = dict(it, _revise=revise)
+            it = dict(it, _revise=revise, _supp=(kind == 'supp' and not revise))
             (ecb if '海外' in t else dom).append(it)
     return dom, ecb
 
@@ -614,6 +620,24 @@ def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, veri
             body = P.fetch_mops_detail(sess, best) or ''
             time.sleep(0.3)
             attrs = parse_board_body(body, best['title'], target_seq=cb_seq)
+    if best.get('_supp') and not attrs['is_ecb'] and any(attrs.get(k) is None for k in ATTRS):
+        # 補充公告 (2026-12-07 評估):神達 115/09/29 那種整份重發、條件有改的,最新一則本來就該用 → 照舊取它;
+        #   但「補充說明…」常只補一兩項 → 缺的欄位退回它補充的那則原始公告 (日期不晚於它的最新一則原始公告)。
+        #   基準含修正公告 (補充前若已修正過,要拿修正後的值補,不是原始決議的舊值;審查 12-07)
+        _bk = (str(best.get('spoke_date')), str(best.get('spoke_time')))
+        base = [x for x in dom if not x.get('_supp')
+                and (str(x.get('spoke_date')), str(x.get('spoke_time'))) <= _bk]
+        if base:
+            ob = sorted(base, key=lambda x: (str(x.get('spoke_date')), str(x.get('spoke_time'))))[-1]
+            ob_body = P.fetch_mops_detail(sess, ob) or ''
+            time.sleep(0.3)
+            oa = parse_board_body(ob_body, ob['title'], target_seq=cb_seq)
+            if not oa['is_ecb']:
+                for k in ATTRS:
+                    if attrs.get(k) is None and oa.get(k) is not None:
+                        attrs[k] = oa[k]
+                        if k == 'amount':
+                            attrs['amount_cap'] = oa.get('amount_cap')
     if attrs['is_ecb']:
         out['ecb_only'] = True
         out['skip'] = '內文是外幣 (ECB)'
@@ -627,7 +651,8 @@ def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, veri
         out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run, authoritative=True,
                                                 src=f'MOPS {_bi} 修正計畫公告')
     else:
-        out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run, src=f'MOPS {_bi} 董事會公告')
+        out['note'], out['warns'] = apply_attrs(conn, cb, attrs, dry_run,
+                                                src=f'MOPS {_bi} 董事會{"補充" if best.get("_supp") else ""}公告')
     if not out['note']:
         # 2026-11-03 映興二:公告明寫「採競價拍賣」、DB 也是競拍,這裡卻印「內文無可用屬性」→ 被誤讀成公告沒寫方式。
         #   有解析出值、只是跟 DB 一樣 → 照實說一致。
@@ -640,7 +665,10 @@ def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, veri
     cur_bd = (row['fm_board_decision_date'] or '')[:10]
     dom_dates = {_iso(i.get('spoke_date')) for i in dom}
     ecb_dates = {_iso(i.get('spoke_date')) for i in ecb}
-    best_iso = _iso(best.get('spoke_date'))
+    # 董事會日只認原始公告:best 是補充公告或「修正計畫內容」公告時改用最新一則原始公告的日期 (審查 12-07)
+    _orig = [x for x in dom if not x.get('_supp') and not x.get('_revise')]
+    best_iso = _iso((sorted(_orig, key=lambda x: (str(x.get('spoke_date')), str(x.get('spoke_time'))))[-1]
+                     if _orig and (best.get('_supp') or best.get('_revise')) else best).get('spoke_date'))
     if cur_bd and best_iso and cur_bd not in dom_dates and cur_bd in ecb_dates:
         if not dry_run:
             now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -651,6 +679,248 @@ def fill_from_announcement(conn, sess, cb, stock, board_iso, dry_run=False, veri
     return out
 
 
+# ── 在途案沒有董事會日 → 往回找董事會公告 (2026-12-07 博磊一 35811) ──
+#   夜間 --verify 只挑「有董事會日」的案子;統一證「董事會通過段」或申報清單先進來的案子 (2026-05-08 初次匯入
+#   14 檔) 沒有董事會日,從沒跟公告比對過。博磊一 DB 年期 5Y,113/11/07 公告寫 3 年、統一證也 3Y,pulse 每 30 分鐘
+#   印一次「券商檔與 DB 不一致」卻沒有公告可以定案。
+#   往回 NOBD_MONTHS 個月、由新到舊逐月看標題清單 (mops_client.fetch_month_retry:有月快取、分得出「被擋」跟「這月沒公告」),
+#   找到本序號的【原始】國內董事會公告就停。只要日期,不抓內文 (內文由之後的 fill_from_announcement 比對)。
+#   MOPS 一個月一次請求,很貴:找過沒有的記在 NOBD_STATE,NOBD_RETRY_DAYS 天內不重找;每次執行最多花 --nobd-budget 秒
+#   (夜間 deep 整支 1800 秒逾時,本體約 5~8 分)。
+#   審查 12-07 抓到的坑 (第一版差點寫錯):
+#     - 補充公告 (「(補充公告)本公司董事會決議發行…」) 也中 PAT_BOARD,同月取最新會拿到補充日 → 只認原始公告、同月取最早;
+#     - 標題沒寫第幾次 (聯鈞 3450 115/08/13「董事會決議發行國內無擔保轉換公司債」是聯鈞一的) 會被任何序號配到
+#       → 第二次以上、或同公司別檔已用這天,只報不寫;
+#     - MOPS 被擋回空清單不能當「沒有」記 30 天;私募、代子公司、海外不算。
+NOBD_MONTHS = 36
+NOBD_RETRY_DAYS = 30
+NOBD_STATE = HERE / 'logs' / 'board_date_search.json'
+_PAT_NOT_BOARD = re.compile(r'更正|撤銷|停止|終止|廢止')
+
+
+# ── 董事會發行公告的標題判讀 (2026-12-07 收斂成一處:scan.classify / find_board_items / find_board_date 共用) ──
+#   以前三處各判各的:scan 只認 D.PAT_BOARD (要有「發行」)、find_board_items 沒排補充/私募、find_board_date 另一套。
+# 「董事會決議(通過)辦理/募集國內…轉換公司債」標題沒有「發行」,D.PAT_BOARD 不認 (正淩 8147 115/08/12、春雨 2012 115/08/27)
+_PAT_BOARD_ALT = re.compile(r'董事會.{0,12}(?:決議|通過).{0,12}(?:辦理|募集).{0,30}(?:可轉換|轉換)\s*公司債')
+# 補充/補正公告常是【整份重發、條件有改】:神達 3706 115/09/29「(補充115/8/11公告)…(變更發行額度)」第一次上限 80→100 億,
+#   內文還寫「董事會決議日期:115/09/29」→ 屬性要看它 (較新),但董事會日只認原始公告。
+#   只認公告用語 (「(補充公告)」「補充說明」「補充115/8/11公告」「補充原…公告」),「補充營運資金」不算 (審查 12-07)
+_PAT_SUPP = re.compile(r'補充(?:公告|說明|揭露|資料|原|\d|\(|（)|補正')
+# 私募:「私募」後面到轉換公司債之間沒有「發行」= 私募的轉換公司債 (「辦理私募國內無擔保轉換公司債」「以私募方式辦理
+#   第三次國內無擔保可轉換公司債」「私募普通股及/或國內無擔保轉換公司債」);「辦理私募普通股及發行國內第三次無擔保
+#   轉換公司債」「發行…轉換公司債暨私募普通股」這種合寫的公開案不能被排掉。
+#   「以私募方式發行國內第一次…轉換公司債」中間雖有「發行」也是私募 → 第二條 (到公司債之間不能有 及/暨/、/並,
+#   「以私募方式辦理現金增資發行普通股及發行國內第三次…」才不會被排掉) (審查 12-07)
+_PAT_PRIVATE = re.compile(r'私募(?:(?!發行).){0,40}?(?:可轉換|轉換)\s*公司債'
+                          r'|私募方式(?:(?!及|暨|、|並).){0,20}?(?:可轉換|轉換)\s*公司債')
+# 代子公司公告 (「代子公司開發資本所屬之CIII…」「代重要子公司聖暉系統集成…公告董事會決議發行」)
+_PAT_SUBSID = re.compile(r'代.{0,6}子公司|子公司.{0,20}(?:公告|董事會)')
+# 不是「決議發行」本身:增資基準日、轉換價格、撤回、不予執行、不繼續辦理;買回/賣回/贖回只算「對轉換公司債」的
+#   (「決議買回本公司發行之…轉換公司債」),「發行…轉換公司債及買回庫藏股」合寫的公開案不排 (審查 12-07)
+_PAT_NOT_ISSUE = re.compile(r'轉換價格|撤回|不予執行|不繼續'
+                            r'|(?:買回|賣回|贖回)[^及暨、與並]{0,30}?轉換\s*公司債|轉換\s*公司債[^及暨、與並]{0,8}(?:買回|賣回|贖回)')
+
+
+def _not_issue(t):
+    """t (已去空白) 不是「決議發行」本身。基準日只看提到公司債的那個子句:「訂定…轉換公司債轉換發行新股之增資基準日」
+    不算發行;「發行…轉換公司債暨訂定現金增資基準日」合寫的是 (審查 12-07)。轉換價格不拆子句 (訂價公告常見「…發行
+    條件及轉換價格」,拆了會被當成董事會公告)。"""
+    if _PAT_NOT_ISSUE.search(t):
+        return True
+    if '基準日' in t:
+        cb_parts = [p for p in re.split(r'暨|並|、|及(?!/)', t) if '公司債' in p]
+        return not cb_parts or any('基準日' in p for p in cb_parts)
+    return False
+
+
+def _board_exclude():
+    try:
+        import fetch_mops_milestones as M                       # 跟 scan_cb_disclosures 同一組排除字 (含「海外」「更正」)
+        return M.PAT_BOARD_EXCLUDE
+    except Exception:
+        return re.compile(_PAT_NOT_BOARD.pattern + '|海外')
+
+
+def board_title_kind(title, overseas_ok=False):
+    """公告標題是不是本公司「董事會決議發行(辦理/募集)轉換公司債」:
+         'orig' 原始公告 / 'supp' 補充・補正公告 (整份重發、條件可能有改) / None 不是。
+       私募、代子公司、增資基準日、轉換價格、贖回、撤回、不繼續辦理、更正、海外…一律 None。
+       overseas_ok=True:海外也回 'orig'/'supp' (find_board_items 要收 ECB 公告判「純海外」,呼叫端自己分)。"""
+    t = re.sub(r'\s+', '', title or '')
+    if not (D.PAT_BOARD.search(t) or _PAT_BOARD_ALT.search(t)):
+        return None
+    if _board_exclude().search(t.replace('海外', '') if overseas_ok else t):
+        return None
+    if _PAT_PRIVATE.search(t) or _PAT_SUBSID.search(t) or _not_issue(t):
+        return None
+    return 'supp' if _PAT_SUPP.search(t) else 'orig'
+
+
+def _is_orig_board_title(t):
+    """原始的國內「董事會決議發行轉換公司債」公告標題 (t 已去空白)。"""
+    return board_title_kind(t) == 'orig'
+
+
+def _roc_iso(s):
+    m = re.match(r'\s*(\d{2,3})/(\d{1,2})/(\d{1,2})', str(s or ''))
+    return f'{int(m.group(1)) + 1911:04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}' if m else None
+
+
+def find_board_date(sess, stock, cb_seq, months_back=NOBD_MONTHS, deadline=None):
+    """由新到舊逐月找本序號的原始董事會公告。回 (董事會日 ISO|None, 狀態, 標題|None)。
+    狀態:'found' 標題寫了本檔是第幾次 / 'noseq' 標題沒寫第幾次 (可能是同公司別檔,呼叫端決定寫不寫) /
+          'none' 每個月都有明確答覆、就是沒有 / 'blocked' 有月份 MOPS 沒給明確答覆而且沒找到 / 'timeout' 時間到。"""
+    import mops_client as MC
+    blocked = 0
+    noseq = None
+    for yy, mm in sorted(_months_last(months_back), reverse=True):
+        if deadline and time.time() > deadline:
+            return None, 'timeout', None
+        items, st = MC.fetch_month_retry(sess, str(stock), yy - 1911, mm)
+        if st not in MC.FINAL:
+            blocked += 1
+            continue
+        cands = []
+        for it in items or []:
+            t = re.sub(r'\s+', '', it.get('title') or '')
+            if not _is_orig_board_title(t):
+                continue
+            seqs = P.parse_cb_seqs(t)
+            if cb_seq and seqs and cb_seq not in seqs:
+                continue
+            iso = _roc_iso(it.get('date'))
+            if iso:
+                cands.append((iso, bool(seqs), t))
+        if not cands:
+            continue
+        if blocked:
+            # 比它新的月份有沒看到的 → 不能確定這則是最新決議 (聯德五 2023 撤回、2026-11 重新決議那種) → 下次重找
+            return None, 'blocked', None
+        withseq = [c for c in cands if c[1]]
+        if withseq:
+            iso, _s, t = min(withseq)                           # 寫明本序號的最權威;同月取最早 (原始決議)
+            return iso, 'found', t
+        if noseq is None:
+            noseq = min(cands)
+            # 標題沒寫第幾次:先記著、繼續往舊找 — 更舊的月份若有寫明本序號的,那則才是本檔
+            #   (較新的無序號公告可能是下一檔:scan 推不出代號,DB 裡沒有那列)。審查 12-07
+    if blocked:
+        return None, 'blocked', None                            # 有月份沒看到 (含無序號那則之後的舊月份) → 下次重找
+    if noseq:
+        return noseq[0], 'noseq', noseq[2]
+    return None, 'none', None
+
+
+def fill_missing_board_dates(conn, sess, dry_run=False, budget_sec=240, only=None, force=False):
+    """在途、沒董事會日的案子往回找董事會公告,找到就補 fm_board_decision_date (只填空值、留痕)。
+       only:只找這些 cb (--cbs);force:不管上次找過沒。回 [(cb, 董事會日)]。"""
+    import json as _json
+    rows = conn.execute('''SELECT cb_code, stock_code, company, receipt_date, eff_date, note FROM issued
+        WHERE (fm_board_decision_date IS NULL OR trim(fm_board_decision_date) = '')
+          AND COALESCE(is_legacy,0) != 1 AND COALESCE(is_withdrawn,0) != 1
+          AND (listing_date IS NULL OR listing_date = '' OR listing_date = '未定'
+               OR substr(listing_date,1,10) >= date('now'))
+          AND stock_code IS NOT NULL AND trim(stock_code) != ''
+        ORDER BY cb_code''').fetchall()
+    rows = [r for r in rows if not only or r['cb_code'] in only]
+    if only and len(rows) < len(only):
+        print(f'  (沒董事會日但不是在途案,不找:{", ".join(sorted(set(only) - {r["cb_code"] for r in rows}))})')
+    if not rows:
+        return []
+    try:
+        state = _json.loads(NOBD_STATE.read_text(encoding='utf-8'))
+    except Exception:
+        state = {}
+    now = datetime.now()
+    deadline = time.time() + budget_sec if budget_sec else None
+    found, n_try, n_stop = [], 0, 0
+    try:
+        import db as _dbm
+        hist = _dbm._hist_codes()            # cb168 全歷史代號:在裡面 = 早就發行過的舊債,DB 還掛在途是資料問題,不找
+    except Exception:
+        hist = set()
+    for r in rows:
+        cb, stock, name = r['cb_code'], str(r['stock_code']).strip(), (r['company'] or '')[:8]
+        st = state.get(cb) or {}
+        if cb in hist:
+            print(f'  · {cb} {name:8s} 代號在 cb168 歷史清單 (舊債),不找董事會日 — DB 在途狀態待人工確認')
+            continue
+        if not force:
+            if st.get('written') or 'board_attrs 往回找' in (r['note'] or ''):
+                # 補過、現在又是空的 = 有人清掉 (否決) → 不再自動寫回 (note 標記也算:第一版補的沒進狀態檔)
+                print(f'  · {cb} {name:8s} 董事會日補過後被清空,不再自動補 (要重找:--cbs {cb})')
+                continue
+            if st.get('searched_at'):
+                try:
+                    if (now - datetime.strptime(st['searched_at'], '%Y-%m-%d %H:%M:%S')).days < NOBD_RETRY_DAYS:
+                        continue
+                except (ValueError, TypeError):
+                    pass
+        n_try += 1
+        seq = P.cb_code_seq(cb)
+        bd, how, title = find_board_date(sess, stock, seq, deadline=deadline)
+        ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        if how == 'timeout':
+            n_stop = 1
+            print(f'  ⏱ 往回找董事會日:超過 {budget_sec} 秒,{cb} 起其餘下次')
+            break
+        if how == 'blocked':
+            print(f'  · {cb} {name:8s} MOPS 有月份沒給明確答覆、也沒找到 → 不記,下次重找')
+            continue
+        if how == 'none':
+            state[cb] = {'searched_at': ts, 'found': None, 'months': NOBD_MONTHS}
+            print(f'  · {cb} {name:8s} 近 {NOBD_MONTHS} 個月沒有董事會公告 ({NOBD_RETRY_DAYS} 天後再找)')
+            continue
+        if how == 'noseq':
+            # 標題沒寫第幾次:同公司別檔已用這天 → 是別檔的 (聯鈞 115/08/13 是聯鈞一)。第二次以上要前一次的董事會日
+            #   比它早才算本檔 (正淩四:正凌三董事會 2024-08-07、這則 2026-08-12「董事會決議通過辦理國內無擔保轉換公司債」)。
+            sib = conn.execute('SELECT cb_code, fm_board_decision_date FROM issued WHERE stock_code=? AND cb_code != ?',
+                               (stock, cb)).fetchall()
+            other = next(((c,) for c, d in sib if str(d or '')[:10] == bd), None)
+            prev = [str(d or '')[:10] for c, d in sib if seq and P.cb_code_seq(c) == seq - 1]
+            prev_ok = (seq or 1) == 1 or (prev and prev[0] and prev[0] < bd)
+            if other or not prev_ok:
+                why = (f'是 {other[0]} 的董事會日' if other
+                       else f'本檔是第 {seq} 次、前一次{"董事會日 " + prev[0] + " 不比它早" if prev and prev[0] else "沒有董事會日可對照"}')
+                print(f'  ⚠ {cb} {name:8s} 找到 {bd}「{title[:40]}」但標題沒寫第幾次、{why} → 不寫,請人工確認')
+                state[cb] = {'searched_at': ts, 'found': None, 'ambiguous': bd, 'title': title[:80],
+                             'months': NOBD_MONTHS}
+                continue
+        later = [str(r[k] or '')[:10] for k in ('receipt_date', 'eff_date')
+                 if re.match(r'\d{4}-\d{2}-\d{2}$', str(r[k] or '')[:10])]
+        if later and bd > min(later):
+            # 董事會一定在送件/生效之前;比它晚 = 找到的是下一次發行的公告
+            print(f'  ⚠ {cb} {name:8s} 找到 {bd}「{title[:40]}」但晚於送件/生效 {min(later)} → 不寫,請人工確認')
+            state[cb] = {'searched_at': ts, 'found': None, 'ambiguous': bd, 'title': title[:80], 'months': NOBD_MONTHS}
+            continue
+        print(f'  📅 {cb} {name:8s} 補董事會日 {bd}「{title[:40]}」(MOPS,往回找)')
+        if not dry_run:
+            try:
+                conn.execute('''UPDATE issued SET fm_board_decision_date=?, note=COALESCE(note,'')||?,
+                                last_status_update=?, last_status_note=?, updated_at=?
+                                WHERE cb_code=? AND (fm_board_decision_date IS NULL OR trim(fm_board_decision_date) = '')''',
+                             (bd, f' [board date {bd} · MOPS「{title[:40]}」· board_attrs 往回找 @ {ts[:16]}]',
+                              ts, f'補董事會日 {bd} (MOPS 董事會公告)', ts, cb))
+            except sqlite3.Error as e:
+                print(f'  [WARN] {cb} 寫董事會日失敗 (下次重找): {e}')
+                continue
+        if not dry_run:
+            conn.commit()        # 馬上放掉寫入鎖:12-07 第一版握著鎖找了 11 分鐘,16:00 那輪 pulse 好幾步 database is locked
+        state[cb] = {'searched_at': ts, 'found': bd, 'written': bd, 'title': title[:80], 'months': NOBD_MONTHS}
+        found.append((cb, bd))
+    if not dry_run and n_try:
+        try:
+            NOBD_STATE.parent.mkdir(exist_ok=True)
+            tmp = NOBD_STATE.with_suffix('.tmp')
+            tmp.write_text(_json.dumps(state, ensure_ascii=False, indent=1), encoding='utf-8')
+            tmp.replace(NOBD_STATE)
+        except Exception as e:
+            print(f'  [WARN] 寫 {NOBD_STATE.name} 失敗: {e}')
+    print(f'沒董事會日的在途案 {len(rows)} 檔:本輪找 {n_try} 檔、補到 {len(found)} 檔'
+          + (' (時間到,未找完)' if n_stop else ''))
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -659,6 +929,8 @@ def main():
     ap.add_argument('--no-ecb-fix', action='store_true', help='不要把純海外CB列標為 withdrawn')
     ap.add_argument('--verify', action='store_true',
                     help='連屬性已齊的也拉公告比對,印出不一致 (夜間 deep 用;會多打 MOPS)')
+    ap.add_argument('--nobd-budget', type=int, default=240,
+                    help='在途案沒董事會日 → 往回找董事會公告最多花幾秒 (0 = 不找;預設 240)')
     args = ap.parse_args()
 
     conn = sqlite3.connect(str(DB_PATH))
@@ -686,13 +958,37 @@ def main():
     sess.headers.update({'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
     n_fill = n_fix = n_warn = 0
     ecb_list = []
+    rows = [dict(r) for r in rows]
+    if args.nobd_budget > 0:
+        only = ({r['cb_code'] for r in rows if not str(r['fm_board_decision_date'] or '').strip()}
+                if args.cbs else None)
+        if only is None or only:
+            have = {r['cb_code'] for r in rows}
+            try:
+                got = fill_missing_board_dates(conn, sess, dry_run=args.dry_run, budget_sec=args.nobd_budget,
+                                               only=only, force=bool(args.cbs))
+            except Exception as e:                       # 這段壞掉不能拖垮夜間本體比對
+                print(f'  [WARN] 往回找董事會日失敗 (本體照跑): {e}')
+                got = []
+            for cb, bd in got:
+                # 剛補到日期的從沒跟公告比對過 → 這輪一定要比 (連屬性已齊的也比)
+                for r in rows:
+                    if r['cb_code'] == cb:
+                        r['fm_board_decision_date'], r['_nobd'] = bd, True
+                if cb not in have:
+                    rr = conn.execute('SELECT stock_code, company FROM issued WHERE cb_code=?', (cb,)).fetchone()
+                    rows.append({'cb_code': cb, 'stock_code': rr['stock_code'], 'company': rr['company'],
+                                 'fm_board_decision_date': bd, '_nobd': True})
+        elif args.cbs:
+            print('  (--cbs 給的都已有董事會日)')
     for r in rows:
         cb, stock, name = r['cb_code'], r['stock_code'], (r['company'] or '')[:8]
         bd = (r['fm_board_decision_date'] or '')[:10]
         if not (stock and bd):
             continue
         try:
-            res = fill_from_announcement(conn, sess, cb, stock, bd, dry_run=args.dry_run, verify=args.verify)
+            res = fill_from_announcement(conn, sess, cb, stock, bd, dry_run=args.dry_run,
+                                         verify=args.verify or bool(r.get('_nobd')))
         except Exception as e:
             print(f'  [WARN] {cb} {name}: {e}')
             continue
@@ -712,6 +1008,8 @@ def main():
                              (f'海外CB(ECB),非國內轉換公司債 — board_attrs {datetime.now():%Y-%m-%d}', cb))
         if not (res['note'] or res['board_fixed'] or res['ecb_only'] or res.get('warns')):
             print(f'  · {cb} {name:8s} {res["skip"]}')
+        if not args.dry_run:
+            conn.commit()        # 逐檔提交:寫入鎖不要握到整輪結束 (白天手動跑會撞 pulse 的 database is locked)
     if not args.dry_run:
         conn.commit()
     conn.close()

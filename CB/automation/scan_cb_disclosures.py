@@ -76,6 +76,30 @@ def derive_codes(stock, title):
     return [f'{stock}{n}' for n in parse_seqs(title)]
 
 
+def codes_from_board_body(sess, stock, iso, title):
+    """標題沒寫第幾次的董事會公告 → 內文第 2 項「名稱」抓第N次推代號 (2026-12-07 正淩 8147 115/08/12
+    「董事會決議通過辦理國內無擔保轉換公司債」,內文寫「正淩精密工業股份有限公司國內第四次無擔保轉換公司債」→ 81474)。
+    以前推不出代號就整則丟掉,正淩四一直沒有董事會日。每則多 2 次 MOPS 請求 (月清單＋內文),只有沒寫第幾次的才走這裡。
+    抓不到/被擋/名稱是海外或私募 → []。"""
+    if not (stock and stock.isdigit() and len(stock) == 4 and iso):
+        return []
+    want = re.sub(r'\s+', '', title or '')
+    try:
+        items = P.query_mops_list(sess, stock, int(iso[:4]) - 1911, int(iso[5:7]))
+    except Exception as e:
+        print(f'  [WARN] {stock} {iso} 董事會公告沒寫第幾次,查內文失敗: {e}')
+        return []
+    for itm in items:
+        if B._iso(itm.get('spoke_date')) != iso or re.sub(r'\s+', '', itm.get('title') or '') != want:
+            continue
+        time.sleep(0.3)
+        name = B._field(P.fetch_mops_detail(sess, itm), r'名稱[^:：\n]{0,40}')
+        if not name or '海外' in name or '私募' in name:
+            return []
+        return [f'{stock}{n}' for n in P.tranche_seqs_in_text(name) if 1 <= n <= 99]
+    return []
+
+
 def classify(title):
     if P.PAT_CONV_PRICE_TITLE.search(title):
         return 'convprice'
@@ -83,8 +107,14 @@ def classify(title):
     #   要有「轉換公司債」:普通公司債的「第N次」推出來的代號會撞到同公司的 CB
     if B.PAT_METHOD_CHANGE.search(title) and '轉換公司債' in title and '海外' not in title:
         return 'method_change'
-    if not M.PAT_BOARD_EXCLUDE.search(title) and D.PAT_BOARD.search(title):
-        return 'board'          # 先判董事會:「修訂章程暨發行國內第五次…轉換公司債」兩者都中時要走新案分支 (審查 12-03)
+    # 董事會發行公告:跟 board_attrs 共用 B.board_title_kind (2026-12-07)
+    #   - 「董事會決議(通過)辦理/募集…轉換公司債」沒有「發行」也算 (春雨四 20124、正淩四 81474 以前漏抓);
+    #   - 私募、代子公司、增資基準日、撤回、不繼續辦理…不算 (放寬後快取裡 7 則私募標題會中);
+    #   - 補充/補正公告 → 'board_supp':只拿來比屬性,不寫董事會日 (董事會日要原始公告那天)。
+    #   先判董事會:「修訂章程暨發行國內第五次…轉換公司債」兩者都中時要走新案分支 (審查 12-03)
+    bk = B.board_title_kind(title)
+    if bk:
+        return 'board' if bk == 'orig' else 'board_supp'
     # 「董事會決議修正國內第一次無擔保轉換公司債計畫內容」(熙特爾 11/09 改發行額與承銷商) — 標題沒有「發行」,
     #   以前整則被忽略。is_plan_revise 已排除更正/海外/資金用途變更。
     if B.is_plan_revise(title):
@@ -307,7 +337,7 @@ def main():
     conn.row_factory = sqlite3.Row
     ensure_cols(conn)
 
-    n_account = n_board = n_new = n_conv = n_attr = 0
+    n_account = n_board = n_new = n_conv = n_attr = n_revive = 0
     updates = []
     convprice_hits = []
     method_hits = []     # (cb, stock, iso, name) → 「變更承銷方式」公告,進內文抓新方式覆寫
@@ -329,15 +359,44 @@ def main():
         iso = D.to_iso(it['date_roc'])
         if not iso:
             continue
-        for cb in derive_codes(it['code'], it['title']):
+        codes = derive_codes(it['code'], it['title'])
+        if not codes and kind in ('board', 'board_supp'):
+            codes = codes_from_board_body(sess_detail, it['code'], iso, it['title'])
+            if codes:
+                print(f'  · {it["code"]} {iso} 董事會公告標題沒寫第幾次,內文名稱 → {", ".join(codes)}')
+        for cb in codes:
             # 「股票+第N次」推出的代號撞到同公司更早的舊債 → 改指在途案/下一個流水號 (2026-10-05 光譜:第三次有擔保
             #   推成 53813 = 2008 合正三,櫃買代號其實是累計檔數 → 53814)。舊債不動。
             cb = _dbm.resolve_new_cb_code(conn, it['code'], cb, iso, f'MOPS {kind}')
             row = conn.execute(
-                'SELECT cb_code, fm_board_decision_date, fm_account_setup_date FROM issued WHERE cb_code=?',
+                'SELECT cb_code, fm_board_decision_date, fm_account_setup_date, is_withdrawn FROM issued WHERE cb_code=?',
                 (cb,)).fetchone()
+            withdrawn = bool(row) and str(row['is_withdrawn'] or '0').strip() == '1'
+            if kind in ('board', 'board_supp') and withdrawn:
+                # 已撤回的列 (2026-12-07 聯德五 49125:2023 撤回,115/11/11 重新決議「境內第五次」) — 以前直接把新董事會日
+                #   填進去,旗標沒清、舊屬性沒換 → 新案在所有在途清單裡都看不到。先判斷是不是撤回後重新決議。
+                if kind == 'board_supp':
+                    continue                     # 重新決議只憑原始公告判
+                verdict, why = _dbm.withdrawn_redecision(conn, cb, iso)
+                if verdict == 'revive':
+                    if not args.dry_run:
+                        try:
+                            if _dbm.revive_withdrawn_code(conn, cb, iso, f'scan_cb_disclosures MOPS {iso}') is None:
+                                continue             # 旗標已被別人清掉 → 這輪不動
+                        except Exception as e:      # revive 內部 SAVEPOINT 已退掉自己那檔;別 rollback (會丟同輪別檔)
+                            print(f'  ⚠ {cb} 撤回後重新決議 {iso} 處理失敗:{e} → 不動,請人工確認')
+                            _dbm.note_withdrawn_pending(cb, iso, f'revive 失敗:{e}', 'scan_cb_disclosures')
+                            continue
+                    n_revive += 1
+                    updates.append((cb, (it['name'] or '')[:10], f'♻ 撤回後重新決議 {iso} ({why})'))
+                    board_hits.append((cb, it['code'], iso))      # 舊屬性清掉了,馬上用新公告內文補
+                elif verdict == 'unsure':
+                    print(f'  ⚠ {cb} 已撤回的列看到董事會決議 {iso}:{why} → 不動,請人工確認是不是撤回後重新決議')
+                    if not args.dry_run:
+                        _dbm.note_withdrawn_pending(cb, iso, f'董事會決議 {iso}:{why}', 'scan_cb_disclosures')
+                continue
             if kind == 'account':
-                if row and (not row['fm_account_setup_date'] or row['fm_account_setup_date'][:10] != iso):
+                if row and not withdrawn and (not row['fm_account_setup_date'] or row['fm_account_setup_date'][:10] != iso):
                     note = f'確定專戶 {iso}'
                     if not args.dry_run:
                         conn.execute('''UPDATE issued SET fm_account_setup_date=?, fm_mops_updated_at=?,
@@ -345,6 +404,21 @@ def main():
                                      (iso, now, now, note, cb))
                     n_account += 1
                     updates.append((cb, (it['name'] or '')[:10], note))
+            elif kind == 'board_supp':
+                # 補充/補正公告:屬性照樣拿去比 (神達 09-29 那種是改了條件的整份重發),董事會日不寫 (要原始公告那天)
+                board_hits.append((cb, it['code'], iso))
+                if not row:
+                    # 只看到補充公告、原始公告沒抓到 (MOPS 被擋過) → 照樣建新案,董事會日留空,
+                    #   夜間 board_attrs 的「沒董事會日的在途案往回找」會補上原始公告日
+                    note = f'只看到補充公告 {iso},董事會日待 board_attrs 往回找原始公告'
+                    if not args.dry_run:
+                        conn.execute('''INSERT INTO issued
+                                        (cb_code, stock_code, company, fm_mops_updated_at, updated_at,
+                                         last_status_update, last_status_note, is_withdrawn)
+                                        VALUES (?,?,?,?,?,?,?,0)''',
+                                     (cb, it['code'], it['name'] or '', now, now, now, '新案 ' + note))
+                    n_new += 1
+                    updates.append((cb, (it['name'] or '')[:10], '🆕新案 ' + note))
             elif kind == 'board':
                 board_hits.append((cb, it['code'], iso))   # 新案/舊案都收,屬性齊的 fill 會直接跳過
                 if not row:
@@ -352,8 +426,9 @@ def main():
                     if not args.dry_run:
                         conn.execute('''INSERT INTO issued
                                         (cb_code, stock_code, company, fm_board_decision_date,
-                                         fm_mops_updated_at, updated_at, last_status_update, last_status_note)
-                                        VALUES (?,?,?,?,?,?,?,?)''',
+                                         fm_mops_updated_at, updated_at, last_status_update, last_status_note,
+                                         is_withdrawn)
+                                        VALUES (?,?,?,?,?,?,?,?,0)''',
                                      (cb, it['code'], it['name'] or '', iso, now, now, now, '新案 ' + note))
                     n_new += 1
                     updates.append((cb, (it['name'] or '')[:10], '🆕新案 ' + note))
@@ -365,11 +440,11 @@ def main():
                                      (iso, now, now, note, cb))
                     n_board += 1
                     updates.append((cb, (it['name'] or '')[:10], note))
-            elif kind == 'convprice':
+            elif kind == 'convprice' and not withdrawn:
                 convprice_hits.append((cb, it['code'], iso, (it['name'] or '')[:10]))
-            elif kind == 'method_change' and row:
+            elif kind == 'method_change' and row and not withdrawn:
                 method_hits.append((cb, it['code'], iso, (it['name'] or '')[:10]))
-            elif kind == 'plan_revise' and row and row['fm_board_decision_date']:
+            elif kind == 'plan_revise' and row and row['fm_board_decision_date'] and not withdrawn:
                 revise_hits.append((cb, it['code'], iso, row['fm_board_decision_date'][:10]))
 
     # 董事會公告【內文】→ 方式/承銷商/發行額/年期 (2026-09-17 用戶:「華邦電是中國信託承銷,
@@ -500,7 +575,7 @@ def main():
     tag = '  [dry-run]' if args.dry_run else ''
     # ⚠ 「新案 X / 補董事會 Y」前綴是 audit_cb_coverage 判「掃描完成」的標記,別改動順序
     print(f'\n新案 {n_new} / 補董事會 {n_board} / 補確定專戶 {n_account} / 補訂定轉換價 {n_conv} / 補內文屬性 {n_attr}'
-          f' / 方式變更 {n_method}{tag}')
+          f' / 方式變更 {n_method} / 撤回後重新決議 {n_revive}{tag}')
     conn.close()
 
 

@@ -595,9 +595,43 @@ def _same_val(a, b, field=None):
 
 
 def _in_flight(cur):
-    """還沒掛牌 (或今天以後才掛) 才值得盯 — 已上市的舊案值錯了也沒人要看。"""
+    """還沒掛牌 (或今天以後才掛) 才值得盯 — 已上市的舊案值錯了也沒人要看。
+    已撤回/舊案也不盯 (2026-12-07:泰茂五 2025 撤回、盛群一 2023 撤回,統一證還列著,pulse 每 30 分鐘印一次不一致)。"""
+    k = cur.keys()
+    for f in ('is_withdrawn', 'is_legacy'):
+        if f in k:
+            try:
+                if int(cur[f] or 0) == 1:
+                    return False
+            except (TypeError, ValueError):
+                pass
     ld = str(cur['listing_date'] or '').strip()[:10]
     return (not ld) or ld == '未定' or ld >= datetime.now().strftime('%Y-%m-%d')
+
+
+_VERIFIED = {}
+
+
+def _verified_same(cb, fld, db_val):
+    """券商檔跟 DB 不同,但 DB 值已被更權威的來源確認過 → 不再報 (規則同 audit_cb_coverage C6):
+      - method_verified.json 人工確認帳記過這欄、DB 現值也還是那個值;
+      - 發行額:公會詢圈公告承銷張數 = DB (fetch_twsa_bookbuilding 的 amount_confirmed)。
+    2026-12-07 燿華 23673:公會 10,000 張 → DB 改 10 億,統一證還寫上限 15;不壓掉的話 pulse 每 30 分鐘報一次。"""
+    if 'ver' not in _VERIFIED:
+        try:
+            _VERIFIED['ver'] = json.loads((HERE / 'method_verified.json').read_text(encoding='utf-8'))
+        except Exception:
+            _VERIFIED['ver'] = {}
+        try:
+            cf = json.loads((HERE / 'logs' / 'method_conflicts.json').read_text(encoding='utf-8'))
+            _VERIFIED['tw_amt'] = set((cf.get('twsa') or {}).get('amount_confirmed') or [])
+        except Exception:
+            _VERIFIED['tw_amt'] = set()
+    v = _VERIFIED['ver'].get(cb)
+    if (isinstance(v, dict) and fld in v and str(v[fld] if v[fld] is not None else '').strip() not in _NULLISH
+            and str(db_val if db_val is not None else '').strip() not in _NULLISH and _same_val(v[fld], db_val, fld)):
+        return True
+    return fld == 'amount' and cb in _VERIFIED['tw_amt']
 
 
 def _richness(it):
@@ -619,6 +653,10 @@ def merge_dupes(rows):
         by_cb.setdefault(it['cb'], []).append(it)
     out = []
     for cb, group in by_cb.items():
+        # 同代號有撤回的舊案列也有活的列 (撤回後重新決議,同一個「第N次」) → 撤回那列的值是舊案的,不能併進來 (2026-12-07)
+        live = [g for g in group if not g.get('withdrawn')]
+        if live and len(live) < len(group):
+            group = live
         if len(group) == 1:
             out.append(group[0]); continue
         group.sort(key=_richness, reverse=True)
@@ -640,8 +678,11 @@ def method_from(text):
     return None
 
 
+_WITHDRAW_KW = ('撤回', '撤銷', '廢止', '終止', '暫緩', '放棄', '停止生效')
+
+
 def read_rows(path):
-    """讀『預計發行CB資料』,回 [{cb, name, conv_price, listing, receipt, eff, bid_text, method}]。
+    """讀『預計發行CB資料』,回 [{cb, name, conv_price, listing, receipt, eff, bid_text, method, withdrawn}]。
        兩段 header 欄位略不同 → 動態用 header 文字定位欄。"""
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
     ws = wb['預計發行CB資料']
@@ -692,6 +733,8 @@ def read_rows(path):
         def cell(key):
             i = col.get(key)
             return r[i] if (i is not None and i < len(r)) else None
+        # 這列是不是已撤回/廢止的舊案 (統一證在備註或投標欄寫「自行撤回」「11/11撤銷」…,跟 unisec_parser 同一組字)
+        withdrawn = any(kw in str(c) for c in r if c is not None for kw in _WITHDRAW_KW)
         conv_raw = cell('conv')
         conv = None
         try:
@@ -714,6 +757,7 @@ def read_rows(path):
             'eff': to_iso(cell('eff')),
             'bid_text': cell('bid'),
             'method': method_from(cell('bid')),
+            'withdrawn': withdrawn,
         })
     return out
 
@@ -833,12 +877,47 @@ def main():
         if not cur:
             continue  # 不在 issued (新案由 scan_cb_disclosures 處理)
         k = cur.keys()
+        if it.get('withdrawn'):
+            # 統一證這列是撤回的舊案 → 一個欄位都不拿來補、也不報不一致。DB 可能是:同樣撤回、已換成撤回後重新決議的
+            #   新案 (2026-12-07 聯德五 49125:統一證到 12 月還列 2023 撤回的 4 億/富邦證/生效 2023-08-29)、或同代號的
+            #   活案 (622010 岳豐十 2026-06 已掛牌,統一證還留舊的撤回列) (審查 12-07)
+            continue
+        if str((cur['is_withdrawn'] if 'is_withdrawn' in k else 0) or 0).strip() == '1':
+            # DB 已標撤回的列一律不補 (2026-12-07 審查:補進去也看不到,還會讓撤回列長出新案的日期)。
+            #   券商檔這列沒寫撤回、卻有掛牌/生效 → 可能是撤回後重新決議或撤回標錯 (47148 永捷八),只報不改;audit C8 報
+            if it.get('listing') or it.get('eff'):
+                _w = (f'{" 掛牌 " + str(it["listing"]) if it.get("listing") else ""}'
+                      f'{" 生效 " + str(it["eff"]) if it.get("eff") else ""}')
+                print(f'  ⚠ {it["cb"]} {it.get("name") or ""} DB 標撤回,統一證卻有{_w} → 不補,請人工確認')
+                if not args.dry_run:
+                    _dbm.note_withdrawn_pending(it['cb'], it.get('eff') or it.get('listing'),
+                                                f'統一證沒寫撤回,卻有{_w}', 'backfill_primary_dates')
+            continue
         sets, vals, notes = [], [], []
 
         def empty(field):
             v = cur[field] if field in k else None
             return v is None or str(v).strip() == '' or str(v).strip() == '未定'
 
+        # 送件/生效一定在董事會決議之後。比 DB 董事會日早 60 天以上 = 券商檔這列是同代號更早那一案 → 整列都不補
+        #   (掛牌/轉換價/承銷商也是舊案的);只早一點 = 多半是 DB 董事會日寫成較晚的修正/補充公告日 → 只丟那個日期 (審查 12-07)
+        _bd = str(cur['fm_board_decision_date'] or '')[:10] if 'fm_board_decision_date' in k else ''
+        _old = [(f, n, str(it[f])[:10]) for f, n in (('eff', '生效'), ('receipt', '送件'))
+                if it[f] and _bd and str(it[f])[:10] < _bd]
+        if _old:
+            try:
+                _bd60 = (datetime.strptime(_bd, '%Y-%m-%d') - timedelta(days=60)).strftime('%Y-%m-%d')
+            except ValueError:
+                _bd60 = _bd
+            _txt = '/'.join(f'{n}日 {d}' for _, n, d in _old)
+            if any(d < _bd60 for _, _, d in _old):
+                print(f'  ⚠ {it["cb"]} {it.get("name") or ""} 統一證{_txt} 早於董事會日 {_bd} 60 天以上'
+                      f' → 整列不補 (多半是同代號更早那一案)')
+                continue
+            print(f'  ⚠ {it["cb"]} {it.get("name") or ""} 統一證{_txt} 略早於董事會日 {_bd} → 這幾個日期不填'
+                  f' (DB 董事會日可能是修正/補充公告日)')
+            for _f, _, _ in _old:
+                it[_f] = None
         if it['eff'] and empty('eff_date'):
             sets.append('eff_date=?'); vals.append(it['eff']); n_eff += 1; notes.append(f'生效{it["eff"][5:]}')
         if it['receipt'] and empty('receipt_date'):
@@ -927,7 +1006,8 @@ def main():
         if it['method'] and empty('method'):
             sets.append('method=?'); vals.append(it['method']); n_method += 1
         elif (it['method'] and 'method' in k and _in_flight(cur)
-              and not _same_val(cur['method'], it['method'], 'method')):
+              and not _same_val(cur['method'], it['method'], 'method')
+              and not _verified_same(it['cb'], 'method', cur['method'])):
             revisions.append((it['cb'], it['name'], '方式', cur['method'], it['method']))
         # 券商/評等/發行量/年期/賣回條件 — 一樣只填空欄,不蓋既有值 (保護手填如聯電)
         for fld, key, label in (('tcri', 'tcri', ''), ('amount', 'amount', '發行量'),
@@ -938,7 +1018,8 @@ def main():
                 n_attr += 1
                 notes.append(f'{label}{it[key]}')
             elif (it.get(key) is not None and fld in k and fld in REVISION_FIELDS
-                  and _in_flight(cur) and not _same_val(cur[fld], it[key], fld)):
+                  and _in_flight(cur) and not _same_val(cur[fld], it[key], fld)
+                  and not _verified_same(it['cb'], fld, cur[fld])):
                 # 🔴 只填空欄保護了手填值,但也讓【券商改版後的新值】永遠進不來:
                 #    由田一 發行量 08 月檔寫 5 億、09/21 檔改成 7 億,DB 卻一直掛 5 億,
                 #    畫面錯了半個多月沒人知道 (2026-09-21 用戶抓到方式錯時一併發現)。
