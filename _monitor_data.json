@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 06:07:49",
+  "updated_at": "2026-12-08 09:23:51",
   "summary": {
     "total": 610,
     "bidding": 1,
@@ -285,10 +285,10 @@
       "industry": "電機機械",
       "emerging_price": 115.01,
       "financials": {
-        "eps": 2.73,
-        "revenue_growth": 44.97,
-        "gross_margin": 48.57,
-        "net_margin": 32.58,
+        "eps": 2.27,
+        "revenue_growth": 17.91,
+        "gross_margin": 42.05,
+        "net_margin": 28.88,
         "available": true
       },
       "recommendation": {
@@ -316,7 +316,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 2.73 元（中等）、營收成長 45.0%（高成長）、毛利率 48.6%（高毛利）",
+          "財務面：EPS 2.27 元（中等）、營收成長 17.9%、毛利率 42.0%（高毛利）",
           "競拍張數 5617 張（5000~10000張），籌碼多可保守",
           "興櫃折扣比 -47.8%（大幅折扣），歷史正報酬率 >82%"
         ],
@@ -539,10 +539,10 @@
       "industry": "半導體業",
       "emerging_price": 36.2,
       "financials": {
-        "eps": 0.56,
-        "revenue_growth": -15.77,
-        "gross_margin": 26.59,
-        "net_margin": 8.15,
+        "eps": 0.32,
+        "revenue_growth": -33.13,
+        "gross_margin": 24.1,
+        "net_margin": 6.37,
         "available": true
       },
       "recommendation": {
@@ -570,7 +570,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 0.56 元（偏低）、營收衰退 -15.8%",
+          "財務面：EPS 0.32 元（偏低）、營收衰退 -33.1%",
           "興櫃折扣比 -55.8%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
