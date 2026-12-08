@@ -37,7 +37,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --quiet requests beautifulsoup4 lxml urllib3 pdfplumber
+          # openpyxl:backfill_primary_dates 最上層就 import (board_attrs 比承銷商也會 import 它),沒裝整支 ImportError (2026-12-08)
+          pip install --quiet requests beautifulsoup4 lxml urllib3 pdfplumber openpyxl
 
       - name: Run CB pipeline
         working-directory: CB/automation

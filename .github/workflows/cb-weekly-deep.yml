@@ -26,7 +26,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --quiet requests beautifulsoup4 lxml urllib3
+          # openpyxl:backfill_primary_dates 最上層 import;pdfplumber:fetch_mops_conv_price 解析說明書 PDF,
+          #   沒裝會靜默回空 (try/except)。兩個都跟 cb-daily.yml 對齊 (2026-12-08)
+          pip install --quiet requests beautifulsoup4 lxml urllib3 pdfplumber openpyxl
 
       - name: Run deep scan (含慢 steps)
         working-directory: CB/automation
