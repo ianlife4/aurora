@@ -7,6 +7,11 @@ on:
   # schedule:
   #   - cron: '0 19 * * 5'   # 週六 03:00 台北
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只跑不 commit:完整跑 mops_daily 看有沒有錯,但不 push DB/HTML (本機 publish_cb 會把雲端新 cb_code 併回本機正本,測試用這個)'
+        type: boolean
+        default: false
 
 concurrency:
   group: cb-deep
@@ -67,8 +72,30 @@ jobs:
             git diff --cached --stat
           fi
 
+      # 2026-12-08:dry_run 只報「如果 commit 會改什麼」,不 push。雲端 DB 一推上去,本機 publish_cb 的
+      #   _merge_missing_cbs 會把雲端有、本機沒有的 cb_code 直接寫進本機正本 DB。
+      - name: Dry-run report (不 commit)
+        if: inputs.dry_run && steps.check.outputs.no_changes == 'false'
+        working-directory: ${{ github.workspace }}
+        run: |
+          git show HEAD:CB/automation/cb_data.db > "$RUNNER_TEMP/before.db"
+          python - "$RUNNER_TEMP/before.db" CB/automation/cb_data.db <<'PY'
+          import sqlite3, sys
+          a, b = (sqlite3.connect(p) for p in sys.argv[1:3])
+          ra = {r[0]: r for r in a.execute('SELECT cb_code, * FROM issued')}
+          rb = {r[0]: r for r in b.execute('SELECT cb_code, * FROM issued')}
+          cols = ['cb_code'] + [d[0] for d in b.execute('SELECT * FROM issued LIMIT 0').description]
+          print('新增 cb_code:', sorted(set(rb) - set(ra)))
+          print('消失 cb_code:', sorted(set(ra) - set(rb)))
+          for cb in sorted(set(ra) & set(rb)):
+              if ra[cb] != rb[cb]:
+                  diff = [f'{c}: {x!r} -> {y!r}' for c, x, y in zip(cols, ra[cb], rb[cb]) if x != y and not c.endswith('updated_at')]
+                  if diff:
+                      print(cb, '|', '; '.join(diff)[:400])
+          PY
+
       - name: Commit & push
-        if: steps.check.outputs.no_changes == 'false'
+        if: steps.check.outputs.no_changes == 'false' && !inputs.dry_run
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
