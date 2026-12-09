@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 11:06:43",
+  "updated_at": "2026-12-09 14:20:16",
   "summary": {
     "total": 613,
     "bidding": 1,
@@ -43,11 +43,11 @@
       "industry": "電腦及週邊設備業",
       "emerging_price": 35.61,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 0.49,
+        "revenue_growth": -5.64,
+        "gross_margin": 23.61,
+        "net_margin": 3.12,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -74,7 +74,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS 0.49 元（偏低）、營收衰退 -5.6%",
           "興櫃折扣比 -41.3%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -127,11 +127,11 @@
       "industry": "生技醫療業",
       "emerging_price": 61.04,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 1.62,
+        "revenue_growth": 33.57,
+        "gross_margin": 44.91,
+        "net_margin": 22.04,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -158,7 +158,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS 1.62 元（偏低）、營收成長 33.6%（高成長）、毛利率 44.9%（高毛利）",
           "競拍張數 1818 張（<=2000張），容易搶高",
           "興櫃折扣比 -37.0%（大幅折扣），歷史正報酬率 >82%"
         ],
@@ -212,11 +212,11 @@
       "industry": "生技醫療業",
       "emerging_price": 45.61,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 0.36,
+        "revenue_growth": 1.98,
+        "gross_margin": 47.79,
+        "net_margin": 30.8,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -243,7 +243,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS 0.36 元（偏低）、毛利率 47.8%（高毛利）",
           "競拍張數 5256 張（5000~10000張），籌碼多可保守",
           "興櫃折扣比 -38.6%（大幅折扣），歷史正報酬率 >82%"
         ],
@@ -4114,7 +4114,8 @@
         "actual_avg_win": 28.47,
         "actual_premium": 13.9,
         "actual_min_premium": 5.2
-      }
+      },
+      "listing_price": 30.49
     },
     {
       "seq": "76",
@@ -21876,6 +21877,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "其他業",
+      "emerging_price": 71.86,
       "recommendation": {
         "base_rec": {
           "conservative": 56.5,
@@ -21926,8 +21928,7 @@
         "actual_premium": 14.3,
         "actual_min_premium": 0.2
       },
-      "listing_price": 53.1,
-      "emerging_price": 71.86
+      "listing_price": 53.1
     },
     {
       "seq": "105",
@@ -31751,6 +31752,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他電子業",
+      "emerging_price": 38.49,
       "recommendation": {
         "base_rec": {
           "conservative": 33.4,
@@ -31800,8 +31802,7 @@
         "actual_premium": 17.7,
         "actual_min_premium": 11.7
       },
-      "listing_price": 34.51,
-      "emerging_price": 38.49
+      "listing_price": 34.51
     },
     {
       "seq": "54",
