@@ -1,17 +1,187 @@
 {
-  "updated_at": "2026-12-09 02:32:15",
+  "updated_at": "2026-12-09 06:03:04",
   "summary": {
-    "total": 610,
+    "total": 612,
     "bidding": 1,
-    "upcoming": 0,
-    "awaiting_result": 6,
-    "closed": 603,
-    "ipo_count": 296,
+    "upcoming": 2,
+    "awaiting_result": 0,
+    "closed": 609,
+    "ipo_count": 298,
     "cb_count": 314
   },
   "auctions": [
     {
       "seq": "1",
+      "open_date": "2026/12/17",
+      "name": "科明",
+      "code": "7881",
+      "market": "櫃檯買賣",
+      "issue_type": "初上櫃",
+      "auction_method": "美國標",
+      "bid_start": "2026/12/11",
+      "bid_end": "2026/12/15",
+      "lot_qty": "1818",
+      "min_bid_price": "38.46",
+      "min_lot_unit": "1",
+      "max_lot": "237",
+      "margin_pct": "50",
+      "process_fee": "400",
+      "listing_date": "2026/12/29",
+      "underwriter": "元大",
+      "win_total_amt": "0",
+      "win_fee_rate": "5",
+      "qualified_bids": "0",
+      "qualified_qty": "0",
+      "min_win_price": "0",
+      "max_win_price": "0",
+      "weighted_avg_price": "0",
+      "actual_underwrite_price": "0",
+      "cancelled": "",
+      "is_cb": false,
+      "status": "upcoming",
+      "category": "初上櫃",
+      "industry": "生技醫療業",
+      "emerging_price": 61.72,
+      "financials": {
+        "eps": 1.62,
+        "revenue_growth": 33.57,
+        "gross_margin": 44.91,
+        "net_margin": 22.04,
+        "available": true
+      },
+      "recommendation": {
+        "base_rec": {
+          "conservative": 48.08,
+          "moderate": 53.84,
+          "aggressive": 60.77,
+          "premium_p25": 25.0,
+          "premium_p50": 40.0,
+          "premium_p75": 58.0,
+          "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
+        },
+        "emerging_rec": {
+          "conservative": 50.61,
+          "moderate": 55.24,
+          "aggressive": 57.4,
+          "discount_p25": 18.0,
+          "discount_p50": 10.5,
+          "discount_p75": 7.0,
+          "ratio_p25": 0.82,
+          "ratio_p50": 0.895,
+          "ratio_p75": 0.93,
+          "emerging_price": 61.72,
+          "label": "興櫃價 $61.72，歷史中位折扣 -10.5%",
+          "below_min_bid": false
+        },
+        "reasons": [
+          "財務面：EPS 1.62 元（偏低）、營收成長 33.6%（高成長）、毛利率 44.9%（高毛利）",
+          "競拍張數 1818 張（<=2000張），容易搶高",
+          "興櫃折扣比 -37.7%（大幅折扣），歷史正報酬率 >82%"
+        ],
+        "risk_notes": [],
+        "discount_ratio": -37.69,
+        "hist_premium_ref": {
+          "p25": 20.0,
+          "p50": 35.0,
+          "p75": 53.0,
+          "mean": 38.7
+        },
+        "emerging_price": 61.72,
+        "conservative": 48.08,
+        "moderate": 53.84,
+        "aggressive": 60.77,
+        "premium_conservative": 25.0,
+        "premium_moderate": 40.0,
+        "premium_aggressive": 58.0
+      }
+    },
+    {
+      "seq": "2",
+      "open_date": "2026/12/17",
+      "name": "吉晟生",
+      "code": "7762",
+      "market": "櫃檯買賣",
+      "issue_type": "初上櫃",
+      "auction_method": "美國標",
+      "bid_start": "2026/12/11",
+      "bid_end": "2026/12/15",
+      "lot_qty": "5256",
+      "min_bid_price": "28",
+      "min_lot_unit": "1",
+      "max_lot": "657",
+      "margin_pct": "50",
+      "process_fee": "400",
+      "listing_date": "2026/12/29",
+      "underwriter": "宏遠",
+      "win_total_amt": "0",
+      "win_fee_rate": "5",
+      "qualified_bids": "0",
+      "qualified_qty": "0",
+      "min_win_price": "0",
+      "max_win_price": "0",
+      "weighted_avg_price": "0",
+      "actual_underwrite_price": "0",
+      "cancelled": "",
+      "is_cb": false,
+      "status": "upcoming",
+      "category": "初上櫃",
+      "industry": "生技醫療業",
+      "emerging_price": 45.68,
+      "financials": {
+        "eps": 0.36,
+        "revenue_growth": 1.98,
+        "gross_margin": 47.79,
+        "net_margin": 30.8,
+        "available": true
+      },
+      "recommendation": {
+        "base_rec": {
+          "conservative": 32.76,
+          "moderate": 36.96,
+          "aggressive": 42.0,
+          "premium_p25": 17.0,
+          "premium_p50": 32.0,
+          "premium_p75": 50.0,
+          "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
+        },
+        "emerging_rec": {
+          "conservative": 37.46,
+          "moderate": 40.88,
+          "aggressive": 42.48,
+          "discount_p25": 18.0,
+          "discount_p50": 10.5,
+          "discount_p75": 7.0,
+          "ratio_p25": 0.82,
+          "ratio_p50": 0.895,
+          "ratio_p75": 0.93,
+          "emerging_price": 45.68,
+          "label": "興櫃價 $45.68，歷史中位折扣 -10.5%",
+          "below_min_bid": false
+        },
+        "reasons": [
+          "財務面：EPS 0.36 元（偏低）、毛利率 47.8%（高毛利）",
+          "競拍張數 5256 張（5000~10000張），籌碼多可保守",
+          "興櫃折扣比 -38.7%（大幅折扣），歷史正報酬率 >82%"
+        ],
+        "risk_notes": [],
+        "discount_ratio": -38.7,
+        "hist_premium_ref": {
+          "p25": 20.0,
+          "p50": 35.0,
+          "p75": 53.0,
+          "mean": 38.7
+        },
+        "emerging_price": 45.68,
+        "conservative": 32.76,
+        "moderate": 36.96,
+        "aggressive": 42.0,
+        "premium_conservative": 17.0,
+        "premium_moderate": 32.0,
+        "premium_aggressive": 50.0
+      }
+    },
+    {
+      "seq": "3",
       "open_date": "2026/12/11",
       "name": "禾碩康-KY",
       "code": "7874",
@@ -82,7 +252,7 @@
       }
     },
     {
-      "seq": "2",
+      "seq": "4",
       "open_date": "2026/12/09",
       "name": "華芸科技",
       "code": "7801",
@@ -99,27 +269,20 @@
       "process_fee": "400",
       "listing_date": "2026/12/18",
       "underwriter": "群益",
-      "win_total_amt": "0",
+      "win_total_amt": "79667380",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "190",
+      "qualified_qty": "4703",
+      "min_win_price": "42",
+      "max_win_price": "70",
+      "weighted_avg_price": "46.86",
+      "actual_underwrite_price": "45.2000",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上櫃",
       "industry": "資訊服務業",
       "emerging_price": 63.35,
-      "financials": {
-        "eps": -0.02,
-        "revenue_growth": -13.58,
-        "gross_margin": 33.58,
-        "net_margin": -0.3,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 50.0,
@@ -145,13 +308,11 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS -0.02 元（虧損）、營收衰退 -13.6%",
+          "公開說明書財務資料暫無法取得",
           "競拍張數 1700 張（<=2000張），容易搶高",
           "興櫃折扣比 -36.9%（大幅折扣），歷史正報酬率 >82%"
         ],
-        "risk_notes": [
-          "公司尚未獲利"
-        ],
+        "risk_notes": [],
         "discount_ratio": -36.86,
         "hist_premium_ref": {
           "p25": 20.0,
@@ -165,11 +326,16 @@
         "aggressive": 63.2,
         "premium_conservative": 25.0,
         "premium_moderate": 40.0,
-        "premium_aggressive": 58.0
+        "premium_aggressive": 58.0,
+        "actual_min_win": 42.0,
+        "actual_max_win": 70.0,
+        "actual_avg_win": 46.86,
+        "actual_premium": 17.1,
+        "actual_min_premium": 5.0
       }
     },
     {
-      "seq": "3",
+      "seq": "5",
       "open_date": "2026/12/09",
       "name": "大大寬頻",
       "code": "7901",
@@ -186,27 +352,20 @@
       "process_fee": "400",
       "listing_date": "2026/12/18",
       "underwriter": "國泰",
-      "win_total_amt": "0",
+      "win_total_amt": "229681440",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "393",
+      "qualified_qty": "9909",
+      "min_win_price": "49",
+      "max_win_price": "61.5",
+      "weighted_avg_price": "53.17",
+      "actual_underwrite_price": "53.1700",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上市",
       "industry": "通信網路業",
       "emerging_price": 74.17,
-      "financials": {
-        "eps": 1.15,
-        "revenue_growth": 2.21,
-        "gross_margin": 56.02,
-        "net_margin": 29.19,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 56.38,
@@ -232,7 +391,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 1.15 元（偏低）、毛利率 56.0%（高毛利）",
+          "公開說明書財務資料暫無法取得",
           "興櫃折扣比 -34.5%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -249,11 +408,16 @@
         "aggressive": 71.93,
         "premium_conservative": 16.0,
         "premium_moderate": 30.0,
-        "premium_aggressive": 48.0
+        "premium_aggressive": 48.0,
+        "actual_min_win": 49.0,
+        "actual_max_win": 61.5,
+        "actual_avg_win": 53.17,
+        "actual_premium": 9.4,
+        "actual_min_premium": 0.8
       }
     },
     {
-      "seq": "4",
+      "seq": "6",
       "open_date": "2026/12/09",
       "name": "宏偉",
       "code": "4565",
@@ -270,27 +434,20 @@
       "process_fee": "400",
       "listing_date": "2026/12/18",
       "underwriter": "中國信託",
-      "win_total_amt": "0",
+      "win_total_amt": "414378190",
       "win_fee_rate": "4",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "1306",
+      "qualified_qty": "22536",
+      "min_win_price": "70.12",
+      "max_win_price": "97",
+      "weighted_avg_price": "73.77",
+      "actual_underwrite_price": "72.0000",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上櫃",
       "industry": "電機機械",
-      "emerging_price": 115.01,
-      "financials": {
-        "eps": 2.73,
-        "revenue_growth": 44.97,
-        "gross_margin": 48.57,
-        "net_margin": 32.58,
-        "available": true
-      },
+      "emerging_price": 93.58,
       "recommendation": {
         "base_rec": {
           "conservative": 70.2,
@@ -302,43 +459,48 @@
           "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
         },
         "emerging_rec": {
-          "conservative": 94.31,
-          "moderate": 102.93,
-          "aggressive": 106.96,
+          "conservative": 76.74,
+          "moderate": 83.75,
+          "aggressive": 87.03,
           "discount_p25": 18.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.82,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 115.01,
-          "label": "興櫃價 $115.01，歷史中位折扣 -10.5%",
+          "emerging_price": 93.58,
+          "label": "興櫃價 $93.58，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 2.73 元（中等）、營收成長 45.0%（高成長）、毛利率 48.6%（高毛利）",
+          "公開說明書財務資料暫無法取得",
           "競拍張數 5617 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -47.8%（大幅折扣），歷史正報酬率 >82%"
+          "興櫃折扣比 -35.9%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -47.83,
+        "discount_ratio": -35.88,
         "hist_premium_ref": {
           "p25": 20.0,
           "p50": 35.0,
           "p75": 53.0,
           "mean": 38.7
         },
-        "emerging_price": 115.01,
+        "emerging_price": 93.58,
         "conservative": 70.2,
         "moderate": 79.2,
         "aggressive": 90.0,
         "premium_conservative": 17.0,
         "premium_moderate": 32.0,
-        "premium_aggressive": 50.0
+        "premium_aggressive": 50.0,
+        "actual_min_win": 70.12,
+        "actual_max_win": 97.0,
+        "actual_avg_win": 73.77,
+        "actual_premium": 23.0,
+        "actual_min_premium": 16.9
       }
     },
     {
-      "seq": "5",
+      "seq": "7",
       "open_date": "2026/12/09",
       "name": "英柏得",
       "code": "7843",
@@ -355,27 +517,20 @@
       "process_fee": "400",
       "listing_date": "2026/12/18",
       "underwriter": "宏遠",
-      "win_total_amt": "0",
+      "win_total_amt": "88116630",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "275",
+      "qualified_qty": "5321",
+      "min_win_price": "36",
+      "max_win_price": "55.8",
+      "weighted_avg_price": "39.09",
+      "actual_underwrite_price": "39.0900",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上市",
       "industry": "半導體業",
       "emerging_price": 58.73,
-      "financials": {
-        "eps": 1.85,
-        "revenue_growth": 177.18,
-        "gross_margin": 52.08,
-        "net_margin": 24.86,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 41.76,
@@ -401,7 +556,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 1.85 元（偏低）、營收成長 177.2%（高成長）、毛利率 52.1%（高毛利）",
+          "公開說明書財務資料暫無法取得",
           "興櫃折扣比 -38.7%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -418,11 +573,16 @@
         "aggressive": 53.28,
         "premium_conservative": 16.0,
         "premium_moderate": 30.0,
-        "premium_aggressive": 48.0
+        "premium_aggressive": 48.0,
+        "actual_min_win": 36.0,
+        "actual_max_win": 55.8,
+        "actual_avg_win": 39.09,
+        "actual_premium": 8.6,
+        "actual_min_premium": 0.0
       }
     },
     {
-      "seq": "6",
+      "seq": "8",
       "open_date": "2026/12/09",
       "name": "貝爾威勒",
       "code": "7861",
@@ -439,27 +599,20 @@
       "process_fee": "400",
       "listing_date": "2026/12/18",
       "underwriter": "元大",
-      "win_total_amt": "0",
+      "win_total_amt": "2634362010",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "1009",
+      "qualified_qty": "6690",
+      "min_win_price": "409.23",
+      "max_win_price": "597.79",
+      "weighted_avg_price": "449.86",
+      "actual_underwrite_price": "449.8600",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上市",
       "industry": "電子零組件業",
       "emerging_price": 607.43,
-      "financials": {
-        "eps": 11.77,
-        "revenue_growth": 80.02,
-        "gross_margin": 55.89,
-        "net_margin": 29.69,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 462.43,
@@ -485,7 +638,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 11.77 元（優良）、營收成長 80.0%（高成長）、毛利率 55.9%（高毛利）",
+          "公開說明書財務資料暫無法取得",
           "競拍張數 5856 張（5000~10000張），籌碼多可保守",
           "興櫃折扣比 -32.6%（大幅折扣），歷史正報酬率 >82%"
         ],
@@ -503,11 +656,16 @@
         "aggressive": 593.38,
         "premium_conservative": 13.0,
         "premium_moderate": 27.0,
-        "premium_aggressive": 45.0
+        "premium_aggressive": 45.0,
+        "actual_min_win": 409.23,
+        "actual_max_win": 597.79,
+        "actual_avg_win": 449.86,
+        "actual_premium": 9.9,
+        "actual_min_premium": 0.0
       }
     },
     {
-      "seq": "7",
+      "seq": "9",
       "open_date": "2026/12/09",
       "name": "登豐",
       "code": "7872",
@@ -524,27 +682,20 @@
       "process_fee": "400",
       "listing_date": "2026/12/18",
       "underwriter": "兆豐",
-      "win_total_amt": "0",
+      "win_total_amt": "47615110",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "506",
+      "qualified_qty": "11406",
+      "min_win_price": "21.1",
+      "max_win_price": "30.1",
+      "weighted_avg_price": "23.48",
+      "actual_underwrite_price": "18.8800",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
       "emerging_price": 36.2,
-      "financials": {
-        "eps": 0.32,
-        "revenue_growth": -33.13,
-        "gross_margin": 24.1,
-        "net_margin": 6.37,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 19.2,
@@ -570,7 +721,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 0.32 元（偏低）、營收衰退 -33.1%",
+          "公開說明書財務資料暫無法取得",
           "興櫃折扣比 -55.8%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -587,11 +738,16 @@
         "aggressive": 24.48,
         "premium_conservative": 20.0,
         "premium_moderate": 35.0,
-        "premium_aggressive": 53.0
+        "premium_aggressive": 53.0,
+        "actual_min_win": 21.1,
+        "actual_max_win": 30.1,
+        "actual_avg_win": 23.48,
+        "actual_premium": 46.8,
+        "actual_min_premium": 31.9
       }
     },
     {
-      "seq": "8",
+      "seq": "10",
       "open_date": "2026/12/08",
       "name": "耐特",
       "code": "8058",
@@ -673,7 +829,7 @@
       }
     },
     {
-      "seq": "9",
+      "seq": "11",
       "open_date": "2026/11/25",
       "name": "全球傳動三",
       "code": "45403",
@@ -705,7 +861,7 @@
       "industry": ""
     },
     {
-      "seq": "10",
+      "seq": "12",
       "open_date": "2026/11/23",
       "name": "永擎一",
       "code": "77111",
@@ -737,7 +893,7 @@
       "industry": ""
     },
     {
-      "seq": "11",
+      "seq": "13",
       "open_date": "2026/11/20",
       "name": "騰勢",
       "code": "7889",
@@ -821,7 +977,7 @@
       "listing_price": 46.07
     },
     {
-      "seq": "12",
+      "seq": "14",
       "open_date": "2026/11/17",
       "name": "宏于電機",
       "code": "7869",
@@ -905,7 +1061,7 @@
       "listing_price": 182.9
     },
     {
-      "seq": "13",
+      "seq": "15",
       "open_date": "2026/11/17",
       "name": "華邦電五",
       "code": "23445",
@@ -937,7 +1093,7 @@
       "industry": ""
     },
     {
-      "seq": "14",
+      "seq": "16",
       "open_date": "2026/11/16",
       "name": "濱川七",
       "code": "15697",
@@ -969,7 +1125,7 @@
       "industry": ""
     },
     {
-      "seq": "15",
+      "seq": "17",
       "open_date": "2026/11/10",
       "name": "宏偉",
       "code": "4565",
@@ -1047,7 +1203,7 @@
       }
     },
     {
-      "seq": "16",
+      "seq": "18",
       "open_date": "2026/11/10",
       "name": "耐特",
       "code": "8058",
@@ -1124,7 +1280,7 @@
       }
     },
     {
-      "seq": "17",
+      "seq": "19",
       "open_date": "2026/11/05",
       "name": "騏億鑫",
       "code": "7848",
@@ -1207,7 +1363,7 @@
       "listing_price": 252.92
     },
     {
-      "seq": "18",
+      "seq": "20",
       "open_date": "2026/11/03",
       "name": "泰谷五",
       "code": "33395",
@@ -1239,7 +1395,7 @@
       "industry": ""
     },
     {
-      "seq": "19",
+      "seq": "21",
       "open_date": "2026/11/02",
       "name": "光譜四",
       "code": "53814",
@@ -1271,7 +1427,7 @@
       "industry": ""
     },
     {
-      "seq": "20",
+      "seq": "22",
       "open_date": "2026/10/19",
       "name": "特力屋",
       "code": "7867",
@@ -1355,7 +1511,7 @@
       "listing_price": 44.2
     },
     {
-      "seq": "21",
+      "seq": "23",
       "open_date": "2026/10/19",
       "name": "和暢科技",
       "code": "6825",
@@ -1438,7 +1594,7 @@
       "listing_price": 23.22
     },
     {
-      "seq": "22",
+      "seq": "24",
       "open_date": "2026/10/19",
       "name": "生合一",
       "code": "12951",
@@ -1470,7 +1626,7 @@
       "industry": ""
     },
     {
-      "seq": "23",
+      "seq": "25",
       "open_date": "2026/10/15",
       "name": "東擎科技",
       "code": "7710",
@@ -1553,7 +1709,7 @@
       "listing_price": 128.5
     },
     {
-      "seq": "24",
+      "seq": "26",
       "open_date": "2026/10/14",
       "name": "藍新資訊",
       "code": "6938",
@@ -1636,7 +1792,7 @@
       }
     },
     {
-      "seq": "25",
+      "seq": "27",
       "open_date": "2026/10/14",
       "name": "啟碁五",
       "code": "62855",
@@ -1668,7 +1824,7 @@
       "industry": ""
     },
     {
-      "seq": "26",
+      "seq": "28",
       "open_date": "2026/10/14",
       "name": "程曦資訊",
       "code": "6898",
@@ -1750,7 +1906,7 @@
       }
     },
     {
-      "seq": "27",
+      "seq": "29",
       "open_date": "2026/10/13",
       "name": "湧盛",
       "code": "2249",
@@ -1833,7 +1989,7 @@
       "listing_price": 68.11
     },
     {
-      "seq": "28",
+      "seq": "30",
       "open_date": "2026/10/13",
       "name": "高力六",
       "code": "89966",
@@ -1865,7 +2021,7 @@
       "industry": ""
     },
     {
-      "seq": "29",
+      "seq": "31",
       "open_date": "2026/10/12",
       "name": "欣大健康一",
       "code": "41981",
@@ -1897,7 +2053,7 @@
       "industry": ""
     },
     {
-      "seq": "30",
+      "seq": "32",
       "open_date": "2026/10/12",
       "name": "楠梓電一",
       "code": "23161",
@@ -1929,7 +2085,7 @@
       "industry": ""
     },
     {
-      "seq": "31",
+      "seq": "33",
       "open_date": "2026/10/08",
       "name": "中華化二",
       "code": "17272",
@@ -1961,7 +2117,7 @@
       "industry": ""
     },
     {
-      "seq": "32",
+      "seq": "34",
       "open_date": "2026/10/08",
       "name": "泰合",
       "code": "6467",
@@ -2045,7 +2201,7 @@
       "listing_price": 200.0
     },
     {
-      "seq": "33",
+      "seq": "35",
       "open_date": "2026/10/08",
       "name": "尖點三",
       "code": "80213",
@@ -2077,7 +2233,7 @@
       "industry": ""
     },
     {
-      "seq": "34",
+      "seq": "36",
       "open_date": "2026/10/05",
       "name": "精華生醫",
       "code": "7806",
@@ -2160,7 +2316,7 @@
       "listing_price": 56.17
     },
     {
-      "seq": "35",
+      "seq": "37",
       "open_date": "2026/09/23",
       "name": "儒億",
       "code": "6604",
@@ -2244,7 +2400,7 @@
       "listing_price": 25.26
     },
     {
-      "seq": "36",
+      "seq": "38",
       "open_date": "2026/09/23",
       "name": "可寧衛三",
       "code": "84223",
@@ -2276,7 +2432,7 @@
       "industry": ""
     },
     {
-      "seq": "37",
+      "seq": "39",
       "open_date": "2026/09/21",
       "name": "晶豪科二",
       "code": "30062",
@@ -2308,7 +2464,7 @@
       "industry": ""
     },
     {
-      "seq": "38",
+      "seq": "40",
       "open_date": "2026/09/17",
       "name": "星宇航空二",
       "code": "26462",
@@ -2340,7 +2496,7 @@
       "industry": ""
     },
     {
-      "seq": "39",
+      "seq": "41",
       "open_date": "2026/09/16",
       "name": "增你強六",
       "code": "30286",
@@ -2372,7 +2528,7 @@
       "industry": ""
     },
     {
-      "seq": "40",
+      "seq": "42",
       "open_date": "2026/09/11",
       "name": "漢測",
       "code": "7856",
@@ -2455,7 +2611,7 @@
       "listing_price": 4673.59
     },
     {
-      "seq": "41",
+      "seq": "43",
       "open_date": "2026/09/11",
       "name": "晶宏五",
       "code": "31415",
@@ -2487,7 +2643,7 @@
       "industry": ""
     },
     {
-      "seq": "42",
+      "seq": "44",
       "open_date": "2026/09/11",
       "name": "辛耘四",
       "code": "35834",
@@ -2519,7 +2675,7 @@
       "industry": ""
     },
     {
-      "seq": "43",
+      "seq": "45",
       "open_date": "2026/09/10",
       "name": "晟田五",
       "code": "45415",
@@ -2551,7 +2707,7 @@
       "industry": ""
     },
     {
-      "seq": "44",
+      "seq": "46",
       "open_date": "2026/09/07",
       "name": "床的世界",
       "code": "2938",
@@ -2635,7 +2791,7 @@
       "listing_price": 18.58
     },
     {
-      "seq": "45",
+      "seq": "47",
       "open_date": "2026/09/01",
       "name": "和亞智慧",
       "code": "7825",
@@ -2719,7 +2875,7 @@
       "listing_price": 102.01
     },
     {
-      "seq": "46",
+      "seq": "48",
       "open_date": "2026/09/01",
       "name": "寶一一",
       "code": "82221",
@@ -2751,7 +2907,7 @@
       "industry": ""
     },
     {
-      "seq": "47",
+      "seq": "49",
       "open_date": "2026/08/27",
       "name": "盟立三",
       "code": "24643",
@@ -2783,7 +2939,7 @@
       "industry": ""
     },
     {
-      "seq": "48",
+      "seq": "50",
       "open_date": "2026/08/26",
       "name": "中砂二",
       "code": "15602",
@@ -2815,7 +2971,7 @@
       "industry": ""
     },
     {
-      "seq": "49",
+      "seq": "51",
       "open_date": "2026/08/26",
       "name": "聯電二",
       "code": "23032",
@@ -2847,7 +3003,7 @@
       "industry": ""
     },
     {
-      "seq": "50",
+      "seq": "52",
       "open_date": "2026/08/20",
       "name": "正達四",
       "code": "31494",
@@ -2879,7 +3035,7 @@
       "industry": ""
     },
     {
-      "seq": "51",
+      "seq": "53",
       "open_date": "2026/08/19",
       "name": "國統六",
       "code": "89366",
@@ -2911,7 +3067,7 @@
       "industry": ""
     },
     {
-      "seq": "52",
+      "seq": "54",
       "open_date": "2026/08/14",
       "name": "倚強科一",
       "code": "32191",
@@ -2943,7 +3099,7 @@
       "industry": ""
     },
     {
-      "seq": "53",
+      "seq": "55",
       "open_date": "2026/08/07",
       "name": "皇龍二",
       "code": "35122",
@@ -2975,7 +3131,7 @@
       "industry": ""
     },
     {
-      "seq": "54",
+      "seq": "56",
       "open_date": "2026/08/07",
       "name": "十銓五",
       "code": "49675",
@@ -3007,7 +3163,7 @@
       "industry": ""
     },
     {
-      "seq": "55",
+      "seq": "57",
       "open_date": "2026/08/06",
       "name": "聖暉三",
       "code": "55363",
@@ -3039,7 +3195,7 @@
       "industry": ""
     },
     {
-      "seq": "56",
+      "seq": "58",
       "open_date": "2026/08/06",
       "name": "國統五",
       "code": "89365",
@@ -3071,7 +3227,7 @@
       "industry": ""
     },
     {
-      "seq": "57",
+      "seq": "59",
       "open_date": "2026/08/04",
       "name": "博智三",
       "code": "81553",
@@ -3103,7 +3259,7 @@
       "industry": ""
     },
     {
-      "seq": "58",
+      "seq": "60",
       "open_date": "2026/08/03",
       "name": "聯亞一",
       "code": "30811",
@@ -3135,7 +3291,7 @@
       "industry": ""
     },
     {
-      "seq": "59",
+      "seq": "61",
       "open_date": "2026/07/31",
       "name": "和運租車",
       "code": "7855",
@@ -3219,7 +3375,7 @@
       "listing_price": 43.75
     },
     {
-      "seq": "60",
+      "seq": "62",
       "open_date": "2026/07/30",
       "name": "華德動能",
       "code": "2237",
@@ -3303,7 +3459,7 @@
       "listing_price": 27.0
     },
     {
-      "seq": "61",
+      "seq": "63",
       "open_date": "2026/07/30",
       "name": "雍智科技一",
       "code": "66831",
@@ -3335,7 +3491,7 @@
       "industry": ""
     },
     {
-      "seq": "62",
+      "seq": "64",
       "open_date": "2026/07/29",
       "name": "巨漢二",
       "code": "69032",
@@ -3367,7 +3523,7 @@
       "industry": ""
     },
     {
-      "seq": "63",
+      "seq": "65",
       "open_date": "2026/07/27",
       "name": "雙鍵二",
       "code": "47642",
@@ -3399,7 +3555,7 @@
       "industry": ""
     },
     {
-      "seq": "64",
+      "seq": "66",
       "open_date": "2026/07/27",
       "name": "昶昕一",
       "code": "84381",
@@ -3431,7 +3587,7 @@
       "industry": ""
     },
     {
-      "seq": "65",
+      "seq": "67",
       "open_date": "2026/07/17",
       "name": "大鵬科",
       "code": "7689",
@@ -3514,7 +3670,7 @@
       "listing_price": 175.0
     },
     {
-      "seq": "66",
+      "seq": "68",
       "open_date": "2026/07/15",
       "name": "永悅健康",
       "code": "7835",
@@ -3583,7 +3739,7 @@
       "listing_price": 39.95
     },
     {
-      "seq": "67",
+      "seq": "69",
       "open_date": "2026/07/15",
       "name": "威宏三KY",
       "code": "84423",
@@ -3615,7 +3771,7 @@
       "industry": ""
     },
     {
-      "seq": "68",
+      "seq": "70",
       "open_date": "2026/07/15",
       "name": "雲豹能源二",
       "code": "68692",
@@ -3647,7 +3803,7 @@
       "industry": ""
     },
     {
-      "seq": "69",
+      "seq": "71",
       "open_date": "2026/07/14",
       "name": "台鎔科技",
       "code": "6947",
@@ -3731,7 +3887,7 @@
       "listing_price": 78.5
     },
     {
-      "seq": "70",
+      "seq": "72",
       "open_date": "2026/07/13",
       "name": "安國一",
       "code": "80541",
@@ -3763,7 +3919,7 @@
       "industry": ""
     },
     {
-      "seq": "71",
+      "seq": "73",
       "open_date": "2026/07/08",
       "name": "萬旭三",
       "code": "61343",
@@ -3795,7 +3951,7 @@
       "industry": ""
     },
     {
-      "seq": "72",
+      "seq": "74",
       "open_date": "2026/07/06",
       "name": "海昌生技",
       "code": "7814",
@@ -3878,7 +4034,7 @@
       "listing_price": 30.49
     },
     {
-      "seq": "73",
+      "seq": "75",
       "open_date": "2026/07/03",
       "name": "擎亞三",
       "code": "80963",
@@ -3910,7 +4066,7 @@
       "industry": ""
     },
     {
-      "seq": "74",
+      "seq": "76",
       "open_date": "2026/06/23",
       "name": "萬潤六",
       "code": "61876",
@@ -3942,7 +4098,7 @@
       "industry": ""
     },
     {
-      "seq": "75",
+      "seq": "77",
       "open_date": "2026/06/22",
       "name": "宜鼎二",
       "code": "52892",
@@ -3974,7 +4130,7 @@
       "industry": ""
     },
     {
-      "seq": "76",
+      "seq": "78",
       "open_date": "2026/06/18",
       "name": "佐登四KY",
       "code": "41904",
@@ -4006,7 +4162,7 @@
       "industry": ""
     },
     {
-      "seq": "77",
+      "seq": "79",
       "open_date": "2026/06/18",
       "name": "正基三",
       "code": "65463",
@@ -4038,7 +4194,7 @@
       "industry": ""
     },
     {
-      "seq": "78",
+      "seq": "80",
       "open_date": "2026/06/16",
       "name": "海昌生技",
       "code": "7814",
@@ -4115,7 +4271,7 @@
       }
     },
     {
-      "seq": "79",
+      "seq": "81",
       "open_date": "2026/06/16",
       "name": "和迅",
       "code": "6986",
@@ -4198,7 +4354,7 @@
       "listing_price": 46.36
     },
     {
-      "seq": "80",
+      "seq": "82",
       "open_date": "2026/06/09",
       "name": "英濟三",
       "code": "32943",
@@ -4230,7 +4386,7 @@
       "industry": ""
     },
     {
-      "seq": "81",
+      "seq": "83",
       "open_date": "2026/06/08",
       "name": "立弘",
       "code": "1780",
@@ -4314,7 +4470,7 @@
       "listing_price": 26.48
     },
     {
-      "seq": "82",
+      "seq": "84",
       "open_date": "2026/06/04",
       "name": "達人網",
       "code": "7839",
@@ -4398,7 +4554,7 @@
       "listing_price": 51.32
     },
     {
-      "seq": "83",
+      "seq": "85",
       "open_date": "2026/06/01",
       "name": "岳豐十",
       "code": "622010",
@@ -4430,7 +4586,7 @@
       "industry": ""
     },
     {
-      "seq": "84",
+      "seq": "86",
       "open_date": "2026/05/29",
       "name": "昇達科三",
       "code": "34913",
@@ -4462,7 +4618,7 @@
       "industry": ""
     },
     {
-      "seq": "85",
+      "seq": "87",
       "open_date": "2026/05/28",
       "name": "長興二",
       "code": "17172",
@@ -4494,7 +4650,7 @@
       "industry": ""
     },
     {
-      "seq": "86",
+      "seq": "88",
       "open_date": "2026/05/27",
       "name": "圓祥生技",
       "code": "6945",
@@ -4578,7 +4734,7 @@
       "listing_price": 102.74
     },
     {
-      "seq": "87",
+      "seq": "89",
       "open_date": "2026/05/20",
       "name": "新盛力一",
       "code": "49311",
@@ -4610,7 +4766,7 @@
       "industry": ""
     },
     {
-      "seq": "88",
+      "seq": "90",
       "open_date": "2026/05/19",
       "name": "新應材一",
       "code": "47491",
@@ -4642,7 +4798,7 @@
       "industry": ""
     },
     {
-      "seq": "89",
+      "seq": "91",
       "open_date": "2026/05/18",
       "name": "精誠金融",
       "code": "7819",
@@ -4725,7 +4881,7 @@
       "listing_price": 47.77
     },
     {
-      "seq": "90",
+      "seq": "92",
       "open_date": "2026/05/14",
       "name": "華洋精機",
       "code": "6983",
@@ -4809,7 +4965,7 @@
       "listing_price": 351.45
     },
     {
-      "seq": "91",
+      "seq": "93",
       "open_date": "2026/05/14",
       "name": "霖宏二",
       "code": "54642",
@@ -4841,7 +4997,7 @@
       "industry": ""
     },
     {
-      "seq": "92",
+      "seq": "94",
       "open_date": "2026/05/13",
       "name": "聚恆",
       "code": "4582",
@@ -4925,7 +5081,7 @@
       "listing_price": 24.15
     },
     {
-      "seq": "93",
+      "seq": "95",
       "open_date": "2026/05/12",
       "name": "家登六",
       "code": "36806",
@@ -4957,7 +5113,7 @@
       "industry": ""
     },
     {
-      "seq": "94",
+      "seq": "96",
       "open_date": "2026/05/12",
       "name": "崑鼎二",
       "code": "68032",
@@ -4989,7 +5145,7 @@
       "industry": ""
     },
     {
-      "seq": "95",
+      "seq": "97",
       "open_date": "2026/05/11",
       "name": "雲象科技",
       "code": "7803",
@@ -5072,7 +5228,7 @@
       "listing_price": 22.95
     },
     {
-      "seq": "96",
+      "seq": "98",
       "open_date": "2026/05/07",
       "name": "溢泰實業",
       "code": "7818",
@@ -5156,7 +5312,7 @@
       "listing_price": 63.8
     },
     {
-      "seq": "97",
+      "seq": "99",
       "open_date": "2026/05/05",
       "name": "鉅橡六",
       "code": "80746",
@@ -5188,7 +5344,7 @@
       "industry": ""
     },
     {
-      "seq": "98",
+      "seq": "100",
       "open_date": "2026/05/05",
       "name": "晟德九",
       "code": "41239",
@@ -5220,7 +5376,7 @@
       "industry": ""
     },
     {
-      "seq": "99",
+      "seq": "101",
       "open_date": "2026/05/04",
       "name": "金雨一",
       "code": "45031",
@@ -5252,7 +5408,7 @@
       "industry": ""
     },
     {
-      "seq": "100",
+      "seq": "102",
       "open_date": "2026/04/29",
       "name": "jpp五KY",
       "code": "52845",
@@ -5284,7 +5440,7 @@
       "industry": ""
     },
     {
-      "seq": "101",
+      "seq": "103",
       "open_date": "2026/04/29",
       "name": "天能綠電",
       "code": "7842",
@@ -5367,7 +5523,7 @@
       "listing_price": 117.88
     },
     {
-      "seq": "102",
+      "seq": "104",
       "open_date": "2026/04/29",
       "name": "基米",
       "code": "4195",
@@ -5451,7 +5607,7 @@
       "listing_price": 22.3
     },
     {
-      "seq": "103",
+      "seq": "105",
       "open_date": "2026/04/28",
       "name": "耀穎",
       "code": "7772",
@@ -5535,7 +5691,7 @@
       "listing_price": 189.51
     },
     {
-      "seq": "104",
+      "seq": "106",
       "open_date": "2026/04/27",
       "name": "頌勝科技",
       "code": "7768",
@@ -5619,7 +5775,7 @@
       "listing_price": 384.5
     },
     {
-      "seq": "105",
+      "seq": "107",
       "open_date": "2026/04/24",
       "name": "敘豐",
       "code": "3485",
@@ -5702,7 +5858,7 @@
       "listing_price": 298.1
     },
     {
-      "seq": "106",
+      "seq": "108",
       "open_date": "2026/04/23",
       "name": "宇瞻一",
       "code": "82711",
@@ -5734,7 +5890,7 @@
       "industry": ""
     },
     {
-      "seq": "107",
+      "seq": "109",
       "open_date": "2026/04/22",
       "name": "永捷八",
       "code": "47148",
@@ -5766,7 +5922,7 @@
       "industry": ""
     },
     {
-      "seq": "108",
+      "seq": "110",
       "open_date": "2026/04/21",
       "name": "永笙-KY",
       "code": "4178",
@@ -5850,7 +6006,7 @@
       "listing_price": 19.1
     },
     {
-      "seq": "109",
+      "seq": "111",
       "open_date": "2026/04/17",
       "name": "享溫馨",
       "code": "7760",
@@ -5933,7 +6089,7 @@
       "listing_price": 35.8
     },
     {
-      "seq": "110",
+      "seq": "112",
       "open_date": "2026/04/16",
       "name": "立盈",
       "code": "7820",
@@ -6016,7 +6172,7 @@
       "listing_price": 146.24
     },
     {
-      "seq": "111",
+      "seq": "113",
       "open_date": "2026/04/13",
       "name": "創新服務",
       "code": "7828",
@@ -6099,7 +6255,7 @@
       "listing_price": 1579.63
     },
     {
-      "seq": "112",
+      "seq": "114",
       "open_date": "2026/04/09",
       "name": "宏碁智新",
       "code": "7794",
@@ -6182,7 +6338,7 @@
       "listing_price": 39.72
     },
     {
-      "seq": "113",
+      "seq": "115",
       "open_date": "2026/04/09",
       "name": "神數",
       "code": "7821",
@@ -6266,7 +6422,7 @@
       "listing_price": 51.8
     },
     {
-      "seq": "114",
+      "seq": "116",
       "open_date": "2026/04/02",
       "name": "保瑞五",
       "code": "64725",
@@ -6298,7 +6454,7 @@
       "industry": ""
     },
     {
-      "seq": "115",
+      "seq": "117",
       "open_date": "2026/03/26",
       "name": "泰宗",
       "code": "4169",
@@ -6382,7 +6538,7 @@
       "listing_price": 145.0
     },
     {
-      "seq": "116",
+      "seq": "118",
       "open_date": "2026/03/19",
       "name": "倍利科",
       "code": "7822",
@@ -6465,7 +6621,7 @@
       "listing_price": 1695.0
     },
     {
-      "seq": "117",
+      "seq": "119",
       "open_date": "2026/03/19",
       "name": "公勝保經",
       "code": "6028",
@@ -6548,7 +6704,7 @@
       "listing_price": 86.33
     },
     {
-      "seq": "118",
+      "seq": "120",
       "open_date": "2026/03/17",
       "name": "今皓二",
       "code": "30112",
@@ -6580,7 +6736,7 @@
       "industry": ""
     },
     {
-      "seq": "119",
+      "seq": "121",
       "open_date": "2026/03/17",
       "name": "世紀風電",
       "code": "2072",
@@ -6664,7 +6820,7 @@
       "listing_price": 187.5
     },
     {
-      "seq": "120",
+      "seq": "122",
       "open_date": "2026/03/16",
       "name": "民盛",
       "code": "7811",
@@ -6747,7 +6903,7 @@
       "listing_price": 91.84
     },
     {
-      "seq": "121",
+      "seq": "123",
       "open_date": "2026/03/16",
       "name": "宏碁遊戲",
       "code": "6908",
@@ -6831,7 +6987,7 @@
       "listing_price": 48.1
     },
     {
-      "seq": "122",
+      "seq": "124",
       "open_date": "2026/03/16",
       "name": "逸達一",
       "code": "65761",
@@ -6863,7 +7019,7 @@
       "industry": ""
     },
     {
-      "seq": "123",
+      "seq": "125",
       "open_date": "2026/03/13",
       "name": "定穎投控二",
       "code": "37152",
@@ -6895,7 +7051,7 @@
       "industry": ""
     },
     {
-      "seq": "124",
+      "seq": "126",
       "open_date": "2026/03/11",
       "name": "聯上六",
       "code": "41136",
@@ -6927,7 +7083,7 @@
       "industry": ""
     },
     {
-      "seq": "125",
+      "seq": "127",
       "open_date": "2026/03/10",
       "name": "高端疫苗二",
       "code": "65472",
@@ -6959,7 +7115,7 @@
       "industry": ""
     },
     {
-      "seq": "126",
+      "seq": "128",
       "open_date": "2026/03/10",
       "name": "鴻呈一",
       "code": "69131",
@@ -6991,7 +7147,7 @@
       "industry": ""
     },
     {
-      "seq": "127",
+      "seq": "129",
       "open_date": "2026/03/05",
       "name": "雙鴻七",
       "code": "33247",
@@ -7023,7 +7179,7 @@
       "industry": ""
     },
     {
-      "seq": "128",
+      "seq": "130",
       "open_date": "2026/01/27",
       "name": "穎崴二",
       "code": "65152",
@@ -7055,7 +7211,7 @@
       "industry": ""
     },
     {
-      "seq": "129",
+      "seq": "131",
       "open_date": "2026/01/27",
       "name": "奧義賽博-KY創",
       "code": "7823",
@@ -7125,7 +7281,7 @@
       "listing_price": 148.0
     },
     {
-      "seq": "130",
+      "seq": "132",
       "open_date": "2026/01/26",
       "name": "閎康二",
       "code": "35872",
@@ -7157,7 +7313,7 @@
       "industry": ""
     },
     {
-      "seq": "131",
+      "seq": "133",
       "open_date": "2026/01/23",
       "name": "久舜",
       "code": "5547",
@@ -7240,7 +7396,7 @@
       "listing_price": 22.8
     },
     {
-      "seq": "132",
+      "seq": "134",
       "open_date": "2026/01/23",
       "name": "騰輝電子二KY",
       "code": "66722",
@@ -7272,7 +7428,7 @@
       "industry": ""
     },
     {
-      "seq": "133",
+      "seq": "135",
       "open_date": "2026/01/23",
       "name": "勤誠三",
       "code": "82103",
@@ -7304,7 +7460,7 @@
       "industry": ""
     },
     {
-      "seq": "134",
+      "seq": "136",
       "open_date": "2026/01/22",
       "name": "心誠鎂",
       "code": "6934",
@@ -7387,7 +7543,7 @@
       "listing_price": 164.5
     },
     {
-      "seq": "135",
+      "seq": "137",
       "open_date": "2026/01/20",
       "name": "雅特力-KY",
       "code": "6907",
@@ -7457,7 +7613,7 @@
       "listing_price": 49.62
     },
     {
-      "seq": "136",
+      "seq": "138",
       "open_date": "2026/01/20",
       "name": "寬魚一",
       "code": "61011",
@@ -7489,7 +7645,7 @@
       "industry": ""
     },
     {
-      "seq": "137",
+      "seq": "139",
       "open_date": "2026/01/20",
       "name": "富田",
       "code": "4590",
@@ -7572,7 +7728,7 @@
       "listing_price": 91.6
     },
     {
-      "seq": "138",
+      "seq": "140",
       "open_date": "2026/01/19",
       "name": "安葆",
       "code": "7792",
@@ -7655,7 +7811,7 @@
       "listing_price": 395.89
     },
     {
-      "seq": "139",
+      "seq": "141",
       "open_date": "2026/01/16",
       "name": "全新三",
       "code": "24553",
@@ -7687,7 +7843,7 @@
       "industry": ""
     },
     {
-      "seq": "140",
+      "seq": "142",
       "open_date": "2026/01/13",
       "name": "旅天下",
       "code": "6961",
@@ -7770,7 +7926,7 @@
       "listing_price": 61.76
     },
     {
-      "seq": "141",
+      "seq": "143",
       "open_date": "2026/01/13",
       "name": "大東電",
       "code": "1623",
@@ -7853,7 +8009,7 @@
       "listing_price": 295.0
     },
     {
-      "seq": "142",
+      "seq": "144",
       "open_date": "2026/01/13",
       "name": "志聖三",
       "code": "24673",
@@ -7885,7 +8041,7 @@
       "industry": ""
     },
     {
-      "seq": "143",
+      "seq": "145",
       "open_date": "2026/01/13",
       "name": "億而得",
       "code": "6423",
@@ -7968,7 +8124,7 @@
       "emerging_price": 116.94
     },
     {
-      "seq": "144",
+      "seq": "146",
       "open_date": "2026/01/12",
       "name": "聯嘉投控一",
       "code": "37171",
@@ -8000,7 +8156,7 @@
       "industry": ""
     },
     {
-      "seq": "145",
+      "seq": "147",
       "open_date": "2026/01/09",
       "name": "天品三",
       "code": "61993",
@@ -8032,7 +8188,7 @@
       "industry": ""
     },
     {
-      "seq": "146",
+      "seq": "148",
       "open_date": "2026/01/09",
       "name": "尖點二",
       "code": "80212",
@@ -8064,7 +8220,7 @@
       "industry": ""
     },
     {
-      "seq": "147",
+      "seq": "149",
       "open_date": "2026/01/07",
       "name": "輝創",
       "code": "6722",
@@ -8148,7 +8304,7 @@
       "listing_price": 45.8
     },
     {
-      "seq": "148",
+      "seq": "150",
       "open_date": "2026/01/07",
       "name": "長廣",
       "code": "7795",
@@ -8232,7 +8388,7 @@
       "listing_price": 292.0
     },
     {
-      "seq": "149",
+      "seq": "151",
       "open_date": "2026/01/06",
       "name": "十銓四",
       "code": "49674",
