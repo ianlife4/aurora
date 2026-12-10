@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-09 23:37:36",
+  "updated_at": "2026-12-10 01:30:42",
   "summary": {
     "total": 613,
-    "bidding": 1,
+    "bidding": 0,
     "upcoming": 3,
-    "awaiting_result": 0,
+    "awaiting_result": 1,
     "closed": 609,
     "ipo_count": 299,
     "cb_count": 314
@@ -292,7 +292,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "bidding",
+      "status": "awaiting_result",
       "category": "初上市",
       "industry": "",
       "emerging_price": null,
