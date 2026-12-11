@@ -504,7 +504,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270118
 SUMMARY:📊 2330 台積電 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-15 +91 天推估，誤差約±1週。屆時預期發報告的外資：Aletheia、Bern、BofA、Citi、Daiwa、GS、JPM、MS、NMR、UBS。歷史規律：82% 的目標價調整在法說當天發布。
+DESCRIPTION:依上次事件日 2026-10-15 +91 天推估，誤差約±1週。屆時預期發報告的外資：Aletheia、Bern、BofA、Citi、Daiwa、GF、GS、JPM、MS、NMR、UBS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-3035@foreign-research-map
@@ -520,7 +520,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270131
 SUMMARY:📊 3037 欣興 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-28 +91 天推估，誤差約±1週。屆時預期發報告的外資：MQ、UBS。歷史規律：82% 的目標價調整在法說當天發布。
+DESCRIPTION:依上次事件日 2026-10-28 +91 天推估，誤差約±1週。屆時預期發報告的外資：JPM、MQ、UBS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-2383@foreign-research-map
@@ -577,6 +577,14 @@ DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270202
 SUMMARY:📊 2454 聯發科 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-10-30 +91 天推估，誤差約±1週。屆時預期發報告的外資：Aletheia、BofA、Citi、Daiwa、MS、NMR、UBS。歷史規律：82% 的目標價調整在法說當天發布。
+END:VEVENT
+BEGIN:VEVENT
+UID:conf-3711@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270202
+SUMMARY:📊 3711 日月光投控 法說/財報窗口（推估）
+DESCRIPTION:依上次事件日 2026-10-30 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、GF。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-2395@foreign-research-map
@@ -664,7 +672,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270216
 SUMMARY:📊 2317 鴻海 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-13 +91 天推估，誤差約±1週。屆時預期發報告的外資：GS、HSBC、JPM。歷史規律：82% 的目標價調整在法說當天發布。
+DESCRIPTION:依上次事件日 2026-11-13 +91 天推估，誤差約±1週。屆時預期發報告的外資：GF、GS、HSBC、JPM。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-3665@foreign-research-map
@@ -672,7 +680,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270218
 SUMMARY:📊 3665 貿聯-KY 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-15 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、MS。歷史規律：82% 的目標價調整在法說當天發布。
+DESCRIPTION:依上次事件日 2026-11-15 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、GF、MS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-6223@foreign-research-map
