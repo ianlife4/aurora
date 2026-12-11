@@ -6,6 +6,8 @@ compatibility_date = "2026-04-24"
 # 2026-11-25: 3 lines merged into ONE "*/10" line; worker.js plan() dispatches by scheduledTime.
 #   aurora     : Mon-Fri UTC 01:30/05:00/07:30 (TW 09:30/13:00/15:30), daily UTC 10:00 (TW 18:00)
 #   earnings-calendar: keep-alive every 10 min, health hourly, backup UTC 06:00/18:00 (TW 14:00/02:00)
+#   2026-12-11: also dispatches tw-revenue-tracker monitor.yml (TW day 1-12 every 2h 07:50-23:50, else 11:50/21:50)
+#               and esb-warning update.yml (TW 18:50 Mon-Fri). GITHUB_TOKEN must cover all three repos.
 # NOTE: CF cron day-of-week is 1=Sunday; old "1-5" really meant Sun-Thu (Friday was skipped).
 #       Weekday logic now lives in JS getUTCDay(). Account cron limit is 5; this frees 2 slots.
 [triggers]
