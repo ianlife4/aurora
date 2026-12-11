@@ -88,7 +88,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261210T143000
 DTEND;TZID=Asia/Taipei:20261210T153000
 SUMMARY:📣 3363 上詮 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：台北晶華酒店4樓 (4F R9+10。覆蓋中的外資：Goldman Sachs、Morgan Stanley、CPO。法說當天到隔天為外資報告高峰。
+DESCRIPTION:官方公告場次（MOPS）。地點：台北晶華酒店4樓 (4F R9+10。覆蓋中的外資：Goldman Sachs、Morgan Stanley。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:off-2317-2026-12-10@foreign-research-map
@@ -263,7 +263,7 @@ UID:off-4573-2026-12-16@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261216T100000
 DTEND;TZID=Asia/Taipei:20261216T110000
-SUMMARY:📣 4573 4573 法說/業績發表會
+SUMMARY:📣 4573 高明鐵 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：見公告。覆蓋中的外資：Goldman Sachs。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
