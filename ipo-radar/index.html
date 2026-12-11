@@ -33,6 +33,7 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px
 .stat span{font-size:12px;color:var(--dim);letter-spacing:.08em}
 .stat.hot b{color:var(--gold)}
 .stat.ok b{color:var(--ok)}
+.stat b small{font:600 12px var(--mono);color:#7fd0f5;margin-left:4px}
 
 .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);
   border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:14px}
@@ -76,6 +77,10 @@ td input[type=checkbox],th input[type=checkbox]{accent-color:var(--gold);width:1
 .pl{width:22px;height:2px;background:var(--off);opacity:.45;flex:none}
 .pl.done{background:var(--ok);opacity:.9}
 .pipe[title]{cursor:help}
+.pd.sched{border-color:#7fd0f5;border-style:dashed}       /* 已排定掛牌日 (競拍資料), 還沒掛牌 */
+.exp{color:#7fd0f5}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px;
+  color:#f0b35a;background:rgba(240,179,90,.12);border:1px solid rgba(240,179,90,.45);white-space:nowrap}
 
 .pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 11px}
 .pill.wait{color:var(--gold);background:rgba(217,164,65,.13)}
@@ -143,6 +148,8 @@ footer b{color:var(--dim)}
 <footer>
   <b>資料來源</b>：臺灣證券交易所「申請上市公司」＋ 櫃買中心「申請上櫃公司」（近三年在途與近兩年歷史）·
   <b>更新</b>：GitHub Actions 每日台灣時間約 08:40 / 19:40。<br>
+  <b>預計掛牌／競拍價</b>：交易所表上的掛牌日要等真的掛牌才填；已核准的案件若已排競拍，掛牌日顯示競拍資料的「預計」日期、承銷價顯示「競拍」結果（投標期間顯示投標日）。
+  <b>待確認</b>：核准超過 90 天、競拍資料卻查不到，可能延後、展延或另有變化，請自行查證（搜尋框打「待確認」可只看這些）。<br>
   <b>XQ 匯出</b>：原生 .dsl 格式，匯入後取代同名商品組合「掛牌」不會累積重複；
   代碼後綴依市場：未掛牌（興櫃）為 .TE、已上市櫃為 .TW；勾「含已上市櫃」後已掛牌者一併輸出；撤件不匯出。
 </footer>
@@ -171,10 +178,12 @@ function stPill(r){
   return '<span class="pill wait">審議中</span>';
 }
 function pipe(r){
-  const steps=["申請 "+r.apply,"審議會 "+(r.committee||"—"),"核准 "+(r.approve||r.board||"—"),"掛牌 "+(r.listing||"—")];
-  let h='<div class="pipe" title="'+steps.join("　→　")+'">';
+  const steps=["申請 "+r.apply,"審議會 "+(r.committee||"—"),"核准 "+(r.approve||r.board||"—"),
+    "掛牌 "+(r.listing||(r.exp_listing?"預計 "+r.exp_listing:"—"))];
+  let h='<div class="pipe" title="'+esc(steps.join("　→　"))+'">';
   for(let i=1;i<=4;i++){
-    const cls=r.status==="dead"?"pd":(i<r.stage?"pd done":i===r.stage?(r.stage===4?"pd done":"pd now"):"pd");
+    let cls=r.status==="dead"?"pd":(i<r.stage?"pd done":i===r.stage?(r.stage===4?"pd done":"pd now"):"pd");
+    if(i===4&&r.status==="pass"&&r.exp_listing)cls+=" sched";
     h+='<span class="'+cls+'"></span>';
     if(i<4)h+='<span class="pl'+(i<r.stage?" done":"")+'"></span>';
   }
@@ -189,7 +198,7 @@ function visible(){
     if(stf!=="all"){
       if(r.status!==stf)return false;
     }else if(r.status==="listed"&&!$("#incListed").checked)return false;
-    if(q&&!(r.code.includes(q)||r.name.includes(q)||(r.uw||"").includes(q)))return false;
+    if(q&&!(r.code.includes(q)||r.name.includes(q)||(r.uw||"").includes(q)||(q==="待確認"&&r.stale)))return false;
     return true;
   });
 }
@@ -201,18 +210,19 @@ function render(){
   $("#tb").innerHTML=rows.length?rows.map(r=>`
    <tr class="r${r.status==='dead'?' gone':''}">
     <td><input type="checkbox" data-id="${esc(rid(r))}" ${unticked.has(rid(r))?"":"checked"} ${r.status==='dead'?'disabled':''}></td>
-    <td class="code">${esc(r.code)}</td><td class="name">${esc(r.name)}</td>
+    <td class="code">${esc(r.code)}</td><td class="name">${esc(r.name)}${r.stale?`<span class="tag" title="核准已 ${esc(Math.floor(Math.min(daysAgo(r.approve),daysAgo(r.board))))} 天，競拍資料查不到這家；可能延後、展延、走詢價圈購或另有變化，請自行查證">待確認</span>`:""}</td>
     <td><span class="mkt ${r.market}">${r.market==="twse"?"上市":"上櫃"}</span></td>
     <td class="mono dim">${esc(r.apply)}</td>
     <td>${pipe(r)}</td>
     <td>${stPill(r)}</td>
-    <td class="mono">${r.listing?esc(r.listing):'<span class="dim">—</span>'}</td>
+    <td class="mono">${r.listing?esc(r.listing):r.exp_listing?`<span class="exp" title="競拍資料排定的掛牌日">預計 ${esc(r.exp_listing)}</span>`:'<span class="dim">—</span>'}</td>
     <td>${esc(r.uw)}</td>
-    <td class="mono">${r.price?esc(r.price):'<span class="dim">—</span>'}</td>
+    <td class="mono">${r.price?esc(r.price):r.exp_price?`<span class="exp" title="競拍結果的實際承銷價">競拍 ${esc(r.exp_price)}</span>`:r.exp_bid?`<span class="dim" title="競拍投標期間，結束後才有承銷價">投標 ${esc(r.exp_bid)}</span>`:'<span class="dim">—</span>'}</td>
     <td class="dim" style="font-size:12px">${esc(r.note)}</td>
    </tr>`).join(""):'<tr><td colspan="11"><div class="loading">沒有符合條件的公司</div></td></tr>';
   $("#s-wait").textContent=DATA.filter(r=>r.status==="wait").length;
-  $("#s-pass").textContent=DATA.filter(r=>r.status==="pass").length;
+  const pass=DATA.filter(r=>r.status==="pass");
+  $("#s-pass").innerHTML=pass.length+(pass.some(r=>r.exp_listing)?`<small> 已排 ${pass.filter(r=>r.exp_listing).length}</small>`:"");
   $("#s-listed").textContent=DATA.filter(r=>r.status==="listed"&&daysAgo(r.listing)<=60).length;
   $("#s-new").textContent=DATA.filter(r=>daysAgo(r.apply)<=30).length;
   $("#xqn").textContent=exportSet().length;

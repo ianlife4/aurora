@@ -22,6 +22,9 @@ urllib3.disable_warnings()
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ipo-radar/1.0"}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
 TW = datetime.timezone(datetime.timedelta(hours=8))   # GHA 在 UTC 跑; 更新時間要印台灣時間 (原本慢 8 小時)
+# aurora 自己的競拍資料 (fetch_auction_monitor.py → repo 根目錄 _monitor_data.json, 另一支 GHA 與 CB 管線更新)
+MONITOR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_monitor_data.json")
+STALE_DAYS = 90    # 核准後一般約 3 個月內掛牌 (可申請展延); 超過又查不到競拍 → 頁面標「待確認」
 
 
 def roc_today_year():
@@ -130,6 +133,81 @@ def xq_suffix_map():
 ISIN_MARKET = {}
 
 
+def _mkdate(y, m, d):
+    try:
+        return datetime.date(y, m, d)
+    except ValueError:                 # 表上人工填的日期打錯 (02/30、13/01) → 當作沒填, 不能整支崩
+        return None
+
+
+def roc_date(s):
+    m = re.match(r"(\d{2,3})/(\d{1,2})/(\d{1,2})$", str(s or "").strip())
+    return _mkdate(int(m.group(1)) + 1911, int(m.group(2)), int(m.group(3))) if m else None
+
+
+def ad_date(s):
+    m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})$", str(s or "").strip())
+    return _mkdate(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+AUC_MARKET = {"櫃檯買賣": "tpex", "集中交易市場": "twse", "創新板": "twse"}
+
+
+def load_auctions():
+    """代號 → 競拍場次清單 (股票、沒流標、有掛牌日)。讀不到回 {}: 雷達照舊, 只是少了預計掛牌日。
+    交易所「申請上市櫃」表的買賣日期要等真的掛牌才填, 已排定掛牌日、正在競拍的案件
+    只有這份競拍資料知道 (2026-12-11: 7801 華芸 12/18 掛牌, 雷達卻一直顯示空白像卡住)。"""
+    try:
+        with open(MONITOR, encoding="utf-8") as f:
+            auctions = json.load(f).get("auctions") or []
+    except Exception as e:
+        print("  (競拍資料讀取失敗, 略過預計掛牌日: %s)" % str(e)[:80])
+        return {}
+    out = {}
+    for a in auctions:
+        if a.get("is_cb") or str(a.get("cancelled") or "").strip().upper() == "Y":
+            continue                                    # 可轉債 / 流標那場 (8058、4565 11 月各流標一次)
+        if not ad_date(a.get("listing_date")):
+            continue
+        out.setdefault(str(a.get("code") or "").strip(), []).append(a)
+    return out
+
+
+def price_str(p):
+    try:
+        v = float(str(p).replace(",", ""))
+    except ValueError:
+        return ""
+    return "%.2f" % v if v > 0 else ""                  # 競拍結束前是 "0"
+
+
+def attach_auction(r, auctions, today):
+    """已核准未掛牌的列: 併入競拍資料的預計掛牌日 / 承銷價; 核准很久又查不到競拍 → stale。"""
+    ok = [d for d in (roc_date(r["board"]), roc_date(r["approve"])) if d]
+    if not ok:
+        return
+    # 只認: ①核准 (董事會/主管機關) 之後才排的 — 同代號多年前的舊案/舊競拍不能拿來當這次的掛牌日
+    #       ②同一個市場 — 同代號同時有上櫃、上市兩列已核准時不能配錯
+    #       ③掛牌日不早於 7 天前 — ISIN 偶發抓不到、已掛牌列退回「已核准」時, 不能顯示幾個月前的「預計」日
+    floor = today - datetime.timedelta(days=7)
+    cand = [a for a in auctions.get(r["code"], [])
+            if ad_date(a["listing_date"]) >= max(min(ok), floor)
+            and AUC_MARKET.get(str(a.get("market") or "").strip(), r["market"]) == r["market"]]
+    if cand:
+        a = max(cand, key=lambda a: ad_date(a["listing_date"]))
+        ld = ad_date(a["listing_date"])
+        r["exp_listing"] = "%d/%02d/%02d" % (ld.year - 1911, ld.month, ld.day)
+        if price_str(a.get("actual_underwrite_price")):
+            r["exp_price"] = price_str(a.get("actual_underwrite_price"))
+        bs, be = ad_date(a.get("bid_start")), ad_date(a.get("bid_end"))
+        if bs and be:
+            r["exp_bid"] = "%d/%d–%d/%d" % (bs.month, bs.day, be.month, be.day)
+        return
+    # 只寫旗標不寫天數: 天數每天 +1 會讓 data.json 天天變、天天 commit; 天數由頁面從核准日現算
+    if (today - max(ok)).days > STALE_DAYS:
+        r["stale"] = 1
+
+
 def status_of(r):
     # 撤銷上市契約 / 終止 / 撤回 / 駁回 也是撤件 (2026-09-13: 8215/3550/3599/6950 的 2008~2024 老案件
     # 備註寫「撤銷上市契約」卻被當「已核准」, 沒勾「含已上市櫃」也一直掛在雷達上)
@@ -169,6 +247,14 @@ def main():
         r["stage"] = 4 if r["status"] == "listed" else stage_of(r)
         # XQ 後綴以 ISIN 為準; 查無 (剛核准還沒登錄) 才用掛牌狀態推論
         r["xq"] = xqmap.get(r["code"]) or (".TW" if r["status"] == "listed" else ".TE")
+    auctions = load_auctions()
+    today = datetime.datetime.now(TW).date()
+    for r in rows:
+        if r["status"] == "pass":
+            try:
+                attach_auction(r, auctions, today)
+            except Exception as e:             # 一筆怪資料不能拖垮整份雷達
+                print("  (競拍資料併入 %s 失敗, 略過: %s)" % (r["code"], str(e)[:60]))
     def roc_key(s):
         m = re.match(r"(\d{2,3})/(\d{2})/(\d{2})", s or "")
         return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, 0)
@@ -180,6 +266,9 @@ def main():
     # 申請日新→舊
     rows.sort(key=lambda r: roc_key(r["apply"]), reverse=True)
     twse, tpex = [r for r in rows if r["market"] == "twse"], [r for r in rows if r["market"] == "tpex"]
+    print("  競拍資料: %d 檔; 已核准 %d 家中 %d 家已排掛牌日, %d 家核准超過 %d 天仍無競拍" % (
+        len(auctions), sum(r["status"] == "pass" for r in rows), sum("exp_listing" in r for r in rows),
+        sum("stale" in r for r in rows), STALE_DAYS))
 
     payload = {"updated": datetime.datetime.now(TW).strftime("%Y-%m-%d %H:%M"),
                "twse": len(twse), "tpex": len(tpex), "rows": rows}
