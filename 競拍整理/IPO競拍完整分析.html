@@ -3615,8 +3615,11 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       const lotQty = parseInt(a.lot_qty) || 0;
       const qualQty = parseInt(a.qualified_qty) || 0;
       const compRatio = lotQty > 0 ? (qualQty / lotQty).toFixed(2) + 'x' : '-';
-      // 已結標但沒有任何得標價 = 流標（之後常會重新競拍，同一檔會出現兩列）
-      const failedTag = minWin > 0 ? '' : ' <span style="color:#f06d8a;font-size:.8em;">[流標]</span>';
+      // 已結標、沒有得標價、合格投標量 < 競拍量 = 流標（之後常會重新競拍，同一檔會出現兩列）；
+      // 沒有得標價但投標量足夠 = 結果資料缺，不能標成流標
+      const failedTag = minWin > 0 ? ''
+        : (lotQty > 0 && qualQty < lotQty) ? ' <span style="color:#f06d8a;font-size:.8em;">[流標]</span>'
+        : ' <span style="color:var(--t3);font-size:.8em;">[無得標價]</span>';
       return '<tr>' +
         '<td>'+a.open_date+'</td>' +
         '<td style="text-align:left;font-weight:600;">'+a.name+(a.is_cb?' <span style="color:var(--t3);font-size:.8em;">[CB]</span>':'')+failedTag+'</td>' +
@@ -5320,6 +5323,10 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       }
     });
     if (changed) console.log(`[reclassify] ${changed} auction(s) status updated based on today=${todayStr}`);
+    // 2026-12-11: 統計卡用重新分類後的狀態重算 — 不然投標截止那天卡片還是 GHA 抓檔當下的數字, 加總對不上下面的清單
+    const sm = data.summary || (data.summary = {});
+    ['bidding', 'upcoming', 'awaiting_result', 'closed'].forEach(k => { sm[k] = data.auctions.filter(a => a.status === k).length; });
+    sm.total = data.auctions.length;
   }
 
   loadMonitorData().then(async data => {
