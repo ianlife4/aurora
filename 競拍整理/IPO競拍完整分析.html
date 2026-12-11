@@ -135,8 +135,8 @@ tr:hover{background:rgba(245,183,51,.09)}
 <!-- Main tabs (always visible) -->
 <div class="nav-tab active" data-tab="monitor" style="color:#4dd4ac;">即時監控 <span class="badge" style="background:#12241f;color:#4dd4ac;">LIVE</span></div>
 <div class="nav-tab" data-tab="advisor" style="color:#f5b733;">拍價建議 <span class="badge" style="background:#0d121b;color:#f7cf6b;">AI</span></div>
-<div class="nav-tab" data-tab="history" style="color:#5fa8ff;">歷史查詢 <span class="badge" style="background:#5fa8ff;color:#5fa8ff;">5Y</span></div>
-<div class="nav-tab" data-tab="insights" style="color:#a487f7;">產業熱度 <span class="badge" style="background:#a487f7;color:#a487f7;">NEW</span></div>
+<div class="nav-tab" data-tab="history" style="color:#5fa8ff;">歷史查詢 <span class="badge" style="background:#0f1a2b;color:#5fa8ff;">5Y</span></div>
+<div class="nav-tab" data-tab="insights" style="color:#a487f7;">產業熱度 <span class="badge" style="background:#1a1530;color:#a487f7;">NEW</span></div>
 <!-- Collapsible analytics tabs -->
 <div id="nav-toggle-analytics" class="nav-tab" style="color:#5b6779;cursor:pointer;user-select:none;" title="點擊展開/收合進階分析">
   📈 進階分析 <span id="nav-toggle-arrow" style="font-size:.8em;">▶</span>
@@ -3221,7 +3221,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
 <h1 style="color:#4dd4ac;">IPO 競拍即時監控</h1>
 <p class="sub" id="monitor-updated">載入中...</p>
 
-<div id="monitor-summary" class="summary-grid" style="margin-bottom:24px;"></div>
+<div id="monitor-summary" class="summary-grid" style="margin-bottom:24px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));"></div>
 
 <div class="section" id="monitor-active-section">
 <h2 style="color:#4dd4ac;">投標中 / 即將開標</h2>
@@ -3568,6 +3568,8 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       {v: sm.total, l: '總案件數', c: '#f5b733'},
       {v: sm.bidding, l: '投標中', c: '#f06d8a'},
       {v: sm.upcoming, l: '即將開標', c: '#f5b733'},
+      // 待開標 (投標已截止、尚未公布結果) 也要算進來，卡片加總才會等於總案件數
+      {v: sm.awaiting_result || 0, l: '待開標', c: '#5fa8ff'},
       {v: sm.closed, l: '已結標', c: '#4dd4ac'}
     ].map(d => '<div class="stat-card"><div class="value" style="color:'+d.c+'">'+d.v+'</div><div class="label">'+d.l+'</div></div>').join('');
 
@@ -3613,9 +3615,11 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       const lotQty = parseInt(a.lot_qty) || 0;
       const qualQty = parseInt(a.qualified_qty) || 0;
       const compRatio = lotQty > 0 ? (qualQty / lotQty).toFixed(2) + 'x' : '-';
+      // 已結標但沒有任何得標價 = 流標（之後常會重新競拍，同一檔會出現兩列）
+      const failedTag = minWin > 0 ? '' : ' <span style="color:#f06d8a;font-size:.8em;">[流標]</span>';
       return '<tr>' +
         '<td>'+a.open_date+'</td>' +
-        '<td style="text-align:left;font-weight:600;">'+a.name+(a.is_cb?' <span style="color:var(--t3);font-size:.8em;">[CB]</span>':'')+'</td>' +
+        '<td style="text-align:left;font-weight:600;">'+a.name+(a.is_cb?' <span style="color:var(--t3);font-size:.8em;">[CB]</span>':'')+failedTag+'</td>' +
         '<td>'+a.code+'</td><td>'+a.market+'</td><td>'+a.issue_type+'</td>' +
         '<td>'+fmtNum(a.lot_qty)+'</td><td>'+fmtPrice(a.min_bid_price)+'</td>' +
         '<td>'+fmtPrice(a.min_win_price)+'</td><td>'+fmtPrice(a.max_win_price)+'</td>' +
