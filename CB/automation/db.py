@@ -861,6 +861,59 @@ def adopt_official_code(cx, official, stock, event_date, company=None, source='T
     return True
 
 
+# 官方來源 (TWSE 競拍公告、櫃買發行資料) 列了正式代號,issued 卻整列沒有 → 建檔 (2026-12-11 永擎一 77111:
+#   7711 是新上市股,不在 stocks 表 → 全市場掃描從沒掃過;TWSE 11-13 就公告競拍、12-02 掛牌,
+#   fetch_twse_upcoming / fetch_twse_auction_results 只印「issued 表沒紀錄 — skip」四週,沒人知道)。
+_OFFICIAL_FIELDS = ('method', 'bid_period', 'fm_bid_start_date', 'fm_bid_end_date', 'listing_date')
+
+
+def is_cb_code(code) -> bool:
+    """櫃買 CB 代號:4 碼股號 + 1~2 碼序號。交換債 (EB) 是 XXXX0N (370201 大聯大E1、140201 遠東新E1),
+    第 10 檔起的 CB 是 XXXX1N (618210 合晶十、629011 良維十一) → 6 碼且第 5 碼是 0 的不是 CB (審查 12-11)。"""
+    s = str(code or '').strip()
+    if not re.fullmatch(r'[1-9]\d{4,5}', s):
+        return False
+    return not (len(s) == 6 and s[4] == '0')
+
+
+def create_official_row(cx, official, stock, event_date, company=None, source='TWSE', fields=None):
+    """先試 adopt_official_code (同公司有唯一暫定在途案 → 改成正式代號接手);還是沒有這列、同公司也沒有任何
+    還沒掛牌的列 → 用官方給的欄位建一列,董事會日/屬性留給 board_attrs、milestones、backfill 補。回 True = 有建。
+    同公司有沒掛牌的列卻沒對上號 (暫定案不只一檔等) → 不建,印出來給人看 (audit C9 也會報)。
+    交換債 (EB) 不建:舊 EB 在 issued 都是 is_legacy=1,新的建成在途列會混進待掛牌、board_attrs 去查 MOPS。"""
+    ev = _iso10(event_date)
+    official, stock = str(official or '').strip(), str(stock or '').strip()
+    if not (ev and is_cb_code(official) and re.fullmatch(r'\d{4}', stock) and official.startswith(stock)):
+        return False
+    if cx.execute('SELECT 1 FROM issued WHERE cb_code=?', (official,)).fetchone():
+        return False
+    adopt_official_code(cx, official, stock, ev, company=company, source=source)
+    if cx.execute('SELECT 1 FROM issued WHERE cb_code=?', (official,)).fetchone():
+        return False                                   # 暫定案改號接手了
+    # 同公司還沒掛牌的列 (不管日期近不近:沒日期的暫定列 _inflight_rows_near 看不到) → 可能就是這檔掛著別的代號。
+    #   掛牌日放寬 45 天:暫定列上券商估的掛牌日可能比實際早 (颱風順延),sync_tpex 傳進來的 ev 又幾乎等於掛牌日 (審查 12-11)
+    cand = [r[0] for r in cx.execute('''SELECT cb_code FROM issued WHERE stock_code=? AND cb_code!=?
+            AND COALESCE(is_withdrawn,0)=0 AND COALESCE(is_legacy,0)!=1
+            AND (listing_date IS NULL OR listing_date='' OR listing_date='未定'
+                 OR substr(listing_date,1,10) >= date(?, '-45 days'))''',
+                                     (stock, official, ev)).fetchall()]
+    if cand:
+        print(f'  ⚠ {official} 不在 issued,同公司卻有沒掛牌的列 {cand} (代號沒對上) → 不自動建檔,請人工對號 [{source}]')
+        return False
+    now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    name = (company or '').strip() or _stock_short_name(cx, stock)
+    cols = {'cb_code': official, 'stock_code': stock, 'company': name, 'is_withdrawn': 0, 'is_legacy': 0,
+            'note': f'[新案 依 {source} 正式代號建檔 @ {now[:16]};董事會日待 board_attrs 往回找]',
+            'last_status_update': now, 'last_status_note': f'🆕新案 依 {source} 建檔', 'updated_at': now}
+    for k, v in (fields or {}).items():
+        if k in _OFFICIAL_FIELDS and v not in (None, ''):
+            cols[k] = v
+    cx.execute(f'INSERT INTO issued ({",".join(cols)}) VALUES ({",".join("?" * len(cols))})', list(cols.values()))
+    print(f'  🆕 {official} {name} 不在 issued → 依 {source} 建檔'
+          + (' (' + ', '.join(f'{k}={cols[k]}' for k in _OFFICIAL_FIELDS if k in cols) + ')'))
+    return True
+
+
 def retire_reused_codes_all(cx, source='scan') -> list:
     """全表掃:已掛牌列上出現晚一年以上的董事會/生效/投標日 → 逐一封存。回被處理的 cb 清單。
     ⚠ 送件日不列入:券商檔的送件日常是錯的 (威剛六 2019 掛牌、送件欄寫 2020-06-24),拿來判會誤封存。"""

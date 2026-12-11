@@ -20,6 +20,7 @@
   py -3.12 fill_missing_stocks.py
 """
 import io
+import re
 import sqlite3
 import sys
 import time
@@ -81,10 +82,17 @@ def fetch_stock_info(stock_code: str, token: str) -> dict | None:
         return None
 
 
+# 上市/上櫃公司名單 (fetch_capital_map 順手收):{stock_code: {'name', 'type': 'twse'|'tpex'}};興櫃不收
+LISTED: dict[str, dict] = {}
+_LISTED_TYPE = {'twse 上市': ('twse', '公司簡稱'), 'tpex 上櫃': ('tpex', 'CompanyAbbreviation')}
+UNIVERSE_MIN = 1500          # 兩份名單合計少於這個數 = 有一份沒抓到,不拿來補 (上市 ~1100 + 上櫃 ~900)
+
+
 def fetch_capital_map() -> dict[str, float]:
     """證交所/櫃買 OpenAPI 公司基本資料 → {stock_code: 實收資本額(億)}。
-    任一來源失敗只印訊息、回部分結果 (補不到就留空,下次再補)。"""
+    任一來源失敗只印訊息、回部分結果 (補不到就留空,下次再補)。順手把上市/上櫃名單收進 LISTED。"""
     out: dict[str, float] = {}
+    LISTED.clear()
     for label, url, code_key, cap_key in CAPITAL_SOURCES:
         try:
             r = requests.get(url, headers=OPENAPI_HEADERS, timeout=30)
@@ -96,6 +104,9 @@ def fetch_capital_map() -> dict[str, float]:
         n = 0
         for row in rows:
             code = str(row.get(code_key, '') or '').strip()
+            if label in _LISTED_TYPE and re.fullmatch(r'\d{4}', code) and code not in LISTED:
+                typ, name_key = _LISTED_TYPE[label]
+                LISTED[code] = {'name': str(row.get(name_key) or '').strip(), 'type': typ}
             raw = str(row.get(cap_key, '') or '').replace(',', '').strip()
             if not code or not raw:
                 continue
@@ -129,7 +140,48 @@ def fill_blank_capital(conn, capmap: dict[str, float]) -> list[tuple[str, float]
     return filled
 
 
-def insert_stock(conn, stock_code: str, info: dict, capital: float | None) -> int:
+def add_listed_universe(conn, token: str, capmap: dict[str, float]) -> list[str]:
+    """上市/上櫃名單有、stocks 表沒有的公司 → 補進 stocks (2026-12-11 永擎一 77111 漏抓)。
+    🔴 scan_cb_disclosures 的全市場掃描只掃 stocks 表裡的公司;stocks 來源是手動 Excel + 「issued 有才補」,
+       新上市櫃公司 (2023 年起約 160 家:7711 永擎、7750 新代、7769 鴻勁…) 從來不在掃描範圍,
+       它們發 CB 只能靠 TWSE 競拍公告或櫃買掛牌才會被發現。產業別先用 FinMind 全表 (一次請求),沒有就留「上市/上櫃其他」。"""
+    if len(LISTED) < UNIVERSE_MIN:
+        print(f'  [universe] 上市櫃名單只有 {len(LISTED)} 檔 (< {UNIVERSE_MIN},有一份沒抓到) → 這次不補')
+        return []
+    have = {r[0] for r in conn.execute('SELECT stock_code FROM stocks')}
+    missing = sorted(c for c in LISTED if c not in have)
+    if not missing:
+        print('  [universe] 上市櫃公司都在 stocks 表')
+        return []
+    fm: dict[str, dict] = {}
+    try:
+        r = requests.get(FM_URL, params={'dataset': 'TaiwanStockInfo', 'token': token}, timeout=60)
+        for row in r.json().get('data', []) or []:
+            sid = str(row.get('stock_id') or '')
+            if sid in LISTED and row.get('type') in ('twse', 'tpex'):
+                fm[sid] = row                  # 同代號多列 → 後面的 (較新) 蓋前面
+    except Exception as e:
+        print(f'  [universe] FinMind TaiwanStockInfo 全表抓取失敗,產業別留空: {e}')
+    added = []
+    for code in missing:
+        base = LISTED[code]
+        info = dict(fm.get(code) or {})
+        info.setdefault('stock_name', base['name'])
+        info['stock_name'] = info.get('stock_name') or base['name']
+        info.setdefault('industry_category', '')
+        info['type'] = info.get('type') or base['type']
+        if not info['stock_name']:
+            continue
+        # biz_desc 在個股庫顯示成「產業地位」→ 留空,不要寫 auto-fill 字樣 (審查 12-11);來源看 updated_at/stock_type
+        insert_stock(conn, code, info, capmap.get(code), src='上市櫃名單 (OpenAPI)+FinMind', biz_desc='')
+        added.append(code)
+    print(f'  [universe] 補進 stocks 表 {len(added)} 檔新上市櫃公司 (全市場掃描從下一輪起會掃到): '
+          + ', '.join(f'{c} {LISTED[c]["name"]}' for c in added[:40]) + (' …' if len(added) > 40 else ''))
+    return added
+
+
+def insert_stock(conn, stock_code: str, info: dict, capital: float | None, src: str = 'FinMind+issued',
+                 biz_desc: str | None = None) -> int:
     cur = conn.cursor()
     now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     # 對應 industry_category 到我們 industry 風格 (e.g. "半導體業" → "上櫃半導體" 視 type)
@@ -149,7 +201,7 @@ def insert_stock(conn, stock_code: str, info: dict, capital: float | None) -> in
         VALUES (?,?,?,?,?, ?,?,?,?, ?)
     ''', (
         stock_code, info.get('stock_name', '') or '', industry, '',
-        f'auto-fill from FinMind+issued @ {now}',
+        f'auto-fill from {src} @ {now}' if biz_desc is None else biz_desc,
         capital, '', type_, 'KY' if is_ky else '', now,
     ))
     conn.commit()
@@ -184,6 +236,12 @@ def main():
         print(f'  [{stock_code}] ✓ {info.get("stock_name","?")} ({info.get("industry_category","?")} / {info.get("type","?")}) cap={capital} ({cap_src})')
         ok += 1
         time.sleep(0.2)
+
+    # 新上市櫃公司補進 stocks → 全市場掃描範圍 (2026-12-11 永擎一 77111)
+    try:
+        add_listed_universe(conn, token, capmap)
+    except Exception as e:
+        print(f'  [universe] 補上市櫃名單失敗 (不影響其他步驟): {e}')
 
     # 既有列股本空白的也補 (只填空)。空的多半是老下市股,OpenAPI 沒列就維持空
     filled = fill_blank_capital(conn, capmap)

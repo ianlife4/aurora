@@ -290,6 +290,7 @@ def main():
     c.execute('DELETE FROM upcoming_auctions')
     now_str = now.strftime('%Y-%m-%d %H:%M:%S')
     today_str = now.strftime('%Y-%m-%d')
+    recent_cut = (now - timedelta(days=60)).strftime('%Y-%m-%d')
     issued_synced = 0
     revised = []
     for r in all_upcoming:
@@ -307,6 +308,11 @@ def main():
         #   正式代號若被早就掛牌的舊債占著 (櫃買真的重發舊號) → 舊債封存再接手。見 db.adopt_official_code。
         _dbm.adopt_official_code(c, r['cb_code'], r['stock_code'], r['bid_start'] or r['auction_date'],
                                  company=r.get('company') or None, source='TWSE 即將開標')
+        # 同公司也沒有暫定案 = 掃描器整個漏掉 (2026-12-11 永擎一 77111) → 直接建檔,日期由下面 sync 填
+        if not r['is_cancelled']:
+            _dbm.create_official_row(c, r['cb_code'], r['stock_code'], r['bid_start'] or r['auction_date'],
+                                     company=r.get('company') or None, source='TWSE 即將開標',
+                                     fields={'method': '競拍'})
         changed, notes = sync_issued_dates(c, r['cb_code'], r['bid_start'], r['bid_end'], r['listing_date'],
                                            now_str, today_str, cancelled=bool(r['is_cancelled']))
         if changed:
@@ -323,6 +329,12 @@ def main():
     for op in all_opened:
         # 2026-10-26:開標後 TWSE 改撥券日 (颱風順延) 只會出現在 opened 列 → 在途案的 issued 撥券日/auctions 日期一起同步
         if not op['is_cancelled']:
+            # 即將開標那段也漏了 (TWSE 公告當時 pulse 沒跑等) → 近 60 天開標/撥券的也補建檔;更早的是歷史,不動
+            _ev = op['auction_date'] or op['bid_start']
+            if max(_d10(op['listing_date']), _d10(_ev)) >= recent_cut:
+                _dbm.create_official_row(c, op['cb_code'], op['cb_code'][:4], _ev,
+                                         company=op.get('company') or None, source='TWSE 競拍結果',
+                                         fields={'method': '競拍'})
             changed, notes = sync_issued_dates(c, op['cb_code'], op['bid_start'], op['bid_end'], op['listing_date'],
                                                now_str, today_str)
             if notes:

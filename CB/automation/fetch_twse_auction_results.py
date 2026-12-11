@@ -98,7 +98,7 @@ def main():
         issue_amount = clean.get('issue_amount')
         auction_amount = clean.get('auction_amount')
         bid_date = clean.get('bid_end') or clean.get('bid_start') or ''
-        listing_date = clean.get('listing_date') or ''
+        listing_date = clean.get('listing_date') or clean.get('transfer_date') or ''   # clean 的欄名是 transfer_date (撥券日)
         lead_mgr = clean.get('lead_mgr') or ''
         total_award_amt = clean.get('total_award')
         auction_lots = clean.get('auction_lots')
@@ -115,8 +115,18 @@ def main():
                 'SELECT term, tcri, fm_bid_start_date, fm_bid_end_date FROM issued WHERE cb_code=?', (cb,)
             ).fetchone()
             if not iss:
+                # 2026-12-11 永擎一 77111:這裡只印 skip 印了四週 → 官方代號、issued 整列沒有就建檔再寫 auctions
+                #   交換債 (sec_type 含「交換」) 不建 — 舊 EB 在 issued 都是 is_legacy (審查 12-11)
+                import db as _dbm
+                if '交換' not in str(raw.get('sec_type') or '') and \
+                        _dbm.create_official_row(cur, cb, stock_code, open_date or bid_date or listing_date,
+                                            company=company or None, source='TWSE 競拍結果',
+                                            fields={'method': '競拍', 'listing_date': listing_date}):
+                    iss = cur.execute('SELECT term, tcri, fm_bid_start_date, fm_bid_end_date FROM issued '
+                                      'WHERE cb_code=?', (cb,)).fetchone()
+            if not iss:
                 not_in_issued += 1
-                print(f'  ⚠ {cb} 在 TWSE 公告但 issued 表沒紀錄 — skip')
+                print(f'  ⚠ {cb} 在 TWSE 公告但 issued 表沒紀錄 — skip (沒自動建檔:交換債/代號格式不符,或同公司有沒掛牌的列)')
                 continue
             cur.execute('''INSERT INTO auctions (
                 cb_code, company, stock_code, auction_date, bid_date, listing_date,

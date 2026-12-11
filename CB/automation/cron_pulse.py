@@ -316,6 +316,10 @@ def main():
     if (HERE.parent.parent / 'stock-dash').exists() or (HERE / 'backfill_primary_dates.py').exists():
         run(['backfill_primary_dates.py'], 'backfill_primary_dates', timeout=120)
 
+    # 2.2) 櫃買發行資料 (OpenAPI bond_ISSBD5,快取 3 小時) → 在途案空的掛牌日 + 官方有、DB 整列沒有的新案。
+    #      2026-12-11:燿華三 櫃買已列 12/16 掛牌、券商檔還沒更新 → 待掛牌 0 檔;永擎一 77111 掛牌了 DB 都沒有。
+    run(['sync_tpex_issue.py'], '櫃買發行資料 → 掛牌日/漏建檔', timeout=120)
+
     # 2.5) 證券商公會 edoc 詢圈公告 → 圈購期間 (fm_bid_start/end)。權威來源,比 xlsx 即時。
     #      用戶 2026-07-13 加。只填空欄 (COALESCE,保護手填如聯電)。
     run(['fetch_twsa_bookbuilding.py'], 'twsa 詢圈圈購期間', timeout=120)
