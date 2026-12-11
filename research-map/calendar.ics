@@ -360,7 +360,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261221T143000
 DTEND;TZID=Asia/Taipei:20261221T153000
 SUMMARY:📣 5347 世界 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：實體。覆蓋中的外資：Morgan Stanley、Citi、J.P. Morgan、BofA、Daiwa、Macquarie。法說當天到隔天為外資報告高峰。
+DESCRIPTION:官方公告場次（MOPS）。地點：實體。覆蓋中的外資：Citi、Morgan Stanley、J.P. Morgan、BofA、Goldman Sachs、Daiwa。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:off-4958-2026-12-21@foreign-research-map
