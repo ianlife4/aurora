@@ -19,7 +19,11 @@
 //       13 日以後 11:50、21:50。GHA 的 schedule 留著當備援，實際觸發時間是亂的，可能跟這邊撞在一起，
 //       所以 monitor.yml 的 concurrency 同時改成排隊（cancel-in-progress: false），不然每日 backfill 會被取消。
 //     興櫃處置預警 ianlife4/esb-warning update.yml：台北週一~五 18:50（update.yml 也改成排隊）。
+//     掛牌雷達 ianlife4/aurora ipo-radar-daily.yml：台北每天 08:40、19:40（12/11 晚上那班 GHA 整個沒觸發；
+//       平常也常晚 3~11 小時。yml 本來就是排隊 concurrency，GHA schedule 留著當備援）。
 //   任何 dispatch 失敗連 2 次 → TG 告警一次（403/404 多半是 token 沒有該 repo 的 Actions 權限）。
+//   跑完檢查：每次 dispatch 後 60 分鐘查一次該 workflow 從觸發前 10 分鐘起的執行紀錄（GHA 自己排的也算），
+//     沒有任何一次成功 → TG（營收追蹤連 2 次才推，其他 1 次就推；恢復再推一次）。還在跑/排隊的那輪不判。
 //   GITHUB_TOKEN 是 fine-grained PAT，要包含 aurora、tw-revenue-tracker、esb-warning 三個 repo（Actions: Read and write）。
 //
 // Secrets（wrangler secret put，絕不寫進程式或指令列）：
@@ -32,12 +36,15 @@
 const OWNER = 'ianlife4';
 const REPO = 'aurora';
 const WORKFLOW = 'update-auction-data.yml';
-// 其他 repo 的定時 dispatch：key 也是告警狀態的前綴
+// 其他 workflow 的定時 dispatch：key = plan() 的欄位名 = 告警狀態前綴 = 手動端點 /<key>/trigger
+// runAlert：跑完檢查連續幾次沒成功才推 TG
 const EXTRA = {
-  rev: { repo: 'tw-revenue-tracker', workflow: 'monitor.yml', label: '營收追蹤' },
-  esb: { repo: 'esb-warning', workflow: 'update.yml', label: '興櫃處置預警' },
+  rev: { repo: 'tw-revenue-tracker', workflow: 'monitor.yml', label: '營收追蹤', runAlert: 2 },
+  esb: { repo: 'esb-warning', workflow: 'update.yml', label: '興櫃處置預警', runAlert: 1 },
+  radar: { repo: 'aurora', workflow: 'ipo-radar-daily.yml', label: '掛牌雷達', runAlert: 1 },
 };
 const GH_TIMEOUT = 15000;            // GitHub API 卡住不能拖到保活/告警（一輪 cron 最多 15 分鐘）
+const RUN_CHECK_MIN = 60;            // dispatch 後幾分鐘檢查有沒有跑成功
 
 const EC_BASE = 'https://earnings-calendar-rvfa.onrender.com';
 // Render 前面有 CF，非瀏覽器 UA 會吃 error 1010
@@ -57,13 +64,15 @@ export function plan(date) {
   const tw = new Date(date.getTime() + 8 * 3600 * 1000);
   const twH = tw.getUTCHours();
   const filing = tw.getUTCDate() <= 12;
-  const revenue = m === 50 && (filing ? (twH >= 7 && twH % 2 === 1) : (twH === 11 || twH === 21));
+  const rev = m === 50 && (filing ? (twH >= 7 && twH % 2 === 1) : (twH === 11 || twH === 21));
   const twDow = tw.getUTCDay();
   const esb = twDow >= 1 && twDow <= 5 && twH === 18 && m === 50;
+  const radar = m === 40 && (twH === 8 || twH === 19);
   return {
     aurora: (weekday && (at(1, 30) || at(5, 0) || at(7, 30))) || at(10, 0),
-    revenue,
+    rev,
     esb,
+    radar,
     keepAlive: true,
     health: m === 0,
     backup: at(6, 0) || at(18, 0),
@@ -106,6 +115,42 @@ async function dispatchExtra(env, al, key) {
             : r.log),
     `✅ ${x.label}：aurora-cron 觸發恢復正常`);
   return r;
+}
+
+// dispatch 後 RUN_CHECK_MIN 分鐘：看該 workflow 從觸發前 10 分鐘起有沒有成功跑完一次（GHA 自己排的也算）。
+// 還有在跑/排隊、或 GitHub API 查不到 → 這輪不判（不動告警狀態）。
+async function checkRuns(env, al, key, dispatchedAt) {
+  const x = EXTRA[key];
+  // 那次 dispatch 本身就失敗 → 交給 dispatch 的連 2 次告警，這裡不重複推（同 key 的檢查不會和自己的 dispatch 同一輪）
+  if ((al.state[`${key}_fails`] || 0) > 0) return { skipped: 'dispatch failed' };
+  const since = new Date(dispatchedAt.getTime() - 10 * 60000).toISOString().slice(0, 19) + 'Z';
+  const url = `https://api.github.com/repos/${OWNER}/${x.repo}/actions/workflows/${x.workflow}/runs` +
+    `?per_page=20&created=${encodeURIComponent('>=' + since)}`;
+  let runs;
+  try {
+    const resp = await fetch(url, {
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'aurora-cron-worker',
+      },
+      signal: AbortSignal.timeout(GH_TIMEOUT),
+    });
+    if (!resp.ok) { console.log(`runs ${key} → ${resp.status}`); return { skipped: 'api ' + resp.status }; }
+    runs = ((await resp.json()).workflow_runs || []).filter((r) => (r.created_at || '') >= since);   // created 篩選失效時也不會拿舊的成功充數
+  } catch (e) { console.log(`runs ${key} error ${e}`); return { skipped: String(e).slice(0, 120) }; }
+  const done = runs.filter((r) => r.status === 'completed');
+  const ok = done.some((r) => r.conclusion === 'success');
+  if (!ok && done.length < runs.length) return { skipped: 'in progress', runs: runs.length };
+  const tw = new Date(dispatchedAt.getTime() + 8 * 3600 * 1000).toISOString().slice(11, 16);
+  const link = `https://github.com/${OWNER}/${x.repo}/actions/workflows/${x.workflow}`;
+  al.streak(`${key}_runfail_n`, `${key}_runfail`, ok, x.runAlert || 1,
+    (n) => `⚠ ${x.label}：台北 ${tw} 觸發後 ${RUN_CHECK_MIN} 分鐘，${x.repo}/${x.workflow} ` +
+      (runs.length ? `${runs.length} 次執行都沒成功` : '一次執行紀錄都沒有') +
+      (n > 1 ? `（已連續 ${n} 輪）` : '') + `\n${link}`,
+    `✅ ${x.label}：${x.workflow} 又有成功跑完了`);
+  return { ok, runs: runs.length };
 }
 
 // ---------- 共用 ----------
@@ -267,8 +312,14 @@ async function runScheduled(env, when) {
   // 保活先跑（順便叫醒 Render），再 dispatch、健檢、備份
   jobs.push(withAlerts(env, async (al) => {
     await keepAlive(env, al).catch((e) => console.log('keepalive error ' + e));
-    if (p.revenue) await dispatchExtra(env, al, 'rev').catch((e) => console.log('revenue error ' + e));
-    if (p.esb) await dispatchExtra(env, al, 'esb').catch((e) => console.log('esb error ' + e));
+    for (const key of Object.keys(EXTRA)) {
+      if (p[key]) await dispatchExtra(env, al, key).catch((e) => console.log(`${key} error ${e}`));
+    }
+    const back = new Date(when.getTime() - RUN_CHECK_MIN * 60000);   // 那時候 dispatch 過的，現在檢查
+    const pb = plan(back);
+    for (const key of Object.keys(EXTRA)) {
+      if (pb[key]) await checkRuns(env, al, key, back).catch((e) => console.log(`${key} check error ${e}`));
+    }
     if (p.health) await healthCheck(env, al).catch((e) => console.log('health error ' + e));
     if (p.backup) await backup(env, al, when).catch((e) => console.log('backup error ' + e));
   }).catch((e) => console.log('earnings error ' + e)));
@@ -291,9 +342,11 @@ export default {
     const k = url.searchParams.get('key');
     // /trigger 用原本的 TRIGGER_KEY；法說會備份含私人行程，另用 EC_ADMIN_KEY（金鑰檔在法說會 repo 的 .ec_admin_key）
     if (url.pathname === '/trigger' && !(env.TRIGGER_KEY && k === env.TRIGGER_KEY)) return new Response('forbidden', { status: 403 });
-    // /rev/trigger、/esb/trigger（手動觸發一次，測 token 權限用）也用 EC_ADMIN_KEY
-    const ecPaths = ['/backup', '/backup/latest', '/backup/list', '/ec/status', '/ec/health', '/ec/test-alert', '/rev/trigger', '/esb/trigger'];
-    if (ecPaths.includes(url.pathname) && !(env.EC_ADMIN_KEY && k === env.EC_ADMIN_KEY)) return new Response('forbidden', { status: 403 });
+    // /<key>/trigger（手動觸發一次，測 token 權限用）、/<key>/check（手動跑一次跑完檢查，不動告警狀態、不推 TG）也用 EC_ADMIN_KEY
+    const ecPaths = ['/backup', '/backup/latest', '/backup/list', '/ec/status', '/ec/health', '/ec/test-alert'];
+    const extra = /^\/(\w+)\/(trigger|check)$/.exec(url.pathname);
+    const extraKey = extra && Object.prototype.hasOwnProperty.call(EXTRA, extra[1]) ? extra[1] : null;
+    if ((ecPaths.includes(url.pathname) || extraKey) && !(env.EC_ADMIN_KEY && k === env.EC_ADMIN_KEY)) return new Response('forbidden', { status: 403 });
 
     if (url.pathname === '/trigger') {
       const result = await dispatchWorkflow(env);
@@ -321,12 +374,19 @@ export default {
     }
     if (url.pathname === '/ec/health') return json(await withAlerts(env, (al) => healthCheck(env, al)));
     if (url.pathname === '/ec/test-alert') return json({ sent: await tg(env, '🔔 aurora-cron 告警測試（法說會行事曆保活/備份）') });
-    if (url.pathname === '/rev/trigger' || url.pathname === '/esb/trigger') {   // 不經告警狀態，只回傳 GitHub 的結果
-      const x = EXTRA[url.pathname.slice(1, 4)];
+    if (extraKey && extra[2] === 'trigger') {          // 不經告警狀態，只回傳 GitHub 的結果
+      const x = EXTRA[extraKey];
       let r;
       try { r = await dispatchWorkflow(env, x.repo, x.workflow); }
       catch (e) { r = { ok: false, status: 0, log: String(e).slice(0, 160) }; }
       return json(r, r.ok ? 200 : 500);
+    }
+    if (extraKey && extra[2] === 'check') {            // ?at=<ISO 觸發時間>，預設 60 分鐘前；載入狀態但不 flush
+      const at = new Date(url.searchParams.get('at') || Date.now() - RUN_CHECK_MIN * 60000);
+      if (isNaN(at)) return new Response('bad at', { status: 400 });
+      const al = await new Alerts(env).load();
+      const r = await checkRuns(env, al, extraKey, at);
+      return json({ ...r, would_alert: al.msgs });
     }
 
     return new Response(
@@ -335,7 +395,10 @@ export default {
       '           earnings-calendar keep-alive every 10 min, health hourly, backup TW 02:00 / 14:00\n' +
       '           tw-revenue-tracker monitor.yml: TW day 1-12 every 2h 07:50-23:50, other days 11:50 / 21:50\n' +
       '           esb-warning update.yml: TW 18:50 Mon-Fri\n' +
-      'Manual: /trigger?key=<TRIGGER_KEY>; /backup[&force=1] /backup/latest[&k=] /backup/list /ec/status /ec/health /ec/test-alert /rev/trigger /esb/trigger ?key=<EC_ADMIN_KEY>\n',
+      '           aurora ipo-radar-daily.yml: TW 08:40 / 19:40 daily\n' +
+      '           each of the three: run result checked 60 min after dispatch\n' +
+      'Manual: /trigger?key=<TRIGGER_KEY>; /backup[&force=1] /backup/latest[&k=] /backup/list /ec/status /ec/health /ec/test-alert\n' +
+      '        /{rev,esb,radar}/trigger  /{rev,esb,radar}/check[&at=ISO]  ?key=<EC_ADMIN_KEY>\n',
       { headers: { 'content-type': 'text/plain; charset=utf-8' } }
     );
   },
