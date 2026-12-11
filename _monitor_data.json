@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 11:22:19",
+  "updated_at": "2026-12-11 17:49:32",
   "summary": {
     "total": 614,
     "bidding": 3,
@@ -22837,6 +22837,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
+      "emerging_price": 299.6,
       "recommendation": {
         "base_rec": {
           "conservative": 235.65,
@@ -22887,8 +22888,7 @@
         "actual_premium": 45.9,
         "actual_min_premium": 43.2
       },
-      "listing_price": 289.4,
-      "emerging_price": 299.6
+      "listing_price": 289.4
     },
     {
       "seq": "120",
