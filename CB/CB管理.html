@@ -1190,6 +1190,10 @@ function orderByList(arr, ord){
 
 /* ========== DASHBOARD ========== */
 function renderDashboard(){
+  // 分頁徽章數字 (已發行 / 競拍清單) 原本只在點進該分頁時才填, 之前一直顯示「—」; 首頁載入就先填
+  { const lc=document.getElementById('listCount'), ic=document.getElementById('issCount');
+    if(lc) lc.textContent=(state.auctions||[]).length;
+    if(ic) ic.textContent=(state.issuances||[]).length; }
   const recs=recordsView();
   const total=recs.length;
   const valid=recs.filter(r=>r.avgWinPrice!=null);
