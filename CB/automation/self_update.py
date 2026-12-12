@@ -60,6 +60,34 @@ def log(msg: str, also_print: bool = True):
 _PIPELINE_STATE = {'steps': [], 'failures': [], 'fatal': None}
 
 
+def _record_fail(name: str, required: bool, elapsed: float, why: str) -> None:
+    """逾時/例外也要算失敗 (2026-12-12: 原本這兩個分支直接 return, 不進 failures,
+    全部成功訊息拿掉後就變成完全沒通知)"""
+    _PIPELINE_STATE['steps'].append((name, False, elapsed))
+    _PIPELINE_STATE['failures'].append(f'{name} ({why})')
+    if required:
+        _PIPELINE_STATE['fatal'] = name
+        log(f'  -> 必要步驟失敗，中止')
+
+
+def _abort(args, step_label: str) -> None:
+    """必要步驟失敗 → 先推 🚨 再結束 (原本直接 sys.exit, 結尾的中止通知永遠跑不到)"""
+    log('=' * 60)
+    log(f'終止：{step_label} 失敗')
+    log('=' * 60)
+    if not args.no_tg and not args.dry_run:
+        import html as _html
+        from datetime import datetime as _dt
+        _fatal = _PIPELINE_STATE['fatal'] or ''
+        others = [n for n in _PIPELINE_STATE['failures'] if not (_fatal and n.startswith(_fatal))]
+        msg = (f'🚨 <b>CB Pipeline 中止</b> [{_dt.now():%H:%M}]\n\n'
+               f'必要步驟失敗：<code>{_html.escape(str(_PIPELINE_STATE["fatal"] or step_label))}</code>\n'
+               + (('其他失敗:\n' + '\n'.join(f'• {_html.escape(n)}' for n in others) + '\n') if others else '')
+               + '\n看 self_update.log debug')
+        send_tg(msg, silent=False, parse_mode='HTML')
+    sys.exit(1)
+
+
 def run_step(name: str, cmd: list[str], required: bool = True) -> bool:
     """跑一個子腳本，把輸出印出來 + 寫 log"""
     log(f'=== {name} ===')
@@ -79,9 +107,11 @@ def run_step(name: str, cmd: list[str], required: bool = True) -> bool:
         )
     except subprocess.TimeoutExpired:
         log(f'  [ERR] 逾時（>10 分鐘）')
+        _record_fail(name, required, time.time() - t0, '逾時')
         return False
     except Exception as e:
         log(f'  [ERR] 執行錯誤：{e}')
+        _record_fail(name, required, time.time() - t0, '執行錯誤')
         return False
 
     elapsed = time.time() - t0
@@ -176,10 +206,7 @@ def main():
         cmd.append('--dry-run')
     ok = run_step('2. 解析 xlsx + TWSE 抓取 -> 寫 Excel', cmd, required=True)
     if not ok:
-        log('=' * 60)
-        log('終止：步驟 2 失敗')
-        log('=' * 60)
-        sys.exit(1)
+        _abort(args, '步驟 2')
 
     # -- Step 3: Excel -> DB -------------------------------------
     if args.dry_run:
@@ -188,10 +215,7 @@ def main():
         cmd = [PYTHON, 'migrate_excel.py']
         ok = run_step('3. Excel -> SQLite DB 同步', cmd, required=True)
         if not ok:
-            log('=' * 60)
-            log('終止：步驟 3 失敗')
-            log('=' * 60)
-            sys.exit(1)
+            _abort(args, '步驟 3')
 
     # -- Step 4: TWSE/TPEx 收盤價回填 -----------------------------
     if args.dry_run:
