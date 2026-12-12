@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 03:47:40",
+  "updated_at": "2026-12-12 11:13:12",
   "summary": {
     "total": 614,
     "bidding": 3,
@@ -34302,7 +34302,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "觀光餐旅",
-      "emerging_price": 132.38,
       "recommendation": {
         "base_rec": {
           "conservative": 85.65,
@@ -34353,7 +34352,8 @@
         "actual_premium": 74.1,
         "actual_min_premium": 68.7
       },
-      "listing_price": 126.54
+      "listing_price": 126.54,
+      "emerging_price": 132.38
     },
     {
       "seq": "2",
