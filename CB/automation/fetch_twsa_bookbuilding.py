@@ -427,15 +427,24 @@ def match_and_update(rows, dry_run=False, trusted=True):
             print(f'   {c["cb"]} {c["company"]}: {c["msg"]}')
     if method_fixed and not dry_run:
         try:
-            import html as _html
             from notify_tg import send_tg
-            # 公司名/訊息可能含 & < > (例: 「A&B」), 沒跳脫 TG 會整則 400 (2026-12-12)
-            send_tg('<b>🔧 CB 方式改寫 (公會詢圈公告)</b>\n' +
-                    '\n'.join(_html.escape(f'{cbc} {nm}: {msg}', quote=False)
-                              for cbc, nm, msg in method_fixed))
+            send_tg(method_fix_tg(method_fixed))
         except Exception as e:
             print(f'[WARN] TG 通知失敗: {e}')
     return matched, updated, skipped
+
+
+def method_fix_tg(method_fixed, limit=8):
+    """方式改寫的 TG 文字 (HTML)。2026-12-12 排版統一:第一行結論、空一行、一檔一行,超過 limit 檔寫「另 N 檔」。
+    公司名/訊息可能含 & < > (例: 「A&B」), 沒跳脫 TG 會整則 400 → 一律 html.escape。"""
+    import html as _html
+    n = datetime.now()
+    lines = [f'<b>CB 方式改寫 {n.month}/{n.day}：{len(method_fixed)} 檔依公會詢圈公告改成詢圈</b>', '']
+    lines += [_html.escape(f'{cbc} {nm}：{msg}', quote=False) for cbc, nm, msg in method_fixed[:limit]]
+    if len(method_fixed) > limit:
+        lines.append(f'另 {len(method_fixed) - limit} 檔（完整清單看 logs\\pulse.log）')
+    lines += ['', '改寫前的值記在各檔備註']
+    return '\n'.join(lines)
 
 
 def main():

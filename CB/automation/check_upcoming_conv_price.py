@@ -107,6 +107,51 @@ def _save_state(st):
         pass
 
 
+MAX_TG_ROWS = 8     # 一則訊息最多列幾檔,其餘寫「另 N 檔」(完整清單在本程式輸出 → pulse.log 或 mops_daily.log)
+
+
+def _md(v) -> str:
+    """'2026-12-15...' → '12/15';不是日期就原樣 (空的回 '')"""
+    v = str(v or '').strip()[:10]
+    try:
+        d = datetime.strptime(v, '%Y-%m-%d')
+        return f'{d.month}/{d.day}'
+    except ValueError:
+        return v
+
+
+def tg_message(missing: list, new: list = None, window_days: int = 5) -> str:
+    """缺轉換價預警的 TG 文字 (HTML)。new = 這輪新進的 (去重模式且今天推過別檔時才分段)。"""
+    import html as _html
+
+    def row(r):
+        bid = _md(r['u_bid_start'] or r['fm_bid_start_date']) or '?'
+        lst = _md(r['listing_date']) if (r['listing_date'] or '').strip() not in ('', '未定') else '未定'
+        return _html.escape(f"{r['cb_code']} {r['company'] or '?'}：投標 {bid}，掛牌 {lst}", quote=False)
+
+    def block(rows):
+        out = [row(r) for r in rows[:MAX_TG_ROWS]]
+        if len(rows) > MAX_TG_ROWS:
+            out.append(f'另 {len(rows) - MAX_TG_ROWS} 檔（完整清單在這輪排程的 log）')
+        return out
+
+    n = datetime.now()
+    lines = [f'<b>[警報] CB 轉換價缺漏 {n.month}/{n.day}：{len(missing)} 檔 {window_days} 天內要開標或掛牌，還沒有轉換價</b>',
+             '',
+             '要做什麼：程式每 30 分鐘會從券商檔和 MOPS 訂價公告自動補；開標前還沒補到，'
+             '就看承銷公告或券商信手動補進資料庫（沒轉換價就算不出競拍建議價）']
+    if new:
+        new_codes = {r['cb_code'] for r in new}
+        old = [r for r in missing if r['cb_code'] not in new_codes]
+        lines += ['', f'<b>這輪新增 {len(new)} 檔</b>', *block([r for r in missing if r['cb_code'] in new_codes])]
+        if old:
+            lines += ['', f'<b>今天稍早已報 {len(old)} 檔</b>', *block(old)]
+    else:
+        lines += ['', *block(missing)]
+    lines += ['', '網頁：https://stock-dash.ian-4k.workers.dev/']
+    return '\n'.join(lines)
+
+
 def main(window_days: int = 5, dry_run: bool = False, dedupe: bool = False) -> int:
     missing = scan_missing(window_days)
     today_str = datetime.now().strftime('%Y-%m-%d %H:%M')
@@ -133,24 +178,8 @@ def main(window_days: int = 5, dry_run: bool = False, dedupe: bool = False) -> i
         print(line)
         lines.append(line)
 
-    # TG 通知
-    msg_lines = [
-        f'⚠️ <b>CB 即將開標但缺轉換價</b>  ({len(missing)} 筆,window {window_days}d)',
-        '',
-        '<pre>',
-        *[f"{r['cb_code']:7s} {r['company'] or '?':10s} bid={r['u_bid_start'] or r['fm_bid_start_date'] or '?'} list={(r['listing_date'] or '')[:10] or '未定'}"
-          for r in missing],
-        '</pre>',
-        '',
-        '⚙️ 每 30 分鐘自動補的來源:富邦初級檔「發行轉換價格」/ 統一證檔 (backfill_primary_dates)、'
-        'MOPS「訂定轉換價格」公告 / B05 生效 PDF (fetch_mops_conv_price)',
-        '手動:看承銷公告或券商信,SQL UPDATE issued SET conv_price=… WHERE cb_code=…',
-        '',
-        f'🔗 web: https://stock-dash.ian-4k.workers.dev/',
-    ]
-    if dedupe and done:
-        msg_lines.insert(1, '🆕 新增: ' + '、'.join(f"{r['cb_code']} {r['company'] or ''}" for r in new))
-    msg = '\n'.join(msg_lines)
+    # TG 通知 (2026-12-12 排版統一:[警報] 格式、一檔一行、公司名 html 跳脫;推播條件/去重不變)
+    msg = tg_message(missing, new if (dedupe and done) else None, window_days)
 
     if not dry_run:
         ok = send_tg(msg, parse_mode='HTML')

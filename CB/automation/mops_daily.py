@@ -194,7 +194,7 @@ def main():
         log('SKIP scan_cb_disclosures')
     else:
         cmd = [PYTHON, 'scan_cb_disclosures.py', '--days', '14']
-        run_step('0.6 全市場 CB 公開資訊掃描 (catch 全新發行人)', cmd, required=False)
+        run_step('0.6 全市場 CB 公開資訊掃描 (抓全新發行人)', cmd, required=False)
 
     # Step 1: discover_new_cbs.py
     if args.skip_discover:
@@ -210,7 +210,7 @@ def main():
         log('SKIP fetch_mops_milestones')
     else:
         cmd = [PYTHON, 'fetch_mops_milestones.py']
-        ok, out = run_step('2. MOPS 補抓 board_decision/account_setup 日', cmd, required=False)
+        ok, out = run_step('2. MOPS 補抓董事會日/專戶日', cmd, required=False)
         if ok:
             parse_counters(out, 'milestones')
 
@@ -229,7 +229,7 @@ def main():
         log('SKIP fetch_twse_auction_results')
     else:
         cmd = [PYTHON, 'fetch_twse_auction_results.py']
-        run_step('2.35 TWSE 競拍結果回填 (剛開標案 actual_price)', cmd, required=False)
+        run_step('2.35 TWSE 競拍結果回填 (剛開標案得標價)', cmd, required=False)
 
     # Step 2.4: fetch_mops_conv_price.py (從 MOPS 重大訊息抓「訂定轉換價格」公告)
     # 用戶準備競拍時要看 conv_price,訂定公告通常在投標前 1 週 (5/8 訂定 → 5/13~15 投標)
@@ -244,7 +244,7 @@ def main():
     # 統一證 xlsx 早有 公告日/送件日/預計生效日/詢圈競拍期間/轉換價 → COALESCE 進 issued。
     # (只填空欄,不蓋既有權威值 + 手填值如聯電)
     cmd = [PYTHON, 'backfill_primary_dates.py']
-    run_step('2.42 統一證預計發行 sheet 回填時程 (eff/bid/listing)', cmd, required=False)
+    run_step('2.42 統一證預計發行表回填時程 (生效/投標/掛牌)', cmd, required=False)
 
     # Step 2.45: fill_missing_stocks.py — 從 FinMind 補 stocks 表缺漏的個股
     # (新發 CB 母股不在用戶 Excel「個股」sheet 內時,決策助手會顯示「個股庫無此代號」)
@@ -252,7 +252,7 @@ def main():
         log('SKIP fill_missing_stocks')
     else:
         cmd = [PYTHON, 'fill_missing_stocks.py']
-        run_step('2.45 補 stocks 表缺漏個股 (FinMind)', cmd, required=False)
+        run_step('2.45 補個股資料缺漏 (FinMind)', cmd, required=False)
 
     # Step 2.5: 說明書條款卡 (本地模型,0 API 費)
     # 2026-12-03:原本叫 auto_analyze_cb (Opus)。改成本地條款卡;Opus 只在網頁按鈕觸發、月上限 US$15。
@@ -271,13 +271,13 @@ def main():
         log('SKIP fetch_premium_rally --in-progress')
     else:
         cmd = [PYTHON, 'fetch_premium_rally.py', '--in-progress']
-        run_step('2.6 個股走勢刷新 (in-progress, FinMind)', cmd, required=False)
+        run_step('2.6 個股走勢刷新 (在途案, FinMind)', cmd, required=False)
 
     # Step 2.7: check_upcoming_conv_price.py — 即將開標但缺 conv_price 預警
     # 「沒競拍建議價」根因是 conv_price 缺。把 sweep + TG 告警放在 build_html 前,
     # 讓告警在「公開網頁」沒法顯示建議價之前就提前發出
     cmd = [PYTHON, 'check_upcoming_conv_price.py', '--days', '5']
-    run_step('2.7 即將開標缺 conv_price 預警 (TG)', cmd, required=False)
+    run_step('2.7 即將開標缺轉換價預警', cmd, required=False)
 
     # Step 3: build_html.py
     if args.skip_html:
@@ -299,38 +299,48 @@ def main():
     log(f'  新發 CB: {_STATE["new_cbs"]} 筆 · 新抓董事會日: {_STATE["board_added"]} · 新抓專戶日: {_STATE["account_added"]}')
     log('=' * 60)
 
-    # TG 通知
+    # TG 通知 (2026-12-12 排版統一:第一行結論、空一行、一項一行;警報用 [警報] 格式。何時推/推幾則不變)
     if not args.no_tg:
-        ts = datetime.now().strftime('%H:%M')
-        steps_n = len(_STATE['steps'])
-        fails_n = len(_STATE['failures'])
-        new_cbs = _STATE['new_cbs']
-        board = _STATE['board_added']
-        account = _STATE['account_added']
-
-        if _STATE['fatal']:
-            msg = (
-                f'🚨 <b>MOPS Daily 中止</b> [{ts}]\n\n'
-                f'必要步驟失敗：<code>{_STATE["fatal"]}</code>'
-            )
-            send_tg(msg, silent=False, parse_mode='HTML')
-        elif new_cbs > 0 or board > 0 or account > 0:
-            # 有新發現 → 主動通知
-            msg = (
-                f'🆕 <b>MOPS Daily</b> [{ts}]\n\n'
-                f'• 新發 CB: <b>{new_cbs}</b> 筆\n'
-                f'• 新抓董事會日: <b>{board}</b>\n'
-                f'• 新抓專戶日: <b>{account}</b>\n'
-                f'• {steps_n - fails_n}/{steps_n} steps OK ({elapsed_total:.0f}s)'
-            )
-            send_tg(msg, silent=False, parse_mode='HTML')
-        elif fails_n > 0:
-            msg = (
-                f'⚠️ MOPS Daily 部分失敗 [{ts}]\n\n'
-                f'失敗: {", ".join(_STATE["failures"])}'
-            )
-            send_tg(msg, silent=True, parse_mode='HTML')
+        msg, silent = tg_message(elapsed_total)
+        if msg:
+            send_tg(msg, silent=silent, parse_mode='HTML')
         # 沒新增也沒失敗 → 完全靜默（每天都跑沒必要每天通知）
+
+
+def tg_message(elapsed_total: float):
+    """依 _STATE 組 TG 訊息 → (text|None, silent)。None = 不推 (沒新增也沒失敗)。"""
+    import html as _html
+    n = datetime.now()
+    md = f'{n.month}/{n.day}'
+    steps_n = len(_STATE['steps'])
+    fails = list(_STATE['failures'])
+    new_cbs = _STATE['new_cbs']
+    board = _STATE['board_added']
+    account = _STATE['account_added']
+
+    if _STATE['fatal']:
+        lines = [f'<b>[警報] CB MOPS 每日 {md}：必要步驟失敗，已中止</b>', '',
+                 '要做什麼：看 automation\\mops_daily.log 找出錯原因，修好後手動重跑 mops_daily.py',
+                 f'中止在：{_html.escape(str(_STATE["fatal"]))}']
+        return '\n'.join(lines), False
+    if new_cbs > 0 or board > 0 or account > 0:
+        # 有新發現 → 主動通知;只列有變化的數字
+        got = [(k, v) for k, v in (('新發 CB', new_cbs), ('新抓董事會日', board), ('新抓專戶日', account)) if v > 0]
+        lines = [f'<b>CB MOPS 每日 {md}：' + '、'.join(f'{k} {v} 筆' for k, v in got) + '</b>', '']
+        # 數字已在第一行,內文不再逐行重複 (12-12 審查)
+        if fails:
+            lines.append(f'<b>🟡 {len(fails)} 個步驟失敗（共 {steps_n} 步）</b>')
+            lines += [_html.escape(x) for x in fails]
+        else:
+            lines.append(f'✅ {steps_n} 個步驟都成功（耗時 {elapsed_total:.0f} 秒）')
+        return '\n'.join(lines), False
+    if fails:
+        lines = [f'<b>[警報] CB MOPS 每日 {md}：{len(fails)} 個步驟失敗（共 {steps_n} 步）</b>', '',
+                 '要做什麼：看 automation\\mops_daily.log；都是非必要步驟，其他照跑完，修好後可手動重跑',
+                 '', '<b>失敗步驟</b>']
+        lines += [_html.escape(x) for x in fails]
+        return '\n'.join(lines), True
+    return None, True
 
 
 if __name__ == '__main__':

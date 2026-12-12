@@ -106,6 +106,48 @@ def last_scan_info():
     return last_start, done, hits, unconf, unconf_txt
 
 
+TG_MAX_SECTIONS = 4     # TG 最多列幾個問題 (其餘寫「另 N 個問題」,完整在 audit_coverage.log)
+TG_MAX_ITEMS = 3        # 每個問題最多列幾檔
+
+
+def format_tg(issues, info):
+    """稽核結果 → TG 文字 (HTML)。2026-12-12 排版統一:
+    第一行「[警報] CB 覆蓋率稽核 M/D:N 個問題」、空一行、「要做什麼」、每個問題一段 (粗體小標 + 燈號,一檔一行);
+    處理說明 (↳ 行) 和 info 明細只留在 audit_coverage.log。問題字串格式:第一行標題,之後 '↳' 開頭是說明、其他是逐檔明細。
+    動態文字 (例外訊息、券商檔原文…) 一律跳脫 — 一個裸 '<' 就會整則 400 (2026-11-15 三審)。"""
+    import html as _html
+    esc = lambda x: _html.escape(str(x), quote=False)
+    n = datetime.now()
+    md = f'{n.month}/{n.day}'
+    if not issues:
+        return '\n'.join([f'<b>CB 覆蓋率稽核 {md}：一切正常</b>', '',
+                          '✅ 各項檢查都正常（明細看 automation\\audit_coverage.log）'])
+    lines = [f'<b>[警報] CB 覆蓋率稽核 {md}：{len(issues)} 個問題</b>', '',
+             '要做什麼：交給 Claude 照 log 裡每項的處理說明修（automation\\audit_coverage.log）']
+    # 🔴 (❌) 排前面、🟡 (⚠) 排後面,同燈號維持原順序 → 只列前 TG_MAX_SECTIONS 個時不會把紅燈擠掉 (12-12 審查)
+    def _is_warn(x):
+        first = next((ln.strip() for ln in str(x).split('\n') if ln.strip()), '')
+        return first.startswith('⚠')
+    for x in sorted(issues, key=_is_warn)[:TG_MAX_SECTIONS]:
+        parts = [ln.strip() for ln in str(x).split('\n') if ln.strip()]
+        head = parts[0] if parts else str(x)
+        mark = '🟡' if head.startswith('⚠') else '🔴'
+        head = head.lstrip('❌⚠️🔴🟡 ').rstrip(':：').strip()
+        items = [ln for ln in parts[1:] if not ln.startswith('↳')]
+        hints = [ln.lstrip('↳ ').strip() for ln in parts[1:] if ln.startswith('↳')]
+        lines += ['', f'<b>{mark} {esc(head)}</b>']
+        if items:
+            lines += [esc(it) for it in items[:TG_MAX_ITEMS]]
+            if len(items) > TG_MAX_ITEMS:
+                lines.append(f'另 {len(items) - TG_MAX_ITEMS} 項')
+        elif hints:
+            lines.append(esc(hints[0][:160]))        # 沒有逐檔明細的 (斷源/掃描逾時) 留第一行說明當原因
+    if len(issues) > TG_MAX_SECTIONS:
+        lines += ['', f'另 {len(issues) - TG_MAX_SECTIONS} 個問題（看 log）']
+    lines += ['', '其餘檢查正常']
+    return '\n'.join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--always', action='store_true', help='一律發 TG')
@@ -399,18 +441,11 @@ def main():
 
     if (issues or args.always) and not args.quiet:
         try:
-            import html as _html
             from notify_tg import send_tg
             # 🔴 2026-11-15 三審:send_tg 預設 HTML 模式,issues/info 是動態文字 (例外訊息、券商檔原文…)。
             #    裡面只要有一個裸 '<' (C7 曾寫「<5% 可能是除權息」) Telegram 就整則 400 退回,
-            #    同一則的斷源/掃描逾時/C6 衝突告警一起消失,而且每晚重複。→ 動態文字一律先跳脫。
-            body = '<b>🔍 CB 新案覆蓋率稽核</b>\n\n'
-            if issues:
-                body += _html.escape('\n'.join(issues), quote=False) + '\n\n'
-            else:
-                body += '✅ 一切正常\n\n'
-            body += '<i>' + _html.escape('\n'.join(info), quote=False) + '</i>'
-            ok = send_tg(body)
+            #    同一則的斷源/掃描逾時/C6 衝突告警一起消失,而且每晚重複。→ 動態文字一律先跳脫 (format_tg 裡做)。
+            ok = send_tg(format_tg(issues, info))
             log(f'TG 通知: {"已送出" if ok else "送出失敗"}')
         except Exception as e:
             log(f'[WARN] TG 通知失敗: {e}')

@@ -70,21 +70,51 @@ def _record_fail(name: str, required: bool, elapsed: float, why: str) -> None:
         log(f'  -> 必要步驟失敗，中止')
 
 
+def _md() -> str:
+    n = datetime.now()
+    return f'{n.month}/{n.day}'
+
+
+def _fatal_msg(step_label: str = '') -> str:
+    """必要步驟失敗的 TG 警報 (2026-12-12 排版統一:[警報] 專案名:一句話 / 空行 / 要做什麼 / 細節一項一行)"""
+    import html as _html
+    _fatal = _PIPELINE_STATE['fatal'] or ''
+    others = [n for n in _PIPELINE_STATE['failures'] if not (_fatal and n.startswith(_fatal))]
+    lines = [f'<b>[警報] CB Pipeline {_md()}：必要步驟失敗，已中止</b>', '',
+             '要做什麼：看 automation\\self_update.log 找出錯原因，修好後手動重跑 self_update.py',
+             f'中止在：{_html.escape(str(_fatal or step_label))}']
+    if others:
+        lines += ['', '<b>其他失敗步驟</b>'] + [_html.escape(n) for n in others]
+    return '\n'.join(lines)
+
+
+def _partial_msg(elapsed_total: float, web_skipped: bool = False) -> str:
+    """非必要步驟失敗 (其他照跑完) 的 TG 警報。web_skipped = 這次帶了 --skip-html / --skip-publish (網頁本來就不會更新)"""
+    import html as _html
+    fl = _PIPELINE_STATE['failures']
+    steps_n = len(_PIPELINE_STATE['steps'])
+    web_old = any(n.startswith(('5.', '6.')) for n in fl)       # 5. 產 HTML / 6. 發佈 失敗 → 網頁停在舊版
+    return '\n'.join([
+        f'<b>[警報] CB Pipeline {_md()}：{len(fl)} 個步驟失敗（共 {steps_n} 步）</b>', '',
+        '要做什麼：看 automation\\self_update.log；都是非必要步驟，'
+        + ('網頁停在舊版，' if web_old else
+           '其他步驟已完成（這次有跳過網頁更新），' if web_skipped else
+           '其他步驟已完成、網頁已更新，') + '修好後可手動重跑',
+        '',
+        '<b>失敗步驟</b>',
+        *[_html.escape(n) for n in fl],
+        '',
+        f'耗時 {elapsed_total:.0f} 秒',
+    ])
+
+
 def _abort(args, step_label: str) -> None:
-    """必要步驟失敗 → 先推 🚨 再結束 (原本直接 sys.exit, 結尾的中止通知永遠跑不到)"""
+    """必要步驟失敗 → 先推 [警報] 再結束 (原本直接 sys.exit, 結尾的中止通知永遠跑不到)"""
     log('=' * 60)
     log(f'終止：{step_label} 失敗')
     log('=' * 60)
     if not args.no_tg and not args.dry_run:
-        import html as _html
-        from datetime import datetime as _dt
-        _fatal = _PIPELINE_STATE['fatal'] or ''
-        others = [n for n in _PIPELINE_STATE['failures'] if not (_fatal and n.startswith(_fatal))]
-        msg = (f'🚨 <b>CB Pipeline 中止</b> [{_dt.now():%H:%M}]\n\n'
-               f'必要步驟失敗：<code>{_html.escape(str(_PIPELINE_STATE["fatal"] or step_label))}</code>\n'
-               + (('其他失敗:\n' + '\n'.join(f'• {_html.escape(n)}' for n in others) + '\n') if others else '')
-               + '\n看 self_update.log debug')
-        send_tg(msg, silent=False, parse_mode='HTML')
+        send_tg(_fatal_msg(step_label), silent=False, parse_mode='HTML')
     sys.exit(1)
 
 
@@ -266,7 +296,7 @@ def main():
     # 「沒競拍建議價」根因 sweep — 跟 mops_daily Step 2.7 同支腳本
     if not args.dry_run:
         cmd = [PYTHON, 'check_upcoming_conv_price.py', '--days', '5']
-        run_step('4.9 即將開標缺 conv_price 預警 (TG)', cmd, required=False)
+        run_step('4.9 即將開標缺轉換價預警', cmd, required=False)
 
     # -- Step 5: DB -> HTML --------------------------------------
     if args.skip_html or args.dry_run:
@@ -293,30 +323,15 @@ def main():
 
     # TG 通知（如果 tg_config.txt 有設定）
     if not args.no_tg and not args.dry_run:
-        from datetime import datetime as _dt
-        ts = _dt.now().strftime('%H:%M')
-        steps_n = len(_PIPELINE_STATE['steps'])
         fails_n = len(_PIPELINE_STATE['failures'])
 
         if _PIPELINE_STATE['fatal']:
-            # 必要步驟失敗 → 紅色警報
-            msg = (
-                f'🚨 <b>CB Pipeline 中止</b> [{ts}]\n\n'
-                f'必要步驟失敗：<code>{_PIPELINE_STATE["fatal"]}</code>\n\n'
-                f'其他失敗 ({fails_n}):\n' +
-                '\n'.join(f'• {n}' for n in _PIPELINE_STATE['failures']) + '\n\n'
-                f'看 self_update.log debug'
-            )
-            send_tg(msg, silent=False, parse_mode='HTML')
+            # 必要步驟失敗 → 警報 (正常會在 _abort 就推完結束,這裡是保險)
+            send_tg(_fatal_msg(), silent=False, parse_mode='HTML')
         elif fails_n > 0:
-            # 部分失敗 → 黃色警告
-            msg = (
-                f'⚠️ <b>CB Pipeline 部分失敗</b> [{ts}]\n\n'
-                f'{steps_n - fails_n}/{steps_n} 成功，{fails_n} 失敗\n\n'
-                f'失敗步驟:\n' + '\n'.join(f'• {n}' for n in _PIPELINE_STATE['failures']) + '\n\n'
-                f'耗時 {elapsed_total:.0f}s · HTML 已 publish'
-            )
-            send_tg(msg, silent=False, parse_mode='HTML')
+            # 部分失敗 → 警報 (其他步驟照跑完)
+            send_tg(_partial_msg(elapsed_total, bool(args.skip_html or getattr(args, 'skip_publish', False))),
+                    silent=False, parse_mode='HTML')
         # 全部成功 → 不推 (2026-12-12 TG 通知整理: 成功訊息每次都一樣、沒人看, 只留失敗才推;
         #   結果看 self_update.log 或 CB管理 網頁)
 
