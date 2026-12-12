@@ -20,3 +20,4 @@ id = "3d9877f01c864601ad81f83a2dfcf8a0"
 
 # Secrets (wrangler secret put, never in code - this repo is PUBLIC):
 #   GITHUB_TOKEN, TRIGGER_KEY, EARNINGS_SITE_KEY, TG_BOT_TOKEN, TG_CHAT_ID, EC_ADMIN_KEY
+#   optional (2026-12-12): TG_ALERT_CHAT_ID, TG_ALERT_BOT_TOKEN -> alerts go to the "system alerts" group; unset = old DM

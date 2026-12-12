@@ -11,7 +11,8 @@
 // 分派表（UTC → 台北 +8）：
 //   aurora dispatch : 週一~五 01:30 / 05:00 / 07:30（台北 09:30 / 13:00 / 15:30）、每天 10:00（台北 18:00）
 //   法說會保活      : 每 10 分鐘 GET /manifest.webmanifest（642B、免登入；不打 /api/health，那支會拿寫鎖）
-//   法說會健檢      : 每小時 :00 GET /api/health → Gemini 掛 / DB 異常 / 打不到 才推 TG（狀態改變才推）
+//   法說會健檢      : 每小時 :00 GET /api/health → DB 異常 / 打不到 才推 TG（狀態改變才推）
+//                     Gemini 掛了／恢復 2026-12-12 起只由法說會後端自己推（同一件事只留一個來源），這裡只記 log
 //   法說會備份      : 每天 06:00 / 18:00（台北 14:00 / 02:00）GET /api/events → KV EARNINGS_BACKUP
 //   其他 repo dispatch（2026-12-11 加；GHA 自己的 schedule 常延遲十幾小時或直接略過，
 //   例如 tw-revenue-tracker 12/11 00:59 後 16 小時一次都沒觸發）：
@@ -29,6 +30,9 @@
 // Secrets（wrangler secret put，絕不寫進程式或指令列）：
 //   GITHUB_TOKEN, TRIGGER_KEY（原有）
 //   EARNINGS_SITE_KEY（法說會 X-Site-Key）、TG_BOT_TOKEN、TG_CHAT_ID（告警私訊）
+//   TG_ALERT_CHAT_ID、TG_ALERT_BOT_TOKEN（選用，2026-12-12）：有設 TG_ALERT_CHAT_ID 就把所有警報／恢復送到「系統警報」群，
+//     token 用 TG_ALERT_BOT_TOKEN（沒設就用 TG_BOT_TOKEN）；送不出去再退回 TG_BOT_TOKEN/TG_CHAT_ID。沒設就照舊。
+//     台北 23:00–07:30 送出時帶 disable_notification（照送，只是不響）。
 //   EC_ADMIN_KEY（/backup* /ec/* 手動端點用；本機存在法說會 repo 的 .ec_admin_key，已 exclude）
 // ⚠ 這個 repo（ianlife4/aurora）是公開的：程式碼裡不能有任何金鑰；
 //   備份含私人行程，/backup* 端點一律要 EC_ADMIN_KEY。
@@ -187,18 +191,44 @@ async function checkRuns(env, al, key, dispatchedAt) {
 }
 
 // ---------- 共用 ----------
-async function tg(env, text) {
-  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) { console.log('TG not configured: ' + text); return false; }
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text: text.slice(0, 3900), disable_web_page_preview: true }),
-    });
-    if (!r.ok) console.log('TG send failed ' + r.status);
-    return r.ok;
-  } catch (e) { console.log('TG send error ' + e); return false; }
+// 夜間靜音（2026-12-12）：台北 23:00–07:30 送出時帶 disable_notification（訊息照送，只是不響）
+export function quietNow(d = new Date()) {
+  const tw = new Date(d.getTime() + 8 * 3600 * 1000);
+  const m = tw.getUTCHours() * 60 + tw.getUTCMinutes();
+  return m >= 23 * 60 || m < 7 * 60 + 30;
 }
+// 警報送哪裡（依序試，前一個送不出去才換下一個，警報不能掉）：
+//   有 TG_ALERT_CHAT_ID → 先送系統警報群（token 用 TG_ALERT_BOT_TOKEN，沒設用 TG_BOT_TOKEN），再退回原本私訊
+//   沒設 → 照舊只送 TG_BOT_TOKEN/TG_CHAT_ID。回傳只有名稱，不含 token。
+export function alertTargets(env) {
+  const s = (v) => String(v ?? '').trim();
+  const legacy = { via: 'legacy', token: s(env.TG_BOT_TOKEN), chat: s(env.TG_CHAT_ID) };
+  const out = [];
+  if (s(env.TG_ALERT_CHAT_ID)) out.push({ via: 'alert', token: s(env.TG_ALERT_BOT_TOKEN) || legacy.token, chat: s(env.TG_ALERT_CHAT_ID) });
+  if (!out.some((t) => t.token === legacy.token && t.chat === legacy.chat)) out.push(legacy);
+  return out.filter((t) => t.token && t.chat);
+}
+// 回 'alert' | 'legacy'（送到哪）或 false（都送不出去／沒設）
+async function tgSend(env, text, now = new Date()) {
+  const targets = alertTargets(env);
+  if (!targets.length) { console.log('TG not configured: ' + text); return false; }
+  const silent = quietNow(now);
+  for (const t of targets) {
+    try {
+      const body = { chat_id: t.chat, text: text.slice(0, 3900), disable_web_page_preview: true };
+      if (silent) body.disable_notification = true;
+      const r = await fetch(`https://api.telegram.org/bot${t.token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (r.ok) return t.via;
+      console.log(`TG send failed ${r.status} (${t.via})`);
+    } catch (e) { console.log(`TG send error (${t.via}) ` + e); }
+  }
+  return false;
+}
+async function tg(env, text) { return !!(await tgSend(env, text)); }
 
 function ecFetch(env, path, { timeout = 90000, siteKey = false } = {}) {
   const headers = { 'User-Agent': BROWSER_UA, 'Accept': 'application/json, */*' };
@@ -253,7 +283,7 @@ async function keepAlive(env, al) {
   return { ok, detail };
 }
 
-// ---------- 法說會：健檢（Gemini / DB / health 本身） ----------
+// ---------- 法說會：健檢（DB / health 本身；Gemini 只記 log，由法說會後端推） ----------
 async function healthCheck(env, al) {
   let h = null, detail = '';
   try {
@@ -270,11 +300,9 @@ async function healthCheck(env, al) {
   if (!h) { console.log('[health] FAIL ' + detail); return { ok: false, detail }; }
   const llm = h.llm || {};
   const llmBad = !!llm.down;
-  al.flag('llm_down', llmBad,
-    alertMsg('法說會行事曆', `Gemini 掛了（錯誤碼 ${llm.code ?? '?'}）`,
-      '402 是預付額度用完、403 是金鑰問題、429 是限流；修好後用 tools/reprocess_backlog.py 補跑照片',
-      ['影響：照片 OCR 會失敗', `開始時間：${twTime(llm.since)}`]),
-    recoverMsg('法說會行事曆', 'Gemini 恢復正常'));
+  // Gemini 掛了／恢復：2026-12-12 起只由法說會後端推（402/403 立刻、429 持續 10 分鐘才推、同一輪 3 小時重推＋恢復通知），這裡不再推，只記 log。
+  // 舊的 llm_down 告警狀態順手清掉，免得 /ec/status 一直掛著過期的旗標。
+  if (Object.prototype.hasOwnProperty.call(al.state, 'llm_down')) { delete al.state.llm_down; al.dirty = true; }
   const dbBad = !String(h.db || '').startsWith('ok');
   al.flag('db_bad', dbBad,
     alertMsg('法說會行事曆', 'DB 異常', '到 Render 看 log，確認 DB 狀態', [`狀態：${String(h.db).slice(0, 200)}`]),
@@ -415,7 +443,10 @@ export default {
       return json({ state: al.state, last_backup: await env.EARNINGS_BACKUP.get('meta/last', 'json') });
     }
     if (url.pathname === '/ec/health') return json(await withAlerts(env, (al) => healthCheck(env, al)));
-    if (url.pathname === '/ec/test-alert') return json({ sent: await tg(env, '[測試] aurora-cron：告警測試（法說會行事曆保活／備份）') });
+    if (url.pathname === '/ec/test-alert') {          // via: alert = 系統警報群、legacy = 原本私訊（設好 TG_ALERT_* 後用它驗證）
+      const via = await tgSend(env, '[測試] aurora-cron：告警測試（法說會行事曆保活／備份）');
+      return json({ sent: !!via, via: via || null });
+    }
     if (extraKey && extra[2] === 'trigger') {          // 不經告警狀態，只回傳 GitHub 的結果
       const x = EXTRA[extraKey];
       let r;
