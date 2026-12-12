@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 22:32:23",
+  "updated_at": "2026-12-12 01:29:26",
   "summary": {
     "total": 614,
     "bidding": 3,
@@ -4143,7 +4143,8 @@
         "actual_avg_win": 28.47,
         "actual_premium": 13.9,
         "actual_min_premium": 5.2
-      }
+      },
+      "listing_price": 30.49
     },
     {
       "seq": "77",
@@ -11647,6 +11648,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "綠能環保",
+      "emerging_price": 45.56,
       "recommendation": {
         "base_rec": {
           "conservative": 33.6,
@@ -11696,8 +11698,7 @@
         "actual_premium": 40.5,
         "actual_min_premium": 35.7
       },
-      "listing_price": 40.27,
-      "emerging_price": 45.56
+      "listing_price": 40.27
     },
     {
       "seq": "52",
@@ -11794,6 +11795,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "其他電子業",
+      "emerging_price": 667.43,
       "recommendation": {
         "base_rec": {
           "conservative": 226.0,
@@ -11844,8 +11846,7 @@
         "actual_premium": 117.0,
         "actual_min_premium": 75.5
       },
-      "listing_price": 493.0,
-      "emerging_price": 667.43
+      "listing_price": 493.0
     },
     {
       "seq": "55",
@@ -32574,7 +32575,7 @@
         "actual_premium": 20.5,
         "actual_min_premium": 14.0
       },
-      "listing_price": 212.5
+      "listing_price": 618.0
     },
     {
       "seq": "66",
