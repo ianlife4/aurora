@@ -53,6 +53,38 @@ const BACKUP_TTL = 35 * 24 * 3600;   // 日期版保留 35 天（KV 自動過期
 const SHRINK_RATIO = 0.8;            // 比上一份小超過 20% 就當成可疑
 const PING_FAIL_ALERT = 2;           // 連續幾次保活失敗才推 TG（避開單次網路抖動）
 
+// ---------- TG 訊息格式（2026-12-12 TG 排版統一）----------
+// 「[警報] 專案名：一句話」→ 空行 → 「要做什麼：…」→ 細節一項一行；恢復「[恢復] 專案名：一句話」。
+// 純文字（沒有 parse_mode），所以不需要 HTML 跳脫。只改文字，何時推（變化才推、連幾次）完全沒動。
+export function alertMsg(project, what, todo, details = []) {
+  return [`[警報] ${project}：${what}`, '', `要做什麼：${todo}`, ...details.filter(Boolean), '來源：aurora-cron'].join('\n');
+}
+export function recoverMsg(project, what) { return `[恢復] ${project}：${what}`; }
+export function fmtBytes(b) {
+  b = Number(b) || 0;
+  return b >= 1e6 ? `${(b / 1e6).toFixed(2)} MB` : b >= 1e3 ? `${Math.round(b / 1e3)} KB` : `${b} B`;
+}
+// 只轉有時區的 ISO（我們自己用 toISOString 寫的 meta.ts）；其他格式照原樣，避免把台北時間再加 8 小時
+export function twTime(v) {
+  const s = String(v ?? '');
+  const t = /(Z|[+-]\d\d:?\d\d)$/.test(s) ? Date.parse(s) : NaN;
+  if (!Number.isFinite(t)) return s || '?';
+  const d = new Date(t + 8 * 3600 * 1000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+// backup() 的 err 是給 log/回傳值用的英文短碼 → TG 用白話
+export function backupErrText(err) {
+  let m;
+  if (err === 'not a JSON array') return '回傳的不是行程清單（不是 JSON 陣列）';
+  if (err === 'no data') return '沒拿到資料';
+  if ((m = /^too small \((\d+) B\)$/.exec(err))) return `資料太小（${fmtBytes(m[1])}）`;
+  if ((m = /^shrunk (\d+) → (\d+) B/.exec(err))) return `比上一份縮水超過 ${Math.round((1 - SHRINK_RATIO) * 100)}%（${fmtBytes(m[1])} → ${fmtBytes(m[2])}）`;
+  if ((m = /^HTTP (\d+)$/.exec(err))) return `後端回 HTTP ${m[1]}`;
+  return String(err);
+}
+const httpText = (status) => (status ? `HTTP ${status}` : '連不上');
+
 // ---------- 分派（純函式，方便本機測） ----------
 export function plan(date) {
   const h = date.getUTCHours();
@@ -110,10 +142,11 @@ async function dispatchExtra(env, al, key) {
   catch (e) { r = { ok: false, status: 0, log: String(e).slice(0, 160) }; }
   const perm = r.status === 403 || r.status === 404;
   al.streak(`${key}_fails`, `${key}_bad`, r.ok, 2,
-    (n) => `⚠ ${x.label}：aurora-cron 連續 ${n} 次觸發 ${x.repo}/${x.workflow} 失敗（HTTP ${r.status}）\n` +
-      (perm ? `多半是 aurora-cron 的 GITHUB_TOKEN 沒有這個 repo 的權限（少數情況是 GitHub 限流）：到 GitHub → Settings → Developer settings → Fine-grained tokens，編輯這把 token，Repository access 加上 ${x.repo}（Actions: Read and write）。`
-            : r.log),
-    `✅ ${x.label}：aurora-cron 觸發恢復正常`);
+    (n) => alertMsg(x.label, `連續 ${n} 次觸發 GitHub 排程失敗（${httpText(r.status)}）`,
+      perm ? `多半是 aurora-cron 的 GITHUB_TOKEN 沒有這個 repo 的權限：到 GitHub → Settings → Developer settings → Fine-grained tokens，編輯這把 token，Repository access 加上 ${x.repo}（Actions: Read and write）；少數情況是 GitHub 限流，會自己恢復`
+        : '通常是 GitHub 暫時出錯，下一輪會再試；一直沒恢復就到 Cloudflare 看 aurora-cron 的 log',
+      [`排程：${x.repo}/${x.workflow}`, perm ? '' : `錯誤：${String(r.log).slice(0, 200)}`]),
+    recoverMsg(x.label, 'aurora-cron 觸發恢復正常'));
   return r;
 }
 
@@ -146,10 +179,10 @@ async function checkRuns(env, al, key, dispatchedAt) {
   const tw = new Date(dispatchedAt.getTime() + 8 * 3600 * 1000).toISOString().slice(11, 16);
   const link = `https://github.com/${OWNER}/${x.repo}/actions/workflows/${x.workflow}`;
   al.streak(`${key}_runfail_n`, `${key}_runfail`, ok, x.runAlert || 1,
-    (n) => `⚠ ${x.label}：台北 ${tw} 觸發後 ${RUN_CHECK_MIN} 分鐘，${x.repo}/${x.workflow} ` +
-      (runs.length ? `${runs.length} 次執行都沒成功` : '一次執行紀錄都沒有') +
-      (n > 1 ? `（已連續 ${n} 輪）` : '') + `\n${link}`,
-    `✅ ${x.label}：${x.workflow} 又有成功跑完了`);
+    (n) => alertMsg(x.label, `台北 ${tw} 觸發後 ${RUN_CHECK_MIN} 分鐘內沒有跑成功` + (n > 1 ? `（已連續 ${n} 輪）` : ''),
+      runs.length ? '打開下面連結看哪一步失敗' : 'GitHub 沒有開始跑，打開下面連結確認排程有沒有被停用或卡在排隊',
+      [`執行紀錄：${runs.length ? `${runs.length} 次都沒成功` : '一次都沒有'}`, `排程：${x.repo}/${x.workflow}`, link]),
+    recoverMsg(x.label, 'GitHub 排程又有成功跑完'));
   return { ok, runs: runs.length };
 }
 
@@ -213,8 +246,10 @@ async function keepAlive(env, al) {
   } catch (e) { detail = String(e).slice(0, 120); }
   console.log(`[keepalive] ${ok ? 'ok' : 'FAIL'} ${detail}`);
   al.streak('ping_fails', 'render_down', ok, PING_FAIL_ALERT,
-    (n) => `⚠ 法說會行事曆 Render 連續 ${n} 次打不到（${detail}）\n可能：Render 停機/免費額度或頻寬用完/部署失敗。LINE 進料會收不到。\n${EC_BASE}/api/health`,
-    `✅ 法說會行事曆 Render 恢復回應`);
+    (n) => alertMsg('法說會行事曆', `Render 連續 ${n} 次打不到`,
+      '到 Render 後台看是不是停機、免費額度或頻寬用完、部署失敗',
+      ['影響：LINE 進料會收不到', `錯誤：${detail}`, `${EC_BASE}/api/health`]),
+    recoverMsg('法說會行事曆', 'Render 恢復回應'));
   return { ok, detail };
 }
 
@@ -228,18 +263,22 @@ async function healthCheck(env, al) {
   } catch (e) { detail = String(e).slice(0, 120); }
   // manifest 通但 /api/health 5xx/逾時（DB 鎖死、程式錯）也要告警；每小時一次，連 2 次才推
   al.streak('health_fails', 'health_bad', !!h, 2,
-    (n) => `⚠ 法說會行事曆 /api/health 連續 ${n} 小時異常（${detail}）\n靜態檔還打得到，可能是 DB 或程式卡住。`,
-    `✅ 法說會行事曆 /api/health 恢復`);
+    (n) => alertMsg('法說會行事曆', `健檢 API 連續 ${n} 小時異常`,
+      '到 Render 看 log；靜態檔還打得到，多半是 DB 或程式卡住',
+      [`錯誤：${detail}`, `${EC_BASE}/api/health`]),
+    recoverMsg('法說會行事曆', '健檢 API 恢復'));
   if (!h) { console.log('[health] FAIL ' + detail); return { ok: false, detail }; }
   const llm = h.llm || {};
   const llmBad = !!llm.down;
   al.flag('llm_down', llmBad,
-    `⚠ 法說會行事曆 Gemini 掛了（code ${llm.code ?? '?'}，since ${llm.since ?? '?'}）\n402=預付額度用完、403=金鑰、429=限流。OCR 會失敗，照片要等修好後用 tools/reprocess_backlog.py 補跑。`,
-    `✅ 法說會行事曆 Gemini 恢復正常`);
+    alertMsg('法說會行事曆', `Gemini 掛了（錯誤碼 ${llm.code ?? '?'}）`,
+      '402 是預付額度用完、403 是金鑰問題、429 是限流；修好後用 tools/reprocess_backlog.py 補跑照片',
+      ['影響：照片 OCR 會失敗', `開始時間：${twTime(llm.since)}`]),
+    recoverMsg('法說會行事曆', 'Gemini 恢復正常'));
   const dbBad = !String(h.db || '').startsWith('ok');
   al.flag('db_bad', dbBad,
-    `⚠ 法說會行事曆 DB 異常：${String(h.db).slice(0, 200)}`,
-    `✅ 法說會行事曆 DB 恢復：${String(h.db).slice(0, 100)}`);
+    alertMsg('法說會行事曆', 'DB 異常', '到 Render 看 log，確認 DB 狀態', [`狀態：${String(h.db).slice(0, 200)}`]),
+    recoverMsg('法說會行事曆', `DB 恢復（${String(h.db).slice(0, 100)}）`));
   console.log(`[health] ok llm_down=${llmBad} db=${h.db}`);
   return { ok: true, llm, db: h.db, build: h.build };
 }
@@ -282,8 +321,11 @@ async function backup(env, al, when = new Date(), force = false) {
     if (buf && err.startsWith('shrunk'))
       await env.EARNINGS_BACKUP.put(`suspect/${stamp(when)}.json`, buf, { expirationTtl: BACKUP_TTL });
     al.flag('backup_bad', true,
-      `⚠ 法說會行事曆備份失敗：${err}\nlatest 沒有被覆蓋（上一份：${prev ? prev.ts + '，' + prev.bytes + ' B' : '無'}）。` +
-      (err.startsWith('shrunk') ? '\n若確定是自己刪的，打 aurora-cron /backup?force=1 重設基準。' : ''), '');
+      alertMsg('法說會行事曆', '備份失敗',
+        err.startsWith('shrunk') ? '若確定是自己刪了行程，打 aurora-cron 的 /backup?force=1 重設基準；不是的話先查線上行程有沒有被誤刪'
+          : '通常下一次備份（12 小時後）會自己好；連續失敗就看 Render 是否正常',
+        [`原因：${backupErrText(err)}`,
+          `最新備份沒被這份蓋掉（上一份：${prev ? `${twTime(prev.ts)}，${fmtBytes(prev.bytes)}` : '無'}）`]), '');
     return { ok: false, err, status };
   }
   const key = `events/${stamp(when)}.json`;
@@ -291,7 +333,7 @@ async function backup(env, al, when = new Date(), force = false) {
   await env.EARNINGS_BACKUP.put('events/latest.json', buf);
   const meta = { ts: new Date().toISOString(), key, bytes: buf.byteLength, forced: !!force };
   await env.EARNINGS_BACKUP.put('meta/last', JSON.stringify(meta));
-  al.flag('backup_bad', false, '', `✅ 法說會行事曆備份恢復正常（${buf.byteLength} B）`);
+  al.flag('backup_bad', false, '', recoverMsg('法說會行事曆', `備份恢復正常（${fmtBytes(buf.byteLength)}）`));
   console.log(`[backup] ok ${key} ${buf.byteLength} B`);
   return { ok: true, ...meta };
 }
@@ -373,7 +415,7 @@ export default {
       return json({ state: al.state, last_backup: await env.EARNINGS_BACKUP.get('meta/last', 'json') });
     }
     if (url.pathname === '/ec/health') return json(await withAlerts(env, (al) => healthCheck(env, al)));
-    if (url.pathname === '/ec/test-alert') return json({ sent: await tg(env, '🔔 aurora-cron 告警測試（法說會行事曆保活/備份）') });
+    if (url.pathname === '/ec/test-alert') return json({ sent: await tg(env, '[測試] aurora-cron：告警測試（法說會行事曆保活／備份）') });
     if (extraKey && extra[2] === 'trigger') {          // 不經告警狀態，只回傳 GitHub 的結果
       const x = EXTRA[extraKey];
       let r;
