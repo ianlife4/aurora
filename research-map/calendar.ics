@@ -3,62 +3,6 @@ VERSION:2.0
 PRODID:-//foreign-research-map//TW//
 X-WR-CALNAME:外資報告事件行事曆
 BEGIN:VEVENT
-UID:off-2605-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T120000
-DTEND;TZID=Asia/Taipei:20261211T130000
-SUMMARY:📣 2605 新興 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：見公告。覆蓋中的外資：Bernstein。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-2881-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T133000
-DTEND;TZID=Asia/Taipei:20261211T143000
-SUMMARY:📣 2881 富邦金 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：線上會議。覆蓋中的外資：Goldman Sachs、BofA、Citi、J.P. Morgan。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-2412-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T140000
-DTEND;TZID=Asia/Taipei:20261211T150000
-SUMMARY:📣 2412 中華電 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：台北市信義路1段21-3號。覆蓋中的外資：Morgan Stanley。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-2609-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T140000
-DTEND;TZID=Asia/Taipei:20261211T150000
-SUMMARY:📣 2609 陽明 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：線上法說會。覆蓋中的外資：Citi。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-2317-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T150000
-DTEND;TZID=Asia/Taipei:20261211T160000
-SUMMARY:📣 2317 鴻海 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：見公告。覆蓋中的外資：Goldman Sachs、J.P. Morgan、Morgan Stanley、Citi、UBS、Daiwa。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-2884-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T150000
-DTEND;TZID=Asia/Taipei:20261211T160000
-SUMMARY:📣 2884 玉山金 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：線上。覆蓋中的外資：Citi、J.P. Morgan。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-9910-2026-12-11@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261211T150000
-DTEND;TZID=Asia/Taipei:20261211T160000
-SUMMARY:📣 9910 豐泰 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：Webex。覆蓋中的外資：Goldman Sachs、UBS。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
 UID:off-1476-2026-12-14@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261214T140000
@@ -195,6 +139,14 @@ SUMMARY:📣 7750 新代 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：見公告。覆蓋中的外資：J.P. Morgan。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
+UID:off-1519-2026-12-16@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;TZID=Asia/Taipei:20261216T143000
+DTEND;TZID=Asia/Taipei:20261216T153000
+SUMMARY:📣 1519 華城 法說/業績發表會
+DESCRIPTION:官方公告場次（MOPS）。地點：台北市大安區敦化南路二段201號B1。覆蓋中的外資：Morgan Stanley、Citi、UBS。法說當天到隔天為外資報告高峰。
+END:VEVENT
+BEGIN:VEVENT
 UID:off-1590-2026-12-16@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261216T145000
@@ -259,12 +211,20 @@ SUMMARY:📣 7750 新代 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：新竹市。覆蓋中的外資：J.P. Morgan。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
+UID:off-9914-2026-12-17@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;TZID=Asia/Taipei:20261217T140000
+DTEND;TZID=Asia/Taipei:20261217T150000
+SUMMARY:📣 9914 美利達 法說/業績發表會
+DESCRIPTION:官方公告場次（MOPS）。地點：線上。覆蓋中的外資：Morgan Stanley、Citi、Daiwa。法說當天到隔天為外資報告高峰。
+END:VEVENT
+BEGIN:VEVENT
 UID:off-9910-2026-12-17@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261217T150000
 DTEND;TZID=Asia/Taipei:20261217T160000
 SUMMARY:📣 9910 豐泰 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：Webex。覆蓋中的外資：Goldman Sachs、UBS。法說當天到隔天為外資報告高峰。
+DESCRIPTION:官方公告場次（MOPS）。地點：Webex。覆蓋中的外資：Goldman Sachs、UBS、Morgan Stanley。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:off-2324-2026-12-18@foreign-research-map
@@ -328,7 +288,7 @@ DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261218T140000
 DTEND;TZID=Asia/Taipei:20261218T150000
 SUMMARY:📣 9910 豐泰 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：線上會議 | Webex。覆蓋中的外資：Goldman Sachs、UBS。法說當天到隔天為外資報告高峰。
+DESCRIPTION:官方公告場次（MOPS）。地點：線上會議 | Webex。覆蓋中的外資：Goldman Sachs、UBS、Morgan Stanley。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:off-3665-2026-12-21@foreign-research-map
@@ -419,6 +379,14 @@ SUMMARY:📣 2356 英業達 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：康和證券總公司B2會議室。覆蓋中的外資：Goldman Sachs、Citi、J.P. Morgan、UBS。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
+UID:off-6472-2026-12-22@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;TZID=Asia/Taipei:20261222T150000
+DTEND;TZID=Asia/Taipei:20261222T160000
+SUMMARY:📣 6472 保瑞 法說/業績發表會
+DESCRIPTION:官方公告場次（MOPS）。地點：內湖。覆蓋中的外資：J.P. Morgan。法說當天到隔天為外資報告高峰。
+END:VEVENT
+BEGIN:VEVENT
 UID:off-2395-2026-12-22@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261222T151000
@@ -475,36 +443,12 @@ SUMMARY:📣 2886 兆豐金 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：線上。覆蓋中的外資：Citi、J.P. Morgan。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
-UID:conf-3008@foreign-research-map
+UID:off-6446-2027-01-12@foreign-research-map
 DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270115
-SUMMARY:📊 3008 大立光 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-12 +91 天推估，誤差約±1週。屆時預期發報告的外資：HSBC、MQ、MS、UBS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-2408@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270115
-SUMMARY:📊 2408 南亞科 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-12 +91 天推估，誤差約±1週。屆時預期發報告的外資：Daiwa、MQ、MS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-2382@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270115
-SUMMARY:📊 2382 廣達 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-12 +91 天推估，誤差約±1週。屆時預期發報告的外資：Bern、Daiwa、MS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-2330@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270118
-SUMMARY:📊 2330 台積電 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-15 +91 天推估，誤差約±1週。屆時預期發報告的外資：Aletheia、Bern、BofA、Citi、Daiwa、GF、GS、JPM、MS、NMR、UBS。歷史規律：82% 的目標價調整在法說當天發布。
+DTSTART;TZID=Asia/Taipei:20270112T001500
+DTEND;TZID=Asia/Taipei:20270112T011500
+SUMMARY:📣 6446 藥華藥 法說/業績發表會
+DESCRIPTION:官方公告場次（MOPS）。地點：美國舊金山。覆蓋中的外資：Citi。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-3035@foreign-research-map
@@ -705,6 +649,14 @@ DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270312
 SUMMARY:📊 2360 致茂 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-12-07 +91 天推估，誤差約±1週。屆時預期發報告的外資：Citi、MQ、MS。歷史規律：82% 的目標價調整在法說當天發布。
+END:VEVENT
+BEGIN:VEVENT
+UID:conf-2330@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270315
+SUMMARY:📊 2330 台積電 法說/財報窗口（推估）
+DESCRIPTION:依上次事件日 2026-12-10 +91 天推估，誤差約±1週。屆時預期發報告的外資：Bern、GS、JPM。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:rev-202701@foreign-research-map
