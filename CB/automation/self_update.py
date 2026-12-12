@@ -42,6 +42,13 @@ try:
     from notify_tg import send_tg
 except ImportError:
     def send_tg(text, **kw): return False
+# 系統警報:壞一次推一次、恢復推一次 (2026-12-12 TG 通知整理第 2 批,走 tg_route 警報線,失敗退回原 bot)。
+#   舊版 notify_tg / 雲端沒有這兩個函式 → 照舊每次直接推、不推恢復。
+try:
+    from notify_tg import alert_item, recover_items
+except ImportError:
+    def alert_item(scope, key, text, line=''): return send_tg(text, silent=False, parse_mode='HTML')
+    def recover_items(scope, text, keys=None): return None
 
 
 def log(msg: str, also_print: bool = True):
@@ -68,6 +75,9 @@ def _record_fail(name: str, required: bool, elapsed: float, why: str) -> None:
     if required:
         _PIPELINE_STATE['fatal'] = name
         log(f'  -> 必要步驟失敗，中止')
+
+
+TG_SCOPE = 'cb:pipeline'
 
 
 def _md() -> str:
@@ -114,7 +124,7 @@ def _abort(args, step_label: str) -> None:
     log(f'終止：{step_label} 失敗')
     log('=' * 60)
     if not args.no_tg and not args.dry_run:
-        send_tg(_fatal_msg(step_label), silent=False, parse_mode='HTML')
+        alert_item(TG_SCOPE, f'{TG_SCOPE}:abort', _fatal_msg(step_label))     # 壞一次推一次 (第 2 批)
     sys.exit(1)
 
 
@@ -283,14 +293,15 @@ def main():
         if not ok:
             log('  -> TWSE 即將開標抓取失敗，繼續產 HTML')
 
-    # -- Step 4.8: auto_analyze_cb (Claude API 寫公開說明書分析) --
+    # -- Step 4.8: 說明書條款卡 (本地模型,0 API 費) --
+    # 2026-12-03:原本叫 auto_analyze_cb --limit 5 (Opus,約 US$4/次)。改成本地條款卡;Opus 只在網頁按鈕觸發、月上限 US$15。
     if args.dry_run:
-        log('SKIP auto_analyze_cb (dry-run)')
+        log('SKIP cb_termcard (dry-run)')
     else:
-        cmd = [PYTHON, 'auto_analyze_cb.py', '--limit', '5']  # weekly 跑可多一點 (~$4)
-        ok = run_step('4.8 自動產 CB 公開說明書分析 (Claude API)', cmd, required=False)
+        cmd = [PYTHON, 'cb_termcard.py', '--limit', '10', '--max-minutes', '7']   # run_step 逾時 10 分鐘,要在那之前收尾
+        ok = run_step('4.8 說明書條款卡 (本地模型)', cmd, required=False)
         if not ok:
-            log('  -> auto_analyze_cb 失敗,繼續產 HTML')
+            log('  -> cb_termcard 失敗,繼續產 HTML')
 
     # -- Step 4.9: 即將開標但缺 conv_price 預警 (TG) --------------
     # 「沒競拍建議價」根因 sweep — 跟 mops_daily Step 2.7 同支腳本
@@ -325,15 +336,19 @@ def main():
     if not args.no_tg and not args.dry_run:
         fails_n = len(_PIPELINE_STATE['failures'])
 
+        # 2026-12-12 第 2 批:改走 tg_route 警報線,同一種壞一次推一次 (cb:pipeline:abort / :partial),
+        #   下次全部成功推一則 [恢復];tg_route 不在或送不出去 → 原 bot 保底。
         if _PIPELINE_STATE['fatal']:
             # 必要步驟失敗 → 警報 (正常會在 _abort 就推完結束,這裡是保險)
-            send_tg(_fatal_msg(), silent=False, parse_mode='HTML')
+            alert_item(TG_SCOPE, f'{TG_SCOPE}:abort', _fatal_msg())
         elif fails_n > 0:
             # 部分失敗 → 警報 (其他步驟照跑完)
-            send_tg(_partial_msg(elapsed_total, bool(args.skip_html or getattr(args, 'skip_publish', False))),
-                    silent=False, parse_mode='HTML')
-        # 全部成功 → 不推 (2026-12-12 TG 通知整理: 成功訊息每次都一樣、沒人看, 只留失敗才推;
-        #   結果看 self_update.log 或 CB管理 網頁)
+            alert_item(TG_SCOPE, f'{TG_SCOPE}:partial',
+                       _partial_msg(elapsed_total, bool(args.skip_html or getattr(args, 'skip_publish', False))))
+        else:
+            # 全部成功 → 之前推過警報才推一則 [恢復];沒推過就不推 (2026-12-12 TG 通知整理: 成功訊息每次都一樣、沒人看;
+            #   結果看 self_update.log 或 CB管理 網頁)
+            recover_items(TG_SCOPE, f'<b>[恢復] CB Pipeline {_md()}：這次 {len(_PIPELINE_STATE["steps"])} 個步驟都成功</b>')
 
 
 if __name__ == '__main__':

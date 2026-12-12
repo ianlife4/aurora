@@ -42,6 +42,13 @@ try:
     from notify_tg import send_tg
 except ImportError:
     def send_tg(text, **kw): return False
+# 系統警報:壞一次推一次、恢復推一次 (2026-12-12 TG 通知整理第 2 批,走 tg_route 警報線,失敗退回原 bot)。
+#   舊版 notify_tg / 雲端沒有這兩個函式 → 照舊每次直接推、不推恢復。
+try:
+    from notify_tg import alert_item, recover_items
+except ImportError:
+    def alert_item(scope, key, text, line=''): return send_tg(text, silent=False, parse_mode='HTML')
+    def recover_items(scope, text, keys=None): return None
 
 
 def log(msg: str, also_print: bool = True):
@@ -299,12 +306,37 @@ def main():
     log(f'  新發 CB: {_STATE["new_cbs"]} 筆 · 新抓董事會日: {_STATE["board_added"]} · 新抓專戶日: {_STATE["account_added"]}')
     log('=' * 60)
 
-    # TG 通知 (2026-12-12 排版統一:第一行結論、空一行、一項一行;警報用 [警報] 格式。何時推/推幾則不變)
+    # TG 通知 (2026-12-12 排版統一:第一行結論、空一行、一項一行;警報用 [警報] 格式)
+    #   2026-12-12 第 2 批:中止/部分失敗改走警報線,同一種壞一次推一次 (key cb:mops_daily:abort / :partial),
+    #   下次全部成功推一則 [恢復];有新發現的日報照舊用原 bot (夜間自動靜音)。
     if not args.no_tg:
         msg, silent = tg_message(elapsed_total)
-        if msg:
-            send_tg(msg, silent=silent, parse_mode='HTML')
+        if _STATE['fatal']:
+            alert_item(TG_SCOPE, f'{TG_SCOPE}:abort', msg)
+        elif _STATE['failures']:
+            if msg and not msg.startswith('<b>[警報]'):
+                send_tg(msg, silent=silent, parse_mode='HTML')      # 有新發現的日報 (內含失敗步驟)
+            alert_item(TG_SCOPE, f'{TG_SCOPE}:partial', partial_alert_msg())
+        else:
+            if msg:
+                send_tg(msg, silent=silent, parse_mode='HTML')
+            recover_items(TG_SCOPE, f'<b>[恢復] CB MOPS 每日 {datetime.now().month}/{datetime.now().day}：'
+                                    f'這次 {len(_STATE["steps"])} 個步驟都成功</b>')
         # 沒新增也沒失敗 → 完全靜默（每天都跑沒必要每天通知）
+
+
+TG_SCOPE = 'cb:mops_daily'
+
+
+def partial_alert_msg() -> str:
+    """部分步驟失敗的 [警報] (有新發現那天,日報也會列失敗步驟;這則走警報線)"""
+    import html as _html
+    n = datetime.now()
+    fails = list(_STATE['failures'])
+    lines = [f'<b>[警報] CB MOPS 每日 {n.month}/{n.day}：{len(fails)} 個步驟失敗（共 {len(_STATE["steps"])} 步）</b>', '',
+             '要做什麼：看 automation\\mops_daily.log；都是非必要步驟，其他照跑完，修好後可手動重跑',
+             '', '<b>失敗步驟</b>']
+    return '\n'.join(lines + [_html.escape(x) for x in fails])
 
 
 def tg_message(elapsed_total: float):

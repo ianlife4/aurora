@@ -26,8 +26,11 @@ DB = HERE / 'cb_data.db'
 
 try:
     sys.path.insert(0, str(HERE))
+    import notify_tg as _ntg
     from notify_tg import send_tg
 except ImportError:
+    _ntg = None
+
     def send_tg(text, **kw):
         print(f'[TG mock] {text}')
         return False
@@ -121,7 +124,7 @@ def _md(v) -> str:
 
 
 def tg_message(missing: list, new: list = None, window_days: int = 5) -> str:
-    """缺轉換價預警的 TG 文字 (HTML)。new = 這輪新進的 (去重模式且今天推過別檔時才分段)。"""
+    """缺轉換價預警的 TG 文字 (HTML)。new = 這輪新進的 (去重模式且之前推過別檔時才分段)。"""
     import html as _html
 
     def row(r):
@@ -145,50 +148,103 @@ def tg_message(missing: list, new: list = None, window_days: int = 5) -> str:
         old = [r for r in missing if r['cb_code'] not in new_codes]
         lines += ['', f'<b>這輪新增 {len(new)} 檔</b>', *block([r for r in missing if r['cb_code'] in new_codes])]
         if old:
-            lines += ['', f'<b>今天稍早已報 {len(old)} 檔</b>', *block(old)]
+            lines += ['', f'<b>之前已報、還沒補到 {len(old)} 檔</b>', *block(old)]
     else:
         lines += ['', *block(missing)]
     lines += ['', '網頁：https://stock-dash.ian-4k.workers.dev/']
     return '\n'.join(lines)
 
 
+TG_SCOPE = 'cb:conv_missing'
+
+
+def _row_line(r) -> str:
+    """狀態檔與恢復訊息用的一行 (純文字)"""
+    bid = _md(r['u_bid_start'] or r['fm_bid_start_date']) or '?'
+    lst = _md(r['listing_date']) if (r['listing_date'] or '').strip() not in ('', '未定') else '未定'
+    return f"{r['cb_code']} {r['company'] or '?'}：投標 {bid}，掛牌 {lst}"
+
+
+def tg_resolved_message(resolved: dict, remaining: dict, window_days: int = 5) -> str:
+    """不再缺的 → [恢復]。分「已補到轉換價」和「已不在檢查範圍」(投標結束、掛牌日改了、撤回…)。"""
+    import html as _html
+    codes = {k.rsplit(':', 1)[-1]: v for k, v in resolved.items()}
+    got = {}
+    try:
+        con = sqlite3.connect(str(DB))
+        ph = ','.join('?' for _ in codes)
+        for cb, cp in con.execute(f'SELECT cb_code, conv_price FROM issued WHERE cb_code IN ({ph})', list(codes)):
+            if cp and float(cp) > 0:
+                got[str(cb)] = float(cp)
+        con.close()
+    except Exception:
+        pass
+    n = datetime.now()
+    lines = [f'<b>[恢復] CB 轉換價缺漏 {n.month}/{n.day}：{len(codes)} 檔不用再等</b>', '']
+    have = [(c, v) for c, v in codes.items() if c in got]
+    gone = [(c, v) for c, v in codes.items() if c not in got]
+    if have:
+        lines.append('<b>✅ 已補到轉換價</b>')
+        lines += [_html.escape(f'{v.split("：")[0]}：轉換價 {got[c]:g}', quote=False) for c, v in have[:MAX_TG_ROWS]]
+        if len(have) > MAX_TG_ROWS:
+            lines.append(f'另 {len(have) - MAX_TG_ROWS} 檔')
+    if gone:
+        if have:
+            lines.append('')
+        lines.append(f'<b>已不在 {window_days} 天檢查範圍（投標結束、日期改了或撤回）</b>')
+        lines += [_html.escape(v, quote=False) for c, v in gone[:MAX_TG_ROWS]]
+        if len(gone) > MAX_TG_ROWS:
+            lines.append(f'另 {len(gone) - MAX_TG_ROWS} 檔')
+    lines += ['', f'還在缺 {len(remaining)} 檔' if remaining else '目前即將開標/掛牌的都有轉換價']
+    return '\n'.join(lines)
+
+
 def main(window_days: int = 5, dry_run: bool = False, dedupe: bool = False) -> int:
     missing = scan_missing(window_days)
     today_str = datetime.now().strftime('%Y-%m-%d %H:%M')
-    if not missing:
+    if missing:
+        print(f'[{today_str}] ⚠️  {len(missing)} 筆即將開標但缺 conv_price:')
+        for r in missing:
+            bid = r['u_bid_start'] or r['fm_bid_start_date'] or '?'
+            lst = (r['listing_date'] or '')[:10] or '未定'
+            print(f"  {r['cb_code']:7s} {r['company'] or '?':10s}  bid={bid}  list={lst}  method={r['method'] or '?'}")
+    else:
         print(f'[{today_str}] ✅ 即將開標 (within {window_days} 天) 全部有 conv_price')
+
+    if dry_run:
+        if missing:
+            print('\n--- TG msg (dry-run) ---')
+            print(tg_message(missing, None, window_days))
         return 0
-    # --dedupe (cron_pulse 每 30 分鐘叫):同一天已推過的檔不再推,有新檔進來才推 (推的時候整份清單一起列)
+
+    if not dedupe:
+        # 手動跑 (沒 --dedupe):照舊有缺就整份推一則,不看也不記狀態
+        if missing:
+            msg = tg_message(missing, None, window_days)
+            ok = _ntg.send_alert(msg) if _ntg else send_tg(msg, parse_mode='HTML')
+            print(f'\n  TG 通知: {"OK" if ok else "FAIL (no token?)"}')
+        return 0
+
+    # --dedupe (cron_pulse 每 30 分鐘叫):2026-12-12 TG 通知整理第 2 批 → 壞一次推一次、恢復推一次。
+    #   以前是「同一天同一檔只推一次」(隔天又推);改成每檔缺的時候推一次、補到 (或不在範圍) 推一次恢復,
+    #   狀態在 logs/tg_alert_items.json 的 cb:conv_missing (舊的 logs/conv_missing_alerted.json 留著不再寫)。
     #   🔴 2026-11-12:這支原本只掛在已停用的 CB Auto Update Daily / CB MOPS Daily 排程,7 月後就沒推過 →
     #      濱川七競拍 11/10~11/12 三天都「競拍建議價無法計算」也沒人知道。
-    st = _load_state() if dedupe else {}
-    today_d = datetime.now().strftime('%Y-%m-%d')
-    done = set(st.get('codes') or []) if st.get('date') == today_d else set()
-    new = [r for r in missing if r['cb_code'] not in done]
-    if dedupe and not new:
-        print(f'[{today_str}] 缺 conv_price {len(missing)} 筆,今天都推過了 → 不重推')
+    if _ntg is None:
         return 0
+    by_key = {f"{TG_SCOPE}:{r['cb_code']}": r for r in missing}
+    cur = {k: _row_line(r) for k, r in by_key.items()}
+    st = _load_state()          # 搬家:舊狀態今天推過的檔,當作已推過 (不在上線那輪重推)
+    if st.get('date') == datetime.now().strftime('%Y-%m-%d'):
+        _ntg.seed_items(TG_SCOPE, {k: v for k, v in cur.items() if k.rsplit(':', 1)[-1] in set(st.get('codes') or [])})
 
-    print(f'[{today_str}] ⚠️  {len(missing)} 筆即將開標但缺 conv_price:')
-    lines = []
-    for r in missing:
-        bid = r['u_bid_start'] or r['fm_bid_start_date'] or '?'
-        lst = (r['listing_date'] or '')[:10] or '未定'
-        line = f"  {r['cb_code']:7s} {r['company'] or '?':10s}  bid={bid}  list={lst}  method={r['method'] or '?'}"
-        print(line)
-        lines.append(line)
-
-    # TG 通知 (2026-12-12 排版統一:[警報] 格式、一檔一行、公司名 html 跳脫;推播條件/去重不變)
-    msg = tg_message(missing, new if (dedupe and done) else None, window_days)
-
-    if not dry_run:
-        ok = send_tg(msg, parse_mode='HTML')
-        print(f'\n  TG 通知: {"OK" if ok else "FAIL (no token?)"}')
-        if dedupe and ok:
-            _save_state({'date': today_d, 'codes': sorted(done | {r['cb_code'] for r in missing})})
-    else:
-        print('\n--- TG msg (dry-run) ---')
-        print(msg)
+    def _new(new, ongoing):
+        new_rows = [by_key[k] for k in new]
+        return tg_message(missing, new_rows if ongoing else None, window_days)
+    r_new, r_res = _ntg.sync_items(TG_SCOPE, cur, _new,
+                                   lambda res, rem: tg_resolved_message(res, rem, window_days))
+    _s = lambda r: '沒有' if r is None else ('OK' if r else 'FAIL (下一輪再推)')
+    print(f'\n  TG 通知: 新缺 {_s(r_new)} · 恢復 {_s(r_res)} · 目前缺 {len(missing)} 檔 (推過的不重推)')
     return 0
 
 
@@ -197,6 +253,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--days', type=int, default=5, help='開標日 N 天內視為「即將」')
     p.add_argument('--dry-run', action='store_true', help='只印不寄 TG')
-    p.add_argument('--dedupe', action='store_true', help='同一天同一檔只推一次 (cron_pulse 每輪叫用)')
+    p.add_argument('--dedupe', action='store_true', help='每檔缺的時候推一次、補到推一次恢復 (cron_pulse 每輪叫用)')
     args = p.parse_args()
     sys.exit(main(args.days, args.dry_run, args.dedupe))

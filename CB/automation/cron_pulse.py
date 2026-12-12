@@ -212,6 +212,21 @@ def snapshot(inprogress):
            frozenset([('OVL', ovl), ('STK', str(n_stk)), ('HOL', hol)])
 
 
+def digest_overdue(max_age_min=150):
+    """CB 夜報保底 (2026-12-12 TG 通知整理第 3 批):gmail_fetch_cbas_all 停放的券商檔每日摘要
+    (logs/cb_nightly.json) 超過 max_age_min 分鐘、或是前一天的,還沒被 cb_listing_advisor 合併送出 → True。
+    讀不到/格式怪一律 False (這裡只是保底,不能讓 pulse 出錯)。"""
+    try:
+        d = (json.loads((LOG_DIR / 'cb_nightly.json').read_text(encoding='utf-8')) or {}).get('digest') or {}
+        if not d or d.get('sent_at'):
+            return False
+        if str(d.get('date')) != datetime.now().strftime('%Y-%m-%d'):
+            return True
+        return (datetime.now() - datetime.fromisoformat(str(d.get('at')))).total_seconds() / 60 >= max_age_min
+    except Exception:
+        return False
+
+
 def write_heartbeat(result):
     try:
         LOG_DIR.mkdir(exist_ok=True)
@@ -263,6 +278,12 @@ def main():
             stamp_daily('pulse_calendar.marker')
     else:
         run(['tw_calendar.py', '--news'], '交易日曆 (TWSE 休市公告)', timeout=90)
+
+    # 0.5) CB 夜報保底 (2026-12-12 TG 通知整理第 3 批):券商檔每日摘要停放給 cb_listing_advisor (18:40 起每小時)
+    #      跟明日掛牌合成一則;停放 150 分鐘還沒送出 (夜報排程壞了) → 原 bot 直接推,不能漏。放在 deep 前面
+    #      (deep 晚上可跑 2 小時)。平常沒有逾期的停放就不叫,pulse.log 不會多一段。
+    if digest_overdue():
+        run(['gmail_fetch_cbas_all.py', '--digest-flush'], '券商檔每日摘要保底推送', timeout=120)
 
     # 深掃 (夜間): 全市場掃 (不用 --only-unknown!)。
     #   --only-unknown 只掃「issued 沒有的股票」→ 會漏掉「已知發行人的新一檔」
