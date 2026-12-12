@@ -427,9 +427,12 @@ def match_and_update(rows, dry_run=False, trusted=True):
             print(f'   {c["cb"]} {c["company"]}: {c["msg"]}')
     if method_fixed and not dry_run:
         try:
+            import html as _html
             from notify_tg import send_tg
+            # 公司名/訊息可能含 & < > (例: 「A&B」), 沒跳脫 TG 會整則 400 (2026-12-12)
             send_tg('<b>🔧 CB 方式改寫 (公會詢圈公告)</b>\n' +
-                    '\n'.join(f'{cbc} {nm}: {msg}' for cbc, nm, msg in method_fixed))
+                    '\n'.join(_html.escape(f'{cbc} {nm}: {msg}', quote=False)
+                              for cbc, nm, msg in method_fixed))
         except Exception as e:
             print(f'[WARN] TG 通知失敗: {e}')
     return matched, updated, skipped

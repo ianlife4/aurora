@@ -293,26 +293,8 @@ def main():
                 f'耗時 {elapsed_total:.0f}s · HTML 已 publish'
             )
             send_tg(msg, silent=False, parse_mode='HTML')
-        else:
-            # 全部成功 → 安靜成功通知（dashboard 自動更新摘要）
-            try:
-                import sqlite3
-                conn = sqlite3.connect(str(BASE_DIR / 'cb_data.db'))
-                n_issued = conn.execute('SELECT COUNT(*) FROM issued').fetchone()[0]
-                n_auc = conn.execute('SELECT COUNT(*) FROM auctions').fetchone()[0]
-                n_with_board = conn.execute('SELECT COUNT(*) FROM issued WHERE fm_board_decision_date IS NOT NULL').fetchone()[0]
-                conn.close()
-            except Exception:
-                n_issued = n_auc = n_with_board = 0
-            msg = (
-                f'✅ CB Pipeline 完成 [{ts}]\n\n'
-                f'• issued: {n_issued} 筆\n'
-                f'• auctions: {n_auc} 筆\n'
-                f'• 有董事會決議: {n_with_board} 筆\n'
-                f'• {steps_n} steps 全部成功 ({elapsed_total:.0f}s)\n\n'
-                f'Dashboard: stock-dash.ian-4k.workers.dev/cb'
-            )
-            send_tg(msg, silent=True, parse_mode='HTML')
+        # 全部成功 → 不推 (2026-12-12 TG 通知整理: 成功訊息每次都一樣、沒人看, 只留失敗才推;
+        #   結果看 self_update.log 或 CB管理 網頁)
 
 
 if __name__ == '__main__':
