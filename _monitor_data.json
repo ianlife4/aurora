@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-12 11:13:12",
+  "updated_at": "2026-12-13 02:59:00",
   "summary": {
-    "total": 614,
+    "total": 613,
     "bidding": 3,
     "upcoming": 1,
     "awaiting_result": 0,
-    "closed": 610,
-    "ipo_count": 299,
+    "closed": 609,
+    "ipo_count": 298,
     "cb_count": 315
   },
   "auctions": [
@@ -32575,7 +32575,7 @@
         "actual_premium": 20.5,
         "actual_min_premium": 14.0
       },
-      "listing_price": 212.5
+      "listing_price": 618.0
     },
     {
       "seq": "66",
@@ -33024,7 +33024,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "電機機械",
-      "emerging_price": 234.7,
       "recommendation": {
         "base_rec": {
           "conservative": 204.38,
@@ -33070,6 +33069,7 @@
         "premium_moderate": 27.0,
         "premium_aggressive": 45.0
       },
+      "emerging_price": 234.7,
       "listing_price": 618.0
     },
     {
@@ -34302,6 +34302,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "觀光餐旅",
+      "emerging_price": 132.38,
       "recommendation": {
         "base_rec": {
           "conservative": 85.65,
@@ -34352,8 +34353,7 @@
         "actual_premium": 74.1,
         "actual_min_premium": 68.7
       },
-      "listing_price": 126.54,
-      "emerging_price": 132.38
+      "listing_price": 126.54
     },
     {
       "seq": "2",
@@ -34586,90 +34586,6 @@
       "status": "closed",
       "category": "轉換公司債",
       "industry": ""
-    },
-    {
-      "seq": "6",
-      "open_date": "2021/12/17",
-      "name": "洋基工程",
-      "code": "6691",
-      "market": "集中交易市場",
-      "issue_type": "初上市",
-      "auction_method": "美國標",
-      "bid_start": "2021/12/13",
-      "bid_end": "2021/12/15",
-      "lot_qty": "5433",
-      "min_bid_price": "155.17",
-      "min_lot_unit": "1",
-      "max_lot": "689",
-      "margin_pct": "50",
-      "process_fee": "400",
-      "listing_date": "2022/01/03",
-      "underwriter": "富邦",
-      "win_total_amt": "1284774490",
-      "win_fee_rate": "5",
-      "qualified_bids": "3420",
-      "qualified_qty": "21621",
-      "min_win_price": "231.5",
-      "max_win_price": "288.88",
-      "weighted_avg_price": "236.48",
-      "actual_underwrite_price": "180.0000",
-      "cancelled": "",
-      "is_cb": false,
-      "status": "closed",
-      "category": "初上市",
-      "industry": "其他電子業",
-      "emerging_price": 264.58,
-      "recommendation": {
-        "base_rec": {
-          "conservative": 175.34,
-          "moderate": 197.07,
-          "aggressive": 225.0,
-          "premium_p25": 13.0,
-          "premium_p50": 27.0,
-          "premium_p75": 45.0,
-          "label": "初上市歷史得標溢價統計（16%/30%/48%）"
-        },
-        "emerging_rec": {
-          "conservative": 222.25,
-          "moderate": 238.12,
-          "aggressive": 248.71,
-          "discount_p25": 16.0,
-          "discount_p50": 10.0,
-          "discount_p75": 6.0,
-          "ratio_p25": 0.84,
-          "ratio_p50": 0.9,
-          "ratio_p75": 0.94,
-          "emerging_price": 264.58,
-          "label": "興櫃價 $264.58，歷史中位折扣 -10.0%",
-          "below_min_bid": false
-        },
-        "reasons": [
-          "公開說明書財務資料暫無法取得",
-          "競拍張數 5433 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -41.4%（大幅折扣），歷史正報酬率 >82%"
-        ],
-        "risk_notes": [],
-        "discount_ratio": -41.35,
-        "hist_premium_ref": {
-          "p25": 16.0,
-          "p50": 30.0,
-          "p75": 48.0,
-          "mean": 33.2
-        },
-        "emerging_price": 264.58,
-        "conservative": 175.34,
-        "moderate": 197.07,
-        "aggressive": 225.0,
-        "premium_conservative": 13.0,
-        "premium_moderate": 27.0,
-        "premium_aggressive": 45.0,
-        "actual_min_win": 231.5,
-        "actual_max_win": 288.88,
-        "actual_avg_win": 236.48,
-        "actual_premium": 52.4,
-        "actual_min_premium": 49.2
-      },
-      "listing_price": 236.0
     }
   ],
   "hist_premium": {
