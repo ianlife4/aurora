@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 02:59:00",
+  "updated_at": "2026-12-13 11:03:18",
   "summary": {
     "total": 613,
     "bidding": 3,
@@ -9225,7 +9225,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
-      "emerging_price": 71.66,
       "recommendation": {
         "base_rec": {
           "conservative": 56.25,
@@ -9276,7 +9275,8 @@
         "actual_premium": 33.1,
         "actual_min_premium": 26.7
       },
-      "listing_price": 57.99
+      "listing_price": 57.99,
+      "emerging_price": 71.66
     },
     {
       "seq": "13",
@@ -32575,7 +32575,7 @@
         "actual_premium": 20.5,
         "actual_min_premium": 14.0
       },
-      "listing_price": 618.0
+      "listing_price": 212.5
     },
     {
       "seq": "66",
@@ -33024,6 +33024,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "電機機械",
+      "emerging_price": 234.7,
       "recommendation": {
         "base_rec": {
           "conservative": 204.38,
@@ -33069,7 +33070,6 @@
         "premium_moderate": 27.0,
         "premium_aggressive": 45.0
       },
-      "emerging_price": 234.7,
       "listing_price": 618.0
     },
     {
