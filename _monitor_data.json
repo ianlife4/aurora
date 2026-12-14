@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 17:10:25",
+  "updated_at": "2026-12-14 22:44:01",
   "summary": {
     "total": 613,
     "bidding": 3,
@@ -20766,6 +20766,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "居家生活",
+      "emerging_price": 90.07,
       "recommendation": {
         "base_rec": {
           "conservative": 64.76,
@@ -20815,8 +20816,7 @@
         "actual_premium": 44.6,
         "actual_min_premium": 39.3
       },
-      "listing_price": 83.21,
-      "emerging_price": 90.07
+      "listing_price": 83.21
     },
     {
       "seq": "83",
@@ -29709,6 +29709,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "光電業",
+      "emerging_price": 129.27,
       "recommendation": {
         "base_rec": {
           "conservative": 102.0,
@@ -29758,8 +29759,7 @@
         "actual_premium": 21.6,
         "actual_min_premium": 11.8
       },
-      "listing_price": 121.2,
-      "emerging_price": 129.27
+      "listing_price": 121.2
     },
     {
       "seq": "15",
@@ -32575,7 +32575,7 @@
         "actual_premium": 20.5,
         "actual_min_premium": 14.0
       },
-      "listing_price": 212.5
+      "listing_price": 618.0
     },
     {
       "seq": "66",
