@@ -121,7 +121,7 @@ def classify(title):
         return 'plan_revise'
     if M.PAT_BOARD_EXCLUDE.search(title):
         return None
-    if M.PAT_ACCOUNT.search(title):
+    if M.is_cb_account_title(title):     # 現金增資的代收股款專戶不算 (2026-12-14)
         return 'account'
     return None
 

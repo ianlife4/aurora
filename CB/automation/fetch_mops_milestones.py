@@ -54,6 +54,20 @@ PAT_BOARD = re.compile(r'(?:董事會.*?(?:決議|通過|同意).*?發行|擬發
 PAT_BOARD_EXCLUDE = re.compile(r'轉換普通股|轉換結果|轉換為普通股|債權人異議|更正|提前贖回|收回註銷|註銷|撤銷|停止|轉換比率|終止|員工認股權|備案|備查|收足|繳款|海外')
 # 含「存儲專戶」「代收價款專戶」「存儲帳戶」「代收款專戶」「代收價款及專戶存儲」「專戶存儲」「存儲及代收」
 PAT_ACCOUNT = re.compile(r'存儲\s*(?:專戶|帳戶)|代收\s*(?:價款|款)\s*(?:及|之)?\s*(?:專戶|存儲)|專戶\s*存儲|代收\s*(?:價款|款).{0,15}(?:存儲|專戶)')
+# 🔴 2026-12-14:現金增資的「代收股款及存儲專戶」公告也會中 PAT_ACCOUNT。這種標題沒寫第幾次 → find_milestones
+#   走「放寬接受」,又因 account 取最新 → 把 CB 的專戶日蓋掉 (增你強五/六 06-25 被 07-22 增資專戶蓋;
+#   智崴六 沒有 CB 專戶卻被填 07-17 增資專戶)。快取裡 17 則增資專戶公告全是這種。
+#   標題有「公司債」的不排除:有一家的 CB 專戶標題只寫「無擔保公司債」;增資＋CB 合併公告也會寫公司債。
+PAT_ACCOUNT_NON_CB = re.compile(r'增資|股款|認股|普通股|特別股|存託憑證')
+
+
+def is_cb_account_title(title: str) -> bool:
+    """標題是不是 CB 的代收價款／存儲專戶公告 (scan_cb_disclosures 與 find_milestones 共用)。"""
+    if not PAT_ACCOUNT.search(title):
+        return False
+    return not (PAT_ACCOUNT_NON_CB.search(title) and '公司債' not in title)
+
+
 PAT_CB_NUM = re.compile(r'第\s*([一二三四五六七八九十壹貳參肆伍陸柒捌玖拾\d]+)\s*次')
 
 
@@ -226,7 +240,7 @@ def find_milestones(items: list[dict], cb_seq: int | None,
         if PAT_BOARD_EXCLUDE.search(title):
             continue
         is_board = bool(PAT_BOARD.search(title))
-        is_account = bool(PAT_ACCOUNT.search(title))
+        is_account = is_cb_account_title(title)
         if not (is_board or is_account):
             continue
         seqs = parse_cb_seqs(title)
