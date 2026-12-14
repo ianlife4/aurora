@@ -9,7 +9,7 @@
 ⚠ TPEX 擋 Cloudflare Worker (aurora-live 踩過), 只能在 GHA/本機抓 — 這支永遠跑在 GHA。
 Idempotent: 內容沒變就不改檔 (交給 workflow 的 git diff 判斷要不要 commit)。
 """
-import json, re, sys, datetime, os
+import json, re, sys, datetime, os, time
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -27,6 +27,24 @@ MONITOR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 STALE_DAYS = 90    # 核准後一般約 3 個月內掛牌 (可申請展延); 超過又查不到競拍 → 頁面標「待確認」
 
 
+def with_retry(call, tries=3, wait=60):
+    """交易所偶發 5xx / 連線錯誤就等 wait 秒重試 (2026-12-13、12-14 TPEX 各回一次 Cloudflare 525,
+    下一班就恢復)。4xx 與資料格式錯誤不重試, 直接失敗。"""
+    for i in range(tries):
+        try:
+            r = call()
+            if r.status_code < 500:
+                r.raise_for_status()
+                return r
+            err = f"HTTP {r.status_code}"
+        except (requests.ConnectionError, requests.Timeout) as e:
+            err = repr(e)
+        if i == tries - 1:
+            raise RuntimeError(f"{tries} 次都失敗: {err}")
+        print(f"  {err}, {wait} 秒後重試 ({i + 1}/{tries - 1})", flush=True)
+        time.sleep(wait)
+
+
 def roc_today_year():
     return datetime.datetime.now(TW).date().year - 1911
 
@@ -34,9 +52,8 @@ def roc_today_year():
 def fetch_twse():
     """申請上市案件。⚠ 這支 API 不理 yy 參數, 每次都回整段歷史 (~870 筆) —
     打一次就好, 並以 (代號,申請日) 去重。"""
-    r = requests.get("https://www.twse.com.tw/rwd/zh/company/applylisting",
-                     params={"response": "json"}, headers=UA, timeout=45)
-    r.raise_for_status()
+    r = with_retry(lambda: requests.get("https://www.twse.com.tw/rwd/zh/company/applylisting",
+                                        params={"response": "json"}, headers=UA, timeout=45))
     d = r.json()
     if d.get("stat") != "ok":
         raise RuntimeError(f"TWSE stat={d.get('stat')}")
@@ -77,9 +94,8 @@ def fetch_tpex():
     })
     rows, seen = [], set()
     for yy in range(roc_today_year(), roc_today_year() - 3, -1):
-        r = s.post("https://www.tpex.org.tw/www/zh-tw/company/applicant",
-                   data={"date": str(yy), "response": "json"}, timeout=45)
-        r.raise_for_status()
+        r = with_retry(lambda: s.post("https://www.tpex.org.tw/www/zh-tw/company/applicant",
+                                      data={"date": str(yy), "response": "json"}, timeout=45))
         for c in (r.json().get("tables") or [{}])[0].get("data", []):
             c = [str(x).strip() for x in c]
             # 索引,代號,名稱,申請日,董事長,股本,審議會日,董事會通過日,核准契約日,買賣日,主辦承銷商,承銷價,備註
