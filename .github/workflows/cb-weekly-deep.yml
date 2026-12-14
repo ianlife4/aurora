@@ -39,8 +39,12 @@ jobs:
         working-directory: CB/automation
         env:
           PYTHONIOENCODING: utf-8
+          # 不緩衝:被逾時砍掉時 log 才看得到跑到哪一步 (12-08 試跑 log 全空)
+          PYTHONUNBUFFERED: '1'
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
-        timeout-minutes: 50
+        # 120:mops_daily 每步上限 25 分 (run_step timeout=1500),scan/discover/milestones/conv_price
+        #   四個慢步各吃滿 = 100 分 + 其他小步。原本 50 分只夠前兩步,8/14 起每次都在這被砍 (2026-12-14)
+        timeout-minutes: 120
         run: |
           # 一週一次跑「重 steps」(預估 20-40 分鐘):
           #   - discover_new_cbs --days 30  (MOPS 全市場掃 30 天新發 CB)

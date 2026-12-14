@@ -44,6 +44,7 @@ jobs:
         working-directory: CB/automation
         env:
           PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: '1'   # 被砍時 log 才看得到跑到哪 (2026-12-14)
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         # 40:conv_price 在 runner 上實測 1079s (2026-10-06),25 分鐘太貼
         timeout-minutes: 40

@@ -72,6 +72,7 @@ jobs:
         working-directory: CB/automation
         env:
           PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: '1'   # 被砍時 log 才看得到跑到哪 (2026-12-14)
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         timeout-minutes: 20
         run: python cloud_twse_pulse.py
