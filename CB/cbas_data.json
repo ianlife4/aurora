@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 18:01:15",
+  "generated_at": "2026-12-15 18:01:02",
   "sources": {
     "富邦": {
       "file": "富邦CB選擇權報價及資料表_20261214.xlsx",
@@ -18501,8 +18501,8 @@
           "expiration": "2028-06-22",
           "quoted_at": "2026-07-15",
           "_manual": true,
-          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (152 天前,權利金/利率可能已變動)",
-          "manual_days": 152,
+          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (153 天前,權利金/利率可能已變動)",
+          "manual_days": 153,
           "maturity_date": "2029-07-02",
           "issue_size_lots": 7999.0,
           "outstanding_ratio": 0.999875,
@@ -23681,13 +23681,6 @@
       "reason": "股東臨時會"
     },
     {
-      "code": "47491",
-      "name": "新應材一",
-      "start_date": "2026-11-17",
-      "end_date": "2026-12-12",
-      "reason": "配股配息"
-    },
-    {
       "code": "55362",
       "name": "聖暉&#12038;",
       "start_date": "2026-12-21",
@@ -23772,7 +23765,7 @@
       "reason": "配股配息"
     }
   ],
-  "close_conversion_date": "115/12/11",
+  "close_conversion_date": "115/12/14",
   "aso_close_conversion": [
     {
       "expiration": "2026-12-13",
@@ -28406,35 +28399,6 @@
         "cb_advol20": 88.45,
         "stock_vol65": 0.6556000000000001,
         "moneyness": -0.2809734513274337,
-        "guaranteed": false,
-        "guarantor": null,
-        "src": "元大債券+統一證"
-      },
-      {
-        "cb_code": "62843",
-        "cb_name": "佳邦三",
-        "industry": "電子–電子零組件",
-        "cb_price": 99.75,
-        "cb_volume": 0.0,
-        "stock_price": 55.2,
-        "conv_price": 85.0,
-        "parity": 64.94117647058823,
-        "issue_date": "2023-12-14",
-        "put_date": "2026-12-14",
-        "put_price": 100.0,
-        "maturity_date": "2026-12-14",
-        "maturity_price": 100.0,
-        "ytp": 0.3049289891395087,
-        "ytm": 0.3049289891395087,
-        "tcri": "TCRI 4",
-        "issue_size_lots": 7000.0,
-        "outstanding_lots": 7000.0,
-        "outstanding_ratio": 1.0,
-        "guarantee": "無",
-        "cb_advol5": 0.0,
-        "cb_advol20": 1.15,
-        "stock_vol65": 0.6914,
-        "moneyness": -0.35058823529411764,
         "guaranteed": false,
         "guarantor": null,
         "src": "元大債券+統一證"
