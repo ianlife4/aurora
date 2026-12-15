@@ -9771,7 +9771,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
-      "emerging_price": 73.43,
       "recommendation": {
         "base_rec": {
           "conservative": 60.08,
@@ -9822,7 +9821,8 @@
         "actual_premium": 21.5,
         "actual_min_premium": 13.6
       },
-      "listing_price": 58.62
+      "listing_price": 58.62,
+      "emerging_price": 73.43
     },
     {
       "seq": "21",
@@ -14417,7 +14417,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "半導體業",
-      "emerging_price": 46.6,
       "recommendation": {
         "base_rec": {
           "conservative": 29.0,
@@ -14467,7 +14466,8 @@
         "actual_premium": 48.8,
         "actual_min_premium": 38.0
       },
-      "listing_price": 42.2
+      "listing_price": 42.2,
+      "emerging_price": 46.6
     },
     {
       "seq": "101",
@@ -21419,7 +21419,6 @@
       "status": "closed",
       "category": "創新板",
       "industry": "半導體業",
-      "emerging_price": 47.62,
       "recommendation": {
         "base_rec": {
           "conservative": 33.78,
@@ -21469,7 +21468,8 @@
         "actual_premium": 33.9,
         "actual_min_premium": 26.6
       },
-      "listing_price": 43.3
+      "listing_price": 43.3,
+      "emerging_price": 47.62
     },
     {
       "seq": "96",
@@ -22418,7 +22418,6 @@
       "status": "closed",
       "category": "創新板",
       "industry": "生技醫療業",
-      "emerging_price": 79.9,
       "recommendation": {
         "base_rec": {
           "conservative": 59.0,
@@ -22468,7 +22467,8 @@
         "actual_premium": 39.4,
         "actual_min_premium": 34.0
       },
-      "listing_price": 73.9
+      "listing_price": 73.9,
+      "emerging_price": 79.9
     },
     {
       "seq": "114",
@@ -24081,7 +24081,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "生技醫療業",
-      "emerging_price": 217.26,
       "recommendation": {
         "base_rec": {
           "conservative": 161.9,
@@ -24131,6 +24130,7 @@
         "actual_premium": 43.7,
         "actual_min_premium": 40.2
       },
+      "emerging_price": 217.26,
       "listing_price": 202.86
     },
     {
