@@ -22,7 +22,8 @@
 //     興櫃處置預警 ianlife4/esb-warning update.yml：台北週一~五 18:50（update.yml 也改成排隊）。
 //     掛牌雷達 ianlife4/aurora ipo-radar-daily.yml：台北每天 08:40、19:40（12/11 晚上那班 GHA 整個沒觸發；
 //       平常也常晚 3~11 小時。yml 本來就是排隊 concurrency，GHA schedule 留著當備援）。
-//   任何 dispatch 失敗連 2 次 → TG 告警一次（403/404 多半是 token 沒有該 repo 的 Actions 權限）。
+//   dispatch 失敗（逾時/5xx/429）當輪隔 30 秒、60 秒各重試一次（2026-12-15 加，雷達 19:40 那班失敗一次就整晚沒跑）；
+//   重試完仍失敗：營收追蹤連 2 次、雷達與興櫃 1 次就 TG 告警（403/404 多半是 token 沒有該 repo 的 Actions 權限）。
 //   跑完檢查：每次 dispatch 後 60 分鐘查一次該 workflow 從觸發前 10 分鐘起的執行紀錄（GHA 自己排的也算），
 //     沒有任何一次成功 → TG（營收追蹤連 2 次才推，其他 1 次就推；恢復再推一次）。還在跑/排隊的那輪不判。
 //   GITHUB_TOKEN 是 fine-grained PAT，要包含 aurora、tw-revenue-tracker、esb-warning 三個 repo（Actions: Read and write）。
@@ -42,11 +43,16 @@ const REPO = 'aurora';
 const WORKFLOW = 'update-auction-data.yml';
 // 其他 workflow 的定時 dispatch：key = plan() 的欄位名 = 告警狀態前綴 = 手動端點 /<key>/trigger
 // runAlert：跑完檢查連續幾次沒成功才推 TG
+// failAlert：dispatch 呼叫（重試完）連續失敗幾次才推 TG。一天只有 1~2 班的設 1，
+//   不然漏一班要等到下一班（隔半天）才會被發現（2026-12-15 雷達 19:40 dispatch 失敗一次，沒重試也沒告警）。
 const EXTRA = {
-  rev: { repo: 'tw-revenue-tracker', workflow: 'monitor.yml', label: '營收追蹤', runAlert: 2 },
-  esb: { repo: 'esb-warning', workflow: 'update.yml', label: '興櫃處置預警', runAlert: 1 },
-  radar: { repo: 'aurora', workflow: 'ipo-radar-daily.yml', label: '掛牌雷達', runAlert: 1 },
+  rev: { repo: 'tw-revenue-tracker', workflow: 'monitor.yml', label: '營收追蹤', runAlert: 2, failAlert: 2 },
+  esb: { repo: 'esb-warning', workflow: 'update.yml', label: '興櫃處置預警', runAlert: 1, failAlert: 1 },
+  radar: { repo: 'aurora', workflow: 'ipo-radar-daily.yml', label: '掛牌雷達', runAlert: 1, failAlert: 1 },
 };
+// dispatch 失敗（連不上、逾時、5xx、429）當輪重試：隔 30 秒、60 秒各一次。403/404/422 是權限或設定問題，重試沒用。
+const DISPATCH_RETRY_WAIT = [30000, 60000];
+export function retryable(status) { return status === 0 || status === 429 || status >= 500; }
 const GH_TIMEOUT = 15000;            // GitHub API 卡住不能拖到保活/告警（一輪 cron 最多 15 分鐘）
 const RUN_CHECK_MIN = 60;            // dispatch 後幾分鐘檢查有沒有跑成功
 
@@ -138,17 +144,29 @@ async function dispatchWorkflow(env, repo = REPO, workflow = WORKFLOW) {
   return { ok, status, log };
 }
 
-// 其他 repo：dispatch 後記連續失敗次數，任何失敗連 2 次才推 TG（恢復再推一次）
+// 例外（逾時、連不上）也轉成 {ok:false,status:0}；可重試的失敗當輪重試（sleep 可注入，方便本機測）
+export async function dispatchWithRetry(env, repo, workflow, { send = dispatchWorkflow, waits = DISPATCH_RETRY_WAIT, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  let r, tries = 0;
+  for (;;) {
+    tries++;
+    try { r = await send(env, repo, workflow); }
+    catch (e) { r = { ok: false, status: 0, log: String(e).slice(0, 160) }; }
+    if (r.ok || !retryable(r.status) || tries > waits.length) break;
+    console.log(`dispatch ${repo}/${workflow} retry ${tries} after ${httpText(r.status)}`);
+    await sleep(waits[tries - 1]);
+  }
+  return { ...r, tries };
+}
+
+// 其他 repo：dispatch（含重試）後記連續失敗次數，連 failAlert 次才推 TG（恢復再推一次）
 async function dispatchExtra(env, al, key) {
   const x = EXTRA[key];
-  let r;
-  try { r = await dispatchWorkflow(env, x.repo, x.workflow); }
-  catch (e) { r = { ok: false, status: 0, log: String(e).slice(0, 160) }; }
+  const r = await dispatchWithRetry(env, x.repo, x.workflow);
   const perm = r.status === 403 || r.status === 404;
-  al.streak(`${key}_fails`, `${key}_bad`, r.ok, 2,
-    (n) => alertMsg(x.label, `連續 ${n} 次觸發 GitHub 排程失敗（${httpText(r.status)}）`,
+  al.streak(`${key}_fails`, `${key}_bad`, r.ok, x.failAlert || 2,
+    (n) => alertMsg(x.label, (n > 1 ? `連續 ${n} 次` : '') + `觸發 GitHub 排程失敗（${httpText(r.status)}，已重試 ${r.tries - 1} 次）`,
       perm ? `多半是 aurora-cron 的 GITHUB_TOKEN 沒有這個 repo 的權限：到 GitHub → Settings → Developer settings → Fine-grained tokens，編輯這把 token，Repository access 加上 ${x.repo}（Actions: Read and write）；少數情況是 GitHub 限流，會自己恢復`
-        : '通常是 GitHub 暫時出錯，下一輪會再試；一直沒恢復就到 Cloudflare 看 aurora-cron 的 log',
+        : `通常是 GitHub 暫時出錯；這班要補就打 aurora-cron 的 /${key}/trigger（或到 GitHub Actions 按 Run workflow），一直沒恢復就到 Cloudflare 看 aurora-cron 的 log`,
       [`排程：${x.repo}/${x.workflow}`, perm ? '' : `錯誤：${String(r.log).slice(0, 200)}`]),
     recoverMsg(x.label, 'aurora-cron 觸發恢復正常'));
   return r;
@@ -377,7 +395,7 @@ async function withAlerts(env, fn) {
 async function runScheduled(env, when) {
   const p = plan(when);
   const jobs = [];
-  if (p.aurora) jobs.push(dispatchWorkflow(env).catch((e) => console.log('aurora error ' + e)));
+  if (p.aurora) jobs.push(dispatchWithRetry(env, REPO, WORKFLOW).catch((e) => console.log('aurora error ' + e)));
   // 告警狀態同一把 KV key（每秒只能寫一次），所以其他 repo 的 dispatch 也放進同一個 withAlerts
   // 保活先跑（順便叫醒 Render），再 dispatch、健檢、備份
   jobs.push(withAlerts(env, async (al) => {
