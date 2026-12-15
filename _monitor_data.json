@@ -3018,7 +3018,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他電子業",
-      "emerging_price": 99.28,
       "recommendation": {
         "base_rec": {
           "conservative": 48.88,
@@ -3069,7 +3068,8 @@
         "actual_premium": 94.6,
         "actual_min_premium": 80.6
       },
-      "listing_price": 102.01
+      "listing_price": 102.01,
+      "emerging_price": 99.28
     },
     {
       "seq": "51",
@@ -3602,7 +3602,6 @@
       "status": "closed",
       "category": "創新板",
       "industry": "汽車工業",
-      "emerging_price": 35.19,
       "recommendation": {
         "base_rec": {
           "conservative": 25.3,
@@ -3653,7 +3652,8 @@
         "actual_premium": 21.2,
         "actual_min_premium": 11.4
       },
-      "listing_price": 27.0
+      "listing_price": 27.0,
+      "emerging_price": 35.19
     },
     {
       "seq": "66",
@@ -15458,7 +15458,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "汽車工業",
-      "emerging_price": 68.89,
       "recommendation": {
         "base_rec": {
           "conservative": 53.71,
@@ -15508,7 +15507,8 @@
         "actual_premium": 31.2,
         "actual_min_premium": 27.0
       },
-      "listing_price": 60.4
+      "listing_price": 60.4,
+      "emerging_price": 68.89
     },
     {
       "seq": "115",
@@ -23653,7 +23653,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "居家生活",
-      "emerging_price": 106.22,
       "recommendation": {
         "base_rec": {
           "conservative": 81.25,
@@ -23704,6 +23703,7 @@
         "actual_premium": 44.4,
         "actual_min_premium": 40.0
       },
+      "emerging_price": 106.22,
       "listing_price": 88.07
     },
     {
@@ -25964,7 +25964,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "綠能環保",
-      "emerging_price": 104.04,
       "recommendation": {
         "base_rec": {
           "conservative": 70.42,
@@ -26014,7 +26013,8 @@
         "actual_premium": 37.2,
         "actual_min_premium": 29.9
       },
-      "listing_price": 144.5
+      "listing_price": 144.5,
+      "emerging_price": 104.04
     },
     {
       "seq": "24",
@@ -33187,7 +33187,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "運動休閒",
-      "emerging_price": 64.64,
       "recommendation": {
         "base_rec": {
           "conservative": 40.0,
@@ -33238,7 +33237,8 @@
         "actual_premium": 60.2,
         "actual_min_premium": 45.6
       },
-      "listing_price": 53.61
+      "listing_price": 53.61,
+      "emerging_price": 64.64
     },
     {
       "seq": "75",
@@ -33732,7 +33732,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "綠能環保",
-      "emerging_price": 59.15,
       "recommendation": {
         "base_rec": {
           "conservative": 38.31,
@@ -33783,7 +33782,8 @@
         "actual_premium": 40.9,
         "actual_min_premium": 31.9
       },
-      "listing_price": 40.5
+      "listing_price": 40.5,
+      "emerging_price": 59.15
     },
     {
       "seq": "84",
