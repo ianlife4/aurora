@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-15 21:36:44",
+  "updated_at": "2026-12-16 02:58:17",
   "summary": {
-    "total": 614,
-    "bidding": 4,
+    "total": 613,
+    "bidding": 1,
     "upcoming": 1,
-    "awaiting_result": 0,
-    "closed": 609,
+    "awaiting_result": 3,
+    "closed": 608,
     "ipo_count": 299,
-    "cb_count": 315
+    "cb_count": 314
   },
   "auctions": [
     {
@@ -154,7 +154,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "bidding",
+      "status": "awaiting_result",
       "category": "初上櫃",
       "industry": "電腦及週邊設備業",
       "emerging_price": 30.02,
@@ -238,7 +238,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "bidding",
+      "status": "awaiting_result",
       "category": "初上櫃",
       "industry": "生技醫療業",
       "emerging_price": 59.14,
@@ -323,7 +323,7 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "bidding",
+      "status": "awaiting_result",
       "category": "初上櫃",
       "industry": "生技醫療業",
       "emerging_price": 41.92,
@@ -1507,7 +1507,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他電子業",
-      "emerging_price": 321.95,
       "recommendation": {
         "base_rec": {
           "conservative": 252.0,
@@ -1557,7 +1556,8 @@
         "actual_premium": 18.9,
         "actual_min_premium": 5.0
       },
-      "listing_price": 252.92
+      "listing_price": 252.92,
+      "emerging_price": 321.95
     },
     {
       "seq": "23",
@@ -5108,7 +5108,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他電子業",
-      "emerging_price": 389.02,
       "recommendation": {
         "base_rec": {
           "conservative": 100.24,
@@ -5159,7 +5158,8 @@
         "actual_premium": 268.0,
         "actual_min_premium": 232.1
       },
-      "listing_price": 351.45
+      "listing_price": 351.45,
+      "emerging_price": 389.02
     },
     {
       "seq": "96",
@@ -7047,7 +7047,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "運動休閒",
-      "emerging_price": 113.16,
       "recommendation": {
         "base_rec": {
           "conservative": 96.61,
@@ -7097,7 +7096,8 @@
         "actual_premium": 15.9,
         "actual_min_premium": 8.8
       },
-      "listing_price": 91.84
+      "listing_price": 91.84,
+      "emerging_price": 113.16
     },
     {
       "seq": "126",
@@ -25465,7 +25465,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他業",
-      "emerging_price": 124.41,
       "recommendation": {
         "base_rec": {
           "conservative": 88.81,
@@ -25516,7 +25515,8 @@
         "actual_premium": 56.7,
         "actual_min_premium": 54.8
       },
-      "listing_price": 157.87
+      "listing_price": 157.87,
+      "emerging_price": 124.41
     },
     {
       "seq": "16",
@@ -32044,7 +32044,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "生技醫療業",
-      "emerging_price": 106.64,
       "recommendation": {
         "base_rec": {
           "conservative": 79.8,
@@ -32095,7 +32094,8 @@
         "actual_premium": 15.5,
         "actual_min_premium": 2.4
       },
-      "listing_price": 95.2
+      "listing_price": 95.2,
+      "emerging_price": 106.64
     },
     {
       "seq": "58",
@@ -33399,7 +33399,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "電腦及週邊設備業",
-      "emerging_price": 25.18,
       "recommendation": {
         "base_rec": {
           "conservative": 20.59,
@@ -33449,6 +33448,7 @@
         "actual_premium": 22.6,
         "actual_min_premium": 17.2
       },
+      "emerging_price": 25.18,
       "listing_price": 21.83
     },
     {
@@ -34638,38 +34638,6 @@
         "actual_min_premium": 80.4
       },
       "listing_price": 526.0
-    },
-    {
-      "seq": "5",
-      "open_date": "2021/12/22",
-      "name": "時碩工業二",
-      "code": "45662",
-      "market": "櫃檯買賣",
-      "issue_type": "無擔保轉換公司債",
-      "auction_method": "美國標",
-      "bid_start": "2021/12/16",
-      "bid_end": "2021/12/20",
-      "lot_qty": "5355",
-      "min_bid_price": "101",
-      "min_lot_unit": "1",
-      "max_lot": "535",
-      "margin_pct": "50",
-      "process_fee": "400",
-      "listing_date": "2022/01/03",
-      "underwriter": "凱基",
-      "win_total_amt": "598662850",
-      "win_fee_rate": "0.5",
-      "qualified_bids": "811",
-      "qualified_qty": "23230",
-      "min_win_price": "110.08",
-      "max_win_price": "305",
-      "weighted_avg_price": "111.8",
-      "actual_underwrite_price": "111.8000",
-      "cancelled": "",
-      "is_cb": true,
-      "status": "closed",
-      "category": "轉換公司債",
-      "industry": ""
     }
   ],
   "hist_premium": {
