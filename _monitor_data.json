@@ -644,7 +644,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "電機機械",
-      "emerging_price": 93.58,
       "recommendation": {
         "base_rec": {
           "conservative": 70.2,
@@ -656,33 +655,33 @@
           "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
         },
         "emerging_rec": {
-          "conservative": 76.74,
-          "moderate": 83.75,
-          "aggressive": 87.03,
+          "conservative": 94.31,
+          "moderate": 102.93,
+          "aggressive": 106.96,
           "discount_p25": 18.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.82,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 93.58,
-          "label": "興櫃價 $93.58，歷史中位折扣 -10.5%",
+          "emerging_price": 115.01,
+          "label": "興櫃價 $115.01，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
           "公開說明書財務資料暫無法取得",
           "競拍張數 5617 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -35.9%（大幅折扣），歷史正報酬率 >82%"
+          "興櫃折扣比 -34.8%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -35.88,
+        "discount_ratio": -34.79,
         "hist_premium_ref": {
           "p25": 20.0,
           "p50": 35.0,
           "p75": 53.0,
           "mean": 38.7
         },
-        "emerging_price": 93.58,
+        "emerging_price": 115.01,
         "conservative": 70.2,
         "moderate": 79.2,
         "aggressive": 90.0,
@@ -694,7 +693,8 @@
         "actual_avg_win": 73.77,
         "actual_premium": 23.0,
         "actual_min_premium": 16.9
-      }
+      },
+      "emerging_price": 115.01
     },
     {
       "seq": "10",
@@ -892,7 +892,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
-      "emerging_price": 36.2,
       "recommendation": {
         "base_rec": {
           "conservative": 19.2,
@@ -941,7 +940,8 @@
         "actual_avg_win": 23.48,
         "actual_premium": 46.8,
         "actual_min_premium": 31.9
-      }
+      },
+      "emerging_price": 36.2
     },
     {
       "seq": "13",
@@ -4227,8 +4227,7 @@
         "actual_avg_win": 28.47,
         "actual_premium": 13.9,
         "actual_min_premium": 5.2
-      },
-      "listing_price": 30.49
+      }
     },
     {
       "seq": "78",
@@ -6963,7 +6962,6 @@
       "status": "closed",
       "category": "初上市",
       "industry": "綠能環保",
-      "emerging_price": 262.5,
       "recommendation": {
         "base_rec": {
           "conservative": 168.95,
@@ -7014,7 +7012,8 @@
         "actual_premium": 21.2,
         "actual_min_premium": 0.0
       },
-      "listing_price": 187.5
+      "listing_price": 187.5,
+      "emerging_price": 262.5
     },
     {
       "seq": "125",
@@ -16240,7 +16239,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "生技醫療業",
-      "emerging_price": 77.11,
       "recommendation": {
         "base_rec": {
           "conservative": 60.0,
@@ -16290,7 +16288,8 @@
         "actual_premium": 29.0,
         "actual_min_premium": 24.0
       },
-      "listing_price": 68.3
+      "listing_price": 68.3,
+      "emerging_price": 77.11
     },
     {
       "seq": "129",
