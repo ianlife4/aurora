@@ -1150,7 +1150,16 @@ function saveStateDeferred(){
   }, 500);
 }
 
+// 分頁徽章 (已發行 / 競拍清單) 原本只在點進該分頁時才填,首頁一直是「—」(12-11 雲端 PR #1 抓到,接回產生器)。
+// 跟 renderList (recordsView = state.auctions) / renderIssuances (state.issuances) 同一個口徑。
+function updateTabCounts(){
+  const lc=document.getElementById('listCount'), ic=document.getElementById('issCount');
+  if(lc) lc.textContent=(state.auctions||[]).length;
+  if(ic) ic.textContent=(state.issuances||[]).length;
+}
+
 function showTab(tab){
+  updateTabCounts();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
   document.querySelectorAll('.tab-content').forEach(s=>s.classList.toggle('active', s.id===tab));
   if(tab==='dashboard')renderDashboard();
@@ -1785,10 +1794,13 @@ const STAGE_LABEL = {
 };
 
 // 抓 TWSE MIS 即時報價 (盤中可用,盤後回最近收盤),回 promise
+// mid=1 (2026-12-18 使用者要求):盤中大多數快照沒有成交價,沒帶時 API 會退回昨收(漲跌 0%);帶了改用最佳買賣價中間
+// (只有一邊就用那一邊;只剩市價單＝漲跌停鎖死用漲跌停價;盤前試撮不用)。API 回 src,不是成交價時用 rtSrcTag 標出來
+function rtSrcTag(src){ return ({mid:'買賣價中間',bid:'最佳買價',ask:'最佳賣價',limit_up:'漲停鎖死',limit_dn:'跌停鎖死',prev:'還沒成交・昨收'})[src]||''; }
 async function fetchRealtimeQuote(stockCode){
   if (!stockCode) return null;
   try {
-    const r = await fetch(`/api/realtime/${stockCode}?_=${Date.now()}`, { cache: 'no-store' });
+    const r = await fetch(`/api/realtime/${stockCode}?mid=1&_=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) return null;
     const data = await r.json();
     return data.ok ? data : null;
@@ -1846,7 +1858,7 @@ async function applyLiveQuote(){
         livehint = ` · 即時理論價 <b style="color:#a78bfa">${liveTheory.toFixed(2)}</b>`;
       }
       card.innerHTML = `
-        <div style="font-size:10.5px;color:#ff79c6">⚡ TWSE 即時 (${q.market === 'tse' ? '上市' : '上櫃'}) · 下次刷新 <span id="rtCountdown_${st.stockCode}">30s</span></div>
+        <div style="font-size:10.5px;color:#ff79c6">⚡ TWSE 即時 (${q.market === 'tse' ? '上市' : '上櫃'})${rtSrcTag(q.src) ? ' · ' + rtSrcTag(q.src) : ''} · 下次刷新 <span id="rtCountdown_${st.stockCode}">30s</span></div>
         <div style="font-size:18px;font-weight:700;color:#ff79c6;font-family:ui-monospace,monospace">${q.price.toFixed(2)} <small style="font-size:11px;color:${color}">${sign}${(q.change||0).toFixed(2)} (${sign}${(q.change_pct||0).toFixed(2)}%)</small></div>
         <div style="font-size:10.5px;color:#888">${timeStr} · 高 ${q.high} 低 ${q.low}${livehint}</div>`;
     }
@@ -4244,7 +4256,7 @@ async function lwLoadPrices(cand){
   const codes=[...new Set(cand.map(x=>x.stk).filter(c=>/^\d{4}$/.test(c)))];
   if(!codes.length) return;
   try{
-    const r=await fetch('/api/realtime-batch?codes='+codes.join(',')+'&_='+Date.now(), {cache:'no-store'});
+    const r=await fetch('/api/realtime-batch?mid=1&codes='+codes.join(',')+'&_='+Date.now(), {cache:'no-store'});   // mid=1：沒成交價用買賣價中間，不退回昨收
     if(!r.ok) return;
     const j=await r.json();
     if(!j.ok || !j.data) return;
@@ -7578,10 +7590,10 @@ function bdSameDay(t){const all=bdPlans();const today=twTodayStr();
 /* ── 即時價 ─────────────────────────────────────────────────────────── */
 async function bdLoadLive(t){
   if(!t||!/^\d{4}$/.test(t.stk)||BD.pxLoading===t.cb)return; BD.pxLoading=t.cb;
-  try{const r=await fetch('/api/realtime-batch?codes='+t.stk+'&_='+Date.now(),{cache:'no-store',signal:(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(8000):undefined});
+  try{const r=await fetch('/api/realtime-batch?mid=1&codes='+t.stk+'&_='+Date.now(),{cache:'no-store',signal:(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(8000):undefined});
     if(r.ok){const j=await r.json();const q=j&&j.ok&&j.data&&j.data[t.stk];
       if(q&&q.price!=null&&+q.price>0&&bdT().cb===t.cb){
-        const changed=BD.pxLive!==+q.price; BD.pxLive=+q.price; BD.pxLiveFor=t.cb;
+        const changed=BD.pxLive!==+q.price; BD.pxLive=+q.price; BD.pxLiveSrc=q.src||''; BD.pxLiveFor=t.cb;
         if(changed&&!BD.px&&BD.mode==='sug'&&BD.rowsAuto)BD.rows=[];   // 只重算「程式自動產生且沒被動過」的階梯；手填價位、手填 V 一律保留
         renderBid(false);}}
   }catch{}
@@ -7762,7 +7774,7 @@ function bdFormHtml(t,th,V,res,st){
     ${t.cb==='custom'?`<div class="row3"><label><span>理論價</span><input id="bd_cth" type="number" step="0.1" value="${BD.custom.theory}"></label><label><span>底價</span><input id="bd_cmin" type="number" step="0.5" value="${BD.custom.minBid}"></label><label><span>競拍張數</span><input id="bd_clots" type="number" step="100" value="${BD.custom.lots}"></label></div>
       <label><span>保證金 %</span><input id="bd_cmar" type="number" step="5" value="${BD.custom.margin}"></label>`
     :`<label><span>現價<small>${BD.px?'手填中':(BD.useLive&&BD.pxLive)?'即時 '+BD.pxLive:t.basisPx?'決策助手基準 '+(t.basisD?t.basisD.slice(5).replace('-','/')+' 收盤 ':'')+t.basisPx:'昨收 '+(t.last??'—')}</small></span><input id="bd_px" type="number" step="0.1" value="${bdPx(t)??''}" placeholder="留空＝與決策助手同基準"></label>
-    <label><span>即時價<small>${BD.useLive?(BD.pxLive?'已抓到 '+BD.pxLive:'抓取中／無報價'):'預設關，與決策助手一致'}</small></span>${seg('live',[['0','用基準收盤'],['1','改用即時價']],BD.useLive?'1':'0')}</label>`}
+    <label><span>即時價<small>${BD.useLive?(BD.pxLive?'已抓到 '+BD.pxLive+(rtSrcTag(BD.pxLiveSrc)?'（'+rtSrcTag(BD.pxLiveSrc)+'）':''):'抓取中／無報價'):'預設關，與決策助手一致'}</small></span>${seg('live',[['0','用基準收盤'],['1','改用即時價']],BD.useLive?'1':'0')}</label>`}
     <label><span>預算（元）＝硬上限<small>${bdM(BD.budget)}</small></span><input id="bd_b" type="number" step="100000" value="${BD.budget}"></label>
     <label><span>動用比例 %<small>可用 ${bdM(usable)} · 留 ${bdM(BD.budget-usable)}</small></span><input id="bd_use" type="number" step="5" min="1" max="100" value="${BD.usePct}"></label>
     <label><span>預期掛牌價<small>${th?`預設 理論價 × ${BD.st.listRatio.toFixed(2)}`:''}</small></span><input id="bd_v" type="number" step="0.5" value="${V!=null?V.toFixed(2):''}"></label>
