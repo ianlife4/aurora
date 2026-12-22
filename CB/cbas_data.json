@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 18:50:33",
+  "generated_at": "2026-12-22 18:01:03",
   "sources": {
     "富邦": {
       "file": "富邦CB選擇權報價及資料表_20261221.xlsx",
@@ -19080,8 +19080,8 @@
           "expiration": "2028-06-22",
           "quoted_at": "2026-07-15",
           "_manual": true,
-          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (159 天前,權利金/利率可能已變動)",
-          "manual_days": 159,
+          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (160 天前,權利金/利率可能已變動)",
+          "manual_days": 160,
           "maturity_date": "2029-07-02",
           "issue_size_lots": 7999.0,
           "outstanding_ratio": 0.999875,
@@ -24598,13 +24598,6 @@
   },
   "close_conversion": [
     {
-      "code": "22363",
-      "name": "百達三KY",
-      "start_date": "2026-11-24",
-      "end_date": "2026-12-19",
-      "reason": "配股配息"
-    },
-    {
       "code": "22471",
       "name": "汎德永業一",
       "start_date": "2026-12-10",
@@ -24724,7 +24717,7 @@
       "reason": "配股配息"
     }
   ],
-  "close_conversion_date": "115/12/18",
+  "close_conversion_date": "115/12/21",
   "aso_close_conversion": [
     {
       "expiration": "2026-12-18",
