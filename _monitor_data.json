@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 17:16:52",
+  "updated_at": "2026-12-22 18:46:02",
   "summary": {
     "total": 615,
     "bidding": 1,
@@ -412,6 +412,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "電腦及週邊設備業",
+      "emerging_price": 30.02,
       "recommendation": {
         "base_rec": {
           "conservative": 25.08,
@@ -460,8 +461,7 @@
         "actual_avg_win": 21.29,
         "actual_premium": 1.9,
         "actual_min_premium": 0.0
-      },
-      "emerging_price": 30.02
+      }
     },
     {
       "seq": "7",
@@ -3275,6 +3275,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他電子業",
+      "emerging_price": 99.28,
       "recommendation": {
         "base_rec": {
           "conservative": 48.88,
@@ -3325,8 +3326,7 @@
         "actual_premium": 94.6,
         "actual_min_premium": 80.6
       },
-      "listing_price": 102.01,
-      "emerging_price": 99.28
+      "listing_price": 102.01
     },
     {
       "seq": "54",
@@ -3775,6 +3775,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "其他業",
+      "emerging_price": 100.98,
       "recommendation": {
         "base_rec": {
           "conservative": 38.79,
@@ -3825,8 +3826,7 @@
         "actual_premium": 32.4,
         "actual_min_premium": 7.1
       },
-      "listing_price": 43.75,
-      "emerging_price": 100.98
+      "listing_price": 43.75
     },
     {
       "seq": "68",
@@ -3859,6 +3859,7 @@
       "status": "closed",
       "category": "創新板",
       "industry": "汽車工業",
+      "emerging_price": 35.19,
       "recommendation": {
         "base_rec": {
           "conservative": 25.3,
@@ -3909,8 +3910,7 @@
         "actual_premium": 21.2,
         "actual_min_premium": 11.4
       },
-      "listing_price": 27.0,
-      "emerging_price": 35.19
+      "listing_price": 27.0
     },
     {
       "seq": "69",
@@ -5365,6 +5365,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "其他電子業",
+      "emerging_price": 389.02,
       "recommendation": {
         "base_rec": {
           "conservative": 100.24,
@@ -5415,7 +5416,6 @@
         "actual_premium": 268.0,
         "actual_min_premium": 232.1
       },
-      "emerging_price": 389.02,
       "listing_price": 351.45
     },
     {
@@ -8327,6 +8327,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "觀光餐旅",
+      "emerging_price": 74.18,
       "recommendation": {
         "base_rec": {
           "conservative": 55.93,
@@ -8376,8 +8377,7 @@
         "actual_premium": 30.8,
         "actual_min_premium": 25.1
       },
-      "listing_price": 61.76,
-      "emerging_price": 74.18
+      "listing_price": 61.76
     },
     {
       "seq": "149",
@@ -10028,6 +10028,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
+      "emerging_price": 73.43,
       "recommendation": {
         "base_rec": {
           "conservative": 60.08,
@@ -10078,7 +10079,6 @@
         "actual_premium": 21.5,
         "actual_min_premium": 13.6
       },
-      "emerging_price": 73.43,
       "listing_price": 58.62
     },
     {
@@ -10477,6 +10477,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "電腦及週邊設備業",
+      "emerging_price": 165.98,
       "recommendation": {
         "base_rec": {
           "conservative": 113.0,
@@ -10527,8 +10528,7 @@
         "actual_premium": 37.4,
         "actual_min_premium": 30.0
       },
-      "listing_price": 178.5,
-      "emerging_price": 165.98
+      "listing_price": 178.5
     },
     {
       "seq": "27",
@@ -10561,6 +10561,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "數位雲端",
+      "emerging_price": 67.69,
       "recommendation": {
         "base_rec": {
           "conservative": 44.05,
@@ -10611,8 +10612,7 @@
         "actual_premium": 19.0,
         "actual_min_premium": 2.3
       },
-      "listing_price": 47.45,
-      "emerging_price": 67.69
+      "listing_price": 47.45
     },
     {
       "seq": "28",
@@ -11114,6 +11114,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "食品工業",
+      "emerging_price": 93.68,
       "recommendation": {
         "base_rec": {
           "conservative": 70.75,
@@ -11164,8 +11165,7 @@
         "actual_premium": 30.6,
         "actual_min_premium": 24.6
       },
-      "listing_price": 82.6,
-      "emerging_price": 93.68
+      "listing_price": 82.6
     },
     {
       "seq": "36",
@@ -12586,6 +12586,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "食品工業",
+      "emerging_price": 336.96,
       "recommendation": {
         "base_rec": {
           "conservative": 160.95,
@@ -12636,7 +12637,6 @@
         "actual_premium": 51.7,
         "actual_min_premium": 9.0
       },
-      "emerging_price": 336.96,
       "listing_price": 219.0
     },
     {
@@ -12965,6 +12965,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "生技醫療業",
+      "emerging_price": 33.79,
       "recommendation": {
         "base_rec": {
           "conservative": 25.31,
@@ -13015,8 +13016,7 @@
         "actual_premium": 27.8,
         "actual_min_premium": 19.6
       },
-      "listing_price": 28.24,
-      "emerging_price": 33.79
+      "listing_price": 28.24
     },
     {
       "seq": "68",
@@ -13261,6 +13261,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "半導體業",
+      "emerging_price": 35.03,
       "recommendation": {
         "base_rec": {
           "conservative": 25.93,
@@ -13311,7 +13312,6 @@
         "actual_premium": 34.6,
         "actual_min_premium": 30.7
       },
-      "emerging_price": 35.03,
       "listing_price": 32.35
     },
     {
@@ -14309,6 +14309,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "數位雲端",
+      "emerging_price": 59.03,
       "recommendation": {
         "base_rec": {
           "conservative": 49.35,
@@ -14359,8 +14360,7 @@
         "actual_premium": 33.5,
         "actual_min_premium": 28.0
       },
-      "listing_price": 67.79,
-      "emerging_price": 59.03
+      "listing_price": 67.79
     },
     {
       "seq": "96",
@@ -15041,7 +15041,8 @@
         "actual_avg_win": 86.57,
         "actual_premium": 12.7,
         "actual_min_premium": 2.9
-      }
+      },
+      "listing_price": 84.4
     },
     {
       "seq": "105",
@@ -15714,6 +15715,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "汽車工業",
+      "emerging_price": 68.89,
       "recommendation": {
         "base_rec": {
           "conservative": 53.71,
@@ -15763,7 +15765,6 @@
         "actual_premium": 31.2,
         "actual_min_premium": 27.0
       },
-      "emerging_price": 68.89,
       "listing_price": 60.4
     },
     {
@@ -17765,6 +17766,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "數位雲端",
+      "emerging_price": 141.36,
       "recommendation": {
         "base_rec": {
           "conservative": 108.84,
@@ -17815,8 +17817,7 @@
         "actual_premium": 42.8,
         "actual_min_premium": 40.0
       },
-      "listing_price": 125.27,
-      "emerging_price": 141.36
+      "listing_price": 125.27
     },
     {
       "seq": "18",
@@ -25491,6 +25492,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "半導體業",
+      "emerging_price": 199.72,
       "recommendation": {
         "base_rec": {
           "conservative": 116.0,
@@ -25540,7 +25542,6 @@
         "actual_premium": 68.5,
         "actual_min_premium": 61.0
       },
-      "emerging_price": 199.72,
       "listing_price": 213.0
     },
     {
@@ -25574,6 +25575,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "居家生活",
+      "emerging_price": 93.51,
       "recommendation": {
         "base_rec": {
           "conservative": 72.0,
@@ -25623,8 +25625,7 @@
         "actual_premium": 31.6,
         "actual_min_premium": 26.7
       },
-      "listing_price": 78.48,
-      "emerging_price": 93.51
+      "listing_price": 78.48
     },
     {
       "seq": "13",
@@ -30973,6 +30974,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "電機機械",
+      "emerging_price": 61.57,
       "recommendation": {
         "base_rec": {
           "conservative": 44.26,
@@ -31022,7 +31024,6 @@
         "actual_premium": 36.3,
         "actual_min_premium": 31.8
       },
-      "emerging_price": 61.57,
       "listing_price": 52.47
     },
     {
@@ -31152,6 +31153,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "數位雲端",
+      "emerging_price": 171.6,
       "recommendation": {
         "base_rec": {
           "conservative": 121.69,
@@ -31202,8 +31204,7 @@
         "actual_premium": 26.9,
         "actual_min_premium": 18.1
       },
-      "listing_price": 142.5,
-      "emerging_price": 171.6
+      "listing_price": 142.5
     },
     {
       "seq": "35",
@@ -33249,6 +33250,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "化學工業",
+      "emerging_price": 121.46,
       "recommendation": {
         "base_rec": {
           "conservative": 96.44,
@@ -33298,7 +33300,6 @@
         "actual_premium": 26.6,
         "actual_min_premium": 18.2
       },
-      "emerging_price": 121.46,
       "listing_price": 105.03
     },
     {
@@ -33364,6 +33365,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "電機機械",
+      "emerging_price": 234.7,
       "recommendation": {
         "base_rec": {
           "conservative": 204.38,
@@ -33409,7 +33411,6 @@
         "premium_moderate": 27.0,
         "premium_aggressive": 45.0
       },
-      "emerging_price": 234.7,
       "listing_price": 618.0
     },
     {
@@ -33443,6 +33444,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "運動休閒",
+      "emerging_price": 64.64,
       "recommendation": {
         "base_rec": {
           "conservative": 40.0,
@@ -33493,8 +33495,7 @@
         "actual_premium": 60.2,
         "actual_min_premium": 45.6
       },
-      "listing_price": 53.61,
-      "emerging_price": 64.64
+      "listing_price": 53.61
     },
     {
       "seq": "75",
@@ -34187,6 +34188,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
+      "emerging_price": 151.81,
       "recommendation": {
         "base_rec": {
           "conservative": 111.36,
@@ -34236,8 +34238,7 @@
         "actual_premium": 42.4,
         "actual_min_premium": 34.7
       },
-      "listing_price": 122.78,
-      "emerging_price": 151.81
+      "listing_price": 122.78
     },
     {
       "seq": "87",
