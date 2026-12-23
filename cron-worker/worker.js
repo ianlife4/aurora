@@ -9,7 +9,8 @@
 //   1-5 才是真正的週一~五。（UTC 01:30~10:00 與台北同一天，星期不會錯位。）
 //
 // 分派表（UTC → 台北 +8）：
-//   aurora dispatch : 週一~五 01:30 / 05:00 / 07:30（台北 09:30 / 13:00 / 15:30）、每天 10:00（台北 18:00）
+//   aurora dispatch : 週一~五 01:30 / 03:00 / 05:00 / 07:30（台北 09:30 / 11:00 / 13:00 / 15:30）、每天 10:00（台北 18:00）
+//                     （11:00 為 2026-12-23 加：一班從 1~4 小時降到約 2 分鐘後，補上午盤新公告的案子）
 //   法說會保活      : 每 10 分鐘 GET /manifest.webmanifest（642B、免登入；不打 /api/health，那支會拿寫鎖）
 //   法說會健檢      : 每小時 :00 GET /api/health → DB 異常 / 打不到 才推 TG（狀態改變才推）
 //                     Gemini 掛了／恢復 2026-12-12 起只由法說會後端自己推（同一件事只留一個來源），這裡只記 log
@@ -111,7 +112,7 @@ export function plan(date) {
   const esb = twDow >= 1 && twDow <= 5 && twH === 18 && m === 50;
   const radar = m === 40 && (twH === 8 || twH === 19);
   return {
-    aurora: (weekday && (at(1, 30) || at(5, 0) || at(7, 30))) || at(10, 0),
+    aurora: (weekday && (at(1, 30) || at(3, 0) || at(5, 0) || at(7, 30))) || at(10, 0),
     rev,
     esb,
     radar,
@@ -482,7 +483,7 @@ export default {
 
     return new Response(
       'aurora-cron worker\n' +
-      'Schedules: aurora TW 09:30 / 13:00 / 15:30 Mon-Fri, 18:00 daily\n' +
+      'Schedules: aurora TW 09:30 / 11:00 / 13:00 / 15:30 Mon-Fri, 18:00 daily\n' +
       '           earnings-calendar keep-alive every 10 min, health hourly, backup TW 02:00 / 14:00\n' +
       '           tw-revenue-tracker monitor.yml: TW day 1-12 every 2h 07:50-23:50, other days 11:50 / 21:50\n' +
       '           esb-warning update.yml: TW 18:50 Mon-Fri\n' +
