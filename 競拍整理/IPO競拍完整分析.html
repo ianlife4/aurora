@@ -4054,7 +4054,8 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
         // 計算資料新鮮度（hours since updated_at）
         let freshness = '';
         try {
-          const ts = data.updated_at ? new Date(data.updated_at.replace(/-/g,'/')).getTime() : 0;
+          // updated_at 是台灣時間（2026-12-23 起 fetch_auction_monitor.py 明確寫 UTC+8），不依賴瀏覽器時區
+          const ts = data.updated_at ? new Date(data.updated_at.replace(' ','T') + '+08:00').getTime() : 0;
           const hoursAgo = ts ? (Date.now() - ts) / 3600000 : 999;
           const fresh = hoursAgo < 2 ? {c:'#4dd4ac', t:'🟢 資料新鮮'} :
                        hoursAgo < 6 ? {c:'#f7cf6b', t:'🟡 資料' + Math.round(hoursAgo) + '小時前'} :

@@ -2,25 +2,32 @@ name: Update Auction Data
 
 on:
   schedule:
-    # 週一至週五 (交易日) 交易時段多跑幾次，以保持興櫃價新鮮
-    # Taiwan 09:30 = UTC 01:30 (興櫃開盤後)
-    - cron: '30 1 * * 1-5'
-    # Taiwan 13:00 = UTC 05:00 (午盤)
-    - cron: '0 5 * * 1-5'
-    # Taiwan 15:30 = UTC 07:30 (興櫃收盤後)
-    - cron: '30 7 * * 1-5'
-    # 每天 18:00 Taiwan = UTC 10:00 (全面更新，含週末補資料)
+    # 準時觸發由 aurora-cron（stock-dash/ipo/cron-worker）負責：平日台北 09:30/11:00/13:00/15:30、每天 18:00。
+    # GitHub 自己的 schedule 常晚好幾小時，只留每天 18:00 這條當備援（2026-12-23）。
     - cron: '0 10 * * *'
-  workflow_dispatch: # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '重抓全部歷史價（FULL_REFRESH，可能跑數小時）'
+        type: boolean
+        default: false
+
+# 同時只跑一班、後到的排隊（不取消），避免重疊的班互相覆蓋結果
+concurrency:
+  group: update-auction-data
+  cancel-in-progress: false
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 排隊的班要拿最新的 main，不是觸發當時的版本
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,20 +41,28 @@ jobs:
         run: python fetch_auction_monitor.py
         env:
           PYTHONIOENCODING: utf-8
+          FULL_REFRESH: ${{ inputs.full && '1' || '0' }}
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _monitor_data.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "Auto-update auction data $(date -u '+%Y-%m-%d %H:%M')"
-          # Retry push with rebase in case remote advanced (local commits / other runs)
+          # 這個檔只有這支 workflow 會寫：以本班結果整檔覆蓋最新 main 再推
+          # （以前 pull --rebase -X ours 遇衝突會保留遠端舊內容，等於丟掉本班結果）
+          cp _monitor_data.json "$RUNNER_TEMP/m.json"
           for i in 1 2 3; do
-            git pull --rebase -X ours origin main && git push && break
+            git fetch origin main || { sleep 5; continue; }
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/m.json" _monitor_data.json
+            git add _monitor_data.json
+            if git diff --cached --quiet; then
+              echo "No changes to commit"
+              exit 0
+            fi
+            git commit -m "Auto-update auction data $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+            if git push origin HEAD:main; then exit 0; fi
             echo "push attempt $i failed, retry..."
             sleep 5
           done
+          echo "push failed 3 times"
+          exit 1

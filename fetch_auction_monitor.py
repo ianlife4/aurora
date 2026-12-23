@@ -6,7 +6,7 @@ IPO 競拍監控 + 拍價建議系統
 - 計算綜合拍價建議
 """
 import json, os, sys, time, re, math
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 
 import requests
@@ -22,6 +22,33 @@ except Exception:
 # Auto-detect: local or GitHub Actions
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.join(BASE, "_monitor_data.json")
+
+# GHA runner 是 UTC；日期判斷與 updated_at 一律用台灣時間（頁面把 updated_at 當台灣時間算新鮮度）
+TW = timezone(timedelta(hours=8))
+
+
+def tw_now():
+    return datetime.now(TW).replace(tzinfo=None)
+
+
+# 歷史價沿用（2026-12-23）：已結標案的投標截止日價、撥券日價早就定案，
+# 以前每班從頭重抓近 5 年（~1000 個請求，一班 1～4 小時）。
+# FULL_REFRESH=1 時全部重抓（workflow_dispatch 的 full 選項）。
+FULL_REFRESH = os.environ.get("FULL_REFRESH") == "1"
+SETTLE_DAYS = 3    # 日期過了 3 天就視為定案，前次有價就沿用
+RETRY_DAYS = 30    # 沒抓到價的，只在 30 天內繼續重試
+
+
+def akey(a):
+    """同一檔可能競拍兩次（流標重拍、轉上市），只用代號會互相蓋到，要加投標開始日。"""
+    return (a.get("code"), a.get("bid_start"))
+
+
+def days_since(date_str):
+    try:
+        return (tw_now() - datetime.strptime(date_str, "%Y/%m/%d")).days
+    except (TypeError, ValueError):
+        return None
 
 SESSION = requests.Session()
 SESSION.verify = False
@@ -78,8 +105,11 @@ def fetch_twse_auction():
     all_rows = []
 
     # Fetch current year and past 5 years
-    now = datetime.now()
-    years = list(range(now.year, now.year - 6, -1))
+    now = tw_now()
+    # 證交所按開標日分年。明年也查（12 月公告、1 月開標的案子）；
+    # 今年、明年還沒有案子時回「很抱歉，沒有符合條件的資料!」→ 當 0 筆，不能整班放棄（跨年 1/1 會停更）。
+    # 更早的年份一定有資料，失敗仍要中止保護舊檔。
+    years = list(range(now.year + 1, now.year - 6, -1))
     failed_years = []
     for yr in years:
         success = False
@@ -90,8 +120,9 @@ def fetch_twse_auction():
                 r = SESSION.get(url, params=params, timeout=30)
                 r.encoding = 'utf-8'
                 data = r.json()
-                if data.get("stat") == "OK":
-                    rows = data.get("data", [])
+                stat = str(data.get("stat") or "")
+                if stat == "OK" or (yr >= now.year and "沒有符合條件" in stat):
+                    rows = data.get("data") or []
                     all_rows.extend(rows)
                     print(f"[INFO] TWSE auction {yr}: {len(rows)} entries" + (f" (retry {attempt})" if attempt else ""))
                     success = True
@@ -183,7 +214,7 @@ def fetch_twse_auction():
 
 def classify_status(entry):
     """Classify auction status: bidding / upcoming / awaiting_result / closed."""
-    today = datetime.now().strftime("%Y/%m/%d")
+    today = tw_now().strftime("%Y/%m/%d")
     bid_start = entry.get("bid_start", "")
     bid_end = entry.get("bid_end", "")
     open_date = entry.get("open_date", "")
@@ -252,7 +283,7 @@ def _tpex_get(url, params, retries=3):
 
 def fetch_emerging_price(stock_code):
     """Fetch latest emerging market (興櫃) price from TPEX new API."""
-    now = datetime.now()
+    now = tw_now()
 
     # Strategy 1: TPEX emerging/historical — individual stock monthly data
     # Try current month, then previous month
@@ -362,7 +393,7 @@ def fetch_bulk_prices_for_date(date_str, include_listed=False):
 
     # Try the exact date, then up to 4 days before (weekends/holidays)
     base_dt = datetime.strptime(date_str, "%Y/%m/%d")
-    today_str = datetime.now().strftime("%Y/%m/%d")
+    today_str = tw_now().strftime("%Y/%m/%d")
     is_today = (date_str == today_str)
     got_data = False
     for day_offset in range(5):
@@ -504,7 +535,7 @@ def fetch_mops_financials(stock_code):
     """Fetch financial highlights from MOPS quarterly income statement (ajax_t164sb04)."""
     financials = {"eps": None, "revenue_growth": None, "gross_margin": None, "net_margin": None, "available": False}
 
-    now = datetime.now()
+    now = tw_now()
     roc_year = now.year - 1911
     current_q = (now.month - 1) // 3  # 0-based: data lags by ~1 quarter
 
@@ -770,7 +801,7 @@ def compute_recommendation(entry, emerging_price, financials):
         rec["reasons"].append(f"競拍張數 {entry.get('lot_qty', '?')} 張（{lot_info['label']}），{'容易搶高' if lot_adj > 0 else '籌碼多可保守'}")
 
     # --- Month info ---
-    current_month = datetime.now().month
+    current_month = tw_now().month
     month_base = MONTH_PREMIUM.get(current_month, 33.0)
     if abs(month_base - 33.0) > 2:
         rec["reasons"].append(f"{current_month}月歷史溢價中位 {month_base:.0f}%（{'偏高' if month_base > 33 else '偏低'}）")
@@ -866,7 +897,7 @@ def safe_float(v):
 def main():
     print("=" * 60)
     print("IPO 競拍監控系統 — 資料更新")
-    print(f"時間: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"時間: {tw_now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 
     # Step 1: Fetch TWSE auction data
@@ -875,6 +906,22 @@ def main():
     if not auctions:
         print("[ERROR] 無法取得競拍公告資料 — 任一年抓取失敗，腳本中止以保護現有資料")
         # 用非零退出碼讓 GitHub Actions 標記為失敗，否則 schedule run 會「success 但沒更新」靜默失敗
+        sys.exit(1)
+
+    # 前次資料（以 代號＋投標開始日 對應；同一檔可能競拍兩次）
+    _prev_data = {}
+    if os.path.exists(OUTPUT):
+        try:
+            with open(OUTPUT, "r", encoding="utf-8") as f:
+                _prev = json.load(f)
+            for a in _prev.get("auctions", []):
+                if a.get("code"):
+                    _prev_data[akey(a)] = a
+        except Exception:
+            pass
+    # 筆數保護：證交所回不完整（例如某年只回一部分）時不覆寫舊檔
+    if _prev_data and len(auctions) < len(_prev_data) * 0.85:
+        print(f"[ERROR] 競拍公告只有 {len(auctions)} 筆，前次 {len(_prev_data)} 筆，少太多，中止以保護現有資料")
         sys.exit(1)
 
     # Separate by status
@@ -897,25 +944,12 @@ def main():
     # 不再跟著每日即時價變動，以真實反映投標決策當下的折扣比
     active_ipos = [a for a in (bidding + upcoming + awaiting) if not a["is_cb"]]
     print(f"\n[2/4] 抓取興櫃價格 ({len(active_ipos)} 檔 IPO)...")
-    # Load previous data to preserve bid_end-day price for already-frozen awaiting_result
-    _prev_data = {}
-    if os.path.exists(OUTPUT):
-        try:
-            with open(OUTPUT, "r", encoding="utf-8") as f:
-                _prev = json.load(f)
-            for a in _prev.get("auctions", []):
-                code = a.get("code")
-                if code:
-                    _prev_data[code] = a
-        except Exception:
-            pass
-
     for a in active_ipos:
         code = a["code"]
         # awaiting_result: freeze at previous value (ideally bid_end-day close)
         # 若前次資料中此 IPO status 也是 awaiting_result/closed 代表已凍結，保留舊價
         # 若前次是 bidding 這次變 awaiting_result，這次抓的就是 bid_end 當日附近的價，存起來
-        prev = _prev_data.get(code, {})
+        prev = _prev_data.get(akey(a), {})
         prev_status = prev.get("status")
         prev_price = prev.get("emerging_price")
         if a["status"] == "awaiting_result" and prev_status in ("awaiting_result", "closed") and prev_price:
@@ -963,8 +997,33 @@ def main():
     closed_ipos = [a for a in closed if not a["is_cb"]]
     print(f"\n[5/6] 抓取投標截止日股價 + 計算已結標 IPO 回測（{len(closed_ipos)} 檔）...")
 
+    # 決定哪些要抓：前次已是 closed 且有價、截止日超過 SETTLE_DAYS → 沿用；
+    # 第一次變 closed 的一定抓一次；沒價的只在 RETRY_DAYS 內重試。
+    # 資料保護從舊檔補回的價會標 _<欄位>_preserved（不是當班真的抓到），不能當定案價沿用
+    def _plan(a, date_field, price_field):
+        prev = _prev_data.get(akey(a), {})
+        preserved = prev.get(f"_{price_field}_preserved")
+        age = days_since(a.get(date_field))
+        if FULL_REFRESH:
+            return "fetch", None
+        if prev.get("status") != "closed":
+            return "fetch", None
+        if prev.get(price_field) and not preserved:
+            if age is not None and age > SETTLE_DAYS:
+                return "reuse", prev[price_field]
+            return "fetch", None
+        if age is not None and age <= RETRY_DAYS:
+            return "fetch", None
+        return "skip", None
+
+    emerging_plan = {id(a): _plan(a, "bid_end", "emerging_price") for a in closed_ipos}
+    n_reuse = sum(1 for v in emerging_plan.values() if v[0] == "reuse")
+    n_fetch = sum(1 for a in closed_ipos if emerging_plan[id(a)][0] == "fetch" and a.get("bid_end"))
+    print(f"  沿用舊價 {n_reuse} 檔，要抓 {n_fetch} 檔" + ("（FULL_REFRESH）" if FULL_REFRESH else ""))
+
     # Collect unique bid_end dates and batch-fetch
-    unique_dates = sorted(set(a["bid_end"] for a in closed_ipos if a.get("bid_end")))
+    unique_dates = sorted(set(a["bid_end"] for a in closed_ipos
+                              if a.get("bid_end") and emerging_plan[id(a)][0] == "fetch"))
     print(f"  共 {len(unique_dates)} 個投標截止日需抓取...")
     for d in unique_dates:
         if d not in _price_cache:
@@ -975,7 +1034,13 @@ def main():
     matched = 0
     for i, a in enumerate(closed_ipos):
         bid_end = a.get("bid_end", "")
-        price = get_price_on_date(a["code"], bid_end) if bid_end else None
+        action, old_price = emerging_plan[id(a)]
+        if action == "reuse":
+            price = old_price
+        elif action == "fetch" and bid_end:
+            price = get_price_on_date(a["code"], bid_end)
+        else:
+            price = None
         if price:
             a["emerging_price"] = price
             matched += 1
@@ -999,10 +1064,21 @@ def main():
 
     # Step 6: Fetch listing_date closing prices for ALL closed IPOs
     # 跳過撥券日未到的 IPO（避免誤存今日價當撥券日價）
-    today_str = datetime.now().strftime("%Y/%m/%d")
+    today_str = tw_now().strftime("%Y/%m/%d")
     listing_ipos = [a for a in closed_ipos if a.get("listing_date") and a["listing_date"] <= today_str]
     skipped = sum(1 for a in closed_ipos if a.get("listing_date") and a["listing_date"] > today_str)
     print(f"\n[6/6] 抓取撥券日收盤價（{len(listing_ipos)} 檔，略過 {skipped} 檔未到撥券日）...")
+    _todo = []
+    n_reuse = 0
+    for a in listing_ipos:
+        action, old_price = _plan(a, "listing_date", "listing_price")
+        if action == "reuse":
+            a["listing_price"] = old_price
+            n_reuse += 1
+        elif action == "fetch":
+            _todo.append(a)
+    listing_ipos = _todo
+    print(f"  沿用舊價 {n_reuse} 檔，要抓 {len(listing_ipos)} 檔")
 
     _listing_cache = {}
     unique_listing_dates = sorted(set(a["listing_date"] for a in listing_ipos if a.get("listing_date")))
@@ -1059,7 +1135,7 @@ def main():
             with open(OUTPUT, 'r', encoding='utf-8') as f:
                 old_json = json.load(f)
             for a in old_json.get("auctions", []):
-                old_data[a.get("code")] = a
+                old_data[akey(a)] = a
         except Exception:
             pass
 
@@ -1067,19 +1143,20 @@ def main():
         preserved_emerging = 0
         preserved_listing = 0
         for a in auctions:
-            code = a.get("code")
-            old = old_data.get(code)
+            old = old_data.get(akey(a))
             if not old:
                 continue
             # Preserve emerging_price if new fetch lost it
             emerging_was_preserved = False
             if not a.get("emerging_price") and old.get("emerging_price"):
                 a["emerging_price"] = old["emerging_price"]
+                a["_emerging_price_preserved"] = True
                 preserved_emerging += 1
                 emerging_was_preserved = True
             # Preserve listing_price if new fetch lost it
             if not a.get("listing_price") and old.get("listing_price"):
                 a["listing_price"] = old["listing_price"]
+                a["_listing_price_preserved"] = True
                 preserved_listing += 1
             # Preserve recommendation fields from old data if new has none
             if not a.get("recommendation") and old.get("recommendation"):
@@ -1109,7 +1186,7 @@ def main():
 
     # Build output
     output = {
-        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "updated_at": tw_now().strftime("%Y-%m-%d %H:%M:%S"),
         "summary": {
             "total": len(auctions),
             "bidding": len(bidding),
