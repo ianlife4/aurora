@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-22 18:46:02",
+  "updated_at": "2026-12-23 09:43:22",
   "summary": {
-    "total": 615,
+    "total": 613,
     "bidding": 1,
     "upcoming": 2,
     "awaiting_result": 1,
-    "closed": 611,
-    "ipo_count": 301,
-    "cb_count": 314
+    "closed": 609,
+    "ipo_count": 300,
+    "cb_count": 313
   },
   "auctions": [
     {
@@ -8525,6 +8525,7 @@
       "status": "closed",
       "category": "創新板",
       "industry": "半導體業",
+      "emerging_price": 116.94,
       "recommendation": {
         "base_rec": {
           "conservative": 61.5,
@@ -8551,10 +8552,11 @@
         },
         "reasons": [
           "公開說明書財務資料暫無法取得",
-          "興櫃折扣比 -48.7%（大幅折扣），歷史正報酬率 >82%"
+          "競拍張數 720 張（<=2000張），容易搶高",
+          "興櫃折扣比 -57.2%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -48.69,
+        "discount_ratio": -57.24,
         "hist_premium_ref": {
           "p25": 18.0,
           "p50": 34.0,
@@ -8574,8 +8576,7 @@
         "actual_premium": 38.8,
         "actual_min_premium": 33.4
       },
-      "listing_price": 92.21,
-      "emerging_price": 116.94
+      "listing_price": 92.21
     },
     {
       "seq": "152",
@@ -11810,6 +11811,7 @@
       "status": "closed",
       "category": "創新板",
       "industry": "生技醫療業",
+      "emerging_price": 79.9,
       "recommendation": {
         "base_rec": {
           "conservative": 51.64,
@@ -11836,10 +11838,11 @@
         },
         "reasons": [
           "公開說明書財務資料暫無法取得",
-          "興櫃折扣比 -37.4%（大幅折扣），歷史正報酬率 >82%"
+          "競拍張數 1964 張（<=2000張），容易搶高",
+          "興櫃折扣比 -47.5%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
-        "discount_ratio": -37.42,
+        "discount_ratio": -47.46,
         "hist_premium_ref": {
           "p25": 18.0,
           "p50": 34.0,
@@ -11859,8 +11862,7 @@
         "actual_premium": 60.6,
         "actual_min_premium": 54.8
       },
-      "listing_price": 70.3,
-      "emerging_price": 79.9
+      "listing_price": 70.3
     },
     {
       "seq": "48",
@@ -12881,6 +12883,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
+      "emerging_price": 456.02,
       "recommendation": {
         "base_rec": {
           "conservative": 360.0,
@@ -12931,8 +12934,7 @@
         "actual_premium": 44.9,
         "actual_min_premium": 42.9
       },
-      "listing_price": 500.73,
-      "emerging_price": 456.02
+      "listing_price": 500.73
     },
     {
       "seq": "67",
@@ -34695,122 +34697,6 @@
         "actual_min_premium": 68.7
       },
       "listing_price": 126.54
-    },
-    {
-      "seq": "2",
-      "open_date": "2021/12/29",
-      "name": "力智",
-      "code": "6719",
-      "market": "集中交易市場",
-      "issue_type": "初上市",
-      "auction_method": "美國標",
-      "bid_start": "2021/12/23",
-      "bid_end": "2021/12/27",
-      "lot_qty": "5076",
-      "min_bid_price": "507.76",
-      "min_lot_unit": "1",
-      "max_lot": "729",
-      "margin_pct": "50",
-      "process_fee": "400",
-      "listing_date": "2022/01/13",
-      "underwriter": "福邦",
-      "win_total_amt": "4079530620",
-      "win_fee_rate": "5",
-      "qualified_bids": "5662",
-      "qualified_qty": "27832",
-      "min_win_price": "795",
-      "max_win_price": "850.6",
-      "weighted_avg_price": "803.69",
-      "actual_underwrite_price": "589.0000",
-      "cancelled": "",
-      "is_cb": false,
-      "status": "closed",
-      "category": "初上市",
-      "industry": "半導體業",
-      "emerging_price": 871.65,
-      "recommendation": {
-        "base_rec": {
-          "conservative": 573.77,
-          "moderate": 644.86,
-          "aggressive": 736.25,
-          "premium_p25": 13.0,
-          "premium_p50": 27.0,
-          "premium_p75": 45.0,
-          "label": "初上市歷史得標溢價統計（16%/30%/48%）"
-        },
-        "emerging_rec": {
-          "conservative": 732.19,
-          "moderate": 784.49,
-          "aggressive": 819.35,
-          "discount_p25": 16.0,
-          "discount_p50": 10.0,
-          "discount_p75": 6.0,
-          "ratio_p25": 0.84,
-          "ratio_p50": 0.9,
-          "ratio_p75": 0.94,
-          "emerging_price": 871.65,
-          "label": "興櫃價 $871.65，歷史中位折扣 -10.0%",
-          "below_min_bid": false
-        },
-        "reasons": [
-          "公開說明書財務資料暫無法取得",
-          "競拍張數 5076 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -41.7%（大幅折扣），歷史正報酬率 >82%"
-        ],
-        "risk_notes": [],
-        "discount_ratio": -41.75,
-        "hist_premium_ref": {
-          "p25": 16.0,
-          "p50": 30.0,
-          "p75": 48.0,
-          "mean": 33.2
-        },
-        "emerging_price": 871.65,
-        "conservative": 573.77,
-        "moderate": 644.86,
-        "aggressive": 736.25,
-        "premium_conservative": 13.0,
-        "premium_moderate": 27.0,
-        "premium_aggressive": 45.0,
-        "actual_min_win": 795.0,
-        "actual_max_win": 850.6,
-        "actual_avg_win": 803.69,
-        "actual_premium": 58.3,
-        "actual_min_premium": 56.6
-      },
-      "listing_price": 800.0
-    },
-    {
-      "seq": "3",
-      "open_date": "2021/12/29",
-      "name": "海德威一",
-      "code": "32681",
-      "market": "櫃檯買賣",
-      "issue_type": "有擔保轉換公司債",
-      "auction_method": "美國標",
-      "bid_start": "2021/12/23",
-      "bid_end": "2021/12/27",
-      "lot_qty": "1700",
-      "min_bid_price": "104",
-      "min_lot_unit": "1",
-      "max_lot": "170",
-      "margin_pct": "50",
-      "process_fee": "400",
-      "listing_date": "2022/01/10",
-      "underwriter": "合作金庫",
-      "win_total_amt": "196788580",
-      "win_fee_rate": "0.5",
-      "qualified_bids": "740",
-      "qualified_qty": "14059",
-      "min_win_price": "114.93",
-      "max_win_price": "120",
-      "weighted_avg_price": "115.76",
-      "actual_underwrite_price": "115.7600",
-      "cancelled": "",
-      "is_cb": true,
-      "status": "closed",
-      "category": "轉換公司債",
-      "industry": ""
     }
   ],
   "hist_premium": {
