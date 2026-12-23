@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23 18:06:04",
+  "updated_at": "2026-12-24 01:05:07",
   "summary": {
-    "total": 613,
-    "bidding": 1,
-    "upcoming": 2,
+    "total": 612,
+    "bidding": 3,
+    "upcoming": 0,
     "awaiting_result": 0,
-    "closed": 610,
-    "ipo_count": 300,
+    "closed": 609,
+    "ipo_count": 299,
     "cb_count": 313
   },
   "auctions": [
@@ -38,16 +38,16 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上市",
       "industry": "生技醫療業",
       "emerging_price": 157.15,
       "financials": {
-        "eps": null,
+        "eps": -0.93,
         "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "gross_margin": 0.0,
+        "net_margin": 0.0,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -74,11 +74,13 @@
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS -0.93 元（虧損）、毛利率 0.0%（偏低）",
           "競拍張數 6337 張（5000~10000張），籌碼多可保守",
           "興櫃折扣比 -17.3%（大幅折扣），歷史正報酬率 >82%"
         ],
-        "risk_notes": [],
+        "risk_notes": [
+          "公司尚未獲利"
+        ],
         "discount_ratio": -17.28,
         "hist_premium_ref": {
           "p25": 16.0,
@@ -123,16 +125,16 @@
       "actual_underwrite_price": "0",
       "cancelled": "",
       "is_cb": false,
-      "status": "upcoming",
+      "status": "bidding",
       "category": "初上櫃",
       "industry": "半導體業",
       "emerging_price": 378.68,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 3.03,
+        "revenue_growth": 181.21,
+        "gross_margin": 67.31,
+        "net_margin": 41.87,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -159,7 +161,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS 3.03 元（中等）、營收成長 181.2%（高成長）、毛利率 67.3%（高毛利）",
           "興櫃折扣比 -19.0%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -212,11 +214,11 @@
       "industry": "農業科技業",
       "emerging_price": 41.5,
       "financials": {
-        "eps": null,
-        "revenue_growth": null,
-        "gross_margin": null,
-        "net_margin": null,
-        "available": false
+        "eps": 1.37,
+        "revenue_growth": 12.31,
+        "gross_margin": 18.38,
+        "net_margin": 7.22,
+        "available": true
       },
       "recommendation": {
         "base_rec": {
@@ -243,7 +245,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "公開說明書財務資料暫無法取得",
+          "財務面：EPS 1.37 元（偏低）、營收成長 12.3%",
           "興櫃折扣比 -43.4%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -34629,90 +34631,6 @@
       "status": "closed",
       "category": "轉換公司債",
       "industry": ""
-    },
-    {
-      "seq": "1",
-      "open_date": "2021/12/30",
-      "name": "聯發國際",
-      "code": "2756",
-      "market": "櫃檯買賣",
-      "issue_type": "初上櫃",
-      "auction_method": "美國標",
-      "bid_start": "2021/12/24",
-      "bid_end": "2021/12/28",
-      "lot_qty": "1050",
-      "min_bid_price": "68.52",
-      "min_lot_unit": "1",
-      "max_lot": "131",
-      "margin_pct": "50",
-      "process_fee": "400",
-      "listing_date": "2022/01/14",
-      "underwriter": "凱基",
-      "win_total_amt": "125257260",
-      "win_fee_rate": "5",
-      "qualified_bids": "1774",
-      "qualified_qty": "10582",
-      "min_win_price": "115.6",
-      "max_win_price": "705",
-      "weighted_avg_price": "119.29",
-      "actual_underwrite_price": "78.8000",
-      "cancelled": "",
-      "is_cb": false,
-      "status": "closed",
-      "category": "初上櫃",
-      "industry": "觀光餐旅",
-      "emerging_price": 132.38,
-      "recommendation": {
-        "base_rec": {
-          "conservative": 85.65,
-          "moderate": 95.93,
-          "aggressive": 108.26,
-          "premium_p25": 25.0,
-          "premium_p50": 40.0,
-          "premium_p75": 58.0,
-          "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
-        },
-        "emerging_rec": {
-          "conservative": 108.55,
-          "moderate": 118.48,
-          "aggressive": 123.11,
-          "discount_p25": 18.0,
-          "discount_p50": 10.5,
-          "discount_p75": 7.0,
-          "ratio_p25": 0.82,
-          "ratio_p50": 0.895,
-          "ratio_p75": 0.93,
-          "emerging_price": 132.38,
-          "label": "興櫃價 $132.38，歷史中位折扣 -10.5%",
-          "below_min_bid": false
-        },
-        "reasons": [
-          "公開說明書財務資料暫無法取得",
-          "競拍張數 1050 張（<=2000張），容易搶高",
-          "興櫃折扣比 -48.2%（大幅折扣），歷史正報酬率 >82%"
-        ],
-        "risk_notes": [],
-        "discount_ratio": -48.24,
-        "hist_premium_ref": {
-          "p25": 20.0,
-          "p50": 35.0,
-          "p75": 53.0,
-          "mean": 38.7
-        },
-        "emerging_price": 132.38,
-        "conservative": 85.65,
-        "moderate": 95.93,
-        "aggressive": 108.26,
-        "premium_conservative": 25.0,
-        "premium_moderate": 40.0,
-        "premium_aggressive": 58.0,
-        "actual_min_win": 115.6,
-        "actual_max_win": 705.0,
-        "actual_avg_win": 119.29,
-        "actual_premium": 74.1,
-        "actual_min_premium": 68.7
-      },
-      "listing_price": 126.54
     }
   ],
   "hist_premium": {
