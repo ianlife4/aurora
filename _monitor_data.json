@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23 11:19:30",
+  "updated_at": "2026-12-23 11:22:34",
   "summary": {
     "total": 613,
     "bidding": 1,
     "upcoming": 2,
-    "awaiting_result": 1,
-    "closed": 609,
+    "awaiting_result": 0,
+    "closed": 610,
     "ipo_count": 300,
     "cb_count": 313
   },
@@ -283,27 +283,20 @@
       "process_fee": "400",
       "listing_date": "2027/01/05",
       "underwriter": "元大",
-      "win_total_amt": "0",
+      "win_total_amt": "802486890",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "1177",
+      "qualified_qty": "10654",
+      "min_win_price": "163.8",
+      "max_win_price": "222.88",
+      "weighted_avg_price": "188.55",
+      "actual_underwrite_price": "188.5500",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上市",
       "industry": "觀光餐旅",
       "emerging_price": 242.62,
-      "financials": {
-        "eps": 3.31,
-        "revenue_growth": 17.5,
-        "gross_margin": 40.37,
-        "net_margin": 5.61,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 174.0,
@@ -329,7 +322,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 3.31 元（中等）、營收成長 17.5%、毛利率 40.4%（高毛利）",
+          "公開說明書財務資料暫無法取得",
           "興櫃折扣比 -38.2%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
@@ -346,7 +339,12 @@
         "aggressive": 222.0,
         "premium_conservative": 16.0,
         "premium_moderate": 30.0,
-        "premium_aggressive": 48.0
+        "premium_aggressive": 48.0,
+        "actual_min_win": 163.8,
+        "actual_max_win": 222.88,
+        "actual_avg_win": 188.55,
+        "actual_premium": 25.7,
+        "actual_min_premium": 9.2
       }
     },
     {
@@ -577,6 +575,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "生技醫療業",
+      "emerging_price": 41.92,
       "recommendation": {
         "base_rec": {
           "conservative": 32.76,
@@ -626,9 +625,7 @@
         "actual_avg_win": 36.38,
         "actual_premium": 29.9,
         "actual_min_premium": 21.4
-      },
-      "emerging_price": 41.92,
-      "_emerging_price_preserved": true
+      }
     },
     {
       "seq": "9",
