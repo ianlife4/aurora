@@ -19,7 +19,7 @@ import argparse
 import io
 import sqlite3
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 if sys.stdout.encoding != 'utf-8':
@@ -57,16 +57,24 @@ def main():
     cur = conn.cursor()
 
     now = datetime.now()
-    yr_roc = now.year - 1911
+    # 2026-12-23 (Duet 回報 2-2):以前逐月呼叫 twse_scraper.fetch_twse_auction(民國年, 月),但證交所不理 year/month,
+    #   每次都回「預設年」全年 → 同一年抓 N 次;1/1 後預設年一換,12 月底開標的結果就抓不到。
+    #   改成按年抓 (fetch_twse_upcoming.fetch_year_raw 送 date=YYYY0101、檢查回傳年份):近 N 個月涵蓋到的年份都抓。
+    #   twse_scraper.fetch_twse_auction 不動 — 它還給寫主 Excel 的 run_update.py 用。
+    from fetch_twse_upcoming import fetch_year_raw
+    from twse_scraper import TWSE_FIELDS
+    years = sorted({now.year} | {(now.year * 12 + now.month - 1 - k) // 12 for k in range(args.months)})
     all_rows = []
-    for mo_off in range(args.months):
-        yr, mo = yr_roc, now.month - mo_off
-        while mo < 1:
-            mo += 12
-            yr -= 1
-        rows = fetch_twse_auction(yr, mo)
-        all_rows.extend(rows)
-        print(f'  TWSE 民 {yr}/{mo:02d}: {len(rows)} 筆')
+    for yy in years:
+        try:
+            raw_rows = fetch_year_raw(yy, allow_empty=(yy >= now.year))
+        except Exception as e:
+            print(f'  TWSE {yy}: FETCH FAILED ({e}) — skip year')
+            continue
+        for row in raw_rows:
+            row = list(row) + [''] * max(0, len(TWSE_FIELDS) - len(row))
+            all_rows.append(dict(zip(TWSE_FIELDS, row)))
+        print(f'  TWSE {yy}: {len(raw_rows)} 筆')
 
     print(f'\n總共 {len(all_rows)} 筆 TWSE 公告')
 
@@ -114,7 +122,10 @@ def main():
             iss = cur.execute(
                 'SELECT term, tcri, fm_bid_start_date, fm_bid_end_date FROM issued WHERE cb_code=?', (cb,)
             ).fetchone()
-            if not iss:
+            # 2026-12-23:按年抓後 --months 拉長會抓到前一年整年 → 只對近 60 天開標/撥券的建檔 (同 fetch_twse_upcoming)
+            _recent = max(str(open_date or '')[:10], str(listing_date or '')[:10]) >= \
+                (now - timedelta(days=60)).strftime('%Y-%m-%d')
+            if not iss and _recent:
                 # 2026-12-11 永擎一 77111:這裡只印 skip 印了四週 → 官方代號、issued 整列沒有就建檔再寫 auctions
                 #   交換債 (sec_type 含「交換」) 不建 — 舊 EB 在 issued 都是 is_legacy (審查 12-11)
                 import db as _dbm

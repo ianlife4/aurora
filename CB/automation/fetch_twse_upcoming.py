@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """從 TWSE 官方公告抓「即將開標」CB 競拍清單。
 
-來源: https://www.twse.com.tw/rwd/zh/announcement/auction?response=json&yy=YYYY
+來源: https://www.twse.com.tw/rwd/zh/announcement/auction?response=json&date=YYYY0101
+  (按開標日分年;yy= / year= / month= 證交所都不理,會回預設年 → 2026-12-23 改 date=,見 fetch_year_raw)
 判斷「即將開標」: col[23] (得標加權平均價) = 0/'-' (尚未開標)
 
 寫入 SQLite 表 `upcoming_auctions`:
@@ -79,18 +80,36 @@ def to_float(s) -> float | None:
     except: return None
 
 
-def fetch_year_all(yy: int) -> tuple[list[dict], list[dict]]:
-    """抓某年 (西元) TWSE 競拍公告。回傳 (upcoming, opened) 兩 list。
+NO_DATA_MARK = '沒有符合條件'
+
+
+def fetch_year_raw(yy: int, allow_empty: bool = True) -> list[list]:
+    """抓某年 (西元,按開標日分年) TWSE 競拍公告的原始列。失敗 raise。
+
+    2026-12-23 (Duet 回報 2-2):以前送 `yy=`,證交所不理它、一律回預設年 (今年) → 「11 月起多查明年」、
+      「也抓上一年」都沒作用,1/1 後預設年一換,12 月底的結果與改期就補不到。實測要送 `date=YYYY0101`。
+      - 回傳的 date 開頭不是 yy → 證交所又忽略了參數 → 當失敗 (不能把別年的資料當這年)。
+      - stat 是「很抱歉,沒有符合條件的資料」→ allow_empty 時當 0 筆 (明年還沒有案子是正常的)。"""
+    r = requests.get(URL, params={'response': 'json', 'date': f'{yy}0101'},
+                     headers={'User-Agent': 'Mozilla/5.0'}, timeout=30)
+    r.raise_for_status()
+    d = r.json()
+    stat = str(d.get('stat') or '')
+    if stat != 'OK':
+        if allow_empty and NO_DATA_MARK in stat:
+            return []
+        raise RuntimeError(f'TWSE stat={stat[:40]}')
+    got = str(d.get('date') or '')
+    if not got.startswith(str(yy)):
+        raise RuntimeError(f'TWSE 回傳年份 {got or "?"} ≠ 要求的 {yy} (參數被忽略?)')
+    return d.get('data') or []
+
+
+def fetch_year_all(yy: int, allow_empty: bool = True) -> tuple[list[dict], list[dict]]:
+    """抓某年 (西元) TWSE 競拍公告。回傳 (upcoming, opened) 兩 list。失敗 raise (呼叫端決定要不要中止)。
     upcoming: 還沒開標 (加權平均=0) → 寫 upcoming_auctions
     opened: 已開標 (加權平均>0) → 同步回 auctions 表（修正 stale 加權）+ 在途案撥券日"""
-    try:
-        r = requests.get(URL, params={'response':'json','yy':str(yy)}, timeout=30)
-        r.raise_for_status()
-        d = r.json()
-    except Exception as e:
-        print(f'  [ERR] yy={yy}: {e}')
-        return [], []
-    data = d.get('data', [])
+    data = fetch_year_raw(yy, allow_empty=allow_empty)
     upcoming, opened = [], []
     for row in data:
         nature = str(row[5] if len(row) > 5 else '').strip()
@@ -251,19 +270,26 @@ def main():
     years = [now.year]
     if now.month >= 11:
         years.append(now.year + 1)
-    # 也抓上一年 (回填可能 stale 的開標結果)
-    years.append(now.year - 1)
+    # 1~3 月也抓上一年 (12 月底開標的結果、撥券改期)。
+    # 2026-12-23:以前全年都「抓上一年」,但 yy= 被忽略、實際從沒抓到過;改 date= 後真的抓得到,
+    #   2025 年 56 筆歷史 auctions 撥券日跟 TWSE 不同 (多半是舊匯入的佔位日期) → 不在每輪默默改歷史,只在跨年那段抓。
+    if now.month <= 3:
+        years.append(now.year - 1)
 
     print(f'從 TWSE 抓 競拍公告 (西元年: {sorted(set(years))})')
     all_upcoming = []
     all_opened = []
     any_year_ok = False
+    live_year_failed = []
     for yy in sorted(set(years)):
         try:
-            upcoming, opened = fetch_year_all(yy)
+            # 今年/明年沒資料 = 還沒有案子 (1/1 前後常見) → 0 筆照常;去年回「沒有符合條件」不正常 → 當失敗
+            upcoming, opened = fetch_year_all(yy, allow_empty=(yy >= now.year))
             any_year_ok = True
         except Exception as e:
             print(f'  yy={yy}: FETCH FAILED ({e}) — skip year')
+            if yy >= now.year:
+                live_year_failed.append(yy)
             continue
         print(f'  yy={yy}: {len(upcoming)} 筆即將開標 / {len(opened)} 筆已開標')
         all_upcoming.extend(upcoming)
@@ -273,6 +299,11 @@ def main():
     # (GHA 雲端 IP 被 TWSE 擋的常見情境;以前直接清空害頁面整段消失)
     if not any_year_ok:
         print('[ABORT] TWSE 所有年份都 fetch 失敗 → 保留現有 upcoming_auctions 不變')
+        conn.close()
+        return
+    # 即將開標只會在今年/明年:這兩年有一年抓失敗,清空重寫會把那年的案子從 upcoming 抹掉 → 整輪不寫 (2026-12-23)
+    if live_year_failed:
+        print(f'[ABORT] TWSE {live_year_failed} 年抓失敗 → 保留現有 upcoming_auctions 不變')
         conn.close()
         return
     if not all_upcoming and not all_opened:

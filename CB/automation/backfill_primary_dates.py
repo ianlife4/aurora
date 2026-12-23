@@ -519,17 +519,45 @@ def _cb_from_name(name, given_cb):
     return stock + n
 
 
-def parse_bid_period(text, year):
+def parse_bid_period(text, year, ref=None):
     """'6/1-6/3詢圈' / '6/12-6/16競拍' → ('2026-06-01','2026-06-03')。
-       純 '詢圈'/'競拍' (還沒排期) → (None, None)。"""
+       純 '詢圈'/'競拍' (還沒排期) → (None, None)。
+
+       2026-12-23 跨年修正 (Duet 回報 2-3):以前年份直接用 year → 12 月生效、寫「1/5-1/7」的存成當年 1 月,
+         「12/30-1/4」結束日也還在當年 (比開始早)。現在:
+         - 給 ref (生效/掛牌/送件日 'YYYY-MM-DD'):開始日取 ref 前後一年中離 ref 最近的那年
+           (投標期間一定在生效後、掛牌前一兩個月內,所以最近的那年就是對的;ref=掛牌 2027-01-12、「12/29-12/31」→ 2026)。
+         - 結束月日比開始早 = 跨年 → 結束年 +1。
+         - 不存在的日期 (2/30) → (None, None),不寫壞值。"""
     if not text:
         return None, None
     m = re.search(r'(\d{1,2})/(\d{1,2})\s*[-~]\s*(\d{1,2})/(\d{1,2})', str(text))
     if not m:
         return None, None
-    a = f'{year:04d}-{int(m.group(1)):02d}-{int(m.group(2)):02d}'
-    b = f'{year:04d}-{int(m.group(3)):02d}-{int(m.group(4)):02d}'
-    return a, b
+    m1, d1, m2, d2 = (int(g) for g in m.groups())
+    ref_dt = None
+    if ref:
+        try:
+            ref_dt = datetime.strptime(str(ref)[:10], '%Y-%m-%d')
+        except ValueError:
+            ref_dt = None
+    best = None
+    for y in ((ref_dt.year - 1, ref_dt.year, ref_dt.year + 1) if ref_dt else (year,)):
+        try:
+            s = datetime(y, m1, d1)
+        except ValueError:
+            continue
+        gap = abs((s - ref_dt).days) if ref_dt else 0
+        if best is None or gap < best[0]:
+            best = (gap, s)
+    if best is None or best[0] > 200:      # 離 ref 太遠 (2/29 遇非閏年跳到別年) = 券商打錯 → 不用
+        return None, None
+    s = best[1]
+    try:
+        e = datetime(s.year + (1 if (m2, d2) < (m1, d1) else 0), m2, d2)
+    except ValueError:
+        return None, None
+    return s.strftime('%Y-%m-%d'), e.strftime('%Y-%m-%d')
 
 
 def norm_tcri(text):
@@ -863,7 +891,7 @@ def main():
         for _d in (it['eff'], it['listing'], it['receipt']):
             if _d:
                 try:
-                    _bs_guess = parse_bid_period(it['bid_text'], int(_d[:4]))[0]
+                    _bs_guess = parse_bid_period(it['bid_text'], int(_d[:4]), ref=_d)[0]
                 except Exception:
                     _bs_guess = None
                 break
@@ -1026,12 +1054,12 @@ def main():
                 #    不自動覆寫 (怕蓋掉聯電那種手填),但一定要印出來讓人決定。
                 revisions.append((it['cb'], it['name'], label or fld, cur[fld], it[key]))
         # bid 期間 (年份用 eff 或 listing 推)
-        yr = None
+        yr = _yref = None
         for d in (it['eff'], it['listing'], it['receipt']):
             if d:
-                yr = int(d[:4]); break
+                yr = int(d[:4]); _yref = d; break
         if yr:
-            bs, be = parse_bid_period(it['bid_text'], yr)
+            bs, be = parse_bid_period(it['bid_text'], yr, ref=_yref)
             if bs and empty('fm_bid_start_date'):
                 sets.append('fm_bid_start_date=?'); vals.append(bs)
                 sets.append('fm_bid_end_date=?'); vals.append(be)
