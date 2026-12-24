@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 11:02:57",
+  "updated_at": "2026-12-24 13:03:58",
   "summary": {
     "total": 612,
     "bidding": 3,
@@ -694,8 +694,7 @@
         "actual_premium": 7.0,
         "actual_min_premium": 0.2
       },
-      "listing_price": 84.0,
-      "_listing_price_preserved": true
+      "listing_price": 84.0
     },
     {
       "seq": "10",
