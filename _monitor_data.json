@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 01:01:49",
+  "updated_at": "2026-12-25 09:33:03",
   "summary": {
     "total": 612,
     "bidding": 2,
@@ -130,10 +130,10 @@
       "industry": "半導體業",
       "emerging_price": 375.97,
       "financials": {
-        "eps": 1.57,
-        "revenue_growth": 46.22,
-        "gross_margin": 70.01,
-        "net_margin": 39.28,
+        "eps": 3.03,
+        "revenue_growth": 181.21,
+        "gross_margin": 67.31,
+        "net_margin": 41.87,
         "available": true
       },
       "recommendation": {
@@ -161,7 +161,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 1.57 元（偏低）、營收成長 46.2%（高成長）、毛利率 70.0%（高毛利）",
+          "財務面：EPS 3.03 元（中等）、營收成長 181.2%（高成長）、毛利率 67.3%（高毛利）",
           "興櫃折扣比 -18.4%（大幅折扣），歷史正報酬率 >82%"
         ],
         "risk_notes": [],
