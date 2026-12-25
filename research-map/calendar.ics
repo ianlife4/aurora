@@ -3,62 +3,6 @@ VERSION:2.0
 PRODID:-//foreign-research-map//TW//
 X-WR-CALNAME:外資報告事件行事曆
 BEGIN:VEVENT
-UID:off-6510-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T133000
-DTEND;TZID=Asia/Taipei:20261224T143000
-SUMMARY:📣 6510 精測 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：桃園市平鎮區湧豐里工業三路 12 號。覆蓋中的外資：Citi、J.P. Morgan、UBS、Daiwa、Nomura、Goldman Sachs。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-8039-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T133000
-DTEND;TZID=Asia/Taipei:20261224T143000
-SUMMARY:📣 8039 台虹 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：高雄市前鎮區環區三路一號。覆蓋中的外資：廣發證券。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-3715-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T140000
-DTEND;TZID=Asia/Taipei:20261224T150000
-SUMMARY:📣 3715 定穎投控 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：富邦金融中心(台北市大安區仁愛路四段。覆蓋中的外資：BofA。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-3665-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T143000
-DTEND;TZID=Asia/Taipei:20261224T153000
-SUMMARY:📣 3665 貿聯-KY 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：實體會議。覆蓋中的外資：Morgan Stanley、Daiwa、J.P. Morgan、廣發證券、UBS、Nomura。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-4958-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T150000
-DTEND;TZID=Asia/Taipei:20261224T160000
-SUMMARY:📣 4958 臻鼎-KY 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：見公告。覆蓋中的外資：Goldman Sachs、廣發證券、Morgan Stanley、Nomura、Citi、BofA。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-6584-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T150000
-DTEND;TZID=Asia/Taipei:20261224T160000
-SUMMARY:📣 6584 南俊國際 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：Webex。覆蓋中的外資：Daiwa、Goldman Sachs。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
-UID:off-8299-2026-12-24@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;TZID=Asia/Taipei:20261224T151500
-DTEND;TZID=Asia/Taipei:20261224T161500
-SUMMARY:📣 8299 群聯 法說/業績發表會
-DESCRIPTION:官方公告場次（MOPS）。地點：線上。覆蓋中的外資：Morgan Stanley、CLSA、Macquarie。法說當天到隔天為外資報告高峰。
-END:VEVENT
-BEGIN:VEVENT
 UID:off-5347-2026-12-28@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;TZID=Asia/Taipei:20261228T143000
@@ -177,6 +121,14 @@ DTSTART;TZID=Asia/Taipei:20270105T103000
 DTEND;TZID=Asia/Taipei:20270105T113000
 SUMMARY:📣 1590 亞德客-KY 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：台北市中山區民生東路三段10號9樓。覆蓋中的外資：Morgan Stanley、Citi、Goldman Sachs、Daiwa、Macquarie、BofA。法說當天到隔天為外資報告高峰。
+END:VEVENT
+BEGIN:VEVENT
+UID:off-2892-2027-01-05@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;TZID=Asia/Taipei:20270105T130000
+DTEND;TZID=Asia/Taipei:20270105T140000
+SUMMARY:📣 2892 第一金 法說/業績發表會
+DESCRIPTION:官方公告場次（MOPS）。地點：網路。覆蓋中的外資：J.P. Morgan。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:off-3189-2027-01-05@foreign-research-map
@@ -369,6 +321,14 @@ DTSTART;TZID=Asia/Taipei:20270113T140000
 DTEND;TZID=Asia/Taipei:20270113T150000
 SUMMARY:📣 6782 視陽 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：線上。覆蓋中的外資：Citi。法說當天到隔天為外資報告高峰。
+END:VEVENT
+BEGIN:VEVENT
+UID:off-2330-2027-01-14@foreign-research-map
+DTSTAMP:20260810T000000Z
+DTSTART;TZID=Asia/Taipei:20270114T140000
+DTEND;TZID=Asia/Taipei:20270114T150000
+SUMMARY:📣 2330 台積電 法說/業績發表會
+DESCRIPTION:官方公告場次（MOPS）。地點：台北文華東方酒店B2 文華廳 (台北。覆蓋中的外資：Morgan Stanley、J.P. Morgan、Goldman Sachs、UBS、Citi、BofA。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
 UID:off-5871-2027-01-14@foreign-research-map
