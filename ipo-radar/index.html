@@ -89,6 +89,18 @@ td input[type=checkbox],th input[type=checkbox]{accent-color:var(--gold);width:1
 .pill.dead{color:var(--faint);background:rgba(107,117,133,.15)}
 
 .loading{padding:60px;text-align:center;color:var(--dim)}
+/* 未來 14 天掛牌（RAD-1） */
+.soon{background:var(--panel);border:1px solid var(--line);border-left:3px solid #7fd0f5;border-radius:10px;padding:10px 14px;margin:14px 0 4px}
+.soon h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;color:#7fd0f5}
+.soon h3 small{color:var(--faint);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0}
+.soon ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px}
+.soon li{display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:2px 0}
+.soon .d{font:600 13px var(--mono);color:var(--text);min-width:86px}
+.soon .left{font:12px var(--mono);color:var(--gold);margin-left:auto}
+.soon .empty{color:var(--dim);font-size:13px}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--text)}
+th.sortable .ar{color:var(--gold);margin-left:3px}
 footer{margin-top:16px;color:var(--faint);font-size:12px;line-height:1.9}
 footer b{color:var(--dim)}
 @media (max-width:640px){
@@ -110,6 +122,8 @@ footer b{color:var(--dim)}
   </nav>
   <div class="sub" id="sub">載入中…</div>
 </header>
+
+<section class="soon" id="soon" aria-label="未來 14 天掛牌"><h3>未來 14 天掛牌<small>14 個平日內、已有預計掛牌日的，依日期排</small></h3><div class="empty">資料載入中…</div></section>
 
 <div class="stats">
   <div class="stat hot"><span>審議中</span><b id="s-wait">—</b></div>
@@ -139,8 +153,8 @@ footer b{color:var(--dim)}
 <div class="tblwrap"><table>
 <thead><tr>
   <th><input type="checkbox" id="selAll" checked title="全選/全不選"></th>
-  <th>代號</th><th>公司</th><th>市場</th><th>申請日</th>
-  <th>審議進度（申請→審議→核准→掛牌）</th><th>狀態</th><th>掛牌日</th><th>承銷商</th><th class="mono">承銷價</th><th>備註</th>
+  <th class="sortable" data-k="code">代號</th><th class="sortable" data-k="name">公司</th><th class="sortable" data-k="market">市場</th><th class="sortable" data-k="apply">申請日</th>
+  <th>審議進度（申請→審議→核准→掛牌）</th><th class="sortable" data-k="status">狀態</th><th class="sortable" data-k="listing">掛牌日</th><th class="sortable" data-k="uw">承銷商</th><th class="mono sortable" data-k="price">承銷價</th><th>備註</th>
 </tr></thead>
 <tbody id="tb"><tr><td colspan="11"><div class="loading">資料載入中…</div></td></tr></tbody>
 </table></div>
@@ -192,6 +206,59 @@ function pipe(r){
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rid=r=>r.code+"|"+r.apply;
 
+// ---- 表頭排序（RAD-1）：日期用真日期比較，不用民國字串比大小 ----
+let sortK=null, sortDir=1;
+const ST_ORDER={wait:1,pass:2,listed:3,dead:4};
+function listDate(r){return rocToDate(r.listing)||rocToDate(r.exp_listing);}
+function priceNum(r){const v=parseFloat(String(r.price||r.exp_price||"").replace(/,/g,""));return isNaN(v)?null:v;}
+function sortVal(r,k){
+  if(k==="apply"){const d=rocToDate(r.apply);return d?d.getTime():null;}
+  if(k==="listing"){const d=listDate(r);return d?d.getTime():null;}
+  if(k==="price")return priceNum(r);
+  if(k==="status")return ST_ORDER[r.status]||9;
+  return r[k]||null;
+}
+function sortRows(rows){
+  if(!sortK)return rows;
+  return rows.map((r,i)=>[r,i]).sort((a,b)=>{
+    const x=sortVal(a[0],sortK), y=sortVal(b[0],sortK);
+    if(x==null&&y==null)return a[1]-b[1];
+    if(x==null)return 1;              // 沒有值的永遠排最後
+    if(y==null)return -1;
+    const c=(typeof x==="number"&&typeof y==="number")?x-y:String(x).localeCompare(String(y),"zh-Hant",{numeric:true});
+    return c?c*sortDir:a[1]-b[1];
+  }).map(p=>p[0]);
+}
+function paintSortHeads(){
+  document.querySelectorAll("th.sortable").forEach(th=>{
+    let ar=th.querySelector(".ar");
+    if(!ar){ar=document.createElement("span");ar.className="ar";th.appendChild(ar);}
+    ar.textContent=th.dataset.k===sortK?(sortDir>0?"▲":"▼"):"";
+    th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none");
+  });
+}
+
+// ---- 未來 14 天掛牌（RAD-1）：只列已有掛牌日（已填或競拍預計）且在今天~14 天內的 ----
+const WD="日一二三四五六";
+function renderSoon(){
+  const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  // 視窗 = 今天起算 14 個平日（週末不算；國定假日不另扣）
+  const end=new Date(t0); let wd=0;
+  while(wd<14){end.setDate(end.getDate()+1); if(end.getDay()!==0&&end.getDay()!==6)wd++;}
+  const t1=end.getTime();
+  const seen=new Set();
+  const items=DATA.filter(r=>r.status!=="dead").map(r=>({r,d:listDate(r)}))
+    .filter(x=>x.d&&x.d.getTime()>=t0&&x.d.getTime()<=t1)
+    .sort((a,b)=>a.d-b.d||a.r.code.localeCompare(b.r.code))
+    .filter(x=>!seen.has(x.r.code)&&seen.add(x.r.code));
+  const box=$("#soon");
+  const body=items.length?"<ul>"+items.map(({r,d})=>{
+    const left=Math.round((d.getTime()-t0)/86400000);
+    return `<li><span class="d">${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）</span><span class="code">${esc(r.code)}</span><span class="name">${esc(r.name)}</span><span class="mkt ${r.market}">${r.market==="twse"?"上市":"上櫃"}</span><span class="left">${left===0?"今天":left+" 天後"}</span></li>`;
+  }).join("")+"</ul>":'<div class="empty">未來 14 天沒有已排定的掛牌</div>';
+  box.innerHTML=box.querySelector("h3").outerHTML+body;
+}
+
 function visible(){
   return DATA.filter(r=>{
     if(mkt!=="all"&&r.market!==mkt)return false;
@@ -206,7 +273,8 @@ function exportSet(){
   return visible().filter(r=>r.status!=="dead"&&!unticked.has(rid(r))&&/^\d{4,5}$/.test(r.code));
 }
 function render(){
-  const rows=visible();
+  const rows=sortRows(visible());
+  paintSortHeads();
   $("#tb").innerHTML=rows.length?rows.map(r=>`
    <tr class="r${r.status==='dead'?' gone':''}">
     <td><input type="checkbox" data-id="${esc(rid(r))}" ${unticked.has(rid(r))?"":"checked"} ${r.status==='dead'?'disabled':''}></td>
@@ -322,6 +390,12 @@ document.querySelectorAll("#stchips .chip").forEach(b=>b.onclick=()=>{
 });
 $("#q").oninput=e=>{q=e.target.value.trim();render();};
 $("#incListed").onchange=render;
+document.querySelectorAll("th.sortable").forEach(th=>{
+  th.tabIndex=0;
+  const go=()=>{const k=th.dataset.k; if(sortK===k)sortDir=-sortDir; else{sortK=k;sortDir=1;} render();};
+  th.onclick=go;
+  th.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
+});
 $("#selAll").onchange=e=>{
   if(e.target.checked)visible().forEach(r=>unticked.delete(rid(r)));
   else visible().forEach(r=>unticked.add(rid(r)));
@@ -338,6 +412,7 @@ $("#tb").addEventListener("change",e=>{
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
   DATA=d.rows||[];
   $("#sub").textContent=`申請上市 × 申請上櫃 合併追蹤 · 資料更新 ${d.updated}`;
+  try{renderSoon();}catch(e){console.warn("soon err",e);}
   render();
 }).catch(e=>{
   $("#tb").innerHTML='<tr><td colspan="11"><div class="loading">資料載入失敗：'+esc(e.message)+'</div></td></tr>';

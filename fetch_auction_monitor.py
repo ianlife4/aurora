@@ -613,6 +613,13 @@ def fetch_mops_financials(stock_code):
                         except (ValueError, IndexError):
                             pass
 
+            # 沒有營收（或營收列沒抓到）時，MOPS 的「佔營收%」欄是 0 或空白，不是真的毛利率/淨利率 0%
+            # → 存 None，前端顯示「無資料」，熱度分數也不會當 0% 計（IPO-9）
+            if not current_revenue:
+                financials["gross_margin"] = None
+                financials["net_margin"] = None
+                financials["available"] = financials["eps"] is not None
+
             # Calculate revenue growth
             if current_revenue and prior_revenue and prior_revenue != 0:
                 financials["revenue_growth"] = round((current_revenue / prior_revenue - 1) * 100, 2)
@@ -651,7 +658,11 @@ def fetch_mops_financials(stock_code):
                                     financials["gross_margin"] = float(gm)
                                 if nm:
                                     financials["net_margin"] = float(nm)
-                                financials["available"] = True
+                                # 兩個都是 0 多半是沒營收（佔營收% 欄填 0），不是真的 0%（IPO-9）
+                                if financials["gross_margin"] == 0 and financials["net_margin"] in (0, None):
+                                    financials["gross_margin"] = None
+                                    financials["net_margin"] = None
+                                financials["available"] = any(financials[k] is not None for k in ("eps", "gross_margin", "net_margin", "revenue_growth"))
                                 print(f"  [INFO] MOPS fallback: {stock_code} found at {year}Q{season}")
                             except (ValueError, IndexError):
                                 pass
@@ -865,23 +876,59 @@ def compute_recommendation(entry, emerging_price, financials):
             "below_min_bid": cons_price < min_bid,  # flag if conservative is below min bid
         }
 
-        # Discount zone warning
-        if discount_ratio <= -15:
-            rec["reasons"].append(f"興櫃折扣比 {discount_ratio:.1f}%（大幅折扣），歷史正報酬率 >82%")
-        elif discount_ratio <= -10:
-            rec["reasons"].append(f"興櫃折扣比 {discount_ratio:.1f}%（穩健折扣），歷史正報酬率 78%")
-        elif discount_ratio <= -5:
-            rec["reasons"].append(f"興櫃折扣比 {discount_ratio:.1f}%（小幅折扣），歷史正報酬率 67%")
-        elif discount_ratio <= 0:
-            rec["reasons"].append(f"興櫃折扣比 {discount_ratio:.1f}%（幾乎無折扣），歷史正報酬率僅 8%")
-            rec["risk_notes"].append("底拍價折扣不足5%，歷史統計顯示此區間多數虧損")
+        # 折扣比說明：以前寫死「歷史正報酬率 >82% / 78% / 67% / 8%」沒有根據（IPO-4），拿掉；
+        # 投標中的案子另由 discount_history_note() 補上「這案折扣在歷史排第幾、同區間實際報酬」
+        if discount_ratio <= 0:
+            rec["reasons"].append(f"興櫃折扣比 {discount_ratio:.1f}%（底拍價比興櫃價低 {abs(discount_ratio):.1f}%）")
+            if discount_ratio > -5:
+                rec["risk_notes"].append("底拍價折扣不足 5%，緩衝很小")
         else:
-            rec["reasons"].append(f"底拍價已高於興櫃價 {discount_ratio:.1f}%，歷史平均虧損 -19%")
-            rec["risk_notes"].append("溢價投標，歷史數據顯示 85% 機率虧損")
+            rec["reasons"].append(f"底拍價已高於興櫃價 {discount_ratio:.1f}%")
+            rec["risk_notes"].append("底拍價高於興櫃價，等於溢價投標")
     else:
         rec["reasons"].append("無興櫃價格資料，無法計算折扣比")
 
     return rec
+
+
+def discount_history_note(a, closed_ipos):
+    """IPO-4：這一案的興櫃折扣比在歷史已結標案排第幾，以及折扣相近（±3 個百分點）的案子
+    以得標加權均價買進、撥券日收盤的實際報酬。"""
+    rec = a.get("recommendation") or {}
+    dr = rec.get("discount_ratio")
+    if dr is None:
+        return None
+    hist = []
+    for c in closed_ipos:
+        r = c.get("recommendation") or {}
+        cdr = r.get("discount_ratio")
+        if cdr is None:
+            continue
+        avg = safe_float(c.get("weighted_avg_price"))
+        lp = safe_float(c.get("listing_price"))
+        ret = (lp / avg - 1) * 100 if (avg and avg > 0 and lp and lp > 0) else None
+        hist.append((cdr, ret, c.get("bid_end", "")))
+    if len(hist) < 10:
+        return None
+    # 折扣越大（數字越負）排越前面；排名 = 歷史上折扣比這案更大的案數 + 1
+    rank = sum(1 for h in hist if h[0] < dr) + 1
+    dates = sorted(h[2] for h in hist if h[2])
+    n_all = len(hist)
+    note = (f"興櫃折扣比 {dr:.1f}%：和 {n_all} 個已結標案（{dates[0]}~{dates[-1]}）比，"
+            f"折扣排第 {rank}／{n_all + 1}（含本案，第 1 = 折扣最大）")
+    if rank > n_all:
+        note += f"，比歷史每一案都小（歷史折扣最小的是 {max(h[0] for h in hist):.1f}%）"
+    near = [h[1] for h in hist if abs(h[0] - dr) <= 3 and h[1] is not None]
+    if len(near) >= 5:
+        near.sort()
+        n = len(near)
+        med = near[n // 2] if n % 2 else (near[n // 2 - 1] + near[n // 2]) / 2
+        pos = sum(1 for x in near if x > 0) / n * 100
+        note += (f"；折扣相近（±3 個百分點）的 {n} 案，以得標均價買進、撥券日收盤報酬中位 {med:+.1f}%，"
+                 f"正報酬 {pos:.0f}%")
+    else:
+        note += f"；折扣相近（±3 個百分點）的案子只有 {len(near)} 案有撥券日價，樣本太少不算報酬"
+    return note
 
 
 def safe_float(v):
@@ -1183,6 +1230,27 @@ def main():
                 a["industry"] = old["industry"]
         if preserved_emerging or preserved_listing:
             print(f"\n⚠️ 資料保護: 從舊資料保留了 {preserved_emerging} 筆興櫃價、{preserved_listing} 筆撥券日價")
+
+    # IPO-4：舊資料還原回來的理由可能還帶著沒根據的「歷史正報酬率 >82%」等句子，一律清掉；
+    # 投標中／待開標的案子換成用歷史已結標案實際算出的折扣排名與同區間報酬
+    for a in auctions:
+        r = a.get("recommendation")
+        if not r:
+            continue
+        r["reasons"] = [x for x in (r.get("reasons") or [])
+                        if "歷史正報酬率" not in x and "歷史平均虧損" not in x]
+        r["risk_notes"] = [x for x in (r.get("risk_notes") or []) if "機率虧損" not in x]
+    for a in active_ipos:
+        r = a.get("recommendation")
+        if not r:
+            continue
+        try:
+            note = discount_history_note(a, closed_ipos)
+        except Exception as e:
+            print(f"  [WARN] discount_history_note {a.get('code')}: {e}")
+            note = None
+        if note:
+            r["reasons"] = [x for x in r["reasons"] if not x.startswith("興櫃折扣比")] + [note]
 
     # Build output
     output = {

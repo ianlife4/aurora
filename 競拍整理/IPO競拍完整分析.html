@@ -3272,9 +3272,12 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
 <div class="section" style="border-top:4px solid #f5b733;">
 <h2 style="color:#f5b733;">模型說明</h2>
 <div class="insight">
-<strong>建議拍價 = 最低投標價 x (1 + 建議溢價率)</strong><br>
-建議溢價率由五大因子加權：歷史同類溢價(35%) + 興櫃折扣比(35%) + 財務指標(15%) + 月份季節(10%) + 張數效應(5%)<br>
-<strong>保守</strong> = P25 溢價（約75%機率得標）｜<strong>中性</strong> = P50 溢價（約50%機率）｜<strong>積極</strong> = P75 溢價（約25%機率）
+<strong>建議拍價怎麼算（照程式實際算法）</strong><br>
+<strong>方法一 底拍溢價法</strong> = 最低投標價 ×（1 + 同類別歷史得標溢價 P25／P50／P75 + 張數調整）。類別分初上市／初上櫃／創新板；張數調整：≤2,000 張 +5%、2,000~5,000 張 0、5,000~10,000 張 −3%、&gt;10,000 張 −7%。<br>
+<strong>方法二 興櫃折扣法</strong> = 興櫃價 × 同類別歷史得標價／興櫃價比例（P25／P50／P75，例：初上櫃 0.82／0.895／0.93）。<br>
+財務指標、月份只寫在理由裡供參考，沒有進入價格計算。<br>
+<strong>保守</strong> = P25｜<strong>中性</strong> = P50｜<strong>積極</strong> = P75：出價越高越容易得標，各檔位的實際得標機率見下表。
+<div id="win-prob-box" style="margin-top:10px;color:var(--t3);font-size:.9em;">得標機率回測載入中…</div>
 </div>
 
 <div class="insight" style="border-left-color:#a487f7;">
@@ -3286,7 +3289,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
 <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
   <div style="background:rgba(77,212,172,0.08);border:1px solid rgba(77,212,172,0.4);border-radius:6px;padding:10px 12px;">
     <div style="color:#4dd4ac;font-weight:bold;margin-bottom:4px;">🎯 真爆擊</div>
-    <div style="color:var(--t2);font-size:.88em;line-height:1.6;">熱度高 + momentum 高<br>上市有支撐，可出 P75 甚至 興櫃×0.95，破發機率低</div>
+    <div style="color:var(--t2);font-size:.88em;line-height:1.6;">熱度高 + momentum 高<br>得標競爭通常較激烈；出價越高越容易得標，但不保證不破發</div>
   </div>
   <div style="background:rgba(240,109,138,0.08);border:1px solid rgba(240,109,138,0.4);border-radius:6px;padding:10px 12px;">
     <div style="color:#f06d8a;font-weight:bold;margin-bottom:4px;">💀 FOMO 陷阱</div>
@@ -3802,7 +3805,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
   function renderHeatBox(h, code) {
     const fmtDisc = h.parts.disc.value != null ? h.parts.disc.value.toFixed(1) + '%' : 'N/A';
     const fmtLot = h.parts.lot.value ? h.parts.lot.value.toLocaleString() + ' 張' : 'N/A';
-    const fmtGm = h.parts.gm.value != null ? h.parts.gm.value.toFixed(1) + '%' : 'N/A';
+    const fmtGm = h.parts.gm.value != null ? h.parts.gm.value.toFixed(1) + '%' : '無資料';
     const bar = (pct, c) => '<div style="background:#0d121b;border-radius:3px;height:5px;overflow:hidden;margin-top:4px;"><div style="width:'+pct+'%;height:100%;background:'+c+';transition:width .3s;"></div></div>';
     const cell = (label, v, score, c) =>
       '<div><div style="color:var(--t3);font-size:.78em;">'+label+'</div>'+
@@ -3884,7 +3887,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     const total = signals.reduce((s, x) => s + x.weight, 0);
 
     let icon, label, color, adviceColor, advice;
-    if (score >= 4)      { icon = '🔥'; label = '強 momentum'; color = '#f06d8a'; advice = '出到 P75 甚至 興櫃×0.95 都安全,破發機率低'; adviceColor = '#4dd4ac'; }
+    if (score >= 4)      { icon = '🔥'; label = '強 momentum'; color = '#f06d8a'; advice = '信號多，得標競爭可能較激烈；出價高低請對照得標機率表，高價不保證不破發'; adviceColor = '#4dd4ac'; }
     else if (score >= 2) { icon = '🟡'; label = '中性';        color = '#f7cf6b'; advice = '出 P50~P75 之間,看基本面補強'; adviceColor = '#f7cf6b'; }
     else                 { icon = '🧊'; label = '平淡';        color = '#5fa8ff'; advice = '出 P25 保守,或棄標最安全'; adviceColor = '#f06d8a'; }
 
@@ -3936,7 +3939,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
   function crossRead(heatScore, momScore, momTotal) {
     const heatHot = heatScore >= 60;
     const momHot = (momTotal > 0) && (momScore / momTotal >= 0.5);
-    if (heatHot && momHot)   return { icon: '🎯', label: '真爆擊',     color: '#4dd4ac', desc: '熱度 × momentum 雙高 — 上市有支撐' };
+    if (heatHot && momHot)   return { icon: '🎯', label: '真爆擊',     color: '#4dd4ac', desc: '熱度 × momentum 雙高' };
     if (heatHot && !momHot)  return { icon: '💀', label: 'FOMO 陷阱',  color: '#f06d8a', desc: '熱度虛高、momentum 不足 — 容易破發' };
     if (!heatHot && momHot)  return { icon: '🧘', label: '隱藏好球',   color: '#5fa8ff', desc: '冷門但有 momentum — 撿便宜機會' };
                               return { icon: '🗑', label: '雙冷門',     color: '#5b6779',    desc: '熱度低 + 無 momentum — 棄標最安全' };
@@ -3966,7 +3969,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     // 分類-specific 建議（比單看 momentum 更精準）
     let advice, adviceColor;
     if (cross.label === '真爆擊') {
-      advice = '出到 P75 甚至 興櫃×0.95 都安全，破發機率低 — 可積極參與';
+      advice = '熱度 × momentum 雙高 — 得標競爭可能較激烈；出價高低請對照得標機率表，高價不保證不破發';
       adviceColor = '#4dd4ac';
     } else if (cross.label === 'FOMO 陷阱') {
       advice = '熱度虛高、momentum 不足 — 寧可棄標也別追價（或頂多 P25 保守出）';
@@ -4075,10 +4078,11 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       let finHtml = '';
       if (fin.available) {
         const items = [];
-        if (fin.eps !== null) items.push('EPS: '+fin.eps.toFixed(2)+' 元');
-        if (fin.revenue_growth !== null) items.push('營收成長: '+fin.revenue_growth.toFixed(1)+'%');
-        if (fin.gross_margin !== null) items.push('毛利率: '+fin.gross_margin.toFixed(1)+'%');
-        if (fin.net_margin !== null) items.push('淨利率: '+fin.net_margin.toFixed(1)+'%');
+        const fv = (v, d, u) => (v == null ? '無資料' : v.toFixed(d) + u);
+        items.push('EPS: '+fv(fin.eps, 2, ' 元'));
+        items.push('營收成長: '+fv(fin.revenue_growth, 1, '%'));
+        items.push('毛利率: '+fv(fin.gross_margin, 1, '%'));
+        items.push('淨利率: '+fv(fin.net_margin, 1, '%'));
         finHtml = '<div style="background:var(--bg);border-radius:8px;padding:12px;margin:8px 0;border:1px solid var(--bdr);">' +
           '<span style="color:var(--t3);">財務指標：</span>' + items.join(' | ') + '</div>';
       }
@@ -4115,8 +4119,17 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
               '<div style="color:'+color+';font-weight:bold;font-size:1.05em;" data-role="dot-price">$'+fmtPrice(price)+'</div>' +
               '<div style="color:#e6ecf5;font-size:.82em;">'+label+'</div>' +
               '<div style="color:#8a96aa;font-size:.75em;">'+sublabel+'</div>' +
+              '<div data-role="dot-invalid" style="color:#f06d8a;font-weight:bold;font-size:.78em;'+(price < minBidVal ? '' : 'display:none;')+'">⚠ 低於底拍，無效</div>' +
             '</div></div>';
         }
+        // 興櫃法建議價低於底拍（IPO-9）：卡片上直接寫出來，不必 hover
+        const belowNote = function(){
+          if (!emRec) return '<div data-role="below-min-note" style="display:none;"></div>';
+          const lv = [['保守 P25', emRec.conservative], ['中性 P50', emRec.moderate], ['積極 P75', emRec.aggressive]]
+            .filter(x => x[1] > 0 && x[1] < minBidVal);
+          return '<div data-role="below-min-note" style="color:#f06d8a;font-size:.85em;margin-top:6px;'+(lv.length ? '' : 'display:none;')+'">' +
+            (lv.length ? '⚠ 興櫃折扣法 ' + lv.map(x => x[0] + ' $' + fmtPrice(x[1])).join('、') + ' 低於底拍價 $' + fmtPrice(minBidVal) + '，低於底拍，無效（投標價不得低於底拍）' : '') + '</div>';
+        }();
 
         // Build dots
         let dotsHtml = '';
@@ -4143,6 +4156,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
         const legend = '<div style="display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:.78em;color:var(--t3);flex-wrap:wrap;">' +
           '<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f5b733;margin-right:4px;"></span>方法一：底拍溢價法</div>' +
           (emRec ? '<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4dd4ac;margin-right:4px;"></span>方法二：興櫃折扣法</div>' : '') +
+          (emRec ? '<div data-role="em-range-nodata">當日低／日均：無資料' + ((a.status === 'upcoming' || a.status === 'bidding') ? '（盤中抓到即時成交才顯示）' : '（已截標，不抓即時價）') + '</div>' : '') +
           '<div data-role="em-range-legend" style="display:none;"><span style="display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(90deg,rgba(77,212,172,.18),rgba(77,212,172,.06));margin-right:4px;vertical-align:middle;"></span>安全帶(&lt;當日低)</div>' +
           '<div data-role="em-range-legend" style="display:none;"><span style="display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(90deg,rgba(240,109,138,.06),rgba(240,109,138,.28));margin-right:4px;vertical-align:middle;"></span>修正風險帶(&gt;日均)</div>' +
         '</div>';
@@ -4161,6 +4175,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
             rightLabel +
           '</div>' +
           legend +
+          belowNote +
         '</div>';
       }
 
@@ -4202,28 +4217,8 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       '</div>';
     }).join('');
 
-    // 初次渲染後，為「待開標」/尚未抓到即時價的「投標中」卡片畫上「凍結價 overlay」
-    // 這樣進頁面就先有視覺參考；bidding/upcoming 之後 live price 回來會再覆寫成真實 H/L/A
-    active.forEach(a => {
-      if (!a.emerging_price) return;
-      const card = document.querySelector('[data-active-card="' + a.code + '"]');
-      if (!card) return;
-      const trackSec = card.querySelector('[data-role="track-section"]');
-      if (!trackSec) return;
-      const tMin = parseFloat(trackSec.getAttribute('data-track-min')) || 0;
-      const tMax = parseFloat(trackSec.getAttribute('data-track-max')) || 0;
-      const range = tMax - tMin;
-      if (range <= 0) return;
-      const pct = v => Math.max(0, Math.min(100, ((v - tMin) / range) * 100));
-      const mb = parseFloat(a.min_bid_price) || 0;
-      const emP = a.emerging_price;
-      // 凍結價估算的 low/avg（實際 H/L/A 以 live 為準；此處只是初始 fallback）
-      // 對 awaiting_result 有意義：低=興櫃×0.92（P75 以下才安全）、均=興櫃×0.97
-      const fakeMarket = { low: emP * 0.92, avg: emP * 0.97, high: emP };
-      try {
-        renderEmRangeOverlay(card, trackSec, pct, mb, emP, fakeMarket);
-      } catch(e) { console.warn('initial overlay err:', e); }
-    });
+    // 初次渲染時沒有當日成交資料：不畫當日低／日均（以前用興櫃×0.92/×0.97 補值，不是真成交價，已拿掉）。
+    // 盤中抓到即時價（有真實 low/avg）時 renderEmRangeOverlay 才會畫，並把「無資料」提示藏起來。
 
     // --- Advisor sub-tab switching (投標中 / 待開標 / 即將開標) ---
     function updateSubTabCounts() {
@@ -5335,9 +5330,52 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     renderMonitor(data);
     renderAdvisor(data);
     renderHistory(data);
+    try { renderWinProb(data); } catch (e) { console.warn('win prob err:', e); }
     const bidData = await loadBidDetails();
     renderInsights(data, bidData);
   });
+
+  // === 得標機率回測（IPO-1）：用已結標案的最低得標價，檢驗各檔位建議價是否會得標 ===
+  // 得標 = 該檔位建議價 ≥ 該案最低得標價；低於底拍的建議價本來就無效，自然算未得標
+  function renderWinProb(data) {
+    const box = document.getElementById('win-prob-box');
+    if (!box || !data || !data.auctions) return;
+    const closed = data.auctions.filter(a => !a.is_cb && a.status === 'closed' && a.recommendation &&
+      parseFloat(a.min_win_price) > 0 && a.bid_end);
+    const now = new Date();
+    const y1 = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+    const pad = n => String(n).padStart(2, '0');
+    const y1Str = y1.getFullYear() + '/' + pad(y1.getMonth() + 1) + '/' + pad(y1.getDate());
+    const keys = ['conservative', 'moderate', 'aggressive'];
+    function stat(cases, m) {
+      const rows = cases.filter(a => a.recommendation[m] && a.recommendation[m].moderate > 0);
+      if (!rows.length) return null;
+      const wins = keys.map(k => rows.filter(a => a.recommendation[m][k] >= parseFloat(a.min_win_price)).length);
+      const prem = rows.map(a => a.recommendation[m].moderate / parseFloat(a.min_win_price) - 1).sort((x, y) => x - y);
+      const mid = prem.length % 2 ? prem[(prem.length - 1) / 2] : (prem[prem.length / 2 - 1] + prem[prem.length / 2]) / 2;
+      const dates = rows.map(a => a.bid_end).sort();
+      return { n: rows.length, pct: wins.map(w => Math.round(w / rows.length * 100)), p50Over: mid * 100,
+               from: dates[0], to: dates[dates.length - 1] };
+    }
+    const recent = closed.filter(a => a.bid_end >= y1Str);
+    const lines = [
+      ['底拍溢價法', '全部', stat(closed, 'base_rec')],
+      ['興櫃折扣法', '全部', stat(closed, 'emerging_rec')],
+      ['底拍溢價法', '近 12 個月', stat(recent, 'base_rec')],
+      ['興櫃折扣法', '近 12 個月', stat(recent, 'emerging_rec')],
+    ].filter(r => r[2]);
+    if (!lines.length) { box.textContent = '得標機率：無資料'; return; }
+    const td = 'padding:4px 8px;text-align:center;border-bottom:1px solid var(--bdr);';
+    box.innerHTML =
+      '<div style="color:var(--t2);font-weight:bold;margin-bottom:4px;">得標機率回測（用現行參數重算歷史案件，建議價 ≥ 該案最低得標價即算得標）</div>' +
+      '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:.92em;min-width:420px;">' +
+      '<tr><th style="' + td + '">方法</th><th style="' + td + '">期間</th><th style="' + td + '">案件數</th><th style="' + td + '">保守 P25</th><th style="' + td + '">中性 P50</th><th style="' + td + '">積極 P75</th><th style="' + td + '">P50 比最低得標價高（中位）</th></tr>' +
+      lines.map(r => { const s = r[2]; return '<tr><td style="' + td + '">' + r[0] + '</td><td style="' + td + '">' + r[1] + '<br><span style="font-size:.85em;">' + s.from + '~' + s.to + '</span></td><td style="' + td + '">' + s.n + '</td>' +
+        s.pct.map(p => '<td style="' + td + 'color:#f5b733;font-weight:bold;">' + p + '%</td>').join('') +
+        '<td style="' + td + '">' + (s.p50Over >= 0 ? '+' : '') + s.p50Over.toFixed(1) + '%</td></tr>'; }).join('') +
+      '</table></div>' +
+      '<div style="margin-top:4px;">得標機率高不等於划算：最後一欄是 P50 建議價比該案最低得標價多付的中位數。參數是用歷史資料定的，回測數字含樣本內偏誤。</div>';
+  }
 })();
 </script>
 <script>
@@ -5628,7 +5666,22 @@ function applyLivePriceToCard(stockCode, livePrice, minBidPrice, marketInfo) {
     dot.style.left = pct(newPrice) + '%';
     const priceEl = dot.querySelector('[data-role="dot-price"]');
     if (priceEl) priceEl.textContent = '$' + newPrice.toFixed(2);
+    const invEl = dot.querySelector('[data-role="dot-invalid"]');
+    if (invEl) invEl.style.display = (minBidPrice > 0 && newPrice < minBidPrice) ? '' : 'none';
   });
+  // 低於底拍提示跟著即時價重算
+  const noteEl = trackSec.querySelector('[data-role="below-min-note"]');
+  if (noteEl && minBidPrice > 0) {
+    const names = { 'em-p25': '保守 P25', 'em-p50': '中性 P50', 'em-p75': '積極 P75' };
+    const lv = [];
+    card.querySelectorAll('[data-dot-role^="em-"]').forEach(dot => {
+      const ratio = parseFloat(dot.getAttribute('data-ratio')) || 0;
+      const p = livePrice * ratio;
+      if (ratio && p < minBidPrice) lv.push((names[dot.getAttribute('data-dot-role')] || '') + ' $' + p.toFixed(2));
+    });
+    noteEl.style.display = lv.length ? '' : 'none';
+    noteEl.textContent = lv.length ? '⚠ 興櫃折扣法 ' + lv.join('、') + ' 低於底拍價 $' + minBidPrice.toFixed(2) + '，低於底拍，無效（投標價不得低於底拍）' : '';
+  }
 
   // 若黃點在新 trackMax 下位置也會微調 — 但黃點是 base_rec 固定值，若 range 變化需要重算
   if (trackMax !== parseFloat(trackSec.getAttribute('data-orig-max') || trackMax)) {
@@ -5666,15 +5719,20 @@ function renderEmRangeOverlay(card, trackSec, pct, minBid, livePrice, m) {
   if (!bar) return;
   // 清除舊的 overlay
   bar.querySelectorAll('[data-overlay="em-range"]').forEach(el => el.remove());
-  // 顯示 legend（首次 live 後才亮）
-  card.querySelectorAll('[data-role="em-range-legend"]').forEach(el => el.style.display = '');
   if (!m) return;
 
   const low = parseFloat(m.low) || 0;
   const high = parseFloat(m.high) || 0;
   const avg = parseFloat(m.avg) || 0;
-  // 若 live API 沒有日內資料就略過
-  if (low <= 0 && avg <= 0) return;
+  // 若 live API 沒有日內資料就略過（顯示「無資料」提示，不補值）
+  if (low <= 0 && avg <= 0) {
+    card.querySelectorAll('[data-role="em-range-legend"]').forEach(el => el.style.display = 'none');
+    card.querySelectorAll('[data-role="em-range-nodata"]').forEach(el => el.style.display = '');
+    return;
+  }
+  // 有真實日內資料才顯示 legend、藏掉「無資料」
+  card.querySelectorAll('[data-role="em-range-legend"]').forEach(el => el.style.display = '');
+  card.querySelectorAll('[data-role="em-range-nodata"]').forEach(el => el.style.display = 'none');
 
   const mkEl = (cls, style) => {
     const d = document.createElement('div');
