@@ -563,28 +563,12 @@ SUMMARY:📊 6274 台燿 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-10-28 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、Citi、GS、MS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
-UID:conf-2308@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270201
-SUMMARY:📊 2308 台達電 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-29 +91 天推估，誤差約±1週。屆時預期發報告的外資：Citi、Daiwa、NMR。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
 UID:conf-2327@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270201
 SUMMARY:📊 2327 國巨* 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-10-29 +91 天推估，誤差約±1週。屆時預期發報告的外資：Citi、MS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-3105@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270201
-SUMMARY:📊 3105 穩懋 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-29 +91 天推估，誤差約±1週。屆時預期發報告的外資：Daiwa、GS、MS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-2454@foreign-research-map
@@ -601,14 +585,6 @@ DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270202
 SUMMARY:📊 3711 日月光投控 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-10-30 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、GF。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-2395@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270207
-SUMMARY:📊 2395 研華 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-04 +91 天推估，誤差約±1週。屆時預期發報告的外資：Citi、Daiwa、MS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-8046@foreign-research-map
@@ -635,22 +611,6 @@ SUMMARY:📊 6669 緯穎 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-11-08 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、Citi、MS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
-UID:conf-5347@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270212
-SUMMARY:📊 5347 世界 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-09 +91 天推估，誤差約±1週。屆時預期發報告的外資：BofA、Daiwa、JPM。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-3017@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270213
-SUMMARY:📊 3017 奇鋐 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-10 +91 天推估，誤差約±1週。屆時預期發報告的外資：BofA、Citi、Daiwa。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
 UID:conf-2368@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270206
@@ -675,22 +635,6 @@ SUMMARY:📊 2345 智邦 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-11-12 +91 天推估，誤差約±1週。屆時預期發報告的外資：Daiwa、MS、UBS。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
-UID:conf-2317@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270209
-DTEND;VALUE=DATE:20270216
-SUMMARY:📊 2317 鴻海 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-13 +91 天推估，誤差約±1週。屆時預期發報告的外資：GF、GS、HSBC、JPM。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-3665@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270211
-DTEND;VALUE=DATE:20270218
-SUMMARY:📊 3665 貿聯-KY 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-11-15 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、GF、MS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
 UID:conf-6223@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270212
@@ -705,22 +649,6 @@ DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270301
 SUMMARY:📊 3653 健策 法說/財報窗口（推估）
 DESCRIPTION:依上次事件日 2026-11-26 +91 天推估，誤差約±1週。屆時預期發報告的外資：CLSA、Daiwa、JPM。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-2360@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270305
-DTEND;VALUE=DATE:20270312
-SUMMARY:📊 2360 致茂 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-12-07 +91 天推估，誤差約±1週。屆時預期發報告的外資：Citi、MQ、MS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
-UID:conf-2330@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270308
-DTEND;VALUE=DATE:20270315
-SUMMARY:📊 2330 台積電 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-12-10 +91 天推估，誤差約±1週。屆時預期發報告的外資：Bern、GS、JPM。歷史規律：82% 的目標價調整在法說當天發布。
 END:VEVENT
 BEGIN:VEVENT
 UID:conf-5274@foreign-research-map
