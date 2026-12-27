@@ -49,7 +49,8 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
 
-      # 財報比較面板 (esb.html 右側滑出): 概況資料 PDF 的財報表格 + FinMind 同業數字 → esb_fin.json
+      # 財報比較面板 (esb.html 右側滑出): 概況資料 PDF 的財報表格 + 同業數字 → fin/<代號>.json + esb_fin.json
+      # 掃描檔 PDF 這裡讀不到, 由 ProArt 本機的 local_read_fin.py 用地端模型補 (src=local), 這裡沿用它的表格
       - name: Fetch esb financial comparison
         continue-on-error: true
         timeout-minutes: 15
@@ -62,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json
+          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json ipo-radar/fin
           if git diff --cached --quiet; then
             echo "No changes"
           else
