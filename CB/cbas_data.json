@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27 18:01:07",
+  "generated_at": "2026-12-27 21:12:09",
   "sources": {
     "富邦": {
       "file": "富邦CB選擇權報價及資料表_20261228.xlsx",
@@ -166,7 +166,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.3165,
       "moneyness": -0.2867647058823529,
-      "maturity_date": "2029-12-10"
+      "maturity_date": "2029-12-10",
+      "underlying_code": "1101"
     },
     {
       "cb_code": "140201",
@@ -338,7 +339,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.20629999999999998,
       "moneyness": -0.20771144278606968,
-      "maturity_date": "2029-08-08"
+      "maturity_date": "2029-08-08",
+      "underlying_code": "1102"
     },
     {
       "cb_code": "140202",
@@ -426,7 +428,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.2102,
       "moneyness": -0.3616666666666667,
-      "maturity_date": "2029-08-08"
+      "maturity_date": "2029-08-08",
+      "underlying_code": "2903"
     },
     {
       "cb_code": "14381",
@@ -494,7 +497,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.2446,
       "moneyness": -0.609984399375975,
-      "maturity_date": "2029-12-19"
+      "maturity_date": "2029-12-19",
+      "underlying_code": "1438"
     },
     {
       "cb_code": "14664",
@@ -665,7 +669,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3523,
       "moneyness": -0.27419354838709686,
-      "maturity_date": "2028-06-20"
+      "maturity_date": "2028-06-20",
+      "underlying_code": "1466"
     },
     {
       "cb_code": "14722",
@@ -818,7 +823,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.1398,
       "moneyness": -0.04787812840043526,
-      "maturity_date": "2028-05-29"
+      "maturity_date": "2028-05-29",
+      "underlying_code": "1472"
     },
     {
       "cb_code": "15142",
@@ -865,7 +871,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5505,
       "moneyness": -0.2835394862036156,
-      "maturity_date": "2030-01-13"
+      "maturity_date": "2030-01-13",
+      "underlying_code": "1514"
     },
     {
       "cb_code": "15602",
@@ -1120,7 +1127,8 @@
       "cb_volume": 92.0,
       "stock_vol65": 0.8079000000000001,
       "moneyness": -0.19102075391783135,
-      "maturity_date": "2029-09-03"
+      "maturity_date": "2029-09-03",
+      "underlying_code": "1560"
     },
     {
       "cb_code": "15697",
@@ -1270,7 +1278,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.9312,
       "moneyness": -0.3632432432432433,
-      "maturity_date": "2029-11-25"
+      "maturity_date": "2029-11-25",
+      "underlying_code": "1569"
     },
     {
       "cb_code": "17172",
@@ -1439,7 +1448,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5821000000000001,
       "moneyness": -0.38177014531043596,
-      "maturity_date": "2031-06-08"
+      "maturity_date": "2031-06-08",
+      "underlying_code": "1717"
     },
     {
       "cb_code": "17813",
@@ -1630,7 +1640,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4031,
       "moneyness": -0.5755555555555556,
-      "maturity_date": "2027-09-24"
+      "maturity_date": "2027-09-24",
+      "underlying_code": "1781"
     },
     {
       "cb_code": "22283",
@@ -1760,7 +1771,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3471,
       "moneyness": -0.18427882832777154,
-      "maturity_date": "2027-08-29"
+      "maturity_date": "2027-08-29",
+      "underlying_code": "2228"
     },
     {
       "cb_code": "22331",
@@ -1829,7 +1841,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.7453000000000001,
       "moneyness": -0.538430256201708,
-      "maturity_date": "2029-01-23"
+      "maturity_date": "2029-01-23",
+      "underlying_code": "2233"
     },
     {
       "cb_code": "22471",
@@ -1937,7 +1950,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.21489999999999998,
       "moneyness": -0.2493592090809228,
-      "maturity_date": "2028-06-26"
+      "maturity_date": "2028-06-26",
+      "underlying_code": "2247"
     },
     {
       "cb_code": "22472",
@@ -2086,7 +2100,8 @@
       "cb_volume": 11.0,
       "stock_vol65": 0.21489999999999998,
       "moneyness": -0.2246596066565809,
-      "maturity_date": "2028-06-30"
+      "maturity_date": "2028-06-30",
+      "underlying_code": "2247"
     },
     {
       "cb_code": "23031",
@@ -2320,7 +2335,8 @@
       "cb_volume": 460.0,
       "stock_vol65": 0.6633,
       "moneyness": -0.4363013698630137,
-      "maturity_date": "2031-08-07"
+      "maturity_date": "2031-08-07",
+      "underlying_code": "2303"
     },
     {
       "cb_code": "23032",
@@ -2594,7 +2610,8 @@
       "cb_volume": 149.0,
       "stock_vol65": 0.6633,
       "moneyness": -0.37031369548584536,
-      "maturity_date": "2031-09-03"
+      "maturity_date": "2031-09-03",
+      "underlying_code": "2303"
     },
     {
       "cb_code": "23291",
@@ -2660,7 +2677,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.612,
       "moneyness": -0.4592445328031809,
-      "maturity_date": "2029-03-18"
+      "maturity_date": "2029-03-18",
+      "underlying_code": "2329"
     },
     {
       "cb_code": "23444",
@@ -2791,7 +2809,8 @@
       "cb_volume": 2105.0,
       "stock_vol65": 0.8601000000000001,
       "moneyness": -0.2906724511930586,
-      "maturity_date": "2031-11-16"
+      "maturity_date": "2031-11-16",
+      "underlying_code": "2344"
     },
     {
       "cb_code": "23445",
@@ -2943,7 +2962,8 @@
       "cb_volume": 75.0,
       "stock_vol65": 0.8601000000000001,
       "moneyness": -0.2585034013605443,
-      "maturity_date": "2031-11-26"
+      "maturity_date": "2031-11-26",
+      "underlying_code": "2344"
     },
     {
       "cb_code": "24023",
@@ -3053,7 +3073,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7025,
       "moneyness": -0.25046904315196994,
-      "maturity_date": "2028-11-19"
+      "maturity_date": "2028-11-19",
+      "underlying_code": "2402"
     },
     {
       "cb_code": "24394",
@@ -3180,7 +3201,8 @@
       "cb_volume": 35.0,
       "stock_vol65": 0.4562,
       "moneyness": -0.505718954248366,
-      "maturity_date": "2027-07-10"
+      "maturity_date": "2027-07-10",
+      "underlying_code": "2439"
     },
     {
       "cb_code": "24395",
@@ -3350,7 +3372,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4562,
       "moneyness": -0.49116904962153074,
-      "maturity_date": "2027-07-22"
+      "maturity_date": "2027-07-22",
+      "underlying_code": "2439"
     },
     {
       "cb_code": "24672",
@@ -3478,7 +3501,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.836,
       "moneyness": -0.014084507042253502,
-      "maturity_date": "2029-01-09"
+      "maturity_date": "2029-01-09",
+      "underlying_code": "2467"
     },
     {
       "cb_code": "24673",
@@ -3606,7 +3630,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.836,
       "moneyness": 0.002044989775051187,
-      "maturity_date": "2029-01-22"
+      "maturity_date": "2029-01-22",
+      "underlying_code": "2467"
     },
     {
       "cb_code": "24762",
@@ -3676,7 +3701,8 @@
       "cb_volume": 124.0,
       "stock_vol65": 0.6191,
       "moneyness": 0.3070987654320989,
-      "maturity_date": "2027-01-26"
+      "maturity_date": "2027-01-26",
+      "underlying_code": "2476"
     },
     {
       "cb_code": "24922",
@@ -3828,7 +3854,8 @@
       "cb_volume": 19.0,
       "stock_vol65": 1.0598,
       "moneyness": -0.5754527162977867,
-      "maturity_date": "2031-11-06"
+      "maturity_date": "2031-11-06",
+      "underlying_code": "2492"
     },
     {
       "cb_code": "25283",
@@ -4060,7 +4087,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3241,
       "moneyness": -0.5,
-      "maturity_date": "2029-12-31"
+      "maturity_date": "2029-12-31",
+      "underlying_code": "2528"
     },
     {
       "cb_code": "27271",
@@ -4229,7 +4257,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.22649999999999998,
       "moneyness": 0.01741521539871682,
-      "maturity_date": "2028-03-29"
+      "maturity_date": "2028-03-29",
+      "underlying_code": "2727"
     },
     {
       "cb_code": "27324",
@@ -4278,7 +4307,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.2325,
       "moneyness": -0.13916786226685796,
-      "maturity_date": "2028-12-08"
+      "maturity_date": "2028-12-08",
+      "underlying_code": "2732"
     },
     {
       "cb_code": "27431",
@@ -4366,7 +4396,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4006,
       "moneyness": -0.5846313603322949,
-      "maturity_date": "2028-08-28"
+      "maturity_date": "2028-08-28",
+      "underlying_code": "2743"
     },
     {
       "cb_code": "27451",
@@ -4415,7 +4446,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3311,
       "moneyness": -0.22972972972972971,
-      "maturity_date": "2029-01-05"
+      "maturity_date": "2029-01-05",
+      "underlying_code": "2745"
     },
     {
       "cb_code": "27531",
@@ -4543,7 +4575,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.1611,
       "moneyness": -0.10432033719704958,
-      "maturity_date": "2028-10-09"
+      "maturity_date": "2028-10-09",
+      "underlying_code": "2753"
     },
     {
       "cb_code": "27532",
@@ -4756,7 +4789,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.1611,
       "moneyness": -0.09526343799893566,
-      "maturity_date": "2028-10-20"
+      "maturity_date": "2028-10-20",
+      "underlying_code": "2753"
     },
     {
       "cb_code": "30062",
@@ -5030,7 +5064,8 @@
       "cb_volume": 59.0,
       "stock_vol65": 0.8137000000000001,
       "moneyness": -0.39610389610389607,
-      "maturity_date": "2029-10-02"
+      "maturity_date": "2029-10-02",
+      "underlying_code": "3006"
     },
     {
       "cb_code": "30112",
@@ -5079,7 +5114,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5693,
       "moneyness": -0.4256,
-      "maturity_date": "2029-03-26"
+      "maturity_date": "2029-03-26",
+      "underlying_code": "3011"
     },
     {
       "cb_code": "30134",
@@ -5334,7 +5370,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7153,
       "moneyness": -0.5352214960058097,
-      "maturity_date": "2027-10-18"
+      "maturity_date": "2027-10-18",
+      "underlying_code": "3013"
     },
     {
       "cb_code": "30338",
@@ -5404,7 +5441,8 @@
       "cb_volume": 252.0,
       "stock_vol65": 0.40090000000000003,
       "moneyness": -0.005383961462170572,
-      "maturity_date": "2031-12-03"
+      "maturity_date": "2031-12-03",
+      "underlying_code": "3033"
     },
     {
       "cb_code": "30371",
@@ -5491,7 +5529,8 @@
       "cb_volume": 3.0,
       "stock_vol65": 0.9913,
       "moneyness": 2.4249084249084247,
-      "maturity_date": "2030-11-03"
+      "maturity_date": "2030-11-03",
+      "underlying_code": "3037"
     },
     {
       "cb_code": "30454",
@@ -5724,7 +5763,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.2237,
       "moneyness": 0.10572687224669597,
-      "maturity_date": "2030-02-24"
+      "maturity_date": "2030-02-24",
+      "underlying_code": "3045"
     },
     {
       "cb_code": "30455",
@@ -5978,7 +6018,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.2237,
       "moneyness": 0.1739943872778298,
-      "maturity_date": "2030-02-25"
+      "maturity_date": "2030-02-25",
+      "underlying_code": "3045"
     },
     {
       "cb_code": "30811",
@@ -6211,7 +6252,8 @@
       "cb_volume": 4.0,
       "stock_vol65": 1.0708,
       "moneyness": -0.2690141646282497,
-      "maturity_date": "2029-08-12"
+      "maturity_date": "2029-08-12",
+      "underlying_code": "3081"
     },
     {
       "cb_code": "30812",
@@ -6258,7 +6300,8 @@
       "cb_volume": 79.0,
       "stock_vol65": 1.0708,
       "moneyness": -0.40750645518258954,
-      "maturity_date": "2029-08-13"
+      "maturity_date": "2029-08-13",
+      "underlying_code": "3081"
     },
     {
       "cb_code": "30954",
@@ -6368,7 +6411,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5412,
       "moneyness": -0.4329113924050634,
-      "maturity_date": "2028-02-25"
+      "maturity_date": "2028-02-25",
+      "underlying_code": "3095"
     },
     {
       "cb_code": "32609",
@@ -6542,7 +6586,8 @@
       "cb_volume": 6.0,
       "stock_vol65": 0.6639,
       "moneyness": -0.17601170160897117,
-      "maturity_date": "2029-09-18"
+      "maturity_date": "2029-09-18",
+      "underlying_code": "3260"
     },
     {
       "cb_code": "32943",
@@ -6776,7 +6821,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.6378,
       "moneyness": -0.42344497607655496,
-      "maturity_date": "2029-06-18"
+      "maturity_date": "2029-06-18",
+      "underlying_code": "3294"
     },
     {
       "cb_code": "33133",
@@ -6968,7 +7014,8 @@
       "cb_volume": 9.0,
       "stock_vol65": 0.3603,
       "moneyness": -0.4961783439490446,
-      "maturity_date": "2027-11-29"
+      "maturity_date": "2027-11-29",
+      "underlying_code": "3313"
     },
     {
       "cb_code": "33245",
@@ -7056,7 +7103,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.9518000000000001,
       "moneyness": 0.0948905109489051,
-      "maturity_date": "2029-07-31"
+      "maturity_date": "2029-07-31",
+      "underlying_code": "3324"
     },
     {
       "cb_code": "33246",
@@ -7163,7 +7211,8 @@
       "cb_volume": 23.0,
       "stock_vol65": 0.9518000000000001,
       "moneyness": -0.28462161432556465,
-      "maturity_date": "2031-03-02"
+      "maturity_date": "2031-03-02",
+      "underlying_code": "3324"
     },
     {
       "cb_code": "33247",
@@ -7311,7 +7360,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.9518000000000001,
       "moneyness": -0.2723112128146453,
-      "maturity_date": "2031-03-16"
+      "maturity_date": "2031-03-16",
+      "underlying_code": "3324"
     },
     {
       "cb_code": "33395",
@@ -7380,7 +7430,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7075,
       "moneyness": -0.47792494481236203,
-      "maturity_date": "2029-11-12"
+      "maturity_date": "2029-11-12",
+      "underlying_code": "3339"
     },
     {
       "cb_code": "33621",
@@ -7633,7 +7684,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7875,
       "moneyness": -0.6509207365892714,
-      "maturity_date": "2029-07-16"
+      "maturity_date": "2029-07-16",
+      "underlying_code": "3362"
     },
     {
       "cb_code": "33763",
@@ -7805,7 +7857,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7159000000000001,
       "moneyness": -0.5745682888540031,
-      "maturity_date": "2029-08-23"
+      "maturity_date": "2029-08-23",
+      "underlying_code": "3376"
     },
     {
       "cb_code": "33902",
@@ -8060,7 +8113,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4637,
       "moneyness": -0.3208333333333333,
-      "maturity_date": "2028-02-21"
+      "maturity_date": "2028-02-21",
+      "underlying_code": "3390"
     },
     {
       "cb_code": "34163",
@@ -8130,7 +8184,8 @@
       "cb_volume": 33.0,
       "stock_vol65": 0.4203,
       "moneyness": 0.25531914893617014,
-      "maturity_date": "2027-01-25"
+      "maturity_date": "2027-01-25",
+      "underlying_code": "3416"
     },
     {
       "cb_code": "34793",
@@ -8179,7 +8234,8 @@
       "cb_volume": 103.0,
       "stock_vol65": 0.5524,
       "moneyness": 0.07787274453941118,
-      "maturity_date": "2027-01-22"
+      "maturity_date": "2027-01-22",
+      "underlying_code": "3479"
     },
     {
       "cb_code": "34843",
@@ -8330,7 +8386,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3592,
       "moneyness": -0.07481296758104738,
-      "maturity_date": "2028-04-24"
+      "maturity_date": "2028-04-24",
+      "underlying_code": "3484"
     },
     {
       "cb_code": "34913",
@@ -8485,7 +8542,8 @@
       "cb_volume": 26.0,
       "stock_vol65": 0.9712000000000001,
       "moneyness": -0.12847905538375037,
-      "maturity_date": "2031-06-09"
+      "maturity_date": "2031-06-09",
+      "underlying_code": "3491"
     },
     {
       "cb_code": "35122",
@@ -8717,7 +8775,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.32939999999999997,
       "moneyness": -0.1609756097560976,
-      "maturity_date": "2029-08-18"
+      "maturity_date": "2029-08-18",
+      "underlying_code": "3512"
     },
     {
       "cb_code": "35161",
@@ -8909,7 +8968,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.42100000000000004,
       "moneyness": -0.2935206869633099,
-      "maturity_date": "2027-10-18"
+      "maturity_date": "2027-10-18",
+      "underlying_code": "3516"
     },
     {
       "cb_code": "35181",
@@ -9079,7 +9139,8 @@
       "cb_volume": 4.0,
       "stock_vol65": 0.8651000000000001,
       "moneyness": -0.21489971346704873,
-      "maturity_date": "2027-08-15"
+      "maturity_date": "2027-08-15",
+      "underlying_code": "3518"
     },
     {
       "cb_code": "35265",
@@ -9147,7 +9208,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3909,
       "moneyness": 0.39236339697169176,
-      "maturity_date": "2027-02-14"
+      "maturity_date": "2027-02-14",
+      "underlying_code": "3526"
     },
     {
       "cb_code": "35266",
@@ -9276,7 +9338,8 @@
       "cb_volume": 15.0,
       "stock_vol65": 0.3909,
       "moneyness": 0.12082670906200321,
-      "maturity_date": "2029-01-29"
+      "maturity_date": "2029-01-29",
+      "underlying_code": "3526"
     },
     {
       "cb_code": "35267",
@@ -9430,7 +9493,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.3909,
       "moneyness": -0.16732283464566933,
-      "maturity_date": "2030-07-24"
+      "maturity_date": "2030-07-24",
+      "underlying_code": "3526"
     },
     {
       "cb_code": "35431",
@@ -9685,7 +9749,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7275,
       "moneyness": -0.10199004975124382,
-      "maturity_date": "2028-12-26"
+      "maturity_date": "2028-12-26",
+      "underlying_code": "3543"
     },
     {
       "cb_code": "35513",
@@ -9818,7 +9883,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5429,
       "moneyness": -0.07582938388625604,
-      "maturity_date": "2028-10-28"
+      "maturity_date": "2028-10-28",
+      "underlying_code": "3551"
     },
     {
       "cb_code": "35833",
@@ -10012,7 +10078,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.8012,
       "moneyness": -0.5936018957345972,
-      "maturity_date": "2029-07-30"
+      "maturity_date": "2029-07-30",
+      "underlying_code": "3583"
     },
     {
       "cb_code": "35834",
@@ -10182,7 +10249,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.8012,
       "moneyness": -0.5842424242424242,
-      "maturity_date": "2029-09-22"
+      "maturity_date": "2029-09-22",
+      "underlying_code": "3583"
     },
     {
       "cb_code": "35872",
@@ -10395,7 +10463,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.6415000000000001,
       "moneyness": -0.171826625386997,
-      "maturity_date": "2031-02-04"
+      "maturity_date": "2031-02-04",
+      "underlying_code": "3587"
     },
     {
       "cb_code": "36054",
@@ -10502,7 +10571,8 @@
       "cb_volume": 7.0,
       "stock_vol65": 1.0458,
       "moneyness": 0.1248554913294797,
-      "maturity_date": "2029-07-06"
+      "maturity_date": "2029-07-06",
+      "underlying_code": "3605"
     },
     {
       "cb_code": "36173",
@@ -10656,7 +10726,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.5810000000000001,
       "moneyness": -0.23259205249726578,
-      "maturity_date": "2028-06-16"
+      "maturity_date": "2028-06-16",
+      "underlying_code": "3617"
     },
     {
       "cb_code": "36805",
@@ -10789,7 +10860,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7299,
       "moneyness": -0.20033670033670037,
-      "maturity_date": "2031-05-08"
+      "maturity_date": "2031-05-08",
+      "underlying_code": "3680"
     },
     {
       "cb_code": "36806",
@@ -10882,7 +10954,8 @@
       "cb_volume": 10.0,
       "stock_vol65": 0.7299,
       "moneyness": -0.1906283280085197,
-      "maturity_date": "2031-05-21"
+      "maturity_date": "2031-05-21",
+      "underlying_code": "3680"
     },
     {
       "cb_code": "36913",
@@ -11095,7 +11168,8 @@
       "cb_volume": 24.0,
       "stock_vol65": 0.9968000000000001,
       "moneyness": 0.04424778761061954,
-      "maturity_date": "2027-08-30"
+      "maturity_date": "2027-08-30",
+      "underlying_code": "3691"
     },
     {
       "cb_code": "37024",
@@ -11207,7 +11281,8 @@
       "cb_volume": 1505.0,
       "stock_vol65": 0.4391,
       "moneyness": -0.2985185185185185,
-      "maturity_date": "2029-11-05"
+      "maturity_date": "2029-11-05",
+      "underlying_code": "3702"
     },
     {
       "cb_code": "37171",
@@ -11275,7 +11350,9 @@
       "cb_volume": 15.0,
       "stock_vol65": 0.6437999999999999,
       "moneyness": 0.043352601156069426,
-      "maturity_date": "2029-01-21"
+      "maturity_date": "2029-01-21",
+      "underlying_code": "3717",
+      "delist_date": "2026-12-31"
     },
     {
       "cb_code": "41135",
@@ -11324,7 +11401,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3331,
       "moneyness": -0.5532319391634981,
-      "maturity_date": "2030-10-27"
+      "maturity_date": "2030-10-27",
+      "underlying_code": "4113"
     },
     {
       "cb_code": "41236",
@@ -11512,7 +11590,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.2652,
       "moneyness": -0.2706552706552706,
-      "maturity_date": "2028-04-26"
+      "maturity_date": "2028-04-26",
+      "underlying_code": "4123"
     },
     {
       "cb_code": "41684",
@@ -11743,7 +11822,8 @@
       "cb_volume": 30.0,
       "stock_vol65": 0.4484,
       "moneyness": -0.06524466750313673,
-      "maturity_date": "2028-09-18"
+      "maturity_date": "2028-09-18",
+      "underlying_code": "4168"
     },
     {
       "cb_code": "41903",
@@ -11790,7 +11870,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.2754,
       "moneyness": -0.5866290018832392,
-      "maturity_date": "2027-07-11"
+      "maturity_date": "2027-07-11",
+      "underlying_code": "4190"
     },
     {
       "cb_code": "41904",
@@ -11898,7 +11979,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.2754,
       "moneyness": -0.15900383141762464,
-      "maturity_date": "2029-06-30"
+      "maturity_date": "2029-06-30",
+      "underlying_code": "4190"
     },
     {
       "cb_code": "44383",
@@ -11967,7 +12049,8 @@
       "cb_volume": 6.0,
       "stock_vol65": 0.2637,
       "moneyness": -0.34002770083102496,
-      "maturity_date": "2028-09-30"
+      "maturity_date": "2028-09-30",
+      "underlying_code": "4438"
     },
     {
       "cb_code": "45031",
@@ -12016,7 +12099,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.49840000000000007,
       "moneyness": -0.5760869565217391,
-      "maturity_date": "2029-05-13"
+      "maturity_date": "2029-05-13",
+      "underlying_code": "4503"
     },
     {
       "cb_code": "45403",
@@ -12251,7 +12335,8 @@
       "cb_volume": 59.0,
       "stock_vol65": 0.8291,
       "moneyness": 0.22482014388489202,
-      "maturity_date": "2029-12-04"
+      "maturity_date": "2029-12-04",
+      "underlying_code": "4540"
     },
     {
       "cb_code": "45415",
@@ -12506,7 +12591,8 @@
       "cb_volume": 3.0,
       "stock_vol65": 0.6282,
       "moneyness": -0.2383720930232558,
-      "maturity_date": "2031-09-21"
+      "maturity_date": "2031-09-21",
+      "underlying_code": "4541"
     },
     {
       "cb_code": "45491",
@@ -12575,7 +12661,8 @@
       "cb_volume": 3.0,
       "stock_vol65": 0.44799999999999995,
       "moneyness": -0.44383934649421375,
-      "maturity_date": "2027-11-07"
+      "maturity_date": "2027-11-07",
+      "underlying_code": "4549"
     },
     {
       "cb_code": "45554",
@@ -12805,7 +12892,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.5768,
       "moneyness": -0.10955710955710951,
-      "maturity_date": "2028-06-09"
+      "maturity_date": "2028-06-09",
+      "underlying_code": "4555"
     },
     {
       "cb_code": "45581",
@@ -13015,7 +13103,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.2662,
       "moneyness": -0.47651006711409394,
-      "maturity_date": "2028-08-28"
+      "maturity_date": "2028-08-28",
+      "underlying_code": "4558"
     },
     {
       "cb_code": "47148",
@@ -13186,7 +13275,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5555,
       "moneyness": -0.4286624203821655,
-      "maturity_date": "2029-05-04"
+      "maturity_date": "2029-05-04",
+      "underlying_code": "4714"
     },
     {
       "cb_code": "47223",
@@ -13272,7 +13362,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.8475,
       "moneyness": -0.38434163701067614,
-      "maturity_date": "2028-10-01"
+      "maturity_date": "2028-10-01",
+      "underlying_code": "4722"
     },
     {
       "cb_code": "47224",
@@ -13319,7 +13410,8 @@
       "cb_volume": 50.0,
       "stock_vol65": 0.8475,
       "moneyness": -0.6725965177895534,
-      "maturity_date": "2029-05-26"
+      "maturity_date": "2029-05-26",
+      "underlying_code": "4722"
     },
     {
       "cb_code": "47394",
@@ -13593,7 +13685,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.6005,
       "moneyness": -0.11301859799713887,
-      "maturity_date": "2030-12-17"
+      "maturity_date": "2030-12-17",
+      "underlying_code": "4739"
     },
     {
       "cb_code": "47491",
@@ -13743,7 +13836,8 @@
       "cb_volume": 83.0,
       "stock_vol65": 0.6769,
       "moneyness": -0.3963553530751708,
-      "maturity_date": "2029-05-28"
+      "maturity_date": "2029-05-28",
+      "underlying_code": "4749"
     },
     {
       "cb_code": "47642",
@@ -13913,7 +14007,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.8334999999999999,
       "moneyness": -0.787979462398067,
-      "maturity_date": "2029-08-05"
+      "maturity_date": "2029-08-05",
+      "underlying_code": "4764"
     },
     {
       "cb_code": "49311",
@@ -14020,7 +14115,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.8565,
       "moneyness": -0.2642815926139642,
-      "maturity_date": "2029-05-29"
+      "maturity_date": "2029-05-29",
+      "underlying_code": "4931"
     },
     {
       "cb_code": "49675",
@@ -14129,7 +14225,8 @@
       "cb_volume": 37.0,
       "stock_vol65": 0.5133,
       "moneyness": 0.02682926829268295,
-      "maturity_date": "2031-08-18"
+      "maturity_date": "2031-08-18",
+      "underlying_code": "4967"
     },
     {
       "cb_code": "52011",
@@ -14341,7 +14438,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4731,
       "moneyness": -0.24603174603174593,
-      "maturity_date": "2028-10-15"
+      "maturity_date": "2028-10-15",
+      "underlying_code": "5201"
     },
     {
       "cb_code": "52635",
@@ -14473,7 +14571,8 @@
       "cb_volume": 20.0,
       "stock_vol65": 0.5607,
       "moneyness": -0.16211293260473592,
-      "maturity_date": "2027-03-04"
+      "maturity_date": "2027-03-04",
+      "underlying_code": "5263"
     },
     {
       "cb_code": "52892",
@@ -14602,7 +14701,8 @@
       "cb_volume": 6.0,
       "stock_vol65": 0.7125,
       "moneyness": -0.6153300212916962,
-      "maturity_date": "2029-07-01"
+      "maturity_date": "2029-07-01",
+      "underlying_code": "5289"
     },
     {
       "cb_code": "53814",
@@ -14731,7 +14831,8 @@
       "cb_volume": 21.0,
       "stock_vol65": 0.5517000000000001,
       "moneyness": -0.2113636363636363,
-      "maturity_date": "2029-11-11"
+      "maturity_date": "2029-11-11",
+      "underlying_code": "5381"
     },
     {
       "cb_code": "53887",
@@ -14822,7 +14923,8 @@
       "cb_volume": 113.0,
       "stock_vol65": 0.5284000000000001,
       "moneyness": -0.1596316193399847,
-      "maturity_date": "2028-12-06"
+      "maturity_date": "2028-12-06",
+      "underlying_code": "5388"
     },
     {
       "cb_code": "54501",
@@ -15096,7 +15198,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4892,
       "moneyness": -0.2485380116959065,
-      "maturity_date": "2028-03-21"
+      "maturity_date": "2028-03-21",
+      "underlying_code": "5450"
     },
     {
       "cb_code": "55344",
@@ -15145,7 +15248,8 @@
       "cb_volume": 25.0,
       "stock_vol65": 0.2502,
       "moneyness": -0.14438502673796794,
-      "maturity_date": "2031-03-11"
+      "maturity_date": "2031-03-11",
+      "underlying_code": "5534"
     },
     {
       "cb_code": "55362",
@@ -15314,7 +15418,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.7333,
       "moneyness": -0.3981324278438031,
-      "maturity_date": "2029-08-04"
+      "maturity_date": "2029-08-04",
+      "underlying_code": "5536"
     },
     {
       "cb_code": "55363",
@@ -15483,7 +15588,8 @@
       "cb_volume": 29.0,
       "stock_vol65": 0.7333,
       "moneyness": -0.38773747841105355,
-      "maturity_date": "2029-08-17"
+      "maturity_date": "2029-08-17",
+      "underlying_code": "5536"
     },
     {
       "cb_code": "56087",
@@ -15735,7 +15841,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4686,
       "moneyness": -0.2409326424870466,
-      "maturity_date": "2027-12-17"
+      "maturity_date": "2027-12-17",
+      "underlying_code": "5608"
     },
     {
       "cb_code": "61011",
@@ -15884,7 +15991,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.18969999999999998,
       "moneyness": 0.060975609756097615,
-      "maturity_date": "2029-01-29"
+      "maturity_date": "2029-01-29",
+      "underlying_code": "6101"
     },
     {
       "cb_code": "61041",
@@ -15953,7 +16061,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5142,
       "moneyness": -0.45798319327731096,
-      "maturity_date": "2027-08-26"
+      "maturity_date": "2027-08-26",
+      "underlying_code": "6104"
     },
     {
       "cb_code": "61343",
@@ -16205,7 +16314,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.6793000000000001,
       "moneyness": -0.279585798816568,
-      "maturity_date": "2029-07-20"
+      "maturity_date": "2029-07-20",
+      "underlying_code": "6134"
     },
     {
       "cb_code": "61876",
@@ -16292,7 +16402,8 @@
       "cb_volume": 18.0,
       "stock_vol65": 0.9729000000000001,
       "moneyness": -0.46340605207600283,
-      "maturity_date": "2029-07-02"
+      "maturity_date": "2029-07-02",
+      "underlying_code": "6187"
     },
     {
       "cb_code": "61894",
@@ -16421,7 +16532,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.311,
       "moneyness": -0.04320234317793503,
-      "maturity_date": "2028-11-10"
+      "maturity_date": "2028-11-10",
+      "underlying_code": "6189"
     },
     {
       "cb_code": "61907",
@@ -16468,7 +16580,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.8333,
       "moneyness": 0.45208845208845205,
-      "maturity_date": "2028-11-06"
+      "maturity_date": "2028-11-06",
+      "underlying_code": "6190"
     },
     {
       "cb_code": "61973",
@@ -16578,7 +16691,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7881999999999999,
       "moneyness": 0.3004032258064515,
-      "maturity_date": "2027-10-15"
+      "maturity_date": "2027-10-15",
+      "underlying_code": "6197"
     },
     {
       "cb_code": "61993",
@@ -16708,7 +16822,8 @@
       "cb_volume": 3.0,
       "stock_vol65": 0.27390000000000003,
       "moneyness": 0.8164435946462716,
-      "maturity_date": "2029-01-20"
+      "maturity_date": "2029-01-20",
+      "underlying_code": "6199"
     },
     {
       "cb_code": "62194",
@@ -16799,7 +16914,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.35729999999999995,
       "moneyness": -0.5762871988663203,
-      "maturity_date": "2028-10-16"
+      "maturity_date": "2028-10-16",
+      "underlying_code": "6219"
     },
     {
       "cb_code": "622010",
@@ -17030,7 +17146,8 @@
       "cb_volume": 43.0,
       "stock_vol65": 0.33630000000000004,
       "moneyness": -0.3641975308641975,
-      "maturity_date": "2029-06-10"
+      "maturity_date": "2029-06-10",
+      "underlying_code": "6220"
     },
     {
       "cb_code": "62236",
@@ -17222,7 +17339,8 @@
       "cb_volume": 31.0,
       "stock_vol65": 1.0589,
       "moneyness": -0.5235254281015189,
-      "maturity_date": "2031-06-15"
+      "maturity_date": "2031-06-15",
+      "underlying_code": "6223"
     },
     {
       "cb_code": "62695",
@@ -17268,7 +17386,8 @@
       "cb_volume": 3.0,
       "stock_vol65": 0.8728,
       "moneyness": -0.4408602150537635,
-      "maturity_date": "2027-08-02"
+      "maturity_date": "2027-08-02",
+      "underlying_code": "6269"
     },
     {
       "cb_code": "62746",
@@ -17396,7 +17515,8 @@
       "cb_volume": 142.0,
       "stock_vol65": 0.9816,
       "moneyness": -0.6859524097113178,
-      "maturity_date": "2031-10-29"
+      "maturity_date": "2031-10-29",
+      "underlying_code": "6274"
     },
     {
       "cb_code": "62854",
@@ -17527,7 +17647,8 @@
       "cb_volume": 1325.0,
       "stock_vol65": 0.8534,
       "moneyness": 0.03917910447761197,
-      "maturity_date": "2029-10-13"
+      "maturity_date": "2029-10-13",
+      "underlying_code": "6285"
     },
     {
       "cb_code": "62855",
@@ -17678,7 +17799,8 @@
       "cb_volume": 115.0,
       "stock_vol65": 0.8534,
       "moneyness": 0.15082644628099184,
-      "maturity_date": "2029-10-23"
+      "maturity_date": "2029-10-23",
+      "underlying_code": "6285"
     },
     {
       "cb_code": "64251",
@@ -17828,7 +17950,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.9299,
       "moneyness": 0.17616580310880825,
-      "maturity_date": "2027-10-15"
+      "maturity_date": "2027-10-15",
+      "underlying_code": "6425"
     },
     {
       "cb_code": "64383",
@@ -17936,7 +18059,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.6506000000000001,
       "moneyness": -0.2589285714285714,
-      "maturity_date": "2029-10-13"
+      "maturity_date": "2029-10-13",
+      "underlying_code": "6438"
     },
     {
       "cb_code": "64693",
@@ -18043,7 +18167,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3815,
       "moneyness": -0.5690230076692231,
-      "maturity_date": "2028-07-28"
+      "maturity_date": "2028-07-28",
+      "underlying_code": "6469"
     },
     {
       "cb_code": "65096",
@@ -18153,7 +18278,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3737,
       "moneyness": 0.1489071038251364,
-      "maturity_date": "2027-07-03"
+      "maturity_date": "2027-07-03",
+      "underlying_code": "6509"
     },
     {
       "cb_code": "65101",
@@ -18343,7 +18469,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 1.0427,
       "moneyness": -0.16587819331706588,
-      "maturity_date": "2029-01-05"
+      "maturity_date": "2029-01-05",
+      "underlying_code": "6510"
     },
     {
       "cb_code": "65152",
@@ -18595,7 +18722,8 @@
       "cb_volume": 2.0,
       "stock_vol65": 0.9787,
       "moneyness": -0.25012781912174065,
-      "maturity_date": "2029-02-05"
+      "maturity_date": "2029-02-05",
+      "underlying_code": "6515"
     },
     {
       "cb_code": "65761",
@@ -18784,7 +18912,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.22190000000000001,
       "moneyness": -0.2241992882562277,
-      "maturity_date": "2029-03-25"
+      "maturity_date": "2029-03-25",
+      "underlying_code": "6576"
     },
     {
       "cb_code": "65843",
@@ -18841,7 +18970,8 @@
       "cb_volume": 40.0,
       "stock_vol65": 0.7238,
       "moneyness": -0.5807681031955438,
-      "maturity_date": "2029-07-02"
+      "maturity_date": "2029-07-02",
+      "underlying_code": "6584"
     },
     {
       "cb_code": "66451",
@@ -18907,7 +19037,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4827,
       "moneyness": -0.5748116254036599,
-      "maturity_date": "2027-12-04"
+      "maturity_date": "2027-12-04",
+      "underlying_code": "6645"
     },
     {
       "cb_code": "66702",
@@ -19140,7 +19271,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.25420000000000004,
       "moneyness": 0.13948919449901775,
-      "maturity_date": "2028-12-26"
+      "maturity_date": "2028-12-26",
+      "underlying_code": "6670"
     },
     {
       "cb_code": "66831",
@@ -19186,7 +19318,8 @@
       "cb_volume": 10.0,
       "stock_vol65": 0.9495,
       "moneyness": -0.42241149853606597,
-      "maturity_date": "2029-08-10"
+      "maturity_date": "2029-08-10",
+      "underlying_code": "6683"
     },
     {
       "cb_code": "67531",
@@ -19277,7 +19410,8 @@
       "cb_volume": 43.0,
       "stock_vol65": 0.5059,
       "moneyness": 0.09861591695501737,
-      "maturity_date": "2027-06-25"
+      "maturity_date": "2027-06-25",
+      "underlying_code": "6753"
     },
     {
       "cb_code": "68541",
@@ -19343,7 +19477,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.6109,
       "moneyness": -0.7853403141361257,
-      "maturity_date": "2028-02-27"
+      "maturity_date": "2028-02-27",
+      "underlying_code": "6854"
     },
     {
       "cb_code": "68692",
@@ -19456,7 +19591,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5309,
       "moneyness": -0.2165242165242166,
-      "maturity_date": "2029-07-24"
+      "maturity_date": "2029-07-24",
+      "underlying_code": "6869"
     },
     {
       "cb_code": "69131",
@@ -19503,7 +19639,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5385,
       "moneyness": -0.07437348423605494,
-      "maturity_date": "2029-03-19"
+      "maturity_date": "2029-03-19",
+      "underlying_code": "6913"
     },
     {
       "cb_code": "77131",
@@ -19550,7 +19687,8 @@
       "cb_volume": 24.0,
       "stock_vol65": 0.1057,
       "moneyness": 0.02586206896551735,
-      "maturity_date": "2028-10-20"
+      "maturity_date": "2028-10-20",
+      "underlying_code": "7713"
     },
     {
       "cb_code": "80212",
@@ -19637,7 +19775,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.9555,
       "moneyness": -0.00905432595573441,
-      "maturity_date": "2031-01-20"
+      "maturity_date": "2031-01-20",
+      "underlying_code": "8021"
     },
     {
       "cb_code": "80213",
@@ -19850,7 +19989,8 @@
       "cb_volume": 15.0,
       "stock_vol65": 0.9555,
       "moneyness": -0.6239022527682321,
-      "maturity_date": "2031-10-20"
+      "maturity_date": "2031-10-20",
+      "underlying_code": "8021"
     },
     {
       "cb_code": "80506",
@@ -19897,7 +20037,8 @@
       "cb_volume": 90.0,
       "stock_vol65": 0.6263000000000001,
       "moneyness": 0.13300492610837433,
-      "maturity_date": "2027-11-22"
+      "maturity_date": "2027-11-22",
+      "underlying_code": "8050"
     },
     {
       "cb_code": "80541",
@@ -20089,7 +20230,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7687,
       "moneyness": -0.5228758169934641,
-      "maturity_date": "2029-07-22"
+      "maturity_date": "2029-07-22",
+      "underlying_code": "8054"
     },
     {
       "cb_code": "80746",
@@ -20327,7 +20469,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.8090999999999999,
       "moneyness": -0.5071428571428571,
-      "maturity_date": "2029-05-14"
+      "maturity_date": "2029-05-14",
+      "underlying_code": "8074"
     },
     {
       "cb_code": "81473",
@@ -20374,7 +20517,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7479000000000001,
       "moneyness": -0.3377125193199382,
-      "maturity_date": "2027-10-03"
+      "maturity_date": "2027-10-03",
+      "underlying_code": "8147"
     },
     {
       "cb_code": "81553",
@@ -20439,7 +20583,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.9278000000000001,
       "moneyness": -0.5015723270440251,
-      "maturity_date": "2031-08-13"
+      "maturity_date": "2031-08-13",
+      "underlying_code": "8155"
     },
     {
       "cb_code": "81714",
@@ -20488,7 +20633,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5579,
       "moneyness": -0.48852459016393446,
-      "maturity_date": "2027-11-12"
+      "maturity_date": "2027-11-12",
+      "underlying_code": "8171"
     },
     {
       "cb_code": "82102",
@@ -20701,7 +20847,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.7098000000000001,
       "moneyness": -0.5708412714328688,
-      "maturity_date": "2029-01-26"
+      "maturity_date": "2029-01-26",
+      "underlying_code": "8210"
     },
     {
       "cb_code": "82103",
@@ -20912,7 +21059,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.7098000000000001,
       "moneyness": -0.5612956129561295,
-      "maturity_date": "2029-02-03"
+      "maturity_date": "2029-02-03",
+      "underlying_code": "8210"
     },
     {
       "cb_code": "82221",
@@ -21148,7 +21296,8 @@
       "cb_volume": 4.0,
       "stock_vol65": 0.5038,
       "moneyness": -0.25177304964539005,
-      "maturity_date": "2029-09-10"
+      "maturity_date": "2029-09-10",
+      "underlying_code": "8222"
     },
     {
       "cb_code": "82711",
@@ -21277,7 +21426,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.544,
       "moneyness": -0.09231722428748457,
-      "maturity_date": "2029-05-05"
+      "maturity_date": "2029-05-05",
+      "underlying_code": "8271"
     },
     {
       "cb_code": "82993",
@@ -21512,7 +21662,8 @@
       "cb_volume": 32.0,
       "stock_vol65": 0.7823000000000001,
       "moneyness": -0.321362333501939,
-      "maturity_date": "2031-02-06"
+      "maturity_date": "2031-02-06",
+      "underlying_code": "8299"
     },
     {
       "cb_code": "84041",
@@ -21581,7 +21732,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.439,
       "moneyness": -0.6,
-      "maturity_date": "2028-10-03"
+      "maturity_date": "2028-10-03",
+      "underlying_code": "8404"
     },
     {
       "cb_code": "84113",
@@ -21706,7 +21858,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.1981,
       "moneyness": -0.21212121212121204,
-      "maturity_date": "2030-08-01"
+      "maturity_date": "2030-08-01",
+      "underlying_code": "8411"
     },
     {
       "cb_code": "84423",
@@ -21857,7 +22010,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.34909999999999997,
       "moneyness": 0.031565656565656575,
-      "maturity_date": "2029-07-24"
+      "maturity_date": "2029-07-24",
+      "underlying_code": "8442"
     },
     {
       "cb_code": "84672",
@@ -21946,7 +22100,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.5726,
       "moneyness": -0.5166666666666666,
-      "maturity_date": "2027-05-30"
+      "maturity_date": "2027-05-30",
+      "underlying_code": "8467"
     },
     {
       "cb_code": "84891",
@@ -22054,7 +22209,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.4132,
       "moneyness": -0.2508960573476703,
-      "maturity_date": "2027-12-09"
+      "maturity_date": "2027-12-09",
+      "underlying_code": "8489"
     },
     {
       "cb_code": "89277",
@@ -22161,7 +22317,8 @@
       "cb_volume": 0.0,
       "stock_vol65": 0.3815,
       "moneyness": -0.7710457908418317,
-      "maturity_date": "2027-08-16"
+      "maturity_date": "2027-08-16",
+      "underlying_code": "8927"
     },
     {
       "cb_code": "89365",
@@ -22353,7 +22510,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 0.3618,
       "moneyness": -0.2891682785299807,
-      "maturity_date": "2029-08-17"
+      "maturity_date": "2029-08-17",
+      "underlying_code": "8936"
     },
     {
       "cb_code": "89965",
@@ -22421,7 +22579,8 @@
       "cb_volume": 1.0,
       "stock_vol65": 1.0803,
       "moneyness": -0.2663043478260869,
-      "maturity_date": "2031-10-12"
+      "maturity_date": "2031-10-12",
+      "underlying_code": "8996"
     },
     {
       "cb_code": "89966",
@@ -22531,7 +22690,8 @@
       "cb_volume": 22.0,
       "stock_vol65": 1.0803,
       "moneyness": -0.25688073394495414,
-      "maturity_date": "2031-10-22"
+      "maturity_date": "2031-10-22",
+      "underlying_code": "8996"
     },
     {
       "cb_code": "99332",
@@ -22579,7 +22739,8 @@
       "cb_volume": 114.0,
       "stock_vol65": 0.5829,
       "moneyness": 0.33944954128440363,
-      "maturity_date": "2029-07-23"
+      "maturity_date": "2029-07-23",
+      "underlying_code": "9933"
     },
     {
       "cb_code": "99392",
@@ -22749,7 +22910,8 @@
       "cb_volume": 17.0,
       "stock_vol65": 0.233,
       "moneyness": -0.10214703968770322,
-      "maturity_date": "2029-10-29"
+      "maturity_date": "2029-10-29",
+      "underlying_code": "9939"
     }
   ],
   "primary_market": {
@@ -22763,13 +22925,20 @@
         "duration_y": "5年",
         "price": null,
         "underwriter": "臺銀證券",
-        "premium_pct_str": "1.0588",
-        "conv_price": 1.0588,
+        "premium_pct_str": "105.88%",
+        "conv_price": 42.3,
         "stock_price": null,
         "put_terms": "3年(101.5075%)\n5年(100%)",
         "inquiry_period": "12/3~12/4詢圈\n100.5%發行",
         "list_date": "2026-12-16",
-        "cbas_date": null
+        "cbas_date": "2026-12-23",
+        "filed_date": null,
+        "effective_date": null,
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "31471",
@@ -22780,13 +22949,20 @@
         "duration_y": "3年",
         "price": null,
         "underwriter": "富邦證券",
-        "premium_pct_str": "1.0527",
-        "conv_price": 1.0527,
+        "premium_pct_str": "105.27%",
+        "conv_price": 310.0,
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "12/7~12/9詢圈\n101%發行",
         "list_date": "2026-12-21",
-        "cbas_date": null
+        "cbas_date": "2026-12-29",
+        "filed_date": null,
+        "effective_date": null,
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "45563",
@@ -22797,13 +22973,20 @@
         "duration_y": "3年",
         "price": null,
         "underwriter": "統一證券",
-        "premium_pct_str": "1.0895",
-        "conv_price": 1.0895,
+        "premium_pct_str": "108.95%",
+        "conv_price": 105.81,
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "最高105.1\n最低101.76\n平均102.64",
         "list_date": "2026-12-31",
-        "cbas_date": null
+        "cbas_date": "2027-01-08",
+        "filed_date": null,
+        "effective_date": null,
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "69441",
@@ -22819,8 +23002,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~101.0025%)\n5年(100%)",
         "inquiry_period": "詢圈\n100%~105%發行",
-        "list_date": "2026-09-04",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-04",
+        "effective_date": "2026-09-22",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至3/21",
+        "src": "元富"
       },
       {
         "code": "69442",
@@ -22836,8 +23026,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~101.0025%)\n5年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-09-04",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-04",
+        "effective_date": "2026-09-22",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至3/21",
+        "src": "元富"
       },
       {
         "code": "45664",
@@ -22853,8 +23050,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%發行",
-        "list_date": "2026-09-07",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-07",
+        "effective_date": "2026-09-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至3/22",
+        "src": "元富"
       },
       {
         "code": "49068",
@@ -22870,8 +23074,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~101.0025%)\n3年(100%)",
         "inquiry_period": "競拍\n底標101%",
-        "list_date": "2026-09-07",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-07",
+        "effective_date": "2026-09-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至3/22",
+        "src": "元富"
       },
       {
         "code": "34551",
@@ -22887,8 +23098,15 @@
         "stock_price": null,
         "put_terms": "2年(100.5%)\n3年(100%)",
         "inquiry_period": "詢圈\n101%~110%發行",
-        "list_date": "2026-09-14",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-14",
+        "effective_date": "2026-10-02",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至4/1",
+        "src": "元富"
       },
       {
         "code": "34552",
@@ -22904,8 +23122,15 @@
         "stock_price": null,
         "put_terms": "2年(100.5%)\n3年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-09-14",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-14",
+        "effective_date": "2026-10-02",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至4/1",
+        "src": "元富"
       },
       {
         "code": "45422",
@@ -22921,8 +23146,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~100.5%發行",
-        "list_date": "2026-09-21",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-21",
+        "effective_date": "2026-10-12",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "45423",
@@ -22938,8 +23170,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標102%",
-        "list_date": "2026-09-21",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-21",
+        "effective_date": "2026-10-12",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "65341",
@@ -22955,8 +23194,15 @@
         "stock_price": null,
         "put_terms": "2年(100.5%)\n3年(100%)",
         "inquiry_period": "詢圈\n100.8%發行",
-        "list_date": "2026-09-02",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-09-02",
+        "effective_date": "2026-10-14",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至4/13",
+        "src": "元富"
       },
       {
         "code": "68463",
@@ -22972,8 +23218,15 @@
         "stock_price": null,
         "put_terms": "3年(100%~101.5075%)\n5年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-10-02",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-02",
+        "effective_date": "2026-10-21",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至4/20",
+        "src": "元富"
       },
       {
         "code": "81474",
@@ -22989,8 +23242,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標100%~102%",
-        "list_date": "2026-10-02",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-02",
+        "effective_date": "2026-10-21",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "69371",
@@ -23006,8 +23266,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標102%",
-        "list_date": "2026-10-05",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-05",
+        "effective_date": "2026-10-22",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至4/21",
+        "src": "元富"
       },
       {
         "code": "32095",
@@ -23023,8 +23290,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-10-06",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-06",
+        "effective_date": "2026-10-27",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "34133",
@@ -23040,8 +23314,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~101%發行",
-        "list_date": "2026-10-06",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-06",
+        "effective_date": "2026-10-27",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "37061",
@@ -23057,8 +23338,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100.5%發行",
-        "list_date": "2026-10-12",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-12",
+        "effective_date": "2026-10-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "37062",
@@ -23074,8 +23362,15 @@
         "stock_price": null,
         "put_terms": "3年(100%~100.7519%)\n5年(100%~101.2563%)",
         "inquiry_period": "競拍\n底標不低於105%",
-        "list_date": "2026-10-12",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-12",
+        "effective_date": "2026-10-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "54343",
@@ -23091,8 +23386,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-10-12",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-12",
+        "effective_date": "2026-10-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "69221",
@@ -23108,8 +23410,15 @@
         "stock_price": null,
         "put_terms": "3年(100%~101.5075%)\n5年(100%)",
         "inquiry_period": "競拍\n底標102%",
-        "list_date": "2026-10-12",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-12",
+        "effective_date": "2026-10-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "30955",
@@ -23125,8 +23434,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-10-13",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-13",
+        "effective_date": "2026-11-02",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "34501",
@@ -23142,8 +23458,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標102%~108%",
-        "list_date": "2026-10-19",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-19",
+        "effective_date": "2026-11-06",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "67251",
@@ -23159,8 +23482,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~101%發行",
-        "list_date": "2026-10-19",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-19",
+        "effective_date": "2026-11-06",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "66691",
@@ -23176,8 +23506,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "詢圈\n100%~100.5%發行",
-        "list_date": "2026-10-16",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-16",
+        "effective_date": "2026-11-09",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": "延長募集至5/8",
+        "src": "元富"
       },
       {
         "code": "77511",
@@ -23193,8 +23530,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標101%",
-        "list_date": "2026-11-05",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-05",
+        "effective_date": "2026-11-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77512",
@@ -23210,8 +23554,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n101%~110%發行",
-        "list_date": "2026-11-05",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-05",
+        "effective_date": "2026-11-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "76102",
@@ -23227,8 +23578,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100%~101%發行",
-        "list_date": "2026-11-06",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-06",
+        "effective_date": "2026-11-24",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77881",
@@ -23244,8 +23602,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標102%",
-        "list_date": "2026-11-06",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-06",
+        "effective_date": "2026-11-24",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "20593",
@@ -23261,8 +23626,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100%~105%發行",
-        "list_date": "2026-11-09",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-09",
+        "effective_date": "2026-11-25",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "20594",
@@ -23278,8 +23650,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "競拍\n底標105%",
-        "list_date": "2026-11-09",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-09",
+        "effective_date": "2026-11-25",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77281",
@@ -23295,8 +23674,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標105%~108%",
-        "list_date": "2026-10-29",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-29",
+        "effective_date": "2026-12-01",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77282",
@@ -23312,8 +23698,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "詢圈\n100%~105%發行",
-        "list_date": "2026-10-29",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-10-29",
+        "effective_date": "2026-12-01",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "61966",
@@ -23329,8 +23722,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "詢圈\n100%~105%發行",
-        "list_date": "2026-11-17",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-17",
+        "effective_date": "2026-12-03",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "62311",
@@ -23346,8 +23746,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-11-17",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-17",
+        "effective_date": "2026-12-03",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "65741",
@@ -23363,8 +23770,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~101.0025%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%發行",
-        "list_date": "2026-11-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-18",
+        "effective_date": "2026-12-04",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "65742",
@@ -23380,8 +23794,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~101.0025%)\n3年(100%)",
         "inquiry_period": "競拍\n底標101%",
-        "list_date": "2026-11-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-18",
+        "effective_date": "2026-12-04",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77401",
@@ -23397,8 +23818,15 @@
         "stock_price": null,
         "put_terms": "2年(101.0025%)\n3年(100%)",
         "inquiry_period": "詢圈\n100.5%發行",
-        "list_date": "2026-11-20",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-20",
+        "effective_date": "2026-12-08",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77441",
@@ -23414,8 +23842,15 @@
         "stock_price": null,
         "put_terms": "2年(102.01%~106.09%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~102%發行",
-        "list_date": "2026-11-20",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-20",
+        "effective_date": "2026-12-08",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "77442",
@@ -23431,8 +23866,15 @@
         "stock_price": null,
         "put_terms": "2年(102.01%~106.09%)\n3年(100%)",
         "inquiry_period": "競拍\n底標100%~102%",
-        "list_date": "2026-11-20",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-20",
+        "effective_date": "2026-12-08",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "61662",
@@ -23448,8 +23890,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-11-25",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-25",
+        "effective_date": "2026-12-11",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "23684",
@@ -23465,8 +23914,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "競拍\n底標不高於118.88%",
-        "list_date": "2026-11-30",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-30",
+        "effective_date": "2026-12-16",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "69231",
@@ -23482,8 +23938,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標100%",
-        "list_date": "2026-11-30",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-11-30",
+        "effective_date": "2026-12-16",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "629011",
@@ -23499,8 +23962,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~101.0025%)\n3年(100%)",
         "inquiry_period": "詢圈\n100.5%~101%發行",
-        "list_date": "2026-12-01",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-01",
+        "effective_date": "2026-12-17",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "23473",
@@ -23516,8 +23986,15 @@
         "stock_price": null,
         "put_terms": "3年(100%~100.7519%)\n5年(100%)",
         "inquiry_period": "詢圈\n100%~101%發行",
-        "list_date": "2026-12-07",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-07",
+        "effective_date": "2026-12-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "32211",
@@ -23533,8 +24010,15 @@
         "stock_price": null,
         "put_terms": "2年(100%~102.01%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~102%發行",
-        "list_date": "2026-12-07",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-07",
+        "effective_date": "2026-12-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "82892",
@@ -23550,8 +24034,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~110%發行",
-        "list_date": "2026-12-07",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-07",
+        "effective_date": "2026-12-23",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "82552",
@@ -23567,8 +24058,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100.5%發行",
-        "list_date": "2026-12-09",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-09",
+        "effective_date": "2026-12-28",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "52853",
@@ -23584,8 +24082,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "詢圈\n100%~102%發行",
-        "list_date": "2026-12-11",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-11",
+        "effective_date": "2026-12-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "84733",
@@ -23601,8 +24106,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(101.26%)",
         "inquiry_period": "詢圈\n101%發行",
-        "list_date": "2026-12-11",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-11",
+        "effective_date": "2026-12-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "84734",
@@ -23618,8 +24130,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(101.26%)",
         "inquiry_period": "競拍\n底標101%",
-        "list_date": "2026-12-11",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-11",
+        "effective_date": "2026-12-30",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "33741",
@@ -23635,8 +24154,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100.5%~101%發行",
-        "list_date": "2026-12-15",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-15",
+        "effective_date": "2027-01-04",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "68942",
@@ -23652,8 +24178,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "詢圈\n102%發行",
-        "list_date": "2026-12-15",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-15",
+        "effective_date": "2027-01-04",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "24554",
@@ -23669,8 +24202,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "詢圈\n100%~110%發行",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "24555",
@@ -23686,8 +24226,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標不低於102%",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "30902",
@@ -23703,8 +24250,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "詢圈\n100%~102%發行",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "30903",
@@ -23720,8 +24274,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)",
         "inquiry_period": "競拍\n底標100%~102%",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "61829",
@@ -23737,8 +24298,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100%~101%發行",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "618210",
@@ -23754,8 +24322,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "競拍\n底標102.2%",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "64863",
@@ -23771,8 +24346,15 @@
         "stock_price": null,
         "put_terms": "2年(100%)\n3年(100%)",
         "inquiry_period": "競拍\n底標不低於100%",
-        "list_date": "2026-12-18",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-18",
+        "effective_date": "2027-01-07",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "61912",
@@ -23788,8 +24370,15 @@
         "stock_price": null,
         "put_terms": "3年(100%)\n5年(100%)",
         "inquiry_period": "詢圈\n100%發行",
-        "list_date": "2026-12-22",
-        "cbas_date": null
+        "list_date": null,
+        "cbas_date": null,
+        "filed_date": "2026-12-22",
+        "effective_date": "2027-01-11",
+        "board_date": null,
+        "industry": null,
+        "capital_yi": null,
+        "note": null,
+        "src": "元富"
       },
       {
         "code": "24512",
@@ -23851,7 +24440,7 @@
         "board_date": "2026-04-10",
         "underwriter": "群益金鼎證券",
         "industry": "運動休閒",
-        "stock_price": 11.25
+        "capital_yi": 11.25
       },
       {
         "code": "52636",
@@ -23863,7 +24452,7 @@
         "board_date": "2026-05-14",
         "underwriter": "兆豐證券",
         "industry": "文化創意業",
-        "stock_price": 7.39
+        "capital_yi": 7.39
       },
       {
         "code": "35333",
@@ -23875,7 +24464,7 @@
         "board_date": "2026-08-12",
         "underwriter": "華南永昌證券",
         "industry": "電子–電子零組件",
-        "stock_price": 11.25
+        "capital_yi": 11.25
       },
       {
         "code": "20124",
@@ -23887,7 +24476,7 @@
         "board_date": "2026-08-27",
         "underwriter": "群益金鼎證券",
         "industry": "鋼鐵工業",
-        "stock_price": 30.22
+        "capital_yi": 30.22
       },
       {
         "code": "34794",
@@ -23899,7 +24488,7 @@
         "board_date": "2026-09-22",
         "underwriter": "台新證券",
         "industry": "電子–電腦及週邊設備",
-        "stock_price": 7.26
+        "capital_yi": 7.26
       },
       {
         "code": "30239",
@@ -23911,7 +24500,7 @@
         "board_date": "2026-10-22",
         "underwriter": "富邦證券",
         "industry": "電子–電子零組件",
-        "stock_price": 24.01
+        "capital_yi": 24.01
       },
       {
         "code": "302310",
@@ -23923,7 +24512,7 @@
         "board_date": "2026-10-22",
         "underwriter": "富邦證券",
         "industry": "電子–電子零組件",
-        "stock_price": 24.01
+        "capital_yi": 24.01
       },
       {
         "code": "84674",
@@ -23935,7 +24524,7 @@
         "board_date": "2026-11-04",
         "underwriter": "富邦證券",
         "industry": "運動休閒",
-        "stock_price": 4.84
+        "capital_yi": 4.84
       },
       {
         "code": "84675",
@@ -23947,7 +24536,7 @@
         "board_date": "2026-11-04",
         "underwriter": "富邦證券",
         "industry": "運動休閒",
-        "stock_price": 4.84
+        "capital_yi": 4.84
       },
       {
         "code": "83581",
@@ -23959,7 +24548,7 @@
         "board_date": "2026-11-06",
         "underwriter": "富邦證券",
         "industry": "電子–電子零組件",
-        "stock_price": 25.26
+        "capital_yi": 25.26
       },
       {
         "code": "61844",
@@ -23971,7 +24560,7 @@
         "board_date": "2026-11-09",
         "underwriter": "未定",
         "industry": "其他",
-        "stock_price": 15.82
+        "capital_yi": 15.82
       },
       {
         "code": "17853",
@@ -23983,7 +24572,7 @@
         "board_date": "2026-11-09",
         "underwriter": "元大證券",
         "industry": "電子–其他電子",
-        "stock_price": 59.6
+        "capital_yi": 59.6
       },
       {
         "code": "69141",
@@ -23995,7 +24584,7 @@
         "board_date": "2026-11-10",
         "underwriter": "中信證券",
         "industry": "其他",
-        "stock_price": 7.95
+        "capital_yi": 7.95
       },
       {
         "code": "80283",
@@ -24007,7 +24596,7 @@
         "board_date": "2026-11-10",
         "underwriter": "富邦證券",
         "industry": "電子–半導體",
-        "stock_price": 18.36
+        "capital_yi": 18.36
       },
       {
         "code": "80284",
@@ -24019,7 +24608,7 @@
         "board_date": "2026-11-10",
         "underwriter": "富邦證券",
         "industry": "電子–半導體",
-        "stock_price": 18.36
+        "capital_yi": 18.36
       },
       {
         "code": "49125",
@@ -24031,7 +24620,7 @@
         "board_date": "2026-11-11",
         "underwriter": "凱基證券",
         "industry": "電子–電子零組件",
-        "stock_price": 6.7
+        "capital_yi": 6.7
       },
       {
         "code": "64147",
@@ -24043,7 +24632,7 @@
         "board_date": "2026-11-11",
         "underwriter": "凱基證券",
         "industry": "電子–電腦及週邊設備",
-        "stock_price": 15.13
+        "capital_yi": 15.13
       },
       {
         "code": "64148",
@@ -24055,7 +24644,7 @@
         "board_date": "2026-11-11",
         "underwriter": "凱基證券",
         "industry": "電子–電腦及週邊設備",
-        "stock_price": 15.13
+        "capital_yi": 15.13
       },
       {
         "code": "34914",
@@ -24067,7 +24656,7 @@
         "board_date": "2026-11-11",
         "underwriter": "凱基證券",
         "industry": "電子–通信網路",
-        "stock_price": 6.89
+        "capital_yi": 6.89
       },
       {
         "code": "68703",
@@ -24079,7 +24668,7 @@
         "board_date": "2026-11-30",
         "underwriter": "台新證券",
         "industry": "數位雲端",
-        "stock_price": 2.83
+        "capital_yi": 2.83
       },
       {
         "code": "30671",
@@ -24091,7 +24680,7 @@
         "board_date": "2026-12-09",
         "underwriter": "統一證券",
         "industry": "居家生活",
-        "stock_price": 2.0
+        "capital_yi": 2.0
       },
       {
         "code": "69531",
@@ -24103,7 +24692,7 @@
         "board_date": "2026-12-10",
         "underwriter": "富邦證券",
         "industry": "電子–半導體",
-        "stock_price": 3.0
+        "capital_yi": 3.0
       },
       {
         "code": "23134",
@@ -24115,7 +24704,7 @@
         "board_date": "2026-12-15",
         "underwriter": "凱基證券",
         "industry": "電子–電子零組件",
-        "stock_price": 123.38
+        "capital_yi": 123.38
       },
       {
         "code": "23135",
@@ -24127,7 +24716,7 @@
         "board_date": "2026-12-15",
         "underwriter": "凱基證券",
         "industry": "電子–電子零組件",
-        "stock_price": 123.38
+        "capital_yi": 123.38
       },
       {
         "code": "61395",
@@ -24139,7 +24728,7 @@
         "board_date": "2026-12-15",
         "underwriter": "統一證券",
         "industry": "電子–其他電子",
-        "stock_price": 23.56
+        "capital_yi": 23.56
       },
       {
         "code": "61396",
@@ -24151,7 +24740,7 @@
         "board_date": "2026-12-15",
         "underwriter": "統一證券",
         "industry": "電子–其他電子",
-        "stock_price": 23.56
+        "capital_yi": 23.56
       },
       {
         "code": "62434",
@@ -24163,7 +24752,7 @@
         "board_date": "2026-12-16",
         "underwriter": "福邦證券",
         "industry": "電子–半導體",
-        "stock_price": 4.53
+        "capital_yi": 4.53
       },
       {
         "code": "23552",
@@ -24175,7 +24764,7 @@
         "board_date": "2026-12-18",
         "underwriter": "富邦證券",
         "industry": "電子–電子零組件",
-        "stock_price": 39.75
+        "capital_yi": 39.75
       },
       {
         "code": "23553",
@@ -24187,7 +24776,7 @@
         "board_date": "2026-12-18",
         "underwriter": "富邦證券",
         "industry": "電子–電子零組件",
-        "stock_price": 39.75
+        "capital_yi": 39.75
       },
       {
         "code": "52921",
@@ -24199,7 +24788,7 @@
         "board_date": "2026-12-18",
         "underwriter": "富邦證券",
         "industry": "綠能環保",
-        "stock_price": 4.63188
+        "capital_yi": 4.63188
       },
       {
         "code": "37013",
@@ -24211,7 +24800,7 @@
         "board_date": "2026-12-18",
         "underwriter": "福邦證券",
         "industry": "電子–電腦及週邊設備",
-        "stock_price": 25.05
+        "capital_yi": 25.05
       },
       {
         "code": "37014",
@@ -24223,7 +24812,7 @@
         "board_date": "2026-12-18",
         "underwriter": "福邦證券",
         "industry": "電子–電腦及週邊設備",
-        "stock_price": 25.05
+        "capital_yi": 25.05
       },
       {
         "code": "24674",
@@ -24235,7 +24824,7 @@
         "board_date": "2026-12-18",
         "underwriter": "富邦證券",
         "industry": "電子–電子零組件",
-        "stock_price": 16.1819826
+        "capital_yi": 16.1819826
       },
       {
         "code": "31353",
@@ -24247,7 +24836,7 @@
         "board_date": "2026-12-22",
         "underwriter": "富邦證券",
         "industry": "電子–半導體",
-        "stock_price": 10.24
+        "capital_yi": 10.24
       }
     ]
   },
@@ -24514,43 +25103,84 @@
   ],
   "upcoming_maturity": [
     {
-      "code": "24424",
-      "name": "新美齊四",
-      "cb_price": 100.15,
-      "put_price": 100.5,
-      "put_date": "2026-12-25",
-      "put_yield_pct": 1.2755866200698356,
-      "outstanding_lots": 2303.0,
-      "outstanding_ratio": 0.3838333333333333,
-      "section": "1m",
-      "conv_price": 26.4,
-      "stock_price": null
-    },
-    {
-      "code": "49794",
-      "name": "華星光四",
-      "cb_price": 145.35,
-      "put_price": 100.0,
-      "put_date": "2026-12-25",
-      "put_yield_pct": null,
-      "outstanding_lots": 804.0,
-      "outstanding_ratio": 0.402,
-      "section": "1m",
-      "conv_price": 206.0,
-      "stock_price": null
-    },
-    {
       "code": "13166",
       "name": "上曜六",
       "cb_price": 100.45,
       "put_price": 100.5,
       "put_date": "2026-12-27",
+      "event": "賣回",
       "put_yield_pct": 0.06056080968972289,
       "outstanding_lots": 1855.0,
       "outstanding_ratio": 0.46375,
       "section": "1m",
-      "conv_price": 17.8,
-      "stock_price": null
+      "conv_price": 17.3,
+      "stock_price": 8.1,
+      "underlying_code": "1316",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "21043",
+      "name": "國際中橡三",
+      "cb_price": 99.65,
+      "put_price": null,
+      "put_date": "2026-12-30",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 83.0,
+      "outstanding_ratio": 0.23,
+      "section": null,
+      "conv_price": 21.2,
+      "stock_price": 8.1,
+      "underlying_code": "2104",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "99353",
+      "name": "慶豐富三",
+      "cb_price": 99.65,
+      "put_price": null,
+      "put_date": "2026-12-30",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 34.0,
+      "outstanding_ratio": 1.13,
+      "section": null,
+      "conv_price": 30.2,
+      "stock_price": 20.2,
+      "underlying_code": "9935",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "37171",
+      "name": "聯嘉投控一",
+      "cb_price": 105.3,
+      "put_price": null,
+      "put_date": "2026-12-31",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 1127.0,
+      "outstanding_ratio": 0.161,
+      "section": null,
+      "conv_price": 17.3,
+      "stock_price": 18.25,
+      "underlying_code": "3717",
+      "src": "券商報價"
+    },
+    {
+      "code": "15952",
+      "name": "川寶二",
+      "cb_price": 150.0,
+      "put_price": null,
+      "put_date": "2027-01-08",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 26.0,
+      "outstanding_ratio": 0.86,
+      "section": null,
+      "conv_price": 37.4,
+      "stock_price": 56.0,
+      "underlying_code": "1595",
+      "src": "元大債券+統一證"
     },
     {
       "code": "35482",
@@ -24558,12 +25188,15 @@
       "cb_price": 99.7,
       "put_price": 100.0,
       "put_date": "2027-01-08",
+      "event": "到期",
       "put_yield_pct": 0.07321965897693086,
       "outstanding_lots": 7999.0,
       "outstanding_ratio": 0.999875,
       "section": "1m",
-      "conv_price": 199.0,
-      "stock_price": null
+      "conv_price": 183.7,
+      "stock_price": 46.95,
+      "underlying_code": "3548",
+      "src": "元大債券+統一證"
     },
     {
       "code": "81042",
@@ -24571,12 +25204,47 @@
       "cb_price": 100.0,
       "put_price": 100.0,
       "put_date": "2027-01-11",
+      "event": "到期",
       "put_yield_pct": 0.0,
       "outstanding_lots": 839.0,
       "outstanding_ratio": 0.13983333333333334,
       "section": "1m",
-      "conv_price": 80.5,
-      "stock_price": null
+      "conv_price": 69.98,
+      "stock_price": 21.4,
+      "underlying_code": "8104",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "81551",
+      "name": "博智一",
+      "cb_price": 144.0,
+      "put_price": null,
+      "put_date": "2027-01-14",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 872.0,
+      "outstanding_ratio": 0.0872,
+      "section": null,
+      "conv_price": 120.0,
+      "stock_price": 175.0,
+      "underlying_code": "8155",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "68351",
+      "name": "圓裕一",
+      "cb_price": 99.35,
+      "put_price": null,
+      "put_date": "2027-01-18",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 276.0,
+      "outstanding_ratio": 0.046,
+      "section": null,
+      "conv_price": 47.4,
+      "stock_price": 28.2,
+      "underlying_code": "6835",
+      "src": "元大債券+統一證"
     },
     {
       "code": "34793",
@@ -24584,12 +25252,47 @@
       "cb_price": 106.75,
       "put_price": 100.0,
       "put_date": "2027-01-22",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 5971.0,
       "outstanding_ratio": 0.9186153846153846,
       "section": "1m",
-      "conv_price": 121.5,
-      "stock_price": 112.5
+      "conv_price": 105.3,
+      "stock_price": 112.5,
+      "underlying_code": "3479",
+      "src": "券商報價+統一證"
+    },
+    {
+      "code": "99587",
+      "name": "世紀鋼七",
+      "cb_price": 99.3,
+      "put_price": null,
+      "put_date": "2027-01-22",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 219.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 230.5,
+      "stock_price": 60.6,
+      "underlying_code": "9958",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "99588",
+      "name": "世紀鋼八永",
+      "cb_price": 99.3,
+      "put_price": null,
+      "put_date": "2027-01-22",
+      "event": "下市",
+      "put_yield_pct": null,
+      "outstanding_lots": 150.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 221.9,
+      "stock_price": 60.6,
+      "underlying_code": "9958",
+      "src": "元大債券+統一證"
     },
     {
       "code": "34163",
@@ -24597,12 +25300,15 @@
       "cb_price": 122.85,
       "put_price": 100.0,
       "put_date": "2027-01-25",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 3063.0,
       "outstanding_ratio": 0.6126,
       "section": "3m",
-      "conv_price": 136.8,
-      "stock_price": 147.5
+      "conv_price": 117.5,
+      "stock_price": 147.5,
+      "underlying_code": "3416",
+      "src": "券商報價+統一證"
     },
     {
       "code": "24762",
@@ -24610,12 +25316,15 @@
       "cb_price": 130.0,
       "put_price": 100.0,
       "put_date": "2027-01-26",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 2462.0,
       "outstanding_ratio": 0.24620000000000003,
       "section": "3m",
-      "conv_price": 72.2,
-      "stock_price": 84.7
+      "conv_price": 64.8,
+      "stock_price": 84.7,
+      "underlying_code": "2476",
+      "src": "券商報價+統一證"
     },
     {
       "code": "27323",
@@ -24623,12 +25332,15 @@
       "cb_price": 99.3,
       "put_price": 100.0,
       "put_date": "2027-01-26",
+      "event": "到期",
       "put_yield_pct": 0.07797003265281217,
       "outstanding_lots": 393.0,
       "outstanding_ratio": 0.0655,
       "section": "3m",
-      "conv_price": 137.7,
-      "stock_price": null
+      "conv_price": 117.2,
+      "stock_price": 60.5,
+      "underlying_code": "2732",
+      "src": "元大債券+統一證"
     },
     {
       "code": "35265",
@@ -24636,12 +25348,95 @@
       "cb_price": 137.15,
       "put_price": 100.0,
       "put_date": "2027-02-14",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 865.0,
       "outstanding_ratio": 0.108125,
       "section": "3m",
-      "conv_price": 207.3,
-      "stock_price": 211.5
+      "conv_price": 151.9,
+      "stock_price": 211.5,
+      "underlying_code": "3526",
+      "src": "券商報價+統一證"
+    },
+    {
+      "code": "30954",
+      "name": "及成四",
+      "cb_price": 109.9,
+      "put_price": 100.0,
+      "put_date": "2027-02-25",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 1500.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 39.5,
+      "stock_price": 22.4,
+      "underlying_code": "3095",
+      "src": "券商報價"
+    },
+    {
+      "code": "45102",
+      "name": "高鋒二",
+      "cb_price": 99.6,
+      "put_price": 100.500625,
+      "put_date": "2027-02-26",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 8525.0,
+      "outstanding_ratio": 0.9472,
+      "section": null,
+      "conv_price": 48.41,
+      "stock_price": 38.7,
+      "underlying_code": "4510",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "68541",
+      "name": "錼創科技一KY創",
+      "cb_price": 100.15,
+      "put_price": 101.0025,
+      "put_date": "2027-02-27",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 8000.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 248.3,
+      "stock_price": 52.5,
+      "underlying_code": "6854",
+      "src": "券商報價"
+    },
+    {
+      "code": "99063",
+      "name": "欣巴巴三",
+      "cb_price": 101.05,
+      "put_price": 103.0225,
+      "put_date": "2027-02-27",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 7000.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 100.7,
+      "stock_price": 27.0,
+      "underlying_code": "9906",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "15984",
+      "name": "岱宇四",
+      "cb_price": 100.5,
+      "put_price": 102.01,
+      "put_date": "2027-03-03",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 1977.0,
+      "outstanding_ratio": 0.9884999999999999,
+      "section": null,
+      "conv_price": 31.9,
+      "stock_price": 18.6,
+      "underlying_code": "1598",
+      "src": "元大債券+統一證"
     },
     {
       "code": "52635",
@@ -24649,12 +25444,15 @@
       "cb_price": 106.0,
       "put_price": 100.0,
       "put_date": "2027-03-04",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 3950.0,
       "outstanding_ratio": 0.49375,
       "section": "3m",
-      "conv_price": 112.0,
-      "stock_price": 92.0
+      "conv_price": 109.8,
+      "stock_price": 92.0,
+      "underlying_code": "5263",
+      "src": "券商報價+統一證"
     },
     {
       "code": "53211",
@@ -24662,12 +25460,15 @@
       "cb_price": 100.3,
       "put_price": 100.0,
       "put_date": "2027-03-04",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 43.0,
       "outstanding_ratio": 0.0215,
       "section": "3m",
-      "conv_price": 92.0,
-      "stock_price": null
+      "conv_price": 85.3,
+      "stock_price": 47.1,
+      "underlying_code": "5321",
+      "src": "元大債券+統一證"
     },
     {
       "code": "54573",
@@ -24675,12 +25476,15 @@
       "cb_price": 98.9,
       "put_price": 100.0,
       "put_date": "2027-03-06",
+      "event": "到期",
       "put_yield_pct": 0.05638411414447763,
       "outstanding_lots": 20000.0,
       "outstanding_ratio": 1.0,
       "section": "3m",
-      "conv_price": 69.5,
-      "stock_price": null
+      "conv_price": 62.6,
+      "stock_price": 25.35,
+      "underlying_code": "5457",
+      "src": "元大債券+統一證"
     },
     {
       "code": "61843",
@@ -24688,12 +25492,31 @@
       "cb_price": 100.15,
       "put_price": 101.5075,
       "put_date": "2027-03-06",
+      "event": "到期",
       "put_yield_pct": 0.06871463637876464,
       "outstanding_lots": 13065.0,
       "outstanding_ratio": 0.871,
       "section": "3m",
-      "conv_price": 55.5,
-      "stock_price": null
+      "conv_price": 46.2,
+      "stock_price": 38.35,
+      "underlying_code": "6184",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "32723",
+      "name": "東碩三",
+      "cb_price": 93.05,
+      "put_price": 100.7518,
+      "put_date": "2027-03-07",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 2887.0,
+      "outstanding_ratio": 0.9623,
+      "section": null,
+      "conv_price": 34.2,
+      "stock_price": 8.63,
+      "underlying_code": "3272",
+      "src": "元大債券+統一證"
     },
     {
       "code": "61506",
@@ -24701,12 +25524,15 @@
       "cb_price": 100.85,
       "put_price": 101.5,
       "put_date": "2027-03-07",
+      "event": "到期",
       "put_yield_pct": 0.0322260783341594,
       "outstanding_lots": 3924.0,
       "outstanding_ratio": 0.981,
       "section": "3m",
-      "conv_price": 90.2,
-      "stock_price": null
+      "conv_price": 89.3,
+      "stock_price": 91.0,
+      "underlying_code": "6150",
+      "src": "元大債券+統一證"
     },
     {
       "code": "80924",
@@ -24714,12 +25540,495 @@
       "cb_price": 103.3,
       "put_price": 100.0,
       "put_date": "2027-03-11",
+      "event": "到期",
       "put_yield_pct": null,
       "outstanding_lots": 919.0,
       "outstanding_ratio": 0.5405882352941177,
       "section": "3m",
       "conv_price": 14.5,
-      "stock_price": null
+      "stock_price": 9.66,
+      "underlying_code": "8092",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "14364",
+      "name": "華友聯四",
+      "cb_price": 101.2,
+      "put_price": 103.0225,
+      "put_date": "2027-03-18",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 18617.0,
+      "outstanding_ratio": 0.9308,
+      "section": null,
+      "conv_price": 87.9,
+      "stock_price": 31.85,
+      "underlying_code": "1436",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "32071",
+      "name": "耀勝一",
+      "cb_price": 98.1,
+      "put_price": 100.0,
+      "put_date": "2027-03-25",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 2852.0,
+      "outstanding_ratio": 0.5704,
+      "section": null,
+      "conv_price": 100.99,
+      "stock_price": 33.8,
+      "underlying_code": "3207",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "80872",
+      "name": "麗升能源二",
+      "cb_price": 97.4,
+      "put_price": 102.01,
+      "put_date": "2027-05-02",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 4979.0,
+      "outstanding_ratio": 0.9958,
+      "section": null,
+      "conv_price": 39.4,
+      "stock_price": 13.8,
+      "underlying_code": "8087",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "31222",
+      "name": "笙泉二",
+      "cb_price": 98.8,
+      "put_price": 101.5075,
+      "put_date": "2027-05-03",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 167.0,
+      "outstanding_ratio": 0.08349999999999999,
+      "section": null,
+      "conv_price": 42.3,
+      "stock_price": 17.0,
+      "underlying_code": "3122",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "67711",
+      "name": "平和環保一創",
+      "cb_price": 100.2,
+      "put_price": 101.0025,
+      "put_date": "2027-05-08",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 3500.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 47.72,
+      "stock_price": 33.95,
+      "underlying_code": "6771",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "31413",
+      "name": "晶宏三",
+      "cb_price": 98.2,
+      "put_price": 100.0,
+      "put_date": "2027-05-20",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 588.0,
+      "outstanding_ratio": 0.0735,
+      "section": null,
+      "conv_price": 93.1,
+      "stock_price": 59.7,
+      "underlying_code": "3141",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "34834",
+      "name": "力致四",
+      "cb_price": 101.85,
+      "put_price": 100.0,
+      "put_date": "2027-05-22",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 2000.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 131.1,
+      "stock_price": 49.25,
+      "underlying_code": "3483",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "811210",
+      "name": "至上十",
+      "cb_price": 113.95,
+      "put_price": 100.0,
+      "put_date": "2027-05-24",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 29329.0,
+      "outstanding_ratio": 0.9776,
+      "section": null,
+      "conv_price": 69.5,
+      "stock_price": 76.6,
+      "underlying_code": "8112",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "84332",
+      "name": "弘帆二",
+      "cb_price": 99.6,
+      "put_price": 100.0,
+      "put_date": "2027-05-24",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 67.0,
+      "outstanding_ratio": 0.067,
+      "section": null,
+      "conv_price": 87.5,
+      "stock_price": 46.95,
+      "underlying_code": "8433",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "61171",
+      "name": "迎廣一",
+      "cb_price": 97.05,
+      "put_price": 100.0,
+      "put_date": "2027-05-27",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 1745.0,
+      "outstanding_ratio": 0.349,
+      "section": null,
+      "conv_price": 79.6,
+      "stock_price": 56.5,
+      "underlying_code": "6117",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "68401",
+      "name": "東研信超一",
+      "cb_price": 106.0,
+      "put_price": 101.51,
+      "put_date": "2027-05-27",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 1239.0,
+      "outstanding_ratio": 0.6195,
+      "section": null,
+      "conv_price": 64.7,
+      "stock_price": 58.4,
+      "underlying_code": "6840",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "84333",
+      "name": "弘帆三",
+      "cb_price": 100.3,
+      "put_price": 100.0,
+      "put_date": "2027-05-27",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 95.0,
+      "outstanding_ratio": 0.023700000000000002,
+      "section": null,
+      "conv_price": 91.1,
+      "stock_price": 46.95,
+      "underlying_code": "8433",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "61172",
+      "name": "迎廣二",
+      "cb_price": 98.1,
+      "put_price": 101.0025,
+      "put_date": "2027-05-28",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 4335.0,
+      "outstanding_ratio": 0.867,
+      "section": null,
+      "conv_price": 75.1,
+      "stock_price": 56.5,
+      "underlying_code": "6117",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "14722",
+      "name": "三洋實業二",
+      "cb_price": 105.0,
+      "put_price": 101.0025,
+      "put_date": "2027-05-29",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 2940.0,
+      "outstanding_ratio": 0.98,
+      "section": null,
+      "conv_price": 91.9,
+      "stock_price": 87.5,
+      "underlying_code": "1472",
+      "src": "券商報價"
+    },
+    {
+      "code": "27561",
+      "name": "聯發國際一",
+      "cb_price": 100.0,
+      "put_price": 100.0,
+      "put_date": "2027-05-30",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 1134.0,
+      "outstanding_ratio": 0.37799999999999995,
+      "section": null,
+      "conv_price": 85.4,
+      "stock_price": 62.1,
+      "underlying_code": "2756",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "84672",
+      "name": "波力二KY",
+      "cb_price": 100.2,
+      "put_price": 100.0,
+      "put_date": "2027-05-30",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 1160.0,
+      "outstanding_ratio": 0.5523,
+      "section": null,
+      "conv_price": 180.0,
+      "stock_price": 85.5,
+      "underlying_code": "8467",
+      "src": "券商報價"
+    },
+    {
+      "code": "84673",
+      "name": "波力三KY",
+      "cb_price": 97.85,
+      "put_price": 100.0,
+      "put_date": "2027-05-31",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 3633.0,
+      "outstanding_ratio": 0.9315000000000001,
+      "section": null,
+      "conv_price": 219.5,
+      "stock_price": 79.8,
+      "underlying_code": "8467",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "30336",
+      "name": "威健六",
+      "cb_price": 194.0,
+      "put_price": 100.0,
+      "put_date": "2027-06-01",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 110.0,
+      "outstanding_ratio": 0.55,
+      "section": null,
+      "conv_price": 23.91,
+      "stock_price": 34.6,
+      "underlying_code": "3033",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "65461",
+      "name": "正基一",
+      "cb_price": 98.5,
+      "put_price": 100.0,
+      "put_date": "2027-06-05",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 23.0,
+      "outstanding_ratio": 0.38,
+      "section": null,
+      "conv_price": 144.0,
+      "stock_price": 46.55,
+      "underlying_code": "6546",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "14723",
+      "name": "三洋實業三",
+      "cb_price": 100.5,
+      "put_price": 102.01,
+      "put_date": "2027-06-17",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 3800.0,
+      "outstanding_ratio": 0.95,
+      "section": null,
+      "conv_price": 94.6,
+      "stock_price": 84.0,
+      "underlying_code": "1472",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "31882",
+      "name": "鑫龍騰二",
+      "cb_price": 98.6,
+      "put_price": 102.01,
+      "put_date": "2027-06-20",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 5142.0,
+      "outstanding_ratio": 0.857,
+      "section": null,
+      "conv_price": 28.4,
+      "stock_price": 21.8,
+      "underlying_code": "3188",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "61255",
+      "name": "廣運五",
+      "cb_price": 97.9,
+      "put_price": 100.0,
+      "put_date": "2027-06-21",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 880.0,
+      "outstanding_ratio": 0.1466,
+      "section": null,
+      "conv_price": 110.9,
+      "stock_price": 36.5,
+      "underlying_code": "6125",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "25303",
+      "name": "華建三",
+      "cb_price": 96.5,
+      "put_price": 100.5,
+      "put_date": "2027-06-23",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 5000.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 31.4,
+      "stock_price": 17.3,
+      "underlying_code": "2530",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "33121",
+      "name": "弘憶股一",
+      "cb_price": 97.45,
+      "put_price": 100.0,
+      "put_date": "2027-06-25",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 9999.0,
+      "outstanding_ratio": 0.9998999999999999,
+      "section": null,
+      "conv_price": 71.4,
+      "stock_price": 33.25,
+      "underlying_code": "3312",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "61565",
+      "name": "松上五",
+      "cb_price": 101.4,
+      "put_price": 100.0,
+      "put_date": "2027-06-25",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 3500.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 28.8,
+      "stock_price": 20.85,
+      "underlying_code": "6156",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "61777",
+      "name": "達麗七",
+      "cb_price": 105.3,
+      "put_price": 102.01,
+      "put_date": "2027-06-25",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 5994.0,
+      "outstanding_ratio": 0.9990000000000001,
+      "section": null,
+      "conv_price": 43.2,
+      "stock_price": 40.25,
+      "underlying_code": "6177",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "62433",
+      "name": "迅杰三",
+      "cb_price": 96.55,
+      "put_price": 100.0,
+      "put_date": "2027-06-25",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 3000.0,
+      "outstanding_ratio": 1.0,
+      "section": null,
+      "conv_price": 63.3,
+      "stock_price": 27.9,
+      "underlying_code": "6243",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "67531",
+      "name": "龍德造船一",
+      "cb_price": 109.9,
+      "put_price": 100.0,
+      "put_date": "2027-06-25",
+      "event": "到期",
+      "put_yield_pct": null,
+      "outstanding_lots": 5146.0,
+      "outstanding_ratio": 0.5146000000000001,
+      "section": null,
+      "conv_price": 115.6,
+      "stock_price": 127.0,
+      "underlying_code": "6753",
+      "src": "券商報價"
+    },
+    {
+      "code": "25304",
+      "name": "華建四",
+      "cb_price": 96.45,
+      "put_price": 100.5,
+      "put_date": "2027-06-30",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 7607.0,
+      "outstanding_ratio": 0.9508,
+      "section": null,
+      "conv_price": 29.5,
+      "stock_price": 17.3,
+      "underlying_code": "2530",
+      "src": "元大債券+統一證"
+    },
+    {
+      "code": "30401",
+      "name": "遠見一",
+      "cb_price": 97.9,
+      "put_price": 102.01,
+      "put_date": "2027-06-30",
+      "event": "賣回",
+      "put_yield_pct": null,
+      "outstanding_lots": 3478.0,
+      "outstanding_ratio": 0.6956,
+      "section": null,
+      "conv_price": 39.8,
+      "stock_price": 17.5,
+      "underlying_code": "3040",
+      "src": "元大債券+統一證"
     }
   ],
   "market_unquoted": {
@@ -24756,7 +26065,8 @@
         "moneyness": -0.0876712328767123,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1256"
       },
       {
         "cb_code": "12951",
@@ -24785,7 +26095,8 @@
         "moneyness": -0.23199999999999998,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1295"
       },
       {
         "cb_code": "13166",
@@ -24814,7 +26125,8 @@
         "moneyness": -0.5300578034682081,
         "guaranteed": true,
         "guarantor": "板信商業銀行股份有限公司",
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1316"
       },
       {
         "cb_code": "13382",
@@ -24843,7 +26155,8 @@
         "moneyness": -0.6355013550135502,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1338"
       },
       {
         "cb_code": "14363",
@@ -24872,7 +26185,8 @@
         "moneyness": -0.7082239720034995,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1436"
       },
       {
         "cb_code": "14364",
@@ -24901,7 +26215,8 @@
         "moneyness": -0.6205915813424345,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1436"
       },
       {
         "cb_code": "14723",
@@ -24930,7 +26245,8 @@
         "moneyness": -0.07505285412262153,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1472"
       },
       {
         "cb_code": "14743",
@@ -24959,7 +26275,8 @@
         "moneyness": -0.28686131386861313,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1474"
       },
       {
         "cb_code": "15364",
@@ -24988,7 +26305,8 @@
         "moneyness": -0.4102420596054288,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1536"
       },
       {
         "cb_code": "15952",
@@ -25018,7 +26336,8 @@
         "delist_date": "2027-01-08",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1595"
       },
       {
         "cb_code": "15984",
@@ -25047,7 +26366,8 @@
         "moneyness": -0.40595611285266453,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1598"
       },
       {
         "cb_code": "16095",
@@ -25076,7 +26396,8 @@
         "moneyness": -0.4553571428571429,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1609"
       },
       {
         "cb_code": "16231",
@@ -25105,7 +26426,8 @@
         "moneyness": -0.22413793103448276,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1623"
       },
       {
         "cb_code": "17272",
@@ -25134,7 +26456,8 @@
         "moneyness": -0.5077625570776256,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1727"
       },
       {
         "cb_code": "17863",
@@ -25163,7 +26486,8 @@
         "moneyness": -0.6143617021276595,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "1786"
       },
       {
         "cb_code": "20344",
@@ -25192,7 +26516,8 @@
         "moneyness": -0.13815789473684215,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2034"
       },
       {
         "cb_code": "21043",
@@ -25222,7 +26547,8 @@
         "delist_date": "2026-12-30",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2104"
       },
       {
         "cb_code": "22013",
@@ -25251,7 +26577,8 @@
         "moneyness": -0.6755102040816326,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2201"
       },
       {
         "cb_code": "22211",
@@ -25280,7 +26607,8 @@
         "moneyness": 0.3631937682570594,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2221"
       },
       {
         "cb_code": "22363",
@@ -25311,7 +26639,8 @@
         "moneyness": -0.3025283347863993,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2236"
       },
       {
         "cb_code": "23161",
@@ -25340,7 +26669,8 @@
         "moneyness": -0.04034229828850855,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2316"
       },
       {
         "cb_code": "23673",
@@ -25369,7 +26699,8 @@
         "moneyness": -0.13947990543735223,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2367"
       },
       {
         "cb_code": "23742",
@@ -25398,7 +26729,8 @@
         "moneyness": -0.28588516746411474,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2374"
       },
       {
         "cb_code": "24271",
@@ -25427,7 +26759,8 @@
         "moneyness": -0.2402343750000001,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2427"
       },
       {
         "cb_code": "24423",
@@ -25456,7 +26789,8 @@
         "moneyness": -0.4666666666666667,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2442"
       },
       {
         "cb_code": "24424",
@@ -25485,7 +26819,8 @@
         "moneyness": -0.4716981132075472,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2442"
       },
       {
         "cb_code": "24643",
@@ -25514,7 +26849,8 @@
         "moneyness": -0.057028514257128626,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2464"
       },
       {
         "cb_code": "24867",
@@ -25543,7 +26879,8 @@
         "moneyness": -0.541015625,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2486"
       },
       {
         "cb_code": "25284",
@@ -25572,7 +26909,8 @@
         "moneyness": -0.48219584569732943,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2528"
       },
       {
         "cb_code": "25303",
@@ -25601,7 +26939,8 @@
         "moneyness": -0.44426751592356684,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2530"
       },
       {
         "cb_code": "25304",
@@ -25630,7 +26969,8 @@
         "moneyness": -0.40847457627118644,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2530"
       },
       {
         "cb_code": "25305",
@@ -25659,7 +26999,8 @@
         "moneyness": -0.14878048780487807,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2530"
       },
       {
         "cb_code": "25483",
@@ -25688,7 +27029,8 @@
         "moneyness": 0.053811659192825045,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2548"
       },
       {
         "cb_code": "25484",
@@ -25717,7 +27059,8 @@
         "moneyness": 0.06624319419237756,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2548"
       },
       {
         "cb_code": "26417",
@@ -25746,7 +27089,8 @@
         "moneyness": -0.28207503473830475,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2641"
       },
       {
         "cb_code": "26418",
@@ -25775,7 +27119,8 @@
         "moneyness": -0.17640807651434642,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2641"
       },
       {
         "cb_code": "26461",
@@ -25804,7 +27149,8 @@
         "moneyness": -0.19859813084112155,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2646"
       },
       {
         "cb_code": "26462",
@@ -25833,7 +27179,8 @@
         "moneyness": -0.1910377358490566,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2646"
       },
       {
         "cb_code": "27323",
@@ -25862,7 +27209,8 @@
         "moneyness": -0.48805460750853247,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2732"
       },
       {
         "cb_code": "27561",
@@ -25891,7 +27239,8 @@
         "moneyness": -0.2704918032786886,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2756"
       },
       {
         "cb_code": "27562",
@@ -25920,7 +27269,8 @@
         "moneyness": -0.031104199066874005,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "2756"
       },
       {
         "cb_code": "30165",
@@ -25949,7 +27299,8 @@
         "moneyness": 0.022535211267605604,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3016"
       },
       {
         "cb_code": "30166",
@@ -25978,7 +27329,8 @@
         "moneyness": -0.3072519083969466,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3016"
       },
       {
         "cb_code": "30285",
@@ -26007,7 +27359,8 @@
         "moneyness": -0.3155844155844155,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3028"
       },
       {
         "cb_code": "30286",
@@ -26036,7 +27389,8 @@
         "moneyness": -0.22271386430678464,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3028"
       },
       {
         "cb_code": "30321",
@@ -26065,7 +27419,8 @@
         "moneyness": -0.4551463644948064,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3032"
       },
       {
         "cb_code": "30322",
@@ -26094,7 +27449,8 @@
         "moneyness": -0.4337585868498528,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3032"
       },
       {
         "cb_code": "30336",
@@ -26123,7 +27479,8 @@
         "moneyness": 0.4680050188205773,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3033"
       },
       {
         "cb_code": "30337",
@@ -26152,7 +27509,8 @@
         "moneyness": 0.05882352941176472,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3033"
       },
       {
         "cb_code": "30401",
@@ -26183,7 +27541,8 @@
         "moneyness": -0.6105527638190955,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3040"
       },
       {
         "cb_code": "31222",
@@ -26212,7 +27571,8 @@
         "moneyness": -0.574468085106383,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3122"
       },
       {
         "cb_code": "31352",
@@ -26241,7 +27601,8 @@
         "moneyness": -0.15296052631578938,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3135"
       },
       {
         "cb_code": "31413",
@@ -26270,7 +27631,8 @@
         "moneyness": -0.3566058002148228,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3141"
       },
       {
         "cb_code": "31414",
@@ -26299,7 +27661,8 @@
         "moneyness": -0.044657097288676284,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3141"
       },
       {
         "cb_code": "31415",
@@ -26328,7 +27691,8 @@
         "moneyness": -0.2679946229989002,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3141"
       },
       {
         "cb_code": "31471",
@@ -26351,7 +27715,8 @@
         "moneyness": 0.11451612903225805,
         "guaranteed": false,
         "guarantor": null,
-        "src": "統一證"
+        "src": "統一證",
+        "underlying_code": "3147"
       },
       {
         "cb_code": "31494",
@@ -26380,7 +27745,8 @@
         "moneyness": -0.14537444933920696,
         "guaranteed": true,
         "guarantor": "板信商業銀行",
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3149"
       },
       {
         "cb_code": "31882",
@@ -26409,7 +27775,8 @@
         "moneyness": -0.204225352112676,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3188"
       },
       {
         "cb_code": "32071",
@@ -26438,7 +27805,8 @@
         "moneyness": -0.6747202693335974,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3207"
       },
       {
         "cb_code": "32191",
@@ -26467,7 +27835,8 @@
         "moneyness": 0.13102409638554202,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3219"
       },
       {
         "cb_code": "32571",
@@ -26496,7 +27865,8 @@
         "moneyness": -0.49708029197080283,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3257"
       },
       {
         "cb_code": "32723",
@@ -26525,7 +27895,8 @@
         "moneyness": -0.7426900584795322,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3272"
       },
       {
         "cb_code": "32843",
@@ -26554,7 +27925,8 @@
         "moneyness": -0.39342161469457504,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3284"
       },
       {
         "cb_code": "32896",
@@ -26583,7 +27955,8 @@
         "moneyness": -0.09375,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3289"
       },
       {
         "cb_code": "33035",
@@ -26612,7 +27985,8 @@
         "moneyness": -0.11759425493716347,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3303"
       },
       {
         "cb_code": "33121",
@@ -26641,7 +28015,8 @@
         "moneyness": -0.5287114845938377,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3312"
       },
       {
         "cb_code": "33225",
@@ -26670,7 +28045,8 @@
         "moneyness": -0.6821941663038746,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3322"
       },
       {
         "cb_code": "33466",
@@ -26699,7 +28075,8 @@
         "moneyness": -0.5606060606060606,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3346"
       },
       {
         "cb_code": "34834",
@@ -26728,7 +28105,8 @@
         "moneyness": -0.620137299771167,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3483"
       },
       {
         "cb_code": "35482",
@@ -26757,7 +28135,8 @@
         "moneyness": -0.7528579205225912,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3548"
       },
       {
         "cb_code": "35483",
@@ -26786,7 +28165,8 @@
         "moneyness": -0.7176616915422886,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3548"
       },
       {
         "cb_code": "35642",
@@ -26815,7 +28195,8 @@
         "moneyness": -0.1390887290167867,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3564"
       },
       {
         "cb_code": "35914",
@@ -26844,7 +28225,8 @@
         "moneyness": -0.2662835249042147,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3591"
       },
       {
         "cb_code": "35972",
@@ -26873,7 +28255,8 @@
         "moneyness": -0.3422330097087378,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3597"
       },
       {
         "cb_code": "36053",
@@ -26902,7 +28285,8 @@
         "moneyness": 0.9897750511247443,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3605"
       },
       {
         "cb_code": "36841",
@@ -26931,7 +28315,8 @@
         "moneyness": 0.013429752066115741,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3684"
       },
       {
         "cb_code": "36872",
@@ -26960,7 +28345,8 @@
         "moneyness": -0.45602165087956703,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3687"
       },
       {
         "cb_code": "36873",
@@ -26989,7 +28375,8 @@
         "moneyness": -0.4839537869062901,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3687"
       },
       {
         "cb_code": "37075",
@@ -27018,7 +28405,8 @@
         "moneyness": 0.08354114713216965,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3707"
       },
       {
         "cb_code": "37151",
@@ -27047,7 +28435,8 @@
         "moneyness": 0.14665708123652044,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3715"
       },
       {
         "cb_code": "37152",
@@ -27076,7 +28465,8 @@
         "moneyness": 0.009493670886076,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "3715"
       },
       {
         "cb_code": "41136",
@@ -27105,7 +28495,8 @@
         "moneyness": -0.42542787286063566,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4113"
       },
       {
         "cb_code": "41237",
@@ -27134,7 +28525,8 @@
         "moneyness": -0.28291316526610644,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4123"
       },
       {
         "cb_code": "41238",
@@ -27163,7 +28555,8 @@
         "moneyness": -0.34526854219948844,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4123"
       },
       {
         "cb_code": "41239",
@@ -27192,7 +28585,8 @@
         "moneyness": -0.32984293193717273,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4123"
       },
       {
         "cb_code": "41295",
@@ -27221,7 +28615,8 @@
         "moneyness": -0.3024875621890548,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4129"
       },
       {
         "cb_code": "41372",
@@ -27250,7 +28645,8 @@
         "moneyness": -0.4271239282930632,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4137"
       },
       {
         "cb_code": "41645",
@@ -27279,7 +28675,8 @@
         "moneyness": -0.4392935982339956,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4164"
       },
       {
         "cb_code": "41981",
@@ -27308,7 +28705,8 @@
         "moneyness": 1.161172161172161,
         "guaranteed": true,
         "guarantor": "第一商業銀行股份有限公司",
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4198"
       },
       {
         "cb_code": "44163",
@@ -27337,7 +28735,8 @@
         "moneyness": -0.8768645357686453,
         "guaranteed": true,
         "guarantor": "第一商業銀行股份有限公司",
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4416"
       },
       {
         "cb_code": "44391",
@@ -27366,7 +28765,8 @@
         "moneyness": 0.028037383177570208,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4439"
       },
       {
         "cb_code": "44421",
@@ -27395,7 +28795,8 @@
         "moneyness": 0.12803532008830043,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4442"
       },
       {
         "cb_code": "45102",
@@ -27424,7 +28825,8 @@
         "moneyness": -0.1520347035736418,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4510"
       },
       {
         "cb_code": "45416",
@@ -27453,7 +28855,8 @@
         "moneyness": -0.16560509554140124,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4541"
       },
       {
         "cb_code": "45563",
@@ -27476,7 +28879,8 @@
         "moneyness": -0.14752858898024757,
         "guaranteed": true,
         "guarantor": "台中銀",
-        "src": "統一證"
+        "src": "統一證",
+        "underlying_code": "4556"
       },
       {
         "cb_code": "45691",
@@ -27505,7 +28909,8 @@
         "moneyness": -0.3490235353029544,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4569"
       },
       {
         "cb_code": "45721",
@@ -27534,7 +28939,8 @@
         "moneyness": -0.2774193548387097,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4572"
       },
       {
         "cb_code": "45811",
@@ -27563,7 +28969,8 @@
         "moneyness": -0.06972111553784865,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4581"
       },
       {
         "cb_code": "47602",
@@ -27592,7 +28999,8 @@
         "moneyness": -0.3565188172043011,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4760"
       },
       {
         "cb_code": "47721",
@@ -27621,7 +29029,8 @@
         "moneyness": -0.46456447080861696,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4772"
       },
       {
         "cb_code": "49067",
@@ -27650,7 +29059,8 @@
         "moneyness": -0.048684210526315774,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4906"
       },
       {
         "cb_code": "49166",
@@ -27679,7 +29089,8 @@
         "moneyness": 0.1875,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4916"
       },
       {
         "cb_code": "49231",
@@ -27708,7 +29119,8 @@
         "moneyness": -0.007501442585112428,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4923"
       },
       {
         "cb_code": "49731",
@@ -27737,7 +29149,8 @@
         "moneyness": -0.4221698113207547,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4973"
       },
       {
         "cb_code": "49793",
@@ -27766,7 +29179,8 @@
         "moneyness": 0.531018782014798,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4979"
       },
       {
         "cb_code": "49794",
@@ -27795,7 +29209,8 @@
         "moneyness": 0.32251720747295964,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "4979"
       },
       {
         "cb_code": "52121",
@@ -27824,7 +29239,8 @@
         "moneyness": 0.47410358565737054,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5212"
       },
       {
         "cb_code": "52441",
@@ -27853,7 +29269,8 @@
         "moneyness": -0.42386363636363633,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5244"
       },
       {
         "cb_code": "52452",
@@ -27882,7 +29299,8 @@
         "moneyness": -0.6,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5245"
       },
       {
         "cb_code": "52844",
@@ -27911,7 +29329,8 @@
         "moneyness": -0.5641471184477267,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5284"
       },
       {
         "cb_code": "52845",
@@ -27940,7 +29359,8 @@
         "moneyness": -0.5229793977812995,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5284"
       },
       {
         "cb_code": "52912",
@@ -27969,7 +29389,8 @@
         "moneyness": -0.31320754716981136,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5291"
       },
       {
         "cb_code": "53096",
@@ -27998,7 +29419,8 @@
         "moneyness": -0.25,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5309"
       },
       {
         "cb_code": "53097",
@@ -28027,7 +29449,8 @@
         "moneyness": -0.1346153846153847,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5309"
       },
       {
         "cb_code": "53211",
@@ -28056,7 +29479,8 @@
         "moneyness": -0.4683470105509965,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5321"
       },
       {
         "cb_code": "54391",
@@ -28085,7 +29509,8 @@
         "moneyness": -0.6508855585831064,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5439"
       },
       {
         "cb_code": "54573",
@@ -28114,7 +29539,8 @@
         "moneyness": -0.6014376996805112,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "5457"
       },
       {
         "cb_code": "61012",
@@ -28142,7 +29568,8 @@
         "moneyness": 0.006426735218509005,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6101"
       },
       {
         "cb_code": "61112",
@@ -28171,7 +29598,8 @@
         "moneyness": -0.5447761194029851,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6111"
       },
       {
         "cb_code": "61171",
@@ -28200,7 +29628,8 @@
         "moneyness": -0.2839195979899497,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6117"
       },
       {
         "cb_code": "61172",
@@ -28229,7 +29658,8 @@
         "moneyness": -0.24101198402130486,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6117"
       },
       {
         "cb_code": "61255",
@@ -28258,7 +29688,8 @@
         "moneyness": -0.6744815148782688,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6125"
       },
       {
         "cb_code": "61506",
@@ -28287,7 +29718,8 @@
         "moneyness": -0.12318029115341544,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6150"
       },
       {
         "cb_code": "61565",
@@ -28316,7 +29748,8 @@
         "moneyness": -0.2743055555555556,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6156"
       },
       {
         "cb_code": "61635",
@@ -28345,7 +29778,8 @@
         "moneyness": 0.635589785164167,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6163"
       },
       {
         "cb_code": "61743",
@@ -28374,7 +29808,8 @@
         "moneyness": -0.3017241379310345,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6174"
       },
       {
         "cb_code": "61777",
@@ -28403,7 +29838,8 @@
         "moneyness": -0.0497685185185186,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6177"
       },
       {
         "cb_code": "61794",
@@ -28432,7 +29868,8 @@
         "moneyness": -0.019927536231884035,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6179"
       },
       {
         "cb_code": "61828",
@@ -28461,7 +29898,8 @@
         "moneyness": 0.7009063444108761,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6182"
       },
       {
         "cb_code": "61843",
@@ -28490,7 +29928,8 @@
         "moneyness": -0.1601731601731603,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6184"
       },
       {
         "cb_code": "61994",
@@ -28519,7 +29958,8 @@
         "moneyness": 0.6550522648083623,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6199"
       },
       {
         "cb_code": "62075",
@@ -28544,7 +29984,8 @@
         "guarantee": "無",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券"
+        "src": "元大債券",
+        "underlying_code": "6207"
       },
       {
         "cb_code": "62076",
@@ -28569,7 +30010,8 @@
         "guarantee": "無",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券"
+        "src": "元大債券",
+        "underlying_code": "6207"
       },
       {
         "cb_code": "62433",
@@ -28598,7 +30040,8 @@
         "moneyness": -0.537124802527646,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6243"
       },
       {
         "cb_code": "62696",
@@ -28627,7 +30070,8 @@
         "moneyness": -0.48514851485148514,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6269"
       },
       {
         "cb_code": "62822",
@@ -28656,7 +30100,8 @@
         "moneyness": -0.2599557522123893,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6282"
       },
       {
         "cb_code": "64324",
@@ -28685,7 +30130,8 @@
         "moneyness": 0.2959317585301837,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6432"
       },
       {
         "cb_code": "64724",
@@ -28714,7 +30160,8 @@
         "moneyness": -0.22060630888979926,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6472"
       },
       {
         "cb_code": "64725",
@@ -28743,7 +30190,8 @@
         "moneyness": -0.1964097148891235,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6472"
       },
       {
         "cb_code": "64774",
@@ -28772,7 +30220,8 @@
         "moneyness": -0.5100401606425703,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6477"
       },
       {
         "cb_code": "64775",
@@ -28801,7 +30250,8 @@
         "moneyness": -0.4429223744292238,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6477"
       },
       {
         "cb_code": "65331",
@@ -28830,7 +30280,8 @@
         "moneyness": -0.1936021326224593,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6533"
       },
       {
         "cb_code": "65381",
@@ -28859,7 +30310,8 @@
         "moneyness": 0.5455426356589146,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6538"
       },
       {
         "cb_code": "65461",
@@ -28888,7 +30340,8 @@
         "moneyness": -0.6409722222222223,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6546"
       },
       {
         "cb_code": "65462",
@@ -28917,7 +30370,8 @@
         "moneyness": -0.3953216374269005,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6546"
       },
       {
         "cb_code": "65463",
@@ -28946,7 +30400,8 @@
         "moneyness": -0.34390862944162426,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6546"
       },
       {
         "cb_code": "65702",
@@ -28975,7 +30430,8 @@
         "moneyness": -0.17997487888031571,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6570"
       },
       {
         "cb_code": "65914",
@@ -29004,7 +30460,8 @@
         "moneyness": -0.620609220636663,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6591"
       },
       {
         "cb_code": "65971",
@@ -29033,7 +30490,8 @@
         "moneyness": -0.12661870503597117,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6597"
       },
       {
         "cb_code": "66034",
@@ -29062,7 +30520,8 @@
         "moneyness": -0.2546702249332825,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6603"
       },
       {
         "cb_code": "66163",
@@ -29087,7 +30546,8 @@
         "guarantee": "無",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券"
+        "src": "元大債券",
+        "underlying_code": "6616"
       },
       {
         "cb_code": "66292",
@@ -29118,7 +30578,8 @@
         "moneyness": -0.11688311688311692,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6629"
       },
       {
         "cb_code": "66581",
@@ -29147,7 +30608,8 @@
         "moneyness": -0.19444444444444442,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6658"
       },
       {
         "cb_code": "66642",
@@ -29176,7 +30638,8 @@
         "moneyness": -0.14496833216045035,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6664"
       },
       {
         "cb_code": "66801",
@@ -29205,7 +30668,8 @@
         "moneyness": -0.2759103641456583,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6680"
       },
       {
         "cb_code": "66931",
@@ -29234,7 +30698,8 @@
         "moneyness": -0.6536606751424814,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6693"
       },
       {
         "cb_code": "67062",
@@ -29263,7 +30728,8 @@
         "moneyness": -0.5204545454545455,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6706"
       },
       {
         "cb_code": "67681",
@@ -29292,7 +30758,8 @@
         "moneyness": -0.33518312985571586,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6768"
       },
       {
         "cb_code": "67711",
@@ -29321,7 +30788,8 @@
         "moneyness": -0.2969404861693211,
         "guaranteed": true,
         "guarantor": "台中商業銀行",
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6771"
       },
       {
         "cb_code": "67962",
@@ -29350,7 +30818,8 @@
         "moneyness": -0.5783132530120482,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6796"
       },
       {
         "cb_code": "68032",
@@ -29379,7 +30848,8 @@
         "moneyness": -0.18680600914435008,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6803"
       },
       {
         "cb_code": "68211",
@@ -29408,7 +30878,8 @@
         "moneyness": -0.13486608200995487,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6821"
       },
       {
         "cb_code": "68301",
@@ -29437,7 +30908,8 @@
         "moneyness": 1.001366120218579,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6830"
       },
       {
         "cb_code": "68351",
@@ -29467,7 +30939,8 @@
         "delist_date": "2027-01-18",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6835"
       },
       {
         "cb_code": "68401",
@@ -29496,7 +30969,8 @@
         "moneyness": -0.09582689335394134,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6840"
       },
       {
         "cb_code": "68431",
@@ -29525,7 +30999,8 @@
         "moneyness": -0.3321917808219178,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6843"
       },
       {
         "cb_code": "68461",
@@ -29556,7 +31031,8 @@
         "moneyness": -0.4604221635883905,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6846"
       },
       {
         "cb_code": "68462",
@@ -29587,7 +31063,8 @@
         "moneyness": -0.4442934782608695,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6846"
       },
       {
         "cb_code": "68621",
@@ -29616,7 +31093,8 @@
         "moneyness": -0.5033871808233455,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6862"
       },
       {
         "cb_code": "68631",
@@ -29645,7 +31123,8 @@
         "moneyness": -0.6783867631851086,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6863"
       },
       {
         "cb_code": "68701",
@@ -29675,7 +31154,8 @@
         "stock_vol65": 0.0,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6870"
       },
       {
         "cb_code": "68702",
@@ -29705,7 +31185,8 @@
         "stock_vol65": 0.0,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6870"
       },
       {
         "cb_code": "68732",
@@ -29734,7 +31215,8 @@
         "moneyness": -0.8258157389635317,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6873"
       },
       {
         "cb_code": "68741",
@@ -29763,7 +31245,8 @@
         "moneyness": -0.08666666666666667,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6874"
       },
       {
         "cb_code": "68901",
@@ -29792,7 +31275,8 @@
         "moneyness": -0.49473684210526314,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6890"
       },
       {
         "cb_code": "68902",
@@ -29821,7 +31305,8 @@
         "moneyness": -0.49217096910706726,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6890"
       },
       {
         "cb_code": "68941",
@@ -29850,7 +31335,8 @@
         "moneyness": 0.11808552373479797,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6894"
       },
       {
         "cb_code": "69031",
@@ -29879,7 +31365,8 @@
         "moneyness": -0.4576979832759469,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6903"
       },
       {
         "cb_code": "69032",
@@ -29908,7 +31395,8 @@
         "moneyness": -0.40373174689021096,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6903"
       },
       {
         "cb_code": "69041",
@@ -29937,7 +31425,8 @@
         "moneyness": 0.006415396952686336,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6904"
       },
       {
         "cb_code": "69571",
@@ -29966,7 +31455,8 @@
         "moneyness": 1.521881838074398,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6957"
       },
       {
         "cb_code": "69821",
@@ -29995,7 +31485,8 @@
         "moneyness": -0.45072697899838443,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6982"
       },
       {
         "cb_code": "69822",
@@ -30024,7 +31515,8 @@
         "moneyness": -0.4342762063227954,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "6982"
       },
       {
         "cb_code": "74022",
@@ -30053,7 +31545,8 @@
         "moneyness": -0.25761943986820435,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7402"
       },
       {
         "cb_code": "75561",
@@ -30082,7 +31575,8 @@
         "moneyness": 0.3243084167157151,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7556"
       },
       {
         "cb_code": "75562",
@@ -30111,7 +31605,8 @@
         "moneyness": 0.3497300539892023,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7556"
       },
       {
         "cb_code": "76101",
@@ -30140,7 +31635,8 @@
         "moneyness": 0.16865468820776086,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7610"
       },
       {
         "cb_code": "76311",
@@ -30171,7 +31667,8 @@
         "moneyness": -0.34533333333333327,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7631"
       },
       {
         "cb_code": "77111",
@@ -30200,7 +31697,8 @@
         "moneyness": -0.38,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7711"
       },
       {
         "cb_code": "77381",
@@ -30229,7 +31727,8 @@
         "moneyness": -0.07339449541284404,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7738"
       },
       {
         "cb_code": "77431",
@@ -30258,7 +31757,8 @@
         "moneyness": -0.14222222222222214,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "7743"
       },
       {
         "cb_code": "80282",
@@ -30287,7 +31787,8 @@
         "moneyness": -0.0606725146198831,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8028"
       },
       {
         "cb_code": "80426",
@@ -30316,7 +31817,8 @@
         "moneyness": 0.17826825127334467,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8042"
       },
       {
         "cb_code": "80872",
@@ -30345,7 +31847,8 @@
         "moneyness": -0.631979695431472,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8087"
       },
       {
         "cb_code": "80924",
@@ -30374,7 +31877,8 @@
         "moneyness": -0.3448275862068966,
         "guaranteed": true,
         "guarantor": "陽信商業銀行",
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8092"
       },
       {
         "cb_code": "80962",
@@ -30403,7 +31907,8 @@
         "moneyness": -0.6923076923076923,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8096"
       },
       {
         "cb_code": "80963",
@@ -30432,7 +31937,8 @@
         "moneyness": -0.6863253402462735,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8096"
       },
       {
         "cb_code": "81042",
@@ -30461,7 +31967,8 @@
         "moneyness": -0.6977707916547585,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8104"
       },
       {
         "cb_code": "81114",
@@ -30490,7 +31997,8 @@
         "moneyness": -0.32258064516129037,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8111"
       },
       {
         "cb_code": "811210",
@@ -30519,7 +32027,8 @@
         "moneyness": 0.13956834532374107,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8112"
       },
       {
         "cb_code": "811211",
@@ -30548,7 +32057,8 @@
         "moneyness": -0.12097669256381793,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8112"
       },
       {
         "cb_code": "81551",
@@ -30578,7 +32088,8 @@
         "delist_date": "2027-01-14",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8155"
       },
       {
         "cb_code": "81552",
@@ -30607,7 +32118,8 @@
         "moneyness": -0.5310650887573964,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8155"
       },
       {
         "cb_code": "81715",
@@ -30636,7 +32148,8 @@
         "moneyness": -0.5185185185185185,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8171"
       },
       {
         "cb_code": "83742",
@@ -30665,7 +32178,8 @@
         "moneyness": -0.483358547655068,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8374"
       },
       {
         "cb_code": "84223",
@@ -30694,7 +32208,8 @@
         "moneyness": -0.25,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8422"
       },
       {
         "cb_code": "84312",
@@ -30723,7 +32238,8 @@
         "moneyness": -0.3544117647058824,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8431"
       },
       {
         "cb_code": "84332",
@@ -30752,7 +32268,8 @@
         "moneyness": -0.4634285714285714,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8433"
       },
       {
         "cb_code": "84333",
@@ -30781,7 +32298,8 @@
         "moneyness": -0.4846322722283205,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8433"
       },
       {
         "cb_code": "84381",
@@ -30810,7 +32328,8 @@
         "moneyness": -0.44823788546255505,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8438"
       },
       {
         "cb_code": "84424",
@@ -30839,7 +32358,8 @@
         "moneyness": -0.1489583333333333,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8442"
       },
       {
         "cb_code": "84624",
@@ -30868,7 +32388,8 @@
         "moneyness": 0.07415107415107403,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8462"
       },
       {
         "cb_code": "84673",
@@ -30897,7 +32418,8 @@
         "moneyness": -0.6036446469248291,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8467"
       },
       {
         "cb_code": "84762",
@@ -30926,7 +32448,8 @@
         "moneyness": -0.11538461538461542,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8476"
       },
       {
         "cb_code": "84781",
@@ -30955,7 +32478,8 @@
         "moneyness": -0.6635566864574498,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8478"
       },
       {
         "cb_code": "89278",
@@ -30984,7 +32508,8 @@
         "moneyness": -0.7546603814013285,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8927"
       },
       {
         "cb_code": "89366",
@@ -31013,7 +32538,8 @@
         "moneyness": -0.2737154150197628,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "8936"
       },
       {
         "cb_code": "98026",
@@ -31042,7 +32568,8 @@
         "moneyness": -0.30722891566265054,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9802"
       },
       {
         "cb_code": "99063",
@@ -31071,7 +32598,8 @@
         "moneyness": -0.740317775571003,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9906"
       },
       {
         "cb_code": "99353",
@@ -31101,7 +32629,8 @@
         "delist_date": "2026-12-30",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9935"
       },
       {
         "cb_code": "99412",
@@ -31129,7 +32658,8 @@
         "moneyness": -0.5959232613908874,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9941"
       },
       {
         "cb_code": "99587",
@@ -31159,7 +32689,8 @@
         "delist_date": "2027-01-22",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9958"
       },
       {
         "cb_code": "99588",
@@ -31189,7 +32720,8 @@
         "delist_date": "2027-01-22",
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9958"
       },
       {
         "cb_code": "99589",
@@ -31218,7 +32750,8 @@
         "moneyness": -0.265909090909091,
         "guaranteed": false,
         "guarantor": null,
-        "src": "元大債券+統一證"
+        "src": "元大債券+統一證",
+        "underlying_code": "9958"
       }
     ]
   }
