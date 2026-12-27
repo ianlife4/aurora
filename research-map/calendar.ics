@@ -523,14 +523,6 @@ SUMMARY:📣 6285 啟碁 法說/業績發表會
 DESCRIPTION:官方公告場次（MOPS）。地點：線上會議。覆蓋中的外資：Goldman Sachs。法說當天到隔天為外資報告高峰。
 END:VEVENT
 BEGIN:VEVENT
-UID:conf-3035@foreign-research-map
-DTSTAMP:20260810T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270130
-SUMMARY:📊 3035 智原 法說/財報窗口（推估）
-DESCRIPTION:依上次事件日 2026-10-27 +91 天推估，誤差約±1週。屆時預期發報告的外資：BofA、Daiwa、UBS。歷史規律：82% 的目標價調整在法說當天發布。
-END:VEVENT
-BEGIN:VEVENT
 UID:conf-3037@foreign-research-map
 DTSTAMP:20260810T000000Z
 DTSTART;VALUE=DATE:20270124
