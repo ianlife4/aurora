@@ -49,11 +49,20 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
 
+      # 財報比較面板 (esb.html 右側滑出): 概況資料 PDF 的財報表格 + FinMind 同業數字 → esb_fin.json
+      - name: Fetch esb financial comparison
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python ipo-radar/fetch_esb_fin.py
+        env:
+          PYTHONIOENCODING: utf-8
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json
+          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json
           if git diff --cached --quiet; then
             echo "No changes"
           else

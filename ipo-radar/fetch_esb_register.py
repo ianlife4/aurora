@@ -14,12 +14,15 @@
        ⚠ 同一檔會出現「登錄日以後的日期」= 追加推薦券商 (例: 7956 啟賦 11/19 元大追加), 不是登錄時的價格。
   4. POST /www/zh-tw/emerging/recomSearch: 現役興櫃股票的全部推薦券商, 主辦證券商欄 'V' (登錄後才有)。
   5. TWSE ISIN strMode=2/4/5: 目前市場 (XQ 後綴: 上市櫃 .TW / 興櫃 .TE) + 產業別。
+  6. 公司基本資料開放資料 (興櫃/上櫃 TPEx OpenAPI、上市 TWSE OpenAPI) 的「實收資本額」= 目前資本額 (董事長同源)。
+       PDF 上的是登錄當時的, 之後增資就舊了 (7911 PDF 4 億 → 現在 6 億), 而且約兩成 PDF 讀不到
+       → 官方值優先, 還沒登錄 (官方名單沒有) 的才用 PDF。每次抓到就存進快取 basic, 抓不到時沿用。
 
 「認購價格」≠ 承銷價: 興櫃沒有公開承銷, 這是推薦證券商登錄前自己認購的價格, 也是興櫃首日參考價。
 ⚠ 櫃買擋 Cloudflare Worker, 這支只在 GHA / 本機跑; headers 抄 fetch_auction_monitor.py 的配方。
 Idempotent: 內容沒變就不改檔。
 """
-import csv, datetime, io, json, os, re, sys, time
+import csv, datetime, html, io, json, os, re, sys, time
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -241,6 +244,40 @@ def isin_info():
 
 
 # ---------------------------------------------------------------- 2. PDF 解析
+_TPEX_F = {"code": "SecuritiesCompanyCode", "name": "CompanyAbbreviation",
+           "cap": "Paidin.Capital.NTDollars", "shares": "IssueShares", "chair": "Chairman"}
+BASICS = (       # (網址, 欄位對照)
+    (TPEX + "/openapi/v1/mopsfin_t187ap03_R", _TPEX_F),
+    (TPEX + "/openapi/v1/mopsfin_t187ap03_O", _TPEX_F),
+    ("https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+     {"code": "公司代號", "name": "公司簡稱", "cap": "實收資本額", "shares": "已發行普通股數或TDR原股發行股數",
+      "chair": "董事長"}),
+)
+
+
+def fetch_basics():
+    """{代號: {name, chair, cap 目前實收資本額(元), shares 已發行股數}}。三個市場各自容錯。"""
+    out = {}
+    for url, k in BASICS:
+        try:
+            r = S.get(url, timeout=60)
+            r.raise_for_status()
+            n = 0
+            for x in r.json():
+                num = {f: str(x.get(k[f]) or "").replace(",", "").strip() for f in ("cap", "shares")}
+                b = {f: int(v) for f, v in num.items() if v.isdigit() and int(v) > 0}
+                if b.get("cap"):
+                    for f in ("name", "chair"):           # 證交所的罕用字會給 &#28201; 這種寫法
+                        b[f] = html.unescape(str(x.get(k[f]) or "")).strip()
+                    out.setdefault(str(x.get(k["code"]) or "").strip(), b)
+                    n += 1
+            if not n:
+                print("  (基本資料 %s 沒有任何實收資本額, 欄位可能改名)" % url.rsplit("/", 1)[-1])
+        except Exception as e:
+            print("  (基本資料 %s 抓取失敗: %s)" % (url.rsplit("/", 1)[-1], str(e)[:80]))
+    return out
+
+
 LABELS = (("認購日期", "date"), ("認購股數", "shares"), ("比率", "pct"), ("認購價格", "price"))
 
 
@@ -634,7 +671,7 @@ def get_pdf(url):
 
 
 # ---------------------------------------------------------------- 合併
-def merge(row, pdf, recom, csv_rows, isin):
+def merge(row, pdf, recom, csv_rows, isin, basics):
     code, reg = row["code"], row["date"]
     out = {k: row[k] for k in ("code", "name", "date", "par", "web")}
     u = row["pdf"]                       # 只收櫃買自己的路徑/網址 (頁面會把它當連結)
@@ -713,6 +750,14 @@ def merge(row, pdf, recom, csv_rows, isin):
     # OCR 偶爾讀丟「千元」單位 (7926 讀成 150018 元) → 不合理的資本額寧可空白, 不硬猜乘 1000
     if out.get("cap") and not (10_000_000 <= out["cap"] <= 500_000_000_000):
         out.pop("cap")
+    b = basics.get(code) or {}            # 官方目前的資料優先 (PDF 是登錄當時的)
+    if b.get("chair"):
+        out["chair"] = b["chair"]
+    if b.get("cap"):
+        out["cap"] = b["cap"]
+        src["cap"] = "tpex"
+    elif out.get("cap"):
+        src["cap"] = "pdf"
     mk, ind = (isin.get(code) or (None, ""))
     if ind:
         out["ind"] = ind
@@ -798,14 +843,19 @@ def main():
     codes = {r["code"] for r in rows}
     cache["csv"] = {k: v for k, v in cache["csv"].items() if v["code"] in codes}
     cache["ver"] = PARSER_VER
+    fresh = {c: {"cap": b["cap"], "chair": b["chair"]} for c, b in fetch_basics().items() if c in codes}
+    basics = {**(cache.get("basic") or {}), **fresh}
+    cache["basic"] = {c: v for c, v in basics.items() if c in codes}
 
-    out_rows = [merge(r, cache["pdf"].get(r["pdf"]), recom, csv_rows, isin) for r in rows]
+    out_rows = [merge(r, cache["pdf"].get(r["pdf"]), recom, csv_rows, isin, basics) for r in rows]
     # 新的在上; 預定日是空白/「未定」(roc_to_date 回 None) 的排在同組最前面, 不能讓 int('') 整批崩
     out_rows.sort(key=lambda x: (x["status"] != "soon", -(roc_to_date(x["date"]) or datetime.date.max).toordinal()))
 
     miss_role = [x["code"] for x in out_rows if not any(b.get("role") == "主辦" for b in x["brokers"])]
     miss_price = [x["code"] for x in out_rows if not any(b.get("price") for b in x["brokers"])]
-    print("主辦缺 %d 家 %s / 認購價缺 %d 家 %s" % (len(miss_role), miss_role[:12], len(miss_price), miss_price[:12]))
+    miss_cap = [x["code"] for x in out_rows if not x.get("cap")]
+    print("主辦缺 %d 家 %s / 認購價缺 %d 家 %s / 資本額缺 %d 家 %s" % (
+        len(miss_role), miss_role[:12], len(miss_price), miss_price[:12], len(miss_cap), miss_cap[:12]))
 
     payload = {"updated": datetime.datetime.now(TW).strftime("%Y-%m-%d %H:%M"), "rows": out_rows}
     new = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))

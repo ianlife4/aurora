@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
+  color-scheme:dark;
   --bg:#0E1116; --panel:#161B23; --panel2:#1C232E; --line:#252D3A;
   --text:#E8ECF1; --dim:#8A94A3; --faint:#5A6474;
   --twse:#4D9FE8; --tpex:#E8654D;
@@ -15,7 +16,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Noto Sans TC",system-ui,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.wrap{max-width:1400px;margin:0 auto;padding:22px 16px 60px}
 
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .brand{font-size:24px;font-weight:900;letter-spacing:.06em}
@@ -55,6 +56,8 @@ label.tick input{accent-color:var(--gold);width:16px;height:16px}
 
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;min-width:960px}
+/* 夠寬就不用橫向捲動框, 表頭才能黏在視窗上緣 */
+@media (min-width:1400px){.tblwrap{overflow:visible} .tblwrap th:first-child{border-top-left-radius:10px} .tblwrap th:last-child{border-top-right-radius:10px}}
 th{font-size:12px;color:var(--faint);letter-spacing:.1em;text-align:left;padding:10px 12px;
   border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--panel);z-index:1}
 td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
@@ -155,7 +158,7 @@ footer b{color:var(--dim)}
 <thead><tr>
   <th><input type="checkbox" id="selAll" checked title="全選/全不選"></th>
   <th class="sortable" data-k="code">代號</th><th class="sortable" data-k="name">公司</th><th class="sortable" data-k="market">市場</th><th class="sortable" data-k="apply">申請日</th>
-  <th>審議進度（申請→審議→核准→掛牌）</th><th class="sortable" data-k="status">狀態</th><th class="sortable" data-k="listing">掛牌日</th><th class="sortable" data-k="uw">承銷商</th><th class="mono sortable" data-k="price">承銷價</th><th>備註</th>
+  <th>審議進度（申請→審議→核准→掛牌）</th><th class="sortable" data-k="status">狀態</th><th class="sortable" data-k="listing">掛牌日</th><th class="sortable" data-k="uw">承銷商</th><th class="sortable" data-k="price">承銷價</th><th>備註</th>
 </tr></thead>
 <tbody id="tb"><tr><td colspan="11"><div class="loading">資料載入中…</div></td></tr></tbody>
 </table></div>
@@ -165,11 +168,12 @@ footer b{color:var(--dim)}
   <b>更新</b>：GitHub Actions 每日台灣時間約 08:40 / 19:40。<br>
   <b>預計掛牌／競拍價</b>：交易所表上的掛牌日要等真的掛牌才填；已核准的案件若已排競拍，掛牌日顯示競拍資料的「預計」日期、承銷價顯示「競拍」結果（投標期間顯示投標日）。
   <b>待確認</b>：核准超過 90 天、競拍資料卻查不到，可能延後、展延或另有變化，請自行查證（搜尋框打「待確認」可只看這些）。<br>
-  <b>XQ 匯出</b>：原生 .dsl 格式，匯入後取代同名商品組合「掛牌」不會累積重複；
+  <b>XQ 匯出</b>：原生 .dsl 格式，匯入後直接更新「掛牌」組合、不會累積重複；依主辦承銷商分次標題；
   代碼後綴依市場：未掛牌（興櫃）為 .TE、已上市櫃為 .TW；勾「含已上市櫃」後已掛牌者一併輸出；撤件不匯出。
 </footer>
 </div>
 
+<script src="xq_dsl.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -265,7 +269,7 @@ function visible(){
     if(mkt!=="all"&&r.market!==mkt)return false;
     if(stf!=="all"){
       if(r.status!==stf)return false;
-    }else if(r.status==="listed"&&!$("#incListed").checked)return false;
+    }else if(r.status==="listed"&&!$("#incListed").checked&&!q)return false;   // 有搜尋時連已上市櫃一起找
     if(q&&!(r.code.includes(q)||r.name.includes(q)||(r.uw||"").includes(q)||(q==="待確認"&&r.stale)))return false;
     return true;
   });
@@ -297,72 +301,7 @@ function render(){
   $("#xqn").textContent=exportSet().length;
 }
 
-// ---- XQ .dsl (CFB/OLE2) — 抄自 stock-dash earnings 頁驗證過的 builder ----
-var SEC=512, MINI=64, MINI_CUTOFF=4096;
-var FREE=0xFFFFFFFF, EOC=0xFFFFFFFE, FATSECT=0xFFFFFFFD;
-// 組合名「掛牌」Big5 = B1 BE B5 50 (TextEncoder 不支援 Big5, 寫死)
-var GROUP_BIG5=new Uint8Array([0xB1,0xBE,0xB5,0x50]);
-function asciiBytes(s){var o=new Uint8Array(s.length);for(var i=0;i<s.length;i++)o[i]=s.charCodeAt(i)&0xFF;return o;}
-function concatBytes(a){var t=0,i;for(i=0;i<a.length;i++)t+=a[i].length;var o=new Uint8Array(t),f=0;for(i=0;i<a.length;i++){o.set(a[i],f);f+=a[i].length;}return o;}
-function newGuid(){
-  if(typeof crypto!=="undefined"&&crypto.randomUUID)return crypto.randomUUID().toUpperCase();
-  var hx="0123456789ABCDEF",g="";for(var i=0;i<32;i++)g+=hx[Math.floor(Math.random()*16)];
-  return g.slice(0,8)+"-"+g.slice(8,12)+"-"+g.slice(12,16)+"-"+g.slice(16,20)+"-"+g.slice(20,32);
-}
-function writeDirEntry(view,bytes,off,name,etype,color,left,right,child,startSec,size){
-  var nameLen=(name.length+1)*2;
-  for(var i=0;i<name.length;i++){var c=name.charCodeAt(i);bytes[off+i*2]=c&0xFF;bytes[off+i*2+1]=(c>>8)&0xFF;}
-  view.setUint16(off+64,nameLen,true);
-  bytes[off+66]=etype;bytes[off+67]=color;
-  view.setInt32(off+68,left,true);view.setInt32(off+72,right,true);view.setInt32(off+76,child,true);
-  view.setUint32(off+116,startSec>>>0,true);view.setUint32(off+120,size>>>0,true);view.setUint32(off+124,0,true);
-}
-function buildXqDsl(stocks){
-  var guid=newGuid();
-  var head=asciiBytes("1,"+guid+";");
-  var tailStr=","+stocks.map(function(s){return s.code+(s.suffix!=null?s.suffix:".TW");}).join(",");
-  var tail=asciiBytes(tailStr);
-  var fcsl=concatBytes([head,GROUP_BIG5,tail]);
-  var fcslLen=fcsl.length, fcslInMini=fcslLen<MINI_CUTOFF;
-  var fcslMiniSecs=fcslInMini?Math.ceil(fcslLen/MINI):0;
-  var miniSecs=2+fcslMiniSecs, miniStreamBytes=miniSecs*MINI;
-  var miniStreamRegular=Math.ceil(miniStreamBytes/SEC);
-  var fcslRegularSecs=fcslInMini?0:Math.ceil(fcslLen/SEC);
-  var miniStreamFirstSec=3;
-  var fcslFirstSec=fcslInMini?-1:miniStreamFirstSec+miniStreamRegular;
-  var totalSecs=3+miniStreamRegular+fcslRegularSecs;
-  var buf=new Uint8Array((1+totalSecs)*SEC), view=new DataView(buf.buffer);
-  buf.set([0xD0,0xCF,0x11,0xE0,0xA1,0xB1,0x1A,0xE1],0);
-  view.setUint16(24,0x003E,true);view.setUint16(26,0x0003,true);view.setUint16(28,0xFFFE,true);
-  view.setUint16(30,9,true);view.setUint16(32,6,true);
-  view.setUint32(40,0,true);view.setUint32(44,1,true);view.setUint32(48,1,true);
-  view.setUint32(56,MINI_CUTOFF,true);view.setUint32(60,2,true);view.setUint32(64,1,true);
-  view.setUint32(68,FREE,true);view.setUint32(76,0,true);
-  for(var k=1;k<109;k++)view.setUint32(76+k*4,FREE,true);
-  var fatOff=SEC;
-  for(var i=0;i<128;i++)view.setUint32(fatOff+i*4,FREE,true);
-  view.setUint32(fatOff+0,FATSECT,true);view.setUint32(fatOff+4,EOC,true);view.setUint32(fatOff+8,EOC,true);
-  for(var i2=0;i2<miniStreamRegular;i2++){var cur=3+i2;view.setUint32(fatOff+cur*4,i2===miniStreamRegular-1?EOC:cur+1,true);}
-  if(!fcslInMini)for(var i3=0;i3<fcslRegularSecs;i3++){var c2=fcslFirstSec+i3;view.setUint32(fatOff+c2*4,i3===fcslRegularSecs-1?EOC:c2+1,true);}
-  var dirOff=SEC*2;
-  writeDirEntry(view,buf,dirOff+0,"Root Entry",5,0,-1,-1,2,miniStreamFirstSec,miniSecs*MINI);
-  writeDirEntry(view,buf,dirOff+128,"_SSHeader_",2,0,-1,-1,-1,0,36);
-  writeDirEntry(view,buf,dirOff+256,"FileHeadFileCount",2,1,1,3,-1,1,4);
-  writeDirEntry(view,buf,dirOff+384,"FileContentSymbolList_0",2,0,-1,-1,-1,fcslInMini?2:fcslFirstSec,fcslLen);
-  var mfatOff=SEC*3;
-  for(var m=0;m<128;m++)view.setUint32(mfatOff+m*4,FREE,true);
-  view.setUint32(mfatOff+0,EOC,true);view.setUint32(mfatOff+4,EOC,true);
-  if(fcslInMini)for(var n=0;n<fcslMiniSecs;n++){var mc=2+n;view.setUint32(mfatOff+mc*4,n===fcslMiniSecs-1?EOC:mc+1,true);}
-  var mso=SEC*(1+miniStreamFirstSec);
-  buf[mso+4]=0x54;buf[mso+5]=0x65;buf[mso+6]=0x73;buf[mso+7]=0x74;
-  buf[mso+MINI]=1;
-  if(fcslInMini)buf.set(fcsl,mso+2*MINI);
-  if(!fcslInMini)buf.set(fcsl,SEC*(1+fcslFirstSec));
-  return buf;
-}
-function pad(n){return String(n).padStart(2,"0");}
-function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
-
+// ---- XQ 匯出 (.dsl 格式與次標題在 xq_dsl.js) ----
 $("#xq").onclick=()=>{
   const rows=exportSet();
   if(!rows.length){alert("目前篩選下沒有可匯出的公司");return;}
@@ -371,13 +310,7 @@ $("#xq").onclick=()=>{
   // 本頁多數是還沒掛牌的興櫃 → .TE; 掛牌後才換 .TW。
   // (.TWO 是 Yahoo 慣例, XQ 抓不到; 裸代碼會被 XQ 匯入器整批丟棄 — 兩者都實測過)
   // r.xq 由抓取器每日向 TWSE ISIN 問市場後寫入 (權威); 舊資料沒有才退回狀態推論
-  const stocks=rows.map(r=>({code:r.code, suffix:r.xq||((r.status==="listed")?".TW":".TE")}));
-  const seen=new Set(), uniq=stocks.filter(s=>!seen.has(s.code)&&seen.add(s.code));
-  const blob=new Blob([buildXqDsl(uniq)],{type:"application/octet-stream"});
-  const url=URL.createObjectURL(blob), a=document.createElement("a");
-  a.href=url; a.download="XQ自選股_掛牌_"+today()+".dsl";
-  document.body.appendChild(a); a.click();
-  setTimeout(()=>{try{document.body.removeChild(a);URL.revokeObjectURL(url);}catch(e){}},0);
+  XqDsl.download("掛牌",XqDsl.groupByLead(rows,r=>r.uw,r=>r.xq||(r.status==="listed"?".TW":".TE")));
 };
 
 // ---- 控制列 ----
