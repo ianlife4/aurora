@@ -908,7 +908,7 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
     <button class="btn btn-sm" id="issResetSortBtn" title="回到「依流程進度」預設排序">↻ 依進度</button>
     <button class="btn btn-sm" id="issViewToggle" title="切換 卡片進度視圖 / 傳統表格">🎯 進度視圖</button>
     <span class="xq-groups" id="issXqGroups" title="勾選要匯出到 XQ 的階段 (點一下切換,畫線=不匯)"></span>
-    <button class="btn btn-sm btn-xq" id="issExportXqBtn" type="button" title="匯出 XQ 原生 .dsl (組合名「CB」) — 只匯左邊勾選階段的公司,同一公司多檔 CB 自動去重。&#10;匯入 XQ 會直接取代同名商品組合,不會 append 累積。">📥 匯出 XQ .dsl<span class="count-badge" id="issExportXqCount"></span></button>
+    <button class="btn btn-sm btn-xq" id="issExportXqBtn" type="button" title="匯出 XQ 原生 .dsl (組合名「CB」) — 只匯左邊勾選階段的公司,同一公司多檔 CB 自動去重。&#10;重複匯入 XQ 會直接取代上次匯入的那一組,不會累積。">📥 匯出 XQ .dsl<span class="count-badge" id="issExportXqCount"></span></button>
     <span class="grow"></span>
     <button class="btn" id="addIssBtn">＋ 新增</button>
   </div>
@@ -7114,7 +7114,8 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
 /* ========== XQ 自選股匯出 (issuance master) → .dsl 版 (2026-05-17) ========== */
 // 把目前篩選後的已發行 CB 收斂成不重複股票,匯出 XQ 原生 .dsl (CFB / OLE2)
 // 同一檔股票若有多檔 CB (例如 光寶科一/光寶科二) 只會出現一次。
-// .dsl 匯入 XQ 會「取代」同名「CB」商品組合,不會 append → 不會累積重複
+// XQ 認組合只看檔案裡的 GUID、不看名稱 (2026-12-27 實測) → GUID 寫死 (XQ_GROUP_ID),重複匯入才會取代同一個「CB」組合;
+// 每次換新會累積成「CB(1)」「CB(2)」。各匯出頁 (掛牌雷達 / 法說會 / 營收 / CBAS) 的 GUID 必須彼此不同。
 // 註: XQ 內部 .dsl 不分上市/上櫃,所有台股一律存 `.TW` — 跟著 XQ 慣例走才能正確匯入。
 
 // === XQ .dsl (CFB / OLE2) binary writer ===
@@ -7124,14 +7125,10 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
 var XQ_SEC = 512, XQ_MINI = 64, XQ_MINI_CUTOFF = 4096;
 var XQ_FREE = 0xFFFFFFFF, XQ_EOC = 0xFFFFFFFE, XQ_FATSECT = 0xFFFFFFFD;
 var XQ_GROUP_BIG5 = new Uint8Array([0x43, 0x42]);  // "CB"
+var XQ_GROUP_ID = '7CFD7B97-2F05-4CA1-A815-980ECED2944C';
 
 function xqAscii(s){ var o=new Uint8Array(s.length); for(var i=0;i<s.length;i++) o[i]=s.charCodeAt(i)&0xFF; return o; }
 function xqConcat(arrs){ var t=0; for(var i=0;i<arrs.length;i++) t+=arrs[i].length; var o=new Uint8Array(t),off=0; for(var j=0;j<arrs.length;j++){ o.set(arrs[j],off); off+=arrs[j].length; } return o; }
-function xqGuid(){
-  if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID().toUpperCase();
-  var hex='0123456789ABCDEF', g=''; for (var i=0;i<32;i++) g+=hex[Math.floor(Math.random()*16)];
-  return g.slice(0,8)+'-'+g.slice(8,12)+'-'+g.slice(12,16)+'-'+g.slice(16,20)+'-'+g.slice(20,32);
-}
 function xqDirEntry(view, bytes, off, name, etype, color, left, right, child, startSec, size){
   var nameLen = (name.length + 1) * 2;
   for (var i=0;i<name.length;i++){ var c=name.charCodeAt(i); bytes[off+i*2]=c&0xFF; bytes[off+i*2+1]=(c>>8)&0xFF; }
@@ -7142,7 +7139,7 @@ function xqDirEntry(view, bytes, off, name, etype, color, left, right, child, st
   view.setUint32(off+120, size>>>0, true); view.setUint32(off+124, 0, true);
 }
 function buildXqDsl(stocks){
-  var head = xqAscii('1,' + xqGuid() + ';');
+  var head = xqAscii('1,' + XQ_GROUP_ID + ';');
   var tail = xqAscii(',' + stocks.map(function(s){return s.code+'.TW';}).join(','));
   var fcsl = xqConcat([head, XQ_GROUP_BIG5, tail]);
   var fcslLen = fcsl.length;
