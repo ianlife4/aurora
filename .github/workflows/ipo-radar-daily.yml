@@ -59,11 +59,20 @@ jobs:
           PYTHONIOENCODING: utf-8
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
 
+      # stock-dash 上方搜尋框的小索引 (Duet 優化08 SHELL-1): 合併 CB管理/雷達/興櫃登錄/IPO 競拍/興櫃處置預警
+      # Worker 免費版 CPU 撐不住在線上整包 parse 大檔, 所以在這裡先合併好. 壞掉不影響雷達資料
+      - name: Build search index
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python build_search_index.py
+        env:
+          PYTHONIOENCODING: utf-8
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json ipo-radar/fin
+          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json ipo-radar/fin search_index.json
           if git diff --cached --quiet; then
             echo "No changes"
           else
