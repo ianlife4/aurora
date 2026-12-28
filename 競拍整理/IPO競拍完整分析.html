@@ -3555,6 +3555,76 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     return '<span class="tag" style="background:'+bg+';color:'+color+';border:1px solid '+bdr+';">'+label+'</span>';
   }
 
+  // 截標日＋剩餘天數（Duet 優化11 IPO-8）。用台北日期算；已過或狀態已是待開標/已結標一律「已截標」，不出負數
+  function bidEndCell(a) {
+    const be = a.bid_end || '';
+    const p = be.split('/');
+    if (p.length !== 3) return '<div><span style="color:var(--t3);">截標日</span><br><strong>'+(be||'未取得')+'</strong></div>';
+    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }); // YYYY-MM-DD
+    const t = todayStr.split('-');
+    const diff = Math.round((Date.UTC(+p[0], +p[1]-1, +p[2]) - Date.UTC(+t[0], +t[1]-1, +t[2])) / 86400000);
+    let tag;
+    if (a.status === 'awaiting_result' || a.status === 'closed' || diff < 0) tag = '<span style="color:var(--t3);">已截標</span>';
+    else if (diff === 0) tag = '<span style="color:#f06d8a;">今天截標</span>';
+    else tag = '<span style="color:'+(diff <= 2 ? '#f06d8a' : '#f5b733')+';">剩 '+diff+' 天</span>';
+    return '<div><span style="color:var(--t3);">截標日</span><br><strong>'+be+'</strong> '+tag+'</div>';
+  }
+
+  // 投標試算：比例一律讀該案欄位（margin_pct %、win_fee_rate %、process_fee 元／每張投標單），缺欄位顯示「未取得」
+  function bidCalcNum(v) { const n = parseFloat(v); return (v === '' || v == null || isNaN(n)) ? null : n; }
+  function bidCalcHtml(a) {
+    const minBid = bidCalcNum(a.min_bid_price);
+    const ph = minBid ? '底價 ' + fmtPrice(minBid) : '輸入投標價';
+    const inp = 'width:100%;box-sizing:border-box;background:var(--bg);color:var(--t1);border:1px solid var(--bdr);border-radius:6px;padding:6px 8px;font-size:1em;';
+    return '<div class="bid-calc" data-code="'+a.code+'" style="margin:10px 0;padding:12px;border:1px dashed var(--bdr);border-radius:10px;font-size:.88em;">' +
+      '<div style="font-weight:bold;margin-bottom:8px;">🧮 投標試算 <span style="color:var(--t3);font-weight:normal;font-size:.9em;">（只試算，不代表建議價）</span></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;align-items:end;">' +
+        '<label><span style="color:var(--t3);">投標價（元）</span><br><input class="bc-price" type="number" inputmode="decimal" step="0.01" min="0" placeholder="'+ph+'" style="'+inp+'"></label>' +
+        '<label><span style="color:var(--t3);">張數</span><br><input class="bc-lots" type="number" inputmode="numeric" step="1" min="1" value="1" style="'+inp+'"></label>' +
+      '</div>' +
+      '<div class="bc-out" style="margin-top:10px;"></div>' +
+    '</div>';
+  }
+  function bidCalcUpdate(box, a) {
+    const out = box.querySelector('.bc-out');
+    const price = bidCalcNum(box.querySelector('.bc-price').value);
+    const lots = bidCalcNum(box.querySelector('.bc-lots').value);
+    const mPct = bidCalcNum(a.margin_pct), fRate = bidCalcNum(a.win_fee_rate), pFee = bidCalcNum(a.process_fee);
+    const NA = '<span style="color:var(--t3);">未取得</span>';
+    const rateTxt = '保證金 '+(mPct==null?'未取得':mPct+'%')+'｜得標手續費 '+(fRate==null?'未取得':fRate+'%')+'｜處理費 '+(pFee==null?'未取得':'$'+fmtNum(pFee)+'／每張投標單');
+    if (!(price > 0) || !(lots >= 1) || Math.floor(lots) !== lots) {
+      out.innerHTML = '<div style="color:var(--t3);">輸入投標價與張數（整數）後顯示。'+rateTxt+'</div>';
+      return;
+    }
+    const shares = lots * 1000, amt = price * shares;
+    const margin = mPct == null ? null : amt * mPct / 100;
+    const winFee = fRate == null ? null : amt * fRate / 100;
+    const perShare = (fRate == null || pFee == null) ? null : price * (1 + fRate / 100) + pFee / shares;
+    const cell = (l, v, s) => '<div><span style="color:var(--t3);">'+l+'</span><br><strong>'+v+'</strong>'+(s?'<div style="color:var(--t3);font-size:.85em;">'+s+'</div>':'')+'</div>';
+    const warn = (bidCalcNum(a.min_bid_price) && price < bidCalcNum(a.min_bid_price)) ? '<div style="color:#f06d8a;margin-top:6px;">⚠ 低於最低投標價 '+fmtPrice(a.min_bid_price)+'，此價不能投</div>' : '';
+    out.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">' +
+      cell('投標金額', '$'+fmtNum(amt), fmtNum(lots)+' 張 × 1,000 股') +
+      cell('保證金', margin==null?NA:'$'+fmtNum(Math.round(margin)), mPct==null?'':'投標金額 × '+mPct+'%') +
+      cell('得標手續費', winFee==null?NA:'$'+fmtNum(Math.round(winFee)), fRate==null?'':'得標價款 × '+fRate+'%') +
+      cell('含費成本（每股）', perShare==null?NA:'$'+fmtNum(perShare, 2), (fRate==null||pFee==null)?'':'投標價×(1+'+fRate+'%)＋處理費 '+fmtNum(pFee)+'÷'+fmtNum(shares)+' 股') +
+      '</div>' + warn +
+      '<div style="color:var(--t3);margin-top:6px;font-size:.85em;">'+rateTxt+'。處理費以「全部張數填同一張投標單」計；分多張單出價每張單各收一次。截止日帳上要有保證金＋處理費'+((margin!=null&&pFee!=null)?'＝$'+fmtNum(Math.round(margin+pFee)):'')+'。</div>';
+  }
+  // 事件委派：兩個分頁的卡片共用
+  window.__bidCalcData = {};
+  document.addEventListener('input', function(e) {
+    const box = e.target.closest && e.target.closest('.bid-calc');
+    if (!box) return;
+    const a = window.__bidCalcData[box.getAttribute('data-code')];
+    if (a) bidCalcUpdate(box, a);
+  });
+  function bidCalcInitAll(root) {
+    (root || document).querySelectorAll('.bid-calc').forEach(box => {
+      const a = window.__bidCalcData[box.getAttribute('data-code')];
+      if (a) bidCalcUpdate(box, a);
+    });
+  }
+
   function renderMonitor(data) {
     if (!data) {
       document.getElementById('monitor-active').innerHTML = '<p style="color:#f06d8a;">無法載入資料。請先執行 <code style="color:#f5b733;">python fetch_auction_monitor.py</code> 更新資料。</p>';
@@ -3583,6 +3653,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       el.innerHTML = '<p>目前無進行中或即將開標的案件</p>';
     } else {
       el.innerHTML = active.map(a => {
+        window.__bidCalcData[a.code] = a;
         const borderColor = a.status === 'bidding' ? '#f06d8a' : a.status === 'upcoming' ? '#f5b733' : '#5fa8ff';
         return '<div style="background:var(--bg);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--bdr);border-left:5px solid '+borderColor+';">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
@@ -3595,6 +3666,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
             '<div><span style="color:var(--t3);">類型</span><br><strong>'+(a.is_cb?'轉換公司債':a.issue_type)+'</strong></div>' +
             '<div><span style="color:var(--t3);">競拍方式</span><br><strong>'+(a.auction_method||'-')+'</strong></div>' +
             '<div><span style="color:var(--t3);">投標期間</span><br><strong>'+a.bid_start+' ~ '+a.bid_end+'</strong></div>' +
+            bidEndCell(a) +
             '<div><span style="color:var(--t3);">開標日</span><br><strong>'+a.open_date+'</strong></div>' +
             '<div><span style="color:var(--t3);">撥券日</span><br><strong>'+a.listing_date+'</strong></div>' +
             '<div><span style="color:var(--t3);">競拍張數</span><br><strong>'+fmtNum(a.lot_qty)+' 張</strong></div>' +
@@ -3604,8 +3676,10 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
             '<div><span style="color:var(--t3);">處理費</span><br><strong>$'+fmtNum(a.process_fee)+'</strong></div>' +
             '<div><span style="color:var(--t3);">主辦券商</span><br><strong>'+a.underwriter+'</strong></div>' +
           '</div>' +
+          bidCalcHtml(a) +
         '</div>';
       }).join('');
+      bidCalcInitAll(el);
     }
 
     const closed = data.auctions.filter(a => a.status === 'closed');
@@ -4197,9 +4271,11 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
           '<div><span style="color:var(--t3);">最低投標價</span><br><strong style="color:#f5b733;">$'+fmtPrice(a.min_bid_price)+'</strong></div>' +
           '<div><span style="color:var(--t3);">競拍張數</span><br><strong>'+fmtNum(a.lot_qty)+' 張</strong></div>' +
           '<div><span style="color:var(--t3);">投標期間</span><br><strong>'+a.bid_start+' ~ '+a.bid_end+'</strong></div>' +
+          bidEndCell(a) +
           '<div><span style="color:var(--t3);">開標日</span><br><strong style="color:'+od.color+';">'+od.text+'</strong></div>' +
           '<div><span style="color:var(--t3);">主辦券商</span><br><strong>'+a.underwriter+'</strong></div>' +
         '</div>'; })() +
+        (window.__bidCalcData[a.code] = a, bidCalcHtml(a)) +
         discountHtml +
         finHtml +
         heatHtml +
@@ -4216,6 +4292,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
         ) +
       '</div>';
     }).join('');
+    bidCalcInitAll(el);
 
     // 初次渲染時沒有當日成交資料：不畫當日低／日均（以前用興櫃×0.92/×0.97 補值，不是真成交價，已拿掉）。
     // 盤中抓到即時價（有真實 low/avg）時 renderEmRangeOverlay 才會畫，並把「無資料」提示藏起來。
