@@ -1,4 +1,7 @@
 {"keep_days":30,"changes":[
+{"date":"2026-12-28","seen":"2026-12-28","code":"7881","name":"科明","market":"tpex","apply":"115/06/30","from":"approve","to":"listed"},
+{"date":"2026-12-28","seen":"2026-12-28","code":"7762","name":"吉晟生","market":"tpex","apply":"115/08/24","from":"approve","to":"listed"},
+{"date":"2026-12-28","seen":"2026-12-28","code":"6599","name":"普達系統","market":"tpex","apply":"115/07/31","from":"approve","to":"listed"},
 {"date":"2026-12-24","seen":"2026-12-24","code":"7915","name":"廌家科技","market":"tpex","apply":"115/10/28","from":"committee","to":"board"},
 {"date":"2026-12-24","seen":"2026-12-24","code":"7912","name":"新聿科","market":"tpex","apply":"115/10/27","from":"committee","to":"board"},
 {"date":"2026-12-24","seen":"2026-12-24","code":"7879","name":"益材科技","market":"tpex","apply":"115/10/22","from":"committee","to":"board"},
