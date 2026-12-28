@@ -556,8 +556,9 @@ class Funds:
 
 
 def write_json(path, obj):
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path + ".tmp", "w", encoding="utf-8") as f:  # 寫到一半被砍掉不會留下壞檔
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"), sort_keys=path == FUND)
+    os.replace(path + ".tmp", path)
 
 
 QUOTES = [                                                 # (網址, 代號欄, 價格欄, 至少要有幾家)

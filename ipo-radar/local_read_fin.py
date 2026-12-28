@@ -1,9 +1,12 @@
 """掃描檔的財報表格: 在 ProArt 本機用地端 Qwen 看圖讀出來 → ipo-radar/fin/<代號>.json (src=local)
 
 雲端 (GHA) 的 fetch_esb_fin.py 只拉得到文字版 PDF; 掃描檔會標 src=scan, 由這支補。免費、不出這台電腦。
-    py -3.12 local_read_fin.py            # 補所有還沒讀的
-    py -3.12 local_read_fin.py 7913 7926  # 只讀指定代號 (已讀過也重讀)
-跑完再跑 fetch_esb_fin.py 算同業比較, 然後 commit + push (用 --publish 會一起做)。
+    python local_read_fin.py            # 補所有還沒讀的
+    python local_read_fin.py 7913 7926  # 只讀指定代號 (已讀過也重讀)
+跑完再跑 fetch_esb_fin.py 算同業比較, 然後 commit + push (用 --publish 會一起做)。有哪家沒讀成結束碼是 3。
+
+平常不用手動跑: ProArt 排程 EsbFinLocalRead 每天 20:20 跑 local_daily.py → 這支。
+python 要用有裝 rapidocr_onnxruntime 的那個 (C:\\Users\\J.Chun\\scripts\\esb_fin_daily\\venv), 系統的 3.12 沒裝。
 
 - 顯示卡: 用 CB 的 llm_local.LocalLLM (同一把 llm_server.lock, 跟條款卡/法說會 OCR/夜間翻譯輪流),
   每 PER_LOCK 頁放鎖一次, 別人排隊時不會被卡太久。每頁約 20 秒、一家約 5 頁。
@@ -19,6 +22,7 @@ import fetch_esb_register as E
 LLM_DIR = os.environ.get("CB_AUTOMATION", r"C:\Users\J.Chun\Desktop\總資料\CB\automation")
 WORK = os.environ.get("ESB_FIN_WORK") or os.path.join(tempfile.gettempdir(), "esb_fin_read")     # PDF 與讀圖結果, 可續跑
 PER_LOCK = 8
+MAX_NEW = 10                                               # 一次最多補幾家 (平常一天 0~3 家), 其他隔天再補, 不要整晚佔著顯示卡
 PROMPT = """這是一頁台灣公司公開文件的圖片。請只處理圖片裡的「表格」，照下面規則輸出 Markdown：
 1. 每個表格：先寫一行「### 」加表格標題（照原文，沒有標題就寫「### 無標題」），標題旁或表格上方有寫單位時，下一行寫「單位：」加原文；再把表格逐格轉成 Markdown 表格。
    欄名、列名照抄繁體中文；數字逐字照抄（含逗號、小數點、%、括號、負號、減號），不換算、不四捨五入、不補算、不加總。
@@ -65,21 +69,34 @@ def load(p):
             return json.load(f)
 
 
+def fresh(code, url):
+    """同代號換了新版 PDF → 舊的下載、文字、讀圖結果都不能再用"""
+    tag = path("src", code + ".json")
+    if load(tag) != url:
+        for d in ("pdf", "txt", "qwen"):
+            for fn in os.listdir(path(d, "")):
+                if re.match(code + r"[._]", fn):
+                    os.unlink(path(d, fn))
+        F.write_json(tag, url)
+
+
 def pages_of(code, info):
-    """要讀哪幾頁: 先用快速文字 (文字層, 沒有就 rapidocr 低解析) 找關鍵字; 沒裝 rapidocr 就整份都讀 (一家多 1~2 分鐘)"""
+    """要讀哪幾頁: 先用快速文字 (文字層, 沒有就 rapidocr 低解析) 找關鍵字"""
     import pymupdf
+    fresh(code, info["pdf"])
     pdf = path("pdf", code + ".pdf")
     if not os.path.exists(pdf):
         blob = E.get_pdf(info["pdf"].replace(E.TPEX, ""))
-        with open(pdf, "wb") as f:
+        with open(pdf + ".tmp", "wb") as f:
             f.write(blob)
+        os.replace(pdf + ".tmp", pdf)
     P = load(path("txt", code + ".json"))
     if P is None:
         P, ocr = [], importlib.util.find_spec("rapidocr_onnxruntime")
         for p in pymupdf.open(pdf):
             t = p.get_text()
-            if len(t.strip()) < 60 and not ocr:
-                return list(range(1, pymupdf.open(pdf).page_count + 1))
+            if len(t.strip()) < 60 and not ocr:            # 不知道認購價格那段到哪一頁為止, 會把股東、客戶當成同業
+                raise RuntimeError("這個 python 沒裝 rapidocr_onnxruntime, 掃描檔不能讀 (要用哪個 python 見檔頭)")
             if len(t.strip()) < 60:
                 r, _ = E.ocr_engine()(p.get_pixmap(dpi=110).tobytes("png"))
                 t = "\n".join(x[1] for x in (r or []))
@@ -170,6 +187,32 @@ def pick(a, b):
     return out
 
 
+def recheck(c, pages, text):
+    """第一次讀完有問題的表格 → 要用高解析度重讀的頁"""
+    out, t = [], pick(text, got(c, pages))
+    lost = {F.TITLE[k] for k in F.KEYS for m in F.missing(t) if m.startswith(F.TITLE[k])}
+    for x in t:
+        if x["title"] in lost or x["id"] == "fr" and F.run_checks(t)[1] or F.run_checks([x])[1]:
+            out += [(c, q, 260) for q in (x["page"], x["page"] + 1) if q in pages]
+    return out
+
+
+def save(c, info, pages, text, raw, basics):
+    tabs = pick(text, pick(got(c, pages), got(c, pages, 260)))
+    peer = F.parse_peers(raw["text"], basics, c)
+    if raw["blank"] >= raw["pages"] / 2 or not peer["codes"]:      # 掃描檔, 或文字層沒有同業表
+        peer = peers_of(c, pages, basics)
+    for t in tabs:
+        if t not in text:
+            t["ocr"] = 1
+    ok, bad = F.run_checks(tabs)
+    F.write_json(os.path.join(F.FIN_DIR, c + ".json"), {
+        "name": info["name"], "pdf": info["pdf"], "ver": F.PARSER_VER, "src": "local",
+        "tables": tabs, "peer": peer, "checks": {"ok": ok, "bad": bad}})
+    print("%s %s: %s 驗算 %d 過 %d 不符, 同業 %s" % (c, info["name"], "/".join(t["id"] + ("*" if t.get("ocr") else "") for t in tabs),
+          ok, len(bad), " ".join(peer["codes"]) or "無"), flush=True)
+
+
 def main(argv):
     publish = "--publish" in argv
     only = [a for a in argv if not a.startswith("-")]
@@ -186,51 +229,47 @@ def main(argv):
     todo = [c for c in rows if (c in only if only else need(c)) and rows[c].get("pdf")]
     print("要讀 %d 家: %s" % (len(todo), " ".join(todo)), flush=True)
     if not todo:
-        return
+        return []
+    if not only and len(todo) > MAX_NEW:
+        print("一次最多 %d 家, 其他下次再讀" % MAX_NEW, flush=True)
+        todo = todo[:MAX_NEW]
     basics, pages, text, raw = E.fetch_basics(), {}, {}, {}
     if len(basics) < 2000:                                 # 少一個市場就會漏同業, 而且這支讀完不會再重讀
         sys.exit("公司基本資料只有 %d 家, 晚點再跑" % len(basics))
     for c in todo:
         try:
-            pages[c] = pages_of(c, rows[c])
+            want = pages_of(c, rows[c])
             with open(path("pdf", c + ".pdf"), "rb") as f:
                 raw[c] = F.parse_isolated(f.read())
             text[c] = F.tables_from(raw[c]["grids"])       # 文字版 PDF 直接拉到的表格 (比看圖準, 優先用)
+            pages[c] = want
         except Exception as e:
             print("  %s 開檔失敗: %s" % (c, str(e)[:100]), flush=True)
-    read_pages([(c, p, 200) for c in pages for p in pages[c]])
+    for _ in range(2):                                     # 第二輪只補第一輪逾時或失敗的頁
+        read_pages([(c, p, 200) for c in pages for p in pages[c]])
     for c in list(pages):                                  # 有頁沒讀成功 (模型沒起來、逾時) → 這家先不寫, 下次再補
         lack = [p for p in pages[c] if not os.path.exists(path("qwen", "%s_p%d.json" % (c, p)))]
         if lack:
             print("%s %s: 第 %s 頁沒讀到, 下次再跑" % (c, rows[c]["name"], lack), flush=True)
             del pages[c]
     again = [(c, p, 260) for c in pages for p in pages[c] if page(c, p) is None]
+    done = []
     for c in pages:
-        t = pick(text[c], got(c, pages[c]))
-        lost = {F.TITLE[k] for k in F.KEYS for m in F.missing(t) if m.startswith(F.TITLE[k])}
-        for x in t:
-            if x["title"] in lost or x["id"] == "fr" and F.run_checks(t)[1] or F.run_checks([x])[1]:
-                again += [(c, q, 260) for q in (x["page"], x["page"] + 1) if q in pages[c]]
+        try:
+            again += recheck(c, pages[c], text[c])
+        except Exception as e:                             # 一家的表格太怪不能擋住其他家
+            print("  %s 驗算失敗: %s" % (c, str(e)[:100]), flush=True)
     again = list(dict.fromkeys(again))
     read_pages(again)                                      # 驗算不符、缺重要列、被截斷的那幾頁提高解析度重讀
     for c in pages:
-        tabs = pick(text[c], pick(got(c, pages[c]), got(c, pages[c], 260)))
-        scan = raw[c]["blank"] >= raw[c]["pages"] / 2
-        peer = F.parse_peers(raw[c]["text"], basics, c)
-        if scan or not peer["codes"]:
-            peer = peers_of(c, pages[c], basics)
-        for t in tabs:
-            if t not in text[c]:
-                t["ocr"] = 1
-        ok, bad = F.run_checks(tabs)
-        F.write_json(os.path.join(F.FIN_DIR, c + ".json"), {
-            "name": rows[c]["name"], "pdf": rows[c]["pdf"], "ver": F.PARSER_VER, "src": "local",
-            "tables": tabs, "peer": peer, "checks": {"ok": ok, "bad": bad}})
-        print("%s %s: %s 驗算 %d 過 %d 不符, 同業 %s" % (c, rows[c]["name"], "/".join(t["id"] + ("*" if t.get("ocr") else "") for t in tabs),
-              ok, len(bad), " ".join(peer["codes"]) or "無"), flush=True)
-    if publish:
+        try:
+            save(c, rows[c], pages[c], text[c], raw[c], basics)
+            done.append(c)
+        except Exception as e:
+            print("  %s 整理失敗: %s" % (c, str(e)[:100]), flush=True)
+    if publish and done:
         root = os.path.join(F.HERE, "..")
-        run = lambda *a: subprocess.run(["git", "-C", root] + list(a)).returncode
+        run = lambda *a: subprocess.run(["git", "-C", root] + list(a), timeout=600).returncode
 
         def commit():
             run("add", "ipo-radar/fin", "ipo-radar/esb_fin.json")
@@ -238,14 +277,22 @@ def main(argv):
                 sys.exit("commit 失敗")
             # fin/*.json 是單行檔, 雲端同時更新過一定衝突 → 以這次讀的為準 (rebase 時 theirs = 正要接上去的這份)
             if run("pull", "--rebase", "--autostash", "-X", "theirs", "-q", "origin", "main"):
-                run("rebase", "--abort")                   # 這個 clone CB 發佈也在用, 不能停在 rebase 中途
+                run("rebase", "--abort")                   # 手動在平常那份 clone 跑時, CB 發佈也在用, 不能停在 rebase 中途
                 sys.exit("接不上遠端, 已還原; commit 還在本機, 請手動處理")
         commit()                                           # 先接上雲端最新的, 再算同業比較
-        subprocess.run([sys.executable, os.path.join(F.HERE, "fetch_esb_fin.py")], check=True)
+        subprocess.run([sys.executable, os.path.join(F.HERE, "fetch_esb_fin.py")], check=True, timeout=1800)
         commit()
-        if run("push", "-q", "origin", "HEAD:main"):
+        for _ in range(3):
+            if not run("push", "-q", "origin", "HEAD:main"):
+                break
+            commit()                                       # 剛好有別的排程先推了 → 接上去再推
+        else:
             sys.exit("push 失敗")
+    return [c for c in todo if c not in done]
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    undone = main(sys.argv[1:])
+    if undone:
+        print("沒讀成: %s" % " ".join(undone), flush=True)
+        sys.exit(3)
