@@ -562,12 +562,25 @@ $("#tb").addEventListener("change",e=>{
 });
 
 // ---- 載入 ----
+// RAD-3 (2026-12-28):「資料更新」只在內容有變時才改(idempotent) → 拆成「最後變動」＋「最後檢查」。
+//   最後檢查 = GitHub Actions ipo-radar-daily 最近一次成功跑完的時間 (公開 API,不另外 commit 小檔);讀不到就不顯示
+function addLastCheck(el){
+  fetch("https://api.github.com/repos/ianlife4/aurora/actions/workflows/ipo-radar-daily.yml/runs?status=success&per_page=1")
+    .then(r=>r.ok?r.json():null).then(j=>{
+      const run=j&&j.workflow_runs&&j.workflow_runs[0]; if(!run)return;
+      const t=new Date(Date.parse(run.updated_at)+8*3600e3), p=n=>String(n).padStart(2,"0");
+      const s=document.createElement("span");
+      s.textContent=` · 最後檢查 ${t.getUTCFullYear()}-${p(t.getUTCMonth()+1)}-${p(t.getUTCDate())} ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`;
+      s.title="排程最近一次成功跑完的時間;內容沒變時「最後變動」不會跟著改";
+      el.appendChild(s);
+    }).catch(()=>{});
+}
 const getJson=u=>fetch(u+"?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
 Promise.all([getJson("esb.json"),getJson("esb_fin.json").catch(()=>({cos:{}}))]).then(([d,f])=>{   // 財報面板抓不到不影響清單
   DATA=d.rows||[]; FIN=f.cos||{};
   // 沒有即將登錄的公司時, 預設就勾「含已登錄」, 免得一進來是空表
   if(!DATA.some(r=>r.status==="soon"))$("#incReg").checked=true;
-  $("#sub").textContent=`櫃買「最近登錄興櫃公司」· 公司概況資料的主辦／協辦推薦券商與認購價格 · 資料更新 ${d.updated}`;
+  $("#sub").textContent=`櫃買「最近登錄興櫃公司」· 公司概況資料的主辦／協辦推薦券商與認購價格 · 最後變動 ${d.updated}`;addLastCheck($("#sub"));
   stats();render();hashFin();
 }).catch(e=>{
   $("#tb").innerHTML='<tr><td colspan="13"><div class="loading">資料載入失敗：'+esc(e.message)+'</div></td></tr>';
