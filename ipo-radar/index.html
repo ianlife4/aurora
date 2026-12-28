@@ -304,7 +304,7 @@ function aucLink(r){
 const LV={apply:"申請",committee:"審議會",board:"董事會通過",approve:"核准",listed:"掛牌",dead:"撤件"};
 function renderChanges(list){
   const box=$("#chg"), h3=box.querySelector("h3").outerHTML;
-  const now=new Date(), cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-7);
+  const now=new Date(), cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);   // 含今天共 7 天
   const cutS=`${cut.getFullYear()}-${String(cut.getMonth()+1).padStart(2,"0")}-${String(cut.getDate()).padStart(2,"0")}`;
   const items=(list||[]).filter(c=>(c.seen||c.date)>=cutS)
     .sort((a,b)=>b.date.localeCompare(a.date)||a.code.localeCompare(b.code));

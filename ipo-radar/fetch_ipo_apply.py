@@ -286,6 +286,10 @@ def diff_changes(old_rows, new_rows, seen):
         if o and LEVEL_RANK[to] <= LEVEL_RANK[frm]:
             continue
         ev = roc_date(r.get(LEVEL_DATE.get(to, ""), ""))
+        # 關卡日期早於偵測日 30 天以上 = 不是新變動 (ISIN 抓不到時舊案重新冒出來、或 30 天保留期過後
+        # 同一案再被記一次), 不記 (2026-12-28 審查建議)
+        if ev and (datetime.date.fromisoformat(seen) - ev).days > KEEP_DAYS:
+            continue
         date = ev.isoformat() if ev and ev.isoformat() <= seen else seen
         out.append({"date": date, "seen": seen, "code": r["code"], "name": r.get("name", ""),
                     "market": r.get("market", ""), "apply": r.get("apply", ""), "from": frm, "to": to})
