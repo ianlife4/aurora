@@ -102,6 +102,19 @@ td input[type=checkbox],th input[type=checkbox]{accent-color:var(--gold);width:1
 .soon .d{font:600 13px var(--mono);color:var(--text);min-width:86px}
 .soon .left{font:12px var(--mono);color:var(--gold);margin-left:auto}
 .soon .empty{color:var(--dim);font-size:13px}
+/* 近 7 天變動（RAD-2） */
+.chg{border-left-color:var(--gold)}
+.chg h3{color:var(--gold)}
+.chg .d{min-width:92px}
+.chg .mv{font-size:12px;color:var(--dim)}
+.chg .mv b{color:var(--text);font-weight:700}
+.chg .mv b.up{color:var(--ok)} .chg .mv b.dead{color:var(--faint)}
+.chg .pick{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit;display:inline-flex;gap:8px;align-items:baseline}
+.chg .pick:hover .name{text-decoration:underline}
+.chg .pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 競拍案連到 IPO 競拍分析（RAD-4） */
+a.auc{display:block;font:11px var(--mono);color:#7fd0f5;text-decoration:none;margin-top:2px;white-space:nowrap}
+a.auc:hover{text-decoration:underline}
 th.sortable{cursor:pointer;user-select:none}
 th.sortable:hover{color:var(--text)}
 th.sortable .ar{color:var(--gold);margin-left:3px}
@@ -128,6 +141,8 @@ footer b{color:var(--dim)}
 </header>
 
 <section class="soon" id="soon" aria-label="未來 14 天掛牌"><h3>未來 14 天掛牌<small>14 個平日內、已有預計掛牌日的，依日期排</small></h3><div class="empty">資料載入中…</div></section>
+
+<section class="soon chg" id="chg" aria-label="近 7 天變動"><h3>近 7 天變動<small>關卡往前走或新進榜（申請→審議會→董事會通過→核准→掛牌；撤件），點公司可在下表搜尋</small></h3><div class="empty">資料載入中…</div></section>
 
 <div class="stats">
   <div class="stat hot"><span>審議中</span><b id="s-wait">—</b></div>
@@ -167,6 +182,8 @@ footer b{color:var(--dim)}
   <b>資料來源</b>：臺灣證券交易所「申請上市公司」＋ 櫃買中心「申請上櫃公司」（近三年在途與近兩年歷史）·
   <b>更新</b>：GitHub Actions 每日台灣時間約 08:40 / 19:40。<br>
   <b>預計掛牌／競拍價</b>：交易所表上的掛牌日要等真的掛牌才填；已核准的案件若已排競拍，掛牌日顯示競拍資料的「預計」日期、承銷價顯示「競拍」結果（投標期間顯示投標日）。
+  <b>底拍／截標</b>：已排競拍的案件在承銷價欄下方列出底拍價（最低投標價）與截標日，點下去開 IPO 競拍分析頁的那一案。
+  <b>近 7 天變動</b>：每次資料更新時逐檔比對關卡，日期是交易所表上該關卡的日期（滑過看何時出現在表上）；紀錄保留 30 天。日期一律顯示西元。<br>
   <b>待確認</b>：核准超過 90 天、競拍資料卻查不到，可能延後、展延或另有變化，請自行查證（搜尋框打「待確認」可只看這些）。<br>
   <b>XQ 匯出</b>：原生 .dsl 格式，匯入後直接更新「掛牌」組合、不會累積重複；依主辦承銷商分次標題；
   代碼後綴依市場：未掛牌（興櫃）為 .TE、已上市櫃為 .TW；勾「含已上市櫃」後已掛牌者一併輸出；撤件不匯出。
@@ -185,6 +202,11 @@ function rocToDate(s){
   const m=/^(\d{2,3})\/(\d{2})\/(\d{2})$/.exec(s||"");
   return m?new Date(+m[1]+1911, +m[2]-1, +m[3]):null;
 }
+// RAD-5：畫面一律顯示西元（資料檔仍是民國，別的程式在讀，不改格式）
+function ad(s){
+  const m=/^(\d{2,3})\/(\d{1,2})\/(\d{1,2})$/.exec(String(s||"").trim());
+  return m?`${+m[1]+1911}/${m[2].padStart(2,"0")}/${m[3].padStart(2,"0")}`:String(s||"");
+}
 function daysAgo(s){
   const d=rocToDate(s); if(!d)return 1e9;
   return (Date.now()-d.getTime())/86400000;
@@ -197,8 +219,8 @@ function stPill(r){
   return '<span class="pill wait">審議中</span>';
 }
 function pipe(r){
-  const steps=["申請 "+r.apply,"審議會 "+(r.committee||"—"),"核准 "+(r.approve||r.board||"—"),
-    "掛牌 "+(r.listing||(r.exp_listing?"預計 "+r.exp_listing:"—"))];
+  const steps=["申請 "+ad(r.apply),"審議會 "+(ad(r.committee)||"—"),"核准 "+(ad(r.approve||r.board)||"—"),
+    "掛牌 "+(ad(r.listing)||(r.exp_listing?"預計 "+ad(r.exp_listing):"—"))];
   let h='<div class="pipe" title="'+esc(steps.join("　→　"))+'">';
   for(let i=1;i<=4;i++){
     let cls=r.status==="dead"?"pd":(i<r.stage?"pd done":i===r.stage?(r.stage===4?"pd done":"pd now"):"pd");
@@ -264,6 +286,42 @@ function renderSoon(){
   box.innerHTML=box.querySelector("h3").outerHTML+body;
 }
 
+// ---- RAD-4：競拍案（有在 _monitor_data.json）→ IPO 競拍分析頁那一案（#auc-代號）----
+//   GitHub Pages 直開：../競拍整理/…；儀表板殼層 /_frame/radar/ 或 /radar/ 底下：換成同層的 ipo/ 掛載點
+function aucHref(code){
+  const page="競拍整理/IPO競拍完整分析.html#auc-"+encodeURIComponent(code);
+  const p=location.pathname, m=/^(.*\/)radar\//.exec(p);
+  if(!/\/ipo-radar\//.test(p)&&m)return m[1]+"ipo/"+page;
+  return "../"+page;
+}
+function aucLink(r){
+  if(!r.auc_min&&!r.auc_end)return "";
+  const t=[r.auc_min?"底拍 "+r.auc_min:"",r.auc_end?"截標 "+ad(r.auc_end):""].filter(Boolean).join("｜");
+  return `<a class="auc" href="${esc(aucHref(r.code))}" target="_blank" rel="noopener" title="到 IPO 競拍分析看這一案">${esc(t)} →</a>`;
+}
+
+// ---- RAD-2：近 7 天變動（changes.json 由 fetch_ipo_apply.py 每次更新時寫）----
+const LV={apply:"申請",committee:"審議會",board:"董事會通過",approve:"核准",listed:"掛牌",dead:"撤件"};
+function renderChanges(list){
+  const box=$("#chg"), h3=box.querySelector("h3").outerHTML;
+  const now=new Date(), cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-7);
+  const cutS=`${cut.getFullYear()}-${String(cut.getMonth()+1).padStart(2,"0")}-${String(cut.getDate()).padStart(2,"0")}`;
+  const items=(list||[]).filter(c=>(c.seen||c.date)>=cutS)
+    .sort((a,b)=>b.date.localeCompare(a.date)||a.code.localeCompare(b.code));
+  if(!items.length){box.innerHTML=h3+'<div class="empty">近 7 天沒有關卡變動</div>';return;}
+  box.innerHTML=h3+"<ul>"+items.map(c=>{
+    const late=c.seen&&c.seen!==c.date?` title="交易所表上日期 ${esc(c.date.replace(/-/g,"/"))}，${esc(c.seen.replace(/-/g,"/"))} 才出現在表上"`:"";
+    const mv=c.from?`${esc(LV[c.from]||c.from)} → <b class="${c.to==="dead"?"dead":"up"}">${esc(LV[c.to]||c.to)}</b>`
+                   :`新進榜 <b class="${c.to==="dead"?"dead":"up"}">${esc(LV[c.to]||c.to)}</b>`;
+    return `<li><span class="d"${late}>${esc(c.date.replace(/-/g,"/"))}</span><button class="pick" data-code="${esc(c.code)}" title="在下表搜尋 ${esc(c.code)}"><span class="code">${esc(c.code)}</span><span class="name">${esc(c.name)}</span></button><span class="mkt ${c.market==="twse"?"twse":"tpex"}">${c.market==="twse"?"上市":"上櫃"}</span><span class="mv">${mv}</span></li>`;
+  }).join("")+"</ul>";
+}
+$("#chg").addEventListener("click",e=>{
+  const b=e.target.closest(".pick"); if(!b)return;
+  $("#q").value=b.dataset.code; q=b.dataset.code; render();
+  $(".tblwrap").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 function visible(){
   return DATA.filter(r=>{
     if(mkt!=="all"&&r.market!==mkt)return false;
@@ -285,12 +343,12 @@ function render(){
     <td><input type="checkbox" data-id="${esc(rid(r))}" ${unticked.has(rid(r))?"":"checked"} ${r.status==='dead'?'disabled':''}></td>
     <td class="code">${esc(r.code)}</td><td class="name">${esc(r.name)}${r.stale?`<span class="tag" title="核准已 ${esc(Math.floor(Math.min(daysAgo(r.approve),daysAgo(r.board))))} 天，競拍資料查不到這家；可能延後、展延、走詢價圈購或另有變化，請自行查證">待確認</span>`:""}</td>
     <td><span class="mkt ${r.market}">${r.market==="twse"?"上市":"上櫃"}</span></td>
-    <td class="mono dim">${esc(r.apply)}</td>
+    <td class="mono dim">${esc(ad(r.apply))}</td>
     <td>${pipe(r)}</td>
     <td>${stPill(r)}</td>
-    <td class="mono">${r.listing?esc(r.listing):r.exp_listing?`<span class="exp" title="競拍資料排定的掛牌日">預計 ${esc(r.exp_listing)}</span>`:'<span class="dim">—</span>'}</td>
+    <td class="mono">${r.listing?esc(ad(r.listing)):r.exp_listing?`<span class="exp" title="競拍資料排定的掛牌日">預計 ${esc(ad(r.exp_listing))}</span>`:'<span class="dim">—</span>'}</td>
     <td>${esc(r.uw)}</td>
-    <td class="mono">${r.price?esc(r.price):r.exp_price?`<span class="exp" title="競拍結果的實際承銷價">競拍 ${esc(r.exp_price)}</span>`:r.exp_bid?`<span class="dim" title="競拍投標期間，結束後才有承銷價">投標 ${esc(r.exp_bid)}</span>`:'<span class="dim">—</span>'}</td>
+    <td class="mono">${r.price?esc(r.price):r.exp_price?`<span class="exp" title="競拍結果的實際承銷價">競拍 ${esc(r.exp_price)}</span>`:r.exp_bid?`<span class="dim" title="競拍投標期間，結束後才有承銷價">投標 ${esc(r.exp_bid)}</span>`:'<span class="dim">—</span>'}${aucLink(r)}</td>
     <td class="dim" style="font-size:12px">${esc(r.note)}</td>
    </tr>`).join(""):'<tr><td colspan="11"><div class="loading">沒有符合條件的公司</div></td></tr>';
   $("#s-wait").textContent=DATA.filter(r=>r.status==="wait").length;
@@ -361,6 +419,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
   $("#sub").textContent=`申請上市 × 申請上櫃 合併追蹤 · 最後變動 ${d.updated}`;addLastCheck($("#sub"));
   try{renderSoon();}catch(e){console.warn("soon err",e);}
   render();
+  fetch("changes.json?t="+Date.now()).then(r=>r.ok?r.json():{changes:[]}).then(j=>renderChanges(j.changes))
+    .catch(()=>{$("#chg").innerHTML=$("#chg").querySelector("h3").outerHTML+'<div class="empty">變動紀錄載入失敗</div>';});
 }).catch(e=>{
   $("#tb").innerHTML='<tr><td colspan="11"><div class="loading">資料載入失敗：'+esc(e.message)+'</div></td></tr>';
 });

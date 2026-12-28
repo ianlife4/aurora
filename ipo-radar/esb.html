@@ -239,6 +239,12 @@ function rocToDate(s){
   const m=/^(\d{2,3})\/(\d{1,2})\/(\d{1,2})/.exec(s||"");
   return m?new Date(+m[1]+1911, +m[2]-1, +m[3]):null;
 }
+// RAD-5：畫面一律顯示西元。資料檔 (esb.json / fin/*.json) 仍是民國，別的程式在讀，不改格式；
+//   只在輸出時轉：115/12/18 → 2026/12/18、114年 → 2025年 (只認 100~119 年，避免誤轉別的數字)
+function rocY(s){
+  return String(s??"").replace(/(^|[^\d])(\d{2,3})\/(\d{1,2})\/(\d{1,2})(?!\d)/g,(m,a,y,mo,d)=>`${a}${+y+1911}/${mo.padStart(2,"0")}/${d.padStart(2,"0")}`)
+    .replace(/(^|[^\d])(1[01]\d)(\s*年)/g,(m,a,y,t)=>`${a}${+y+1911}${t}`);
+}
 function daysAgo(s){const d=rocToDate(s);return d?(Date.now()-d.getTime())/86400000:1e9;}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rid=r=>r.code+"|"+r.date;
@@ -253,11 +259,11 @@ function tipOf(r){
   const lines=r.brokers.map(b=>{
     let s=(b.role||"推薦")+"　"+b.broker+"證券　"+(b.price?b.price+" 元":"價格未揭露");
     const ex=[];
-    if(b.date)ex.push(b.date+" 認購");
+    if(b.date)ex.push(rocY(b.date)+" 認購");
     if(b.shares)ex.push(fmtInt(b.shares)+" 股");
     return ex.length?s+"\n　　"+ex.join("，"):s;
   });
-  (r.adds||[]).forEach(a=>lines.push("追加　"+a.broker+"證券　"+(a.price?a.price+" 元":"")+"（"+a.date+" 加入）"));
+  (r.adds||[]).forEach(a=>lines.push("追加　"+a.broker+"證券　"+(a.price?a.price+" 元":"")+"（"+rocY(a.date)+" 加入）"));
   const src={csv:"櫃買認購價格表",pdf:"公司概況資料 PDF",ocr:"公司概況資料 PDF（掃描檔 OCR）"}[(r.src||{}).price];
   if(src)lines.push("價格來源："+src);
   return lines.join("\n");
@@ -288,11 +294,11 @@ function finCell(r){
   const n=v=>v>=1000?fmtInt(Math.round(v)):v;
   const med=f.med==null?"":`<i>／${n(f.med)}</i>`, loss=f.eps!=null&&f.eps<0;
   const t=f.pe!=null?`<b>${n(f.pe)}</b>${f.px?"*":""}${med}`:loss?`虧損${med}`:"看財報";
-  const tip=f.y?`財報與同業比較：${f.y} 年獲利算的本益比${f.px?`，股價用${f.px}`:""}`:"公司概況資料的財報表格";
+  const tip=f.y?`財報與同業比較：${rocY(f.y+" 年")}獲利算的本益比${f.px?`，股價用${f.px}`:""}`:"公司概況資料的財報表格";
   return `<button type="button" class="finbtn${f.pe&&f.med&&f.pe>f.med?" hi":""}" data-fin="${esc(r.code)}" title="${esc(tip)}" aria-label="${esc(r.name)} 財報與同業比較">${t}</button>`;
 }
 function capCell(r){
-  if(!r.cap)return '<span class="dim">—</span>';
+  if(!r.cap)return '<span class="faint" title="櫃買公司基本資料與公司概況資料 PDF 都還沒讀到資本額">未取得</span>';
   return `<span class="mono">${(r.cap/1e8).toFixed(2)}</span> <span class="dim" style="font-size:12px">億</span>`;
 }
 function noteOf(r){
@@ -365,7 +371,7 @@ function render(){
     <td class="name">${r.web?`<a href="${esc(r.web)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="公司網站">${esc(r.name)}</a>`:esc(r.name)}${r.chair?`<div class="ind">董事長 ${esc(r.chair)}</div>`:""}</td>
     <td>${finCell(r)}</td>
     <td class="ind">${r.ind?esc(r.ind):'<span class="faint">—</span>'}</td>
-    <td class="mono">${esc(r.date)}${r.status==="soon"?' <span class="dim" style="font-size:11px">預定</span>':""}</td>
+    <td class="mono">${esc(rocY(r.date))}${r.status==="soon"?' <span class="dim" style="font-size:11px">預定</span>':""}</td>
     <td>${stPill(r)}</td>
     <td>${leadCell(r)}</td>
     <td class="co">${coCell(r)}</td>
@@ -431,9 +437,9 @@ function cmpTable(c){
   const body=c.rows.map(r=>{
     let o="";
     if(r.g!==g){g=r.g;o=`<tr class="g"><th scope="colgroup" colspan="${n+3}"><span>${esc(g)}</span></th></tr>`;}
-    const lab=`${esc(r.l)} <span class="faint">${esc(r.u)}</span>`;
+    const lab=`${esc(rocY(r.l))} <span class="faint">${esc(r.u)}</span>`;
     return o+`<tr${/^本益比|^股價淨值比|EPS（財報）/.test(r.l)?' class="k"':""}><th scope="row">${r.tip?`<span data-tip="${esc(r.tip)}" tabindex="0">${lab}</span>`:lab}</th>`+
-      r.v.map((v,i)=>`<td${i?"":' class="me"'}>${nf(v,r.d)}${r.sub&&r.sub[i]?`<small>${esc(r.sub[i])}</small>`:""}</td>`).join("")+
+      r.v.map((v,i)=>`<td${i?"":' class="me"'}>${nf(v,r.d)}${r.sub&&r.sub[i]?`<small>${esc(rocY(r.sub[i]))}</small>`:""}</td>`).join("")+
       `<td class="med">${r.med==null?"":nf(r.med,r.d)}</td><td>${rkPill(r.rk)}</td></tr>`;
   }).join("");
   return `<div class="ft" tabindex="0" role="region" aria-label="同業比較表"><table><thead>${h}</thead><tbody>${body}</tbody></table></div>`;
@@ -446,7 +452,7 @@ function pdfNum(v,name){
 }
 function pdfTable(t){
   const key=/^(營業收入|營業毛利|營業損益|稅後損益|每股盈餘|資產總額|負債總額－分配前|股東權益總額－分配前|合計)/;
-  return `<div class="ft"${t.id==="mix"?"":" data-yr"} tabindex="0" role="region" aria-label="${esc(t.title)}"><table><thead><tr><th scope="col">項目</th>${t.cols.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>`+
+  return `<div class="ft"${t.id==="mix"?"":" data-yr"} tabindex="0" role="region" aria-label="${esc(t.title)}"><table><thead><tr><th scope="col">項目</th>${t.cols.map(c=>`<th scope="col">${esc(rocY(c))}</th>`).join("")}</tr></thead><tbody>`+
     t.rows.filter(r=>r.v.some(v=>v!=null)).map(r=>`<tr${key.test(r.l)?' class="k"':""}><th scope="row">${esc(r.l)}</th>${r.v.map((v,i)=>`<td>${pdfNum(v,r.l+(t.id==="mix"?t.cols[i]:""))}</td>`).join("")}</tr>`).join("")+
     '</tbody></table></div>';
 }
@@ -454,7 +460,7 @@ function pdfTable(t){
 function peerTable(p){
   return [["pe","本益比"],["pb","股價淨值比"],["ps","股價營收比"]].map(([k,n])=>{
     const rs=(p.rows||[]).filter(r=>r.k===k); if(!rs.length)return "";
-    return `<h3>券商訂認購價時用的同業${n} <small>${esc(p.period||"")}${p.period?"，":""}倍</small></h3>
+    return `<h3>券商訂認購價時用的同業${n} <small>${esc(rocY(p.period||""))}${p.period?"，":""}倍</small></h3>
   <div class="ft" tabindex="0" role="region" aria-label="券商訂價用同業${n}"><table><thead><tr><th scope="col">採樣同業</th>${[1,2,3].map(i=>`<th scope="col">第 ${i} 個月</th>`).join("")}<th scope="col">平均</th></tr></thead><tbody>`+
     rs.map(r=>`<tr><th scope="row">${r.code?esc(r.code)+" ":""}${esc(r.name)}</th>${r.pe.map(v=>`<td>${nf(v,2)}</td>`).join("")}</tr>`).join("")+'</tbody></table></div>';
   }).join("");
@@ -492,13 +498,13 @@ function checkNote(f){
 }
 function drawFin(code,f){
   const c=f.cmp, find=re=>c.rows.find(r=>re.test(r.l))||{v:[]};
-  const kpi=re=>{const r=find(re), s=(r.sub||[])[0]||"";return r.l?`<div><span>${esc(r.l)}${r.v[0]!=null&&/^年化|目前股數/.test(s)?"・"+esc(s):""}</span>${r.v[0]==null?`<b>${esc((r.sub||[])[0]||"—")}</b>`:`<b>${nf(r.v[0],r.d)}</b> ${esc(r.u||"")}`}${rkPill(r.rk)}<span>同業中位 ${nf(r.med,r.d)}</span></div>`:"";};
+  const kpi=re=>{const r=find(re), s=(r.sub||[])[0]||"";return r.l?`<div><span>${esc(rocY(r.l))}${r.v[0]!=null&&/^年化|目前股數/.test(s)?"・"+esc(rocY(s)):""}</span>${r.v[0]==null?`<b>${esc(rocY((r.sub||[])[0]||"—"))}</b>`:`<b>${nf(r.v[0],r.d)}</b> ${esc(r.u||"")}`}${rkPill(r.rk)}<span>同業中位 ${nf(r.med,r.d)}</span></div>`:"";};
   const jump=(c?[["f-cmp","同業比較"]]:[]).concat(f.tables.map(t=>["f-"+t.id,t.title]));
   const ocr=f.tables.some(t=>t.ocr), note=checkNote(f);
   showFin(finHead(code,f.name,f.pdf,jump)+`<div class="fb">
     ${c?`<div class="kpi">${[/^本益比（\d+年全年/,find(/^本益比（\d+年全年/).v[0]==null?/^股價淨值比/:/^本益比（近四季/,/EPS（財報）/,/稅後淨利年增/].map(kpi).join("")}</div>
-    <ul class="pts">${c.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
-    <h3 id="f-cmp">同業比較 <small>同業＝承銷商在公司概況資料裡列的採樣同業${c.asof?`；股價 ${esc(c.asof)}`:""}</small></h3>${cmpTable(c)}`
+    <ul class="pts">${c.pts.map(p=>`<li>${esc(rocY(p))}</li>`).join("")}</ul>
+    <h3 id="f-cmp">同業比較 <small>同業＝承銷商在公司概況資料裡列的採樣同業${c.asof?`；股價 ${esc(rocY(c.asof))}`:""}</small></h3>${cmpTable(c)}`
     :`<ul class="pts"><li>${f.peer.codes.length?"同業的財報抓不到，先只列本公司的財報表格。":"公司概況資料裡沒有列上市櫃採樣同業（或同業代號讀不出來），所以沒有同業比較，只列本公司的財報表格。"}</li></ul>`}
     ${peerTable(f.peer)}
     ${f.tables.map(t=>`<h3 id="f-${t.id}">${esc(t.title)} <small>${t.id==="is"||t.id==="bs"?"單位："+(t.unit||"千元"):"最近年度"}${t.ocr?"；掃描檔，由本機 AI 看圖讀出":""}</small><a href="${esc(f.pdf)}#page=${t.page}" target="_blank" rel="noopener">對照原件第 ${t.page} 頁</a></h3>${pdfTable(t)}`).join("")}

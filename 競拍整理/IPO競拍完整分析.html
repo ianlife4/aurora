@@ -3648,6 +3648,14 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
 
     const active = data.auctions.filter(a => a.status !== 'closed');
     const el = document.getElementById('monitor-active');
+    // RAD-4 (2026-12-28): 掛牌雷達連進來用 #auc-<代號> 定位到該案卡片。同代號多場 (流標重拍) 時
+    //   id 給第一個出現的: 進行中卡片優先, 其次已結標表最上面那列 (最新一場)
+    const aucIds = new Set();
+    const aucAnchor = a => {
+      if (a.is_cb || !a.code || aucIds.has(a.code)) return '';
+      aucIds.add(a.code);
+      return ' id="auc-' + String(a.code).replace(/[^0-9A-Za-z]/g, '') + '"';
+    };
 
     if (active.length === 0) {
       el.innerHTML = '<p>目前無進行中或即將開標的案件</p>';
@@ -3655,7 +3663,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       el.innerHTML = active.map(a => {
         window.__bidCalcData[a.code] = a;
         const borderColor = a.status === 'bidding' ? '#f06d8a' : a.status === 'upcoming' ? '#f5b733' : '#5fa8ff';
-        return '<div style="background:var(--bg);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--bdr);border-left:5px solid '+borderColor+';">' +
+        return '<div'+aucAnchor(a)+' style="background:var(--bg);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--bdr);border-left:5px solid '+borderColor+';">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
             '<div><span style="font-size:1.3em;font-weight:800;color:var(--t1);">'+a.name+'</span>' +
             ' <span style="color:var(--t3);font-size:.9em;">('+a.code+')</span></div>' +
@@ -3697,7 +3705,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       const failedTag = minWin > 0 ? ''
         : (lotQty > 0 && qualQty < lotQty) ? ' <span style="color:#f06d8a;font-size:.8em;">[流標]</span>'
         : ' <span style="color:var(--t3);font-size:.8em;">[無得標價]</span>';
-      return '<tr>' +
+      return '<tr'+aucAnchor(a)+'>' +
         '<td>'+a.open_date+'</td>' +
         '<td style="text-align:left;font-weight:600;">'+a.name+(a.is_cb?' <span style="color:var(--t3);font-size:.8em;">[CB]</span>':'')+failedTag+'</td>' +
         '<td>'+a.code+'</td><td>'+a.market+'</td><td>'+a.issue_type+'</td>' +
@@ -3709,7 +3717,26 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     }).join('');
 
     renderMonitorCharts(data);
+    gotoAucHash();
   }
+
+  // RAD-4: #auc-<代號> → 切到即時監控分頁、捲到該案並閃一下框
+  function gotoAucHash() {
+    const m = /^#auc-([0-9A-Za-z]+)$/.exec(location.hash);
+    if (!m) return;
+    const tab = document.querySelector('.nav-tab[data-tab="monitor"]');
+    if (tab && !tab.classList.contains('active')) tab.click();
+    const go = () => {
+      const t = document.getElementById('auc-' + m[1]);
+      if (!t) return;
+      t.scrollIntoView({ block: 'center' });
+      t.style.outline = '3px solid #f5b733';
+      t.style.outlineOffset = '2px';
+      setTimeout(() => { t.style.outline = ''; t.style.outlineOffset = ''; }, 2600);
+    };
+    setTimeout(go, 400);
+  }
+  window.addEventListener('hashchange', gotoAucHash);
 
   function renderMonitorCharts(data) {
     const auctions = data.auctions;

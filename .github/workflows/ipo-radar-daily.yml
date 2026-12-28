@@ -72,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ipo-radar/data.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json ipo-radar/fin search_index.json
+          git add ipo-radar/data.json ipo-radar/changes.json ipo-radar/esb.json ipo-radar/esb_cache.json ipo-radar/esb_fin.json ipo-radar/fin search_index.json
           if git diff --cached --quiet; then
             echo "No changes"
           else

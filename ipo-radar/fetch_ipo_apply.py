@@ -218,6 +218,11 @@ def attach_auction(r, auctions, today):
         bs, be = ad_date(a.get("bid_start")), ad_date(a.get("bid_end"))
         if bs and be:
             r["exp_bid"] = "%d/%d–%d/%d" % (bs.month, bs.day, be.month, be.day)
+        # RAD-4: 底拍價 (最低投標價) + 截標日, 頁面點下去連到 IPO 競拍分析頁那一案 (#auc-<代號>)
+        if price_str(a.get("min_bid_price")):
+            r["auc_min"] = price_str(a.get("min_bid_price"))
+        if be:
+            r["auc_end"] = "%d/%02d/%02d" % (be.year - 1911, be.month, be.day)
         return
     # 只寫旗標不寫天數: 天數每天 +1 會讓 data.json 天天變、天天 commit; 天數由頁面從核准日現算
     if (today - max(ok)).days > STALE_DAYS:
@@ -244,6 +249,105 @@ def stage_of(r):
     if r["committee"]:
         return 2
     return 1
+
+
+# ---- RAD-2 近 7 天變動: 每次 data.json 內容有變, 逐檔比「關卡」寫進 changes.json (保留 30 天) ----
+CHANGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "changes.json")
+KEEP_DAYS = 30
+# 關卡: 申請 → 審議會 → 董事會通過 → 核准 (TWSE 主管機關備查 / TPEX 核准契約) → 掛牌; 撤件最後
+LEVEL_RANK = {"apply": 1, "committee": 2, "board": 3, "approve": 4, "listed": 5, "dead": 6}
+LEVEL_DATE = {"apply": "apply", "committee": "committee", "board": "board", "approve": "approve", "listed": "listing"}
+
+
+def level_of(r):
+    st = r.get("status")
+    if st in ("dead", "listed"):
+        return st
+    if r.get("approve"):
+        return "approve"
+    if r.get("board"):
+        return "board"
+    return "committee" if r.get("committee") else "apply"
+
+
+def diff_changes(old_rows, new_rows, seen):
+    """old → new 的關卡變化。新進榜 from=None; 只記往前走 (含撤件),
+    往回退不記 — ISIN 偶發抓不到時已掛牌列會暫時退回「已核准」, 那是雜訊不是變動。
+    date = 該關卡在交易所表上的日期 (沒有或比偵測日晚就用偵測日); seen = 偵測到的日期 (台灣時間)。"""
+    if len(old_rows) < 30:              # 舊檔不存在 / 壞掉 → 沒有基準, 不能把整份當新進榜
+        return []
+    key = lambda r: (r.get("code"), r.get("market"), r.get("apply"))
+    old = {key(r): r for r in old_rows}
+    out = []
+    for r in new_rows:
+        to = level_of(r)
+        o = old.get(key(r))
+        frm = level_of(o) if o else None
+        if o and LEVEL_RANK[to] <= LEVEL_RANK[frm]:
+            continue
+        ev = roc_date(r.get(LEVEL_DATE.get(to, ""), ""))
+        date = ev.isoformat() if ev and ev.isoformat() <= seen else seen
+        out.append({"date": date, "seen": seen, "code": r["code"], "name": r.get("name", ""),
+                    "market": r.get("market", ""), "apply": r.get("apply", ""), "from": frm, "to": to})
+    return out
+
+
+def record_changes(entries, today):
+    """併入 changes.json。idempotent: 同一案件同一個目的關卡只記一次 (同天重跑、ISIN 抖動後再前進
+    都不會重複); 沒有新項目就完全不碰檔案, 不會因此多一個 commit。"""
+    if not entries:
+        return 0
+    try:
+        with open(CHANGES, encoding="utf-8") as f:
+            old_txt = f.read()
+        cur = json.loads(old_txt).get("changes") or []
+    except Exception:
+        old_txt, cur = "", []
+    seen = {(c["code"], c["market"], c["apply"], c["to"]) for c in cur}
+    added = 0
+    for e in entries:
+        k = (e["code"], e["market"], e["apply"], e["to"])
+        if k in seen:
+            continue
+        seen.add(k)
+        cur.append(e)
+        added += 1
+    cut = (today - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    cur = [c for c in cur if c.get("seen", c["date"]) >= cut]
+    cur.sort(key=lambda c: (c.get("seen", ""), c["date"], c["code"]), reverse=True)
+    # 一筆一行: git diff 好讀
+    new_txt = ('{"keep_days":%d,"changes":[\n' % KEEP_DAYS
+               + ",\n".join(json.dumps(c, ensure_ascii=False, separators=(",", ":")) for c in cur) + "\n]}\n")
+    if new_txt != old_txt:
+        with open(CHANGES, "w", encoding="utf-8") as f:
+            f.write(new_txt)
+    return added
+
+
+def backfill(days):
+    """第一次沒有歷史: 逐版比對 git 裡的 data.json, 把近 <days> 天的變動補進 changes.json。
+    日期用每一版 payload 的 updated (台灣時間) 的日期。"""
+    import subprocess
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    git = lambda *a: subprocess.run(["git", "-C", repo] + list(a), capture_output=True, check=True).stdout
+    revs = git("log", "--format=%H", "--reverse", "--", "ipo-radar/data.json").decode().split()
+    today = datetime.datetime.now(TW).date()
+    since = (today - datetime.timedelta(days=days)).isoformat()
+    prev, entries = None, []
+    for rev in revs:
+        try:
+            d = json.loads(git("show", "%s:ipo-radar/data.json" % rev).decode("utf-8"))
+        except Exception:
+            continue
+        date = str(d.get("updated", ""))[:10]
+        if prev is not None and date >= since:
+            ch = diff_changes(prev, d.get("rows") or [], date)
+            for c in ch:
+                print("  %s(見於 %s) %s %s %s → %s (%s)" % (c["date"], c["seen"], c["code"], c["name"],
+                                                       c["from"], c["to"], rev[:8]))
+            entries += ch
+        prev = d.get("rows") or []
+    print("回補 %d 筆, 新寫入 %d 筆" % (len(entries), record_changes(entries, today)))
 
 
 def main():
@@ -298,10 +402,19 @@ def main():
     if strip(new) == strip(old):
         print(f"無變化: TWSE {len(twse)} + TPEX {len(tpex)}")
         return
+    try:                                    # 變動紀錄壞掉不能拖累 data.json 本身
+        old_rows = json.loads(old).get("rows") or [] if old else []
+        n = record_changes(diff_changes(old_rows, rows, today.isoformat()), today)
+        print(f"  關卡變動: 新記 {n} 筆 → changes.json")
+    except Exception as e:
+        print("  (變動紀錄失敗, 略過: %s)" % str(e)[:80])
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(new)
     print(f"已更新 data.json: TWSE {len(twse)} + TPEX {len(tpex)} = {len(rows)} 筆")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--backfill":
+        backfill(int(sys.argv[2]))
+    else:
+        main()
