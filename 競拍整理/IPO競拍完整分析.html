@@ -4777,15 +4777,29 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
   }
 
   // === Industry Insights Tab ===
+  // 2026-12-29 Duet 優化15 IPO-11: 開頁只抓索引 _bid_index.json (不含逐筆得標價),
+  //   選到某一案才抓 _bid_wp/<檔名>.json。兩者由 parse_twsa_pdfs.py 產生 (--split-only 可只重切)
+  let bidDirPrefix = '../';
   async function loadBidDetails() {
-    const bidPaths = ['../_bid_details.json', base + '/../_bid_details.json', '_bid_details.json'];
-    for (const p of bidPaths) {
+    const bidDirs = ['../', base + '/../', ''];
+    for (const d of bidDirs) {
       try {
-        const resp = await fetch(p + cacheBust);
-        if (resp.ok) return await resp.json();
+        const resp = await fetch(d + '_bid_index.json' + cacheBust);
+        if (resp.ok) { bidDirPrefix = d; return await resp.json(); }
       } catch(e) {}
     }
     return null;
+  }
+  const bidWpCache = {};
+  async function loadBidWinningPrices(s) {
+    if (Array.isArray(s.winning_prices)) return s.winning_prices;
+    if (!s.wp_file) return [];
+    if (!bidWpCache[s.wp_file]) {
+      bidWpCache[s.wp_file] = fetch(bidDirPrefix + '_bid_wp/' + encodeURIComponent(s.wp_file) + cacheBust)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(e => { delete bidWpCache[s.wp_file]; throw e; });
+    }
+    return bidWpCache[s.wp_file];
   }
 
   function renderInsights(monitorData, bidData) {
@@ -5158,8 +5172,10 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
           o.textContent = `${s.name} (${s.code}) — ${s.open_date || '?'} [${s.category || ''}]`;
           sel.appendChild(o);
         });
-      sel.addEventListener('change', () => {
+      let bidSelSeq = 0;
+      sel.addEventListener('change', async () => {
         const key = sel.value;
+        const seq = ++bidSelSeq;
         if (!key || !stocks[key]) {
           document.getElementById('ins-stock-summary').innerHTML = '';
           document.getElementById('ins-main-insights').innerHTML = '';
@@ -5167,7 +5183,24 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
           document.getElementById('chart-bid-distribution').style.display = 'none';
           return;
         }
-        renderStockBidDetail(stocks[key]);
+        const s = stocks[key];
+        if (!Array.isArray(s.winning_prices)) {
+          document.getElementById('ins-main-insights').innerHTML = '<em style="color:var(--t3);">載入逐筆得標明細中…</em>';
+          try {
+            const wp = await loadBidWinningPrices(s);
+            if (seq !== bidSelSeq) return; // 載入期間已改選別檔
+            s.winning_prices = wp;
+          } catch (e) {
+            if (seq !== bidSelSeq) return;
+            console.warn('bid detail load failed:', s.wp_file, e);
+            document.getElementById('ins-stock-summary').innerHTML = '';
+            document.getElementById('ins-track-bar').innerHTML = '';
+            document.getElementById('chart-bid-distribution').style.display = 'none';
+            document.getElementById('ins-main-insights').innerHTML = '<em style="color:#f06d8a;">⚠ 逐筆得標明細載入失敗，請重新選一次或重新整理頁面。</em>';
+            return;
+          }
+        }
+        renderStockBidDetail(s);
       });
       // Auto-select first
       if (sel.options.length > 1) {

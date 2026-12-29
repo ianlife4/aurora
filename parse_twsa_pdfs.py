@@ -21,11 +21,14 @@ from datetime import datetime
 try:
     import pdfplumber
 except ImportError:
-    print("[ERROR] 請先安裝: pip install pdfplumber")
-    sys.exit(1)
+    pdfplumber = None  # --split-only 不需要;main() 解析 PDF 前才擋
 
 PDF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "twsa_pdfs")
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_bid_details.json")
+# 2026-12-29 Duet 優化15 IPO-11: 網頁不再一次抓整份 _bid_details.json (3.4 MB),
+# 改抓 _bid_index.json (不含逐筆得標價) + 點選某一案才抓 _bid_wp/<檔名>.json
+INDEX_OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_bid_index.json")
+WP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_bid_wp")
 MONITOR_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_monitor_data.json")
 
 
@@ -274,7 +277,40 @@ def parse_pdf(path, name_map=None):
     }
 
 
+def wp_filename(key):
+    """key 例 '2753_2021/08/26' -> '2753_20210826.json'"""
+    return re.sub(r"[^0-9A-Za-z_\-]", "", key) + ".json"
+
+
+def write_split(out):
+    """由完整資料寫出 _bid_index.json + _bid_wp/*.json (網頁用)。"""
+    os.makedirs(WP_DIR, exist_ok=True)
+    index = {}
+    for key, v in out["stocks"].items():
+        if not isinstance(v, dict):
+            continue
+        wp = v.get("winning_prices") or []
+        fn = wp_filename(key)
+        with open(os.path.join(WP_DIR, fn), "w", encoding="utf-8") as f:
+            json.dump(wp, f, ensure_ascii=False, separators=(",", ":"))
+        meta = {k: x for k, x in v.items() if k != "winning_prices"}
+        meta["wp_file"] = fn
+        meta["wp_count"] = len(wp)
+        index[key] = meta
+    idx = {"updated_at": out.get("updated_at"), "total": len(index), "stocks": index}
+    with open(INDEX_OUTPUT, "w", encoding="utf-8") as f:
+        json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"[DONE] {INDEX_OUTPUT}: {len(index)} 檔, 明細檔在 {WP_DIR}")
+
+
 def main():
+    if "--split-only" in sys.argv:
+        with open(OUTPUT, "r", encoding="utf-8") as f:
+            write_split(json.load(f))
+        return
+    if pdfplumber is None:
+        print("[ERROR] 請先安裝: pip install pdfplumber")
+        sys.exit(1)
     if not os.path.isdir(PDF_DIR):
         os.makedirs(PDF_DIR, exist_ok=True)
         print(f"[INFO] Created {PDF_DIR}")
@@ -337,6 +373,7 @@ def main():
     }
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
+    write_split(out)
 
     print()
     print(f"[DONE] Parsed: +{added}, Skipped (already done): {skipped}, Errors: {errors}")
