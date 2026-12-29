@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 11:04:35",
+  "updated_at": "2026-12-29 13:05:59",
   "summary": {
     "total": 610,
     "bidding": 2,
@@ -212,6 +212,7 @@
       "status": "closed",
       "category": "初上市",
       "industry": "農業科技業",
+      "emerging_price": 40.57,
       "recommendation": {
         "base_rec": {
           "conservative": 27.24,
@@ -237,8 +238,8 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 1.37 元（偏低）、營收成長 12.3%",
-          "興櫃折扣比 -42.1%：和 270 個已結標案（2022/02/10~2026/12/21）比，折扣排第 91／271（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 60 案，以得標均價買進、撥券日收盤報酬中位 +6.5%，正報酬 77%"
+          "公開說明書財務資料暫無法取得",
+          "興櫃折扣比 -42.1%（底拍價比興櫃價低 42.1%）"
         ],
         "risk_notes": [],
         "discount_ratio": -42.12,
@@ -260,9 +261,7 @@
         "actual_avg_win": 28.36,
         "actual_premium": 20.8,
         "actual_min_premium": 15.0
-      },
-      "emerging_price": 40.57,
-      "_emerging_price_preserved": true
+      }
     },
     {
       "seq": "4",
