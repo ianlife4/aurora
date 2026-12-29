@@ -3637,13 +3637,15 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       data.summary.ipo_count + ' IPO + ' + data.summary.cb_count + ' 轉換公司債)';
 
     const sm = data.summary;
+    // IPO-12: 卡片只算 IPO（加總 = IPO 案件數）；轉換公司債另列，不進統計
     document.getElementById('monitor-summary').innerHTML = [
-      {v: sm.total, l: '總案件數', c: '#f5b733'},
+      {v: sm.ipo_count, l: 'IPO 案件數', c: '#f5b733'},
       {v: sm.bidding, l: '投標中', c: '#f06d8a'},
       {v: sm.upcoming, l: '即將開標', c: '#f5b733'},
       // 待開標 (投標已截止、尚未公布結果) 也要算進來，卡片加總才會等於總案件數
       {v: sm.awaiting_result || 0, l: '待開標', c: '#5fa8ff'},
-      {v: sm.closed, l: '已結標', c: '#4dd4ac'}
+      {v: sm.closed, l: '已結標', c: '#4dd4ac'},
+      {v: sm.cb_count, l: '轉換公司債（不計入）', c: 'var(--t3)'}
     ].map(d => '<div class="stat-card"><div class="value" style="color:'+d.c+'">'+d.v+'</div><div class="label">'+d.l+'</div></div>').join('');
 
     const active = data.auctions.filter(a => a.status !== 'closed');
@@ -3739,7 +3741,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
   window.addEventListener('hashchange', gotoAucHash);
 
   function renderMonitorCharts(data) {
-    const auctions = data.auctions;
+    const auctions = data.auctions.filter(a => !a.is_cb); // IPO-12: 統計圖只算 IPO
     const cats = {};
     auctions.forEach(a => { const c = a.category||'其他'; cats[c] = (cats[c]||0)+1; });
     new Chart(document.getElementById('monitorCatChart'), {
@@ -5458,8 +5460,12 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     if (changed) console.log(`[reclassify] ${changed} auction(s) status updated based on today=${todayStr}`);
     // 2026-12-11: 統計卡用重新分類後的狀態重算 — 不然投標截止那天卡片還是 GHA 抓檔當下的數字, 加總對不上下面的清單
     const sm = data.summary || (data.summary = {});
-    ['bidding', 'upcoming', 'awaiting_result', 'closed'].forEach(k => { sm[k] = data.auctions.filter(a => a.status === k).length; });
+    // 2026-12-29 Duet 優化15 IPO-12: 統計卡只算 IPO，轉換公司債另列一張卡、不算進去
+    const ipoAuc = data.auctions.filter(a => !a.is_cb);
+    ['bidding', 'upcoming', 'awaiting_result', 'closed'].forEach(k => { sm[k] = ipoAuc.filter(a => a.status === k).length; });
     sm.total = data.auctions.length;
+    sm.ipo_count = ipoAuc.length;
+    sm.cb_count = data.auctions.length - ipoAuc.length;
   }
 
   loadMonitorData().then(async data => {
