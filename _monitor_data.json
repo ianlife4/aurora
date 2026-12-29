@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29 09:34:26",
+  "updated_at": "2026-12-29 11:04:35",
   "summary": {
     "total": 610,
     "bidding": 2,
     "upcoming": 0,
-    "awaiting_result": 1,
-    "closed": 607,
+    "awaiting_result": 0,
+    "closed": 608,
     "ipo_count": 298,
     "cb_count": 312
   },
@@ -76,7 +76,7 @@
         "reasons": [
           "財務面：EPS -0.93 元（虧損）",
           "競拍張數 6337 張（5000~10000張），籌碼多可保守",
-          "興櫃折扣比 -18.7%：和 270 個已結標案（2022/02/10~2026/12/21）比，折扣排第 271／271（含本案，第 1 = 折扣最大），比歷史每一案都小（歷史折扣最小的是 -20.4%）；折扣相近（±3 個百分點）的案子只有 1 案有撥券日價，樣本太少不算報酬"
+          "興櫃折扣比 -18.7%：和 271 個已結標案（2022/02/10~2026/12/24）比，折扣排第 272／272（含本案，第 1 = 折扣最大），比歷史每一案都小（歷史折扣最小的是 -20.4%）；折扣相近（±3 個百分點）的案子只有 1 案有撥券日價，樣本太少不算報酬"
         ],
         "risk_notes": [
           "公司尚未獲利"
@@ -162,7 +162,7 @@
         },
         "reasons": [
           "財務面：EPS 3.03 元（中等）、營收成長 181.2%（高成長）、毛利率 67.3%（高毛利）",
-          "興櫃折扣比 -17.3%：和 270 個已結標案（2022/02/10~2026/12/21）比，折扣排第 271／271（含本案，第 1 = 折扣最大），比歷史每一案都小（歷史折扣最小的是 -20.4%）；折扣相近（±3 個百分點）的案子只有 0 案有撥券日價，樣本太少不算報酬"
+          "興櫃折扣比 -17.3%：和 271 個已結標案（2022/02/10~2026/12/24）比，折扣排第 272／272（含本案，第 1 = 折扣最大），比歷史每一案都小（歷史折扣最小的是 -20.4%）；折扣相近（±3 個百分點）的案子只有 0 案有撥券日價，樣本太少不算報酬"
         ],
         "risk_notes": [],
         "discount_ratio": -17.29,
@@ -199,27 +199,19 @@
       "process_fee": "400",
       "listing_date": "2027/01/08",
       "underwriter": "國泰",
-      "win_total_amt": "0",
+      "win_total_amt": "116098300",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
-      "min_win_price": "0",
-      "max_win_price": "0",
-      "weighted_avg_price": "0",
-      "actual_underwrite_price": "0",
+      "qualified_bids": "742",
+      "qualified_qty": "13193",
+      "min_win_price": "27.01",
+      "max_win_price": "35",
+      "weighted_avg_price": "28.36",
+      "actual_underwrite_price": "27.0000",
       "cancelled": "",
       "is_cb": false,
-      "status": "awaiting_result",
+      "status": "closed",
       "category": "初上市",
       "industry": "農業科技業",
-      "emerging_price": 40.57,
-      "financials": {
-        "eps": 1.37,
-        "revenue_growth": 12.31,
-        "gross_margin": 18.38,
-        "net_margin": 7.22,
-        "available": true
-      },
       "recommendation": {
         "base_rec": {
           "conservative": 27.24,
@@ -262,8 +254,15 @@
         "aggressive": 34.75,
         "premium_conservative": 16.0,
         "premium_moderate": 30.0,
-        "premium_aggressive": 48.0
-      }
+        "premium_aggressive": 48.0,
+        "actual_min_win": 27.01,
+        "actual_max_win": 35.0,
+        "actual_avg_win": 28.36,
+        "actual_premium": 20.8,
+        "actual_min_premium": 15.0
+      },
+      "emerging_price": 40.57,
+      "_emerging_price_preserved": true
     },
     {
       "seq": "4",
