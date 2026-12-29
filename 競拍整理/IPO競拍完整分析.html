@@ -28,10 +28,10 @@
   --bdr:   #1d2632;   /* 邊框 */
   --t1:    #e6ecf5;   /* 主要文字：亮白 */
   --t2:    #8a96aa;   /* 次要文字：中灰 */
-  --t3:    #5b6779;   /* 說明文字：深灰 */
+  --t3:    #8290a5;   /* 說明文字：灰（2026-12-29 Duet IPO-13：原 #5b6779 對比只有 3.0，調到 5.3 以上） */
   --blue:  #f5b733;   /* 互動 accent → 金色 */
   --head:  #f5b733;   /* h2 標題 → 亮金 */
-  --cyan:  #161c28;   /* h3 小節 → 銀白 */
+  --cyan:  #c9d3e3;   /* h3 小節 → 銀白（2026-12-29：原本誤設成跟底色同色 #161c28，對比 1.06） */
   --amber: #f5b733;   /* insight 邊框 → 金色 */
   --gold:  #f7cf6b;   /* strong 強調 → 最亮金 */
   --green: #4dd4ac;   /* 正值語意色 */
@@ -138,7 +138,7 @@ tr:hover{background:rgba(245,183,51,.09)}
 <div class="nav-tab" data-tab="history" style="color:#5fa8ff;">歷史查詢 <span class="badge" style="background:#0f1a2b;color:#5fa8ff;">5Y</span></div>
 <div class="nav-tab" data-tab="insights" style="color:#a487f7;">產業熱度 <span class="badge" style="background:#1a1530;color:#a487f7;">NEW</span></div>
 <!-- Collapsible analytics tabs -->
-<div id="nav-toggle-analytics" class="nav-tab" style="color:#5b6779;cursor:pointer;user-select:none;" title="點擊展開/收合進階分析">
+<div id="nav-toggle-analytics" class="nav-tab" style="color:#8290a5;cursor:pointer;user-select:none;" title="點擊展開/收合進階分析">
   📈 進階分析 <span id="nav-toggle-arrow" style="font-size:.8em;">▶</span>
 </div>
 <div id="nav-analytics-group" style="display:none;">
@@ -161,7 +161,7 @@ tr:hover{background:rgba(245,183,51,.09)}
   const group = document.getElementById('nav-analytics-group');
   const arrow = document.getElementById('nav-toggle-arrow');
   // 收合時 toggle 顏色反映目前是否停在進階分析的某個 tab
-  function syncToggleColor() { toggle.style.color = group.querySelector('.nav-tab.active') ? '#a487f7' : '#5b6779'; }
+  function syncToggleColor() { toggle.style.color = group.querySelector('.nav-tab.active') ? '#a487f7' : '#8290a5'; }
   function openGroup() {
     group.style.left = toggle.offsetLeft + 'px'; // 浮動選單對齊進階分析按鈕左緣
     group.style.display = 'flex';
@@ -320,12 +320,12 @@ tr:hover{background:rgba(245,183,51,.09)}
       </div>
       <div class="stat-box" style="border-left-color:#f5b733;">
         <div class="label">大量案件(>10000張)</div>
-        <div class="value" style="color:#161c28;">+21%</div>
+        <div class="value" style="color:var(--gold);">+21%</div>
         <div class="sub">籌碼多，可保守出價</div>
       </div>
       <div class="stat-box" style="border-left-color:#5b6779;">
         <div class="label">股價高低</div>
-        <div class="value" style="color:#5b6779;font-size:22px;">無影響</div>
+        <div class="value" style="color:#8290a5;font-size:22px;">無影響</div>
         <div class="sub">幾乎無關，可忽略</div>
       </div>
       <div class="stat-box" style="border-left-color:#f5b733;">
@@ -379,7 +379,7 @@ tr:hover{background:rgba(245,183,51,.09)}
 <h1>撥券報酬分析</h1>
 <p class="sub">得標後到底賺不賺？以加權得標均價計算掛牌報酬率</p>
 <div class="grid"><div class="card full" style="border-top:4px solid #4dd4ac;">
-    <h2 style="color:#161c28;">撥券首日報酬分析 — 得標後到底賺不賺？</h2>
+    <h2 style="color:var(--head);">撥券首日報酬分析 — 得標後到底賺不賺？</h2>
     <p class="desc">以加權得標均價計算，掛牌首日收盤相對報酬率</p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
       <div>
@@ -398,7 +398,7 @@ tr:hover{background:rgba(245,183,51,.09)}
     <div class="stats-grid" style="margin-top:20px;">
       <div class="stat-box" style="border-left-color:#f5b733;">
         <div class="label">初上櫃 首日正報酬率</div>
-        <div class="value" style="color:#161c28;">61%</div>
+        <div class="value" style="color:var(--gold);">61%</div>
         <div class="sub">一半案件至少賺 2.2%</div>
       </div>
       <div class="stat-box" style="border-left-color:#f5b733;">
@@ -418,7 +418,7 @@ tr:hover{background:rgba(245,183,51,.09)}
       </div>
     </div>
     <div class="insight" style="background:#161c28; border-left-color:#4dd4ac;">
-      <strong style="color:#161c28;">投資結論：</strong>
+      <strong style="color:var(--gold);">投資結論：</strong>
       以加權均價得標，初上市有 74% 機率首日賺錢（一半案件至少賺 7.5%），初上櫃 61%（至少賺 2.2%），創新板 81%（至少賺 5.5%）。
       約 25% 案件首日小虧（-0.1% ~ -4.5%），但大虧（>10%）的比率低。
       <strong>溢價越高的案件，首日報酬反而越低</strong> — 因為搶太高了，上市後空間變小。
@@ -430,7 +430,7 @@ tr:hover{background:rgba(245,183,51,.09)}
     <div class="stats-grid">
       <div class="stat-box" style="border-left-color:#f5b733;">
         <div class="label">初上櫃 穩健出價</div>
-        <div class="value" style="color:#161c28;">+35%</div>
+        <div class="value" style="color:var(--gold);">+35%</div>
         <div class="sub">一半案件的溢價水準</div>
       </div>
       <div class="stat-box" style="border-left-color:#f5b733;">
@@ -492,7 +492,7 @@ tr:hover{background:rgba(245,183,51,.09)}
 .chart-row { display: flex; flex-wrap: wrap; gap: 20px; margin: 20px 0; }
 .chart-box { flex: 1; min-width: 420px; max-width: 700px; background: #0d121b; border-radius: 10px; padding: 10px; border: 1px solid #1d2632; overflow: hidden; }
 .chart-box.wide { max-width: 100%; min-width: 90%; }
-.note { color: #5b6779; font-size: 13px; margin-top: -8px; }
+.note { color: #8290a5; font-size: 13px; margin-top: -8px; }
 </style>
 
 
@@ -1435,12 +1435,12 @@ tr:hover{background:rgba(245,183,51,.09)}
 <tr style="border-bottom:1px solid #1d2632;background:#161c28;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">2月</td><td style="padding:6px 10px;text-align:center;">27</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f06d8a">46.7</td><td style="padding:6px 10px;text-align:center;">40.5</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">1.4</td><td style="padding:6px 10px;text-align:center;">8.2</td><td style="padding:6px 10px;text-align:center;color:#f06d8a">-4.9</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">60.0</td><td style="padding:6px 10px;"><span style="color:#f06d8a;font-weight:bold;">🔥 高溢價低供給</span></td></tr>
 <tr style="border-bottom:1px solid #1d2632;background:#161c28;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">3月</td><td style="padding:6px 10px;text-align:center;">30</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f06d8a">48.8</td><td style="padding:6px 10px;text-align:center;">48.5</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">8.2</td><td style="padding:6px 10px;text-align:center;">6.4</td><td style="padding:6px 10px;text-align:center;color:#f06d8a">-2.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">61.1</td><td style="padding:6px 10px;"><span style="color:#f7cf6b;">🔥 高溢價</span></td></tr>
 <tr style="border-bottom:1px solid #1d2632;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">4月</td><td style="padding:6px 10px;text-align:center;">20</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">37.8</td><td style="padding:6px 10px;text-align:center;">37.9</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">2.8</td><td style="padding:6px 10px;text-align:center;">6.0</td><td style="padding:6px 10px;text-align:center;color:#f06d8a">-1.1</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">81.8</td><td style="padding:6px 10px;">—</td></tr>
-<tr style="border-bottom:1px solid #1d2632;background:rgba(77,212,172,0.08);"><td style="padding:6px 10px;text-align:center;font-weight:bold;">5月</td><td style="padding:6px 10px;text-align:center;">38</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">34.7</td><td style="padding:6px 10px;text-align:center;">31.8</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">17.9</td><td style="padding:6px 10px;text-align:center;">13.9</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">26.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">95.2</td><td style="padding:6px 10px;"><span style="color:#161c28;">💤 低溢價</span></td></tr>
+<tr style="border-bottom:1px solid #1d2632;background:rgba(77,212,172,0.08);"><td style="padding:6px 10px;text-align:center;font-weight:bold;">5月</td><td style="padding:6px 10px;text-align:center;">38</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">34.7</td><td style="padding:6px 10px;text-align:center;">31.8</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">17.9</td><td style="padding:6px 10px;text-align:center;">13.9</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">26.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">95.2</td><td style="padding:6px 10px;"><span style="color:var(--t2);">💤 低溢價</span></td></tr>
 <tr style="border-bottom:1px solid #1d2632;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">6月</td><td style="padding:6px 10px;text-align:center;">11</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">36.0</td><td style="padding:6px 10px;text-align:center;">31.0</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">14.1</td><td style="padding:6px 10px;text-align:center;">9.2</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">10.1</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">75.0</td><td style="padding:6px 10px;">—</td></tr>
 <tr style="border-bottom:1px solid #1d2632;background:#161c28;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">7月</td><td style="padding:6px 10px;text-align:center;">11</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f06d8a">53.7</td><td style="padding:6px 10px;text-align:center;">53.0</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">11.3</td><td style="padding:6px 10px;text-align:center;">10.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">6.9</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">100.0</td><td style="padding:6px 10px;"><span style="color:#f06d8a;font-weight:bold;">🔥 高溢價低供給</span></td></tr>
 <tr style="border-bottom:1px solid #1d2632;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">8月</td><td style="padding:6px 10px;text-align:center;">24</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">36.6</td><td style="padding:6px 10px;text-align:center;">30.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">9.4</td><td style="padding:6px 10px;text-align:center;">4.3</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">12.7</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">77.8</td><td style="padding:6px 10px;">—</td></tr>
-<tr style="border-bottom:1px solid #1d2632;background:rgba(77,212,172,0.08);"><td style="padding:6px 10px;text-align:center;font-weight:bold;">9月</td><td style="padding:6px 10px;text-align:center;">25</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">34.5</td><td style="padding:6px 10px;text-align:center;">31.5</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">9.5</td><td style="padding:6px 10px;text-align:center;">6.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">2.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">64.3</td><td style="padding:6px 10px;"><span style="color:#161c28;">💤 低溢價</span></td></tr>
-<tr style="border-bottom:1px solid #1d2632;background:rgba(77,212,172,0.08);"><td style="padding:6px 10px;text-align:center;font-weight:bold;">10月</td><td style="padding:6px 10px;text-align:center;">40</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">34.4</td><td style="padding:6px 10px;text-align:center;">32.3</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">11.7</td><td style="padding:6px 10px;text-align:center;">6.7</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">13.7</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">87.0</td><td style="padding:6px 10px;"><span style="color:#161c28;">💤 低溢價</span></td></tr>
+<tr style="border-bottom:1px solid #1d2632;background:rgba(77,212,172,0.08);"><td style="padding:6px 10px;text-align:center;font-weight:bold;">9月</td><td style="padding:6px 10px;text-align:center;">25</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">34.5</td><td style="padding:6px 10px;text-align:center;">31.5</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">9.5</td><td style="padding:6px 10px;text-align:center;">6.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">2.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">64.3</td><td style="padding:6px 10px;"><span style="color:var(--t2);">💤 低溢價</span></td></tr>
+<tr style="border-bottom:1px solid #1d2632;background:rgba(77,212,172,0.08);"><td style="padding:6px 10px;text-align:center;font-weight:bold;">10月</td><td style="padding:6px 10px;text-align:center;">40</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">34.4</td><td style="padding:6px 10px;text-align:center;">32.3</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">11.7</td><td style="padding:6px 10px;text-align:center;">6.7</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">13.7</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">87.0</td><td style="padding:6px 10px;"><span style="color:var(--t2);">💤 低溢價</span></td></tr>
 <tr style="border-bottom:1px solid #1d2632;;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">11月</td><td style="padding:6px 10px;text-align:center;">69</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">29.1</td><td style="padding:6px 10px;text-align:center;">27.2</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">13.7</td><td style="padding:6px 10px;text-align:center;">7.9</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">11.1</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac;font-weight:bold">82.8</td><td style="padding:6px 10px;"><span style="color:#f5b733;font-weight:bold;">📦 大量供給</span></td></tr>
 <tr style="border-bottom:1px solid #1d2632;;"><td style="padding:6px 10px;text-align:center;font-weight:bold;">12月</td><td style="padding:6px 10px;text-align:center;">52</td><td style="padding:6px 10px;text-align:center;font-weight:bold;color:#f5b733">39.3</td><td style="padding:6px 10px;text-align:center;">34.5</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">7.4</td><td style="padding:6px 10px;text-align:center;">8.4</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">8.5</td><td style="padding:6px 10px;text-align:center;color:#4dd4ac">68.8</td><td style="padding:6px 10px;"><span style="color:#f5b733;font-weight:bold;">📦 大量供給</span></td></tr>
 </tbody></table></div></div></div>
@@ -1658,7 +1658,7 @@ document.querySelectorAll('.nav-tab').forEach(t=>{
       if (arr) arr.textContent = '▶';
       localStorage.setItem('navAnalyticsOpen','0');
     }
-    if (tog) tog.style.color = inAnalytics ? '#a487f7' : '#5b6779';
+    if (tog) tog.style.color = inAnalytics ? '#a487f7' : '#8290a5';
     window.scrollTo({top:0,behavior:'smooth'});
     const tid = 'tab-' + t.dataset.tab;
     setTimeout(() => {
@@ -4284,7 +4284,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       const isLiveStatus = (a.status === 'upcoming' || a.status === 'bidding');
       const liveBadge = isLiveStatus
         ? '<span title="此卡片會依即時興櫃價更新綠點" style="display:inline-block;background:#12241f;color:#4dd4ac;padding:2px 8px;border-radius:4px;font-size:.55em;font-weight:normal;vertical-align:middle;margin-left:6px;">🔴 LIVE 自動刷新</span>'
-        : '<span title="投標已結束，價格凍結在投標結束日收盤" style="display:inline-block;background:#ff8c42;color:#f7cf6b;padding:2px 8px;border-radius:4px;font-size:.55em;font-weight:normal;vertical-align:middle;margin-left:6px;">⏸ 已截標·凍結</span>';
+        : '<span title="投標已結束，價格凍結在投標結束日收盤" style="display:inline-block;background:#ff8c42;color:#11161f;padding:2px 8px;border-radius:4px;font-size:.55em;font-weight:normal;vertical-align:middle;margin-left:6px;">⏸ 已截標·凍結</span>';
       return '<div class="section" style="border-top:4px solid #f5b733;" data-active-card="'+a.code+'" data-ipo-status="'+a.status+'" data-bid-end="'+(a.bid_end||'')+'">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
           '<h2 style="border:none;padding:0;margin:0;">'+a.name+' <span style="color:var(--t3);font-size:.8em;">('+a.code+')</span>' +
