@@ -323,7 +323,7 @@ tr:hover{background:rgba(245,183,51,.09)}
         <div class="value" style="color:var(--gold);">+21%</div>
         <div class="sub">籌碼多，可保守出價</div>
       </div>
-      <div class="stat-box" style="border-left-color:#5b6779;">
+      <div class="stat-box" style="border-left-color:#8290a5;">
         <div class="label">股價高低</div>
         <div class="value" style="color:#8290a5;font-size:22px;">無影響</div>
         <div class="sub">幾乎無關，可忽略</div>
@@ -3998,7 +3998,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
   function renderMomentumBox(m, code) {
     const row = (s) =>
       '<div style="display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.82em;">' +
-        '<span style="width:18px;text-align:center;color:' + (s.ok ? '#4dd4ac' : '#5b6779') + ';font-weight:bold;">' + (s.ok ? '✓' : '·') + '</span>' +
+        '<span style="width:18px;text-align:center;color:' + (s.ok ? '#4dd4ac' : '#8290a5') + ';font-weight:bold;">' + (s.ok ? '✓' : '·') + '</span>' +
         '<span style="color:' + (s.ok ? 'var(--t2)' : 'var(--t3)') + ';flex:1;">' + s.label + '</span>' +
         '<span style="color:var(--t3);font-size:.9em;text-align:right;">' + s.detail + '</span>' +
       '</div>';
@@ -4080,7 +4080,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       adviceColor = '#5fa8ff';
     } else {
       advice = '熱度低 + 無 momentum — 棄標最安全';
-      adviceColor = '#5b6779';
+      adviceColor = '#8290a5';
     }
     return { heat, mom, cross, advice, adviceColor };
   }
@@ -4090,7 +4090,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     const cross = cv.cross;
     const row = (s) =>
       '<div style="display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.82em;">' +
-        '<span style="width:18px;text-align:center;color:' + (s.ok ? '#4dd4ac' : '#5b6779') + ';font-weight:bold;">' + (s.ok ? '✓' : '·') + '</span>' +
+        '<span style="width:18px;text-align:center;color:' + (s.ok ? '#4dd4ac' : '#8290a5') + ';font-weight:bold;">' + (s.ok ? '✓' : '·') + '</span>' +
         '<span style="color:' + (s.ok ? 'var(--t2)' : 'var(--t3)') + ';flex:1;">' + s.label + '</span>' +
         '<span style="color:var(--t3);font-size:.9em;text-align:right;">' + s.detail + '</span>' +
       '</div>';
@@ -5031,7 +5031,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
         legend: {
           type: 'scroll', top: 6, itemGap: 12,
           textStyle: { color: '#8a96aa', fontSize: 11 },
-          pageTextStyle: { color: '#5b6779' },
+          pageTextStyle: { color: '#8290a5' },
           inactiveColor: '#1d2632',
         },
         grid: { top: 50, left: 60, right: 40, bottom: 70 },
@@ -5054,10 +5054,10 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
             const premClr = prem >= 50 ? '#ff8c42' : prem >= 20 ? '#f5b733' : '#4dd4ac';
             const compClr = comp >= 15 ? '#ff8c42' : comp >= 5 ? '#f5b733' : '#8a96aa';
             return `<strong style="color:${p.color};font-size:13px;">${name}</strong> <span style="color:#5b6779">(${code})</span><br>
-              <span style="color:#5b6779;">${ind}</span> · <span style="color:#5b6779;">${bs}</span><br>
-              <span style="color:#5b6779;">溢價 </span><strong style="color:${premClr}">+${prem.toFixed(1)}%</strong>
-              &nbsp;<span style="color:#5b6779;">倍數 </span><strong style="color:${compClr}">${comp.toFixed(1)}×</strong><br>
-              <span style="color:#5b6779;">發行張數</span> ${lots.toLocaleString()} 張`;
+              <span style="color:#8290a5;">${ind}</span> · <span style="color:#8290a5;">${bs}</span><br>
+              <span style="color:#8290a5;">溢價 </span><strong style="color:${premClr}">+${prem.toFixed(1)}%</strong>
+              &nbsp;<span style="color:#8290a5;">倍數 </span><strong style="color:${compClr}">${comp.toFixed(1)}×</strong><br>
+              <span style="color:#8290a5;">發行張數</span> ${lots.toLocaleString()} 張`;
           },
         },
         xAxis: {
@@ -5590,9 +5590,9 @@ async function fetchLivePrice(stockCode, minBidPrice, silent) {
   const resultEl = container.querySelector('[data-role="live-result"]');
   if (!resultEl) return;
   if (!silent) {
-    resultEl.innerHTML = '<span style="color:#5b6779;">抓取中…</span>';
+    resultEl.innerHTML = '<span style="color:#8290a5;">抓取中…</span>';
   } else if (!resultEl.innerHTML.trim()) {
-    resultEl.innerHTML = '<span style="color:#5b6779;">載入中…</span>';
+    resultEl.innerHTML = '<span style="color:#8290a5;">載入中…</span>';
   }
 
   let result = null;
