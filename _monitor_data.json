@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 15:33:20",
+  "updated_at": "2026-12-30 18:04:29",
   "summary": {
     "total": 610,
     "bidding": 0,
@@ -30,8 +30,8 @@
       "underwriter": "台中銀",
       "win_total_amt": "0",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
+      "qualified_bids": "529",
+      "qualified_qty": "7015",
       "min_win_price": "0",
       "max_win_price": "0",
       "weighted_avg_price": "0",
@@ -43,7 +43,7 @@
       "industry": "生技醫療業",
       "emerging_price": 160.0,
       "financials": {
-        "eps": -0.93,
+        "eps": -1.51,
         "revenue_growth": null,
         "gross_margin": null,
         "net_margin": null,
@@ -74,7 +74,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS -0.93 元（虧損）",
+          "財務面：EPS -1.51 元（虧損）",
           "競拍張數 6337 張（5000~10000張），籌碼多可保守",
           "興櫃折扣比 -18.8%：和 271 個已結標案（2022/02/10~2026/12/24）比，折扣排第 272／272（含本案，第 1 = 折扣最大），比歷史每一案都小（歷史折扣最小的是 -20.4%）；折扣相近（±3 個百分點）的案子只有 1 案有撥券日價，樣本太少不算報酬"
         ],
@@ -117,13 +117,13 @@
       "underwriter": "元大",
       "win_total_amt": "0",
       "win_fee_rate": "5",
-      "qualified_bids": "0",
-      "qualified_qty": "0",
+      "qualified_bids": "248",
+      "qualified_qty": "1434",
       "min_win_price": "0",
       "max_win_price": "0",
       "weighted_avg_price": "0",
       "actual_underwrite_price": "0",
-      "cancelled": "",
+      "cancelled": "Y",
       "is_cb": false,
       "status": "awaiting_result",
       "category": "初上櫃",
@@ -458,7 +458,8 @@
         "actual_premium": 1.9,
         "actual_min_premium": 0.0
       },
-      "listing_price": 21.33
+      "listing_price": 21.33,
+      "_listing_price_preserved": true
     },
     {
       "seq": "7",
@@ -542,7 +543,8 @@
         "actual_premium": 17.4,
         "actual_min_premium": 7.2
       },
-      "listing_price": 49.85
+      "listing_price": 49.85,
+      "_listing_price_preserved": true
     },
     {
       "seq": "8",
@@ -626,7 +628,8 @@
         "actual_premium": 29.9,
         "actual_min_premium": 21.4
       },
-      "listing_price": 37.64
+      "listing_price": 37.64,
+      "_listing_price_preserved": true
     },
     {
       "seq": "9",
