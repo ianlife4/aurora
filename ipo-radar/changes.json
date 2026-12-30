@@ -1,4 +1,7 @@
 {"keep_days":30,"changes":[
+{"date":"2026-12-30","seen":"2026-12-30","code":"7892","name":"元鈦科","market":"twse","apply":"115/12/30","from":null,"to":"apply"},
+{"date":"2026-12-30","seen":"2026-12-30","code":"7415","name":"元澄半導體","market":"twse","apply":"115/12/30","from":null,"to":"apply"},
+{"date":"2026-12-29","seen":"2026-12-30","code":"7924","name":"TLC-KY","market":"twse","apply":"115/11/18","from":"apply","to":"committee"},
 {"date":"2026-12-29","seen":"2026-12-29","code":"7929","name":"碩通","market":"twse","apply":"115/12/29","from":null,"to":"apply"},
 {"date":"2026-12-29","seen":"2026-12-29","code":"7915","name":"廌家科技","market":"tpex","apply":"115/10/28","from":"board","to":"approve"},
 {"date":"2026-12-29","seen":"2026-12-29","code":"7912","name":"新聿科","market":"tpex","apply":"115/10/27","from":"board","to":"approve"},
