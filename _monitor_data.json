@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 11:05:46",
+  "updated_at": "2026-12-30 15:33:20",
   "summary": {
     "total": 610,
     "bidding": 0,
@@ -458,8 +458,7 @@
         "actual_premium": 1.9,
         "actual_min_premium": 0.0
       },
-      "listing_price": 21.33,
-      "_listing_price_preserved": true
+      "listing_price": 21.33
     },
     {
       "seq": "7",
@@ -543,8 +542,7 @@
         "actual_premium": 17.4,
         "actual_min_premium": 7.2
       },
-      "listing_price": 49.85,
-      "_listing_price_preserved": true
+      "listing_price": 49.85
     },
     {
       "seq": "8",
@@ -628,8 +626,7 @@
         "actual_premium": 29.9,
         "actual_min_premium": 21.4
       },
-      "listing_price": 37.64,
-      "_listing_price_preserved": true
+      "listing_price": 37.64
     },
     {
       "seq": "9",
