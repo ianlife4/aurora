@@ -5187,6 +5187,10 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
         }
         const s = stocks[key];
         if (!Array.isArray(s.winning_prices)) {
+          // 2026-12-30 審查建議:載入中先清掉上一案的摘要/價格軌/分布圖,免得網路慢時看到別案的數字
+          document.getElementById('ins-stock-summary').innerHTML = '';
+          document.getElementById('ins-track-bar').innerHTML = '';
+          document.getElementById('chart-bid-distribution').style.display = 'none';
           document.getElementById('ins-main-insights').innerHTML = '<em style="color:var(--t3);">載入逐筆得標明細中…</em>';
           try {
             const wp = await loadBidWinningPrices(s);
@@ -5199,6 +5203,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
             document.getElementById('ins-track-bar').innerHTML = '';
             document.getElementById('chart-bid-distribution').style.display = 'none';
             document.getElementById('ins-main-insights').innerHTML = '<em style="color:#f06d8a;">⚠ 逐筆得標明細載入失敗，請重新選一次或重新整理頁面。</em>';
+            sel.value = '';   // 下拉清回空白,同一案再選一次才會觸發 change 重抓
             return;
           }
         }
