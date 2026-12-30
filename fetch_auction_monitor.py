@@ -110,11 +110,11 @@ def fetch_twse_auction():
     # 今年、明年還沒有案子時回「很抱歉，沒有符合條件的資料!」→ 當 0 筆，不能整班放棄（跨年 1/1 會停更）。
     # 更早的年份一定有資料，失敗仍要中止保護舊檔。
     years = list(range(now.year + 1, now.year - 6, -1))
-    failed_years = []
-    for yr in years:
-        success = False
+    year_rows = {}
+
+    def fetch_year(yr, attempts):
         last_err = None
-        for attempt in range(4):  # 4 retries with increasing delay
+        for attempt in range(attempts):
             try:
                 params = {"response": "json", "date": f"{yr}0101"}
                 r = SESSION.get(url, params=params, timeout=30)
@@ -123,19 +123,44 @@ def fetch_twse_auction():
                 stat = str(data.get("stat") or "")
                 if stat == "OK" or (yr >= now.year and "沒有符合條件" in stat):
                     rows = data.get("data") or []
-                    all_rows.extend(rows)
                     print(f"[INFO] TWSE auction {yr}: {len(rows)} entries" + (f" (retry {attempt})" if attempt else ""))
-                    success = True
-                    break
-                else:
-                    last_err = f"stat={data.get('stat')}"
+                    return rows, None
+                last_err = f"stat={data.get('stat')}"
             except Exception as e:
                 last_err = e
             time.sleep(2 + attempt * 2)  # 2s, 4s, 6s, 8s
-        if not success:
-            print(f"[WARN] TWSE auction {yr} failed after 4 retries: {last_err}")
+        return None, last_err
+
+    failed_years = []
+    for yr in years:
+        rows, err = fetch_year(yr, 4)
+        if rows is None:
+            print(f"[WARN] TWSE auction {yr} failed after 4 retries: {err}")
             failed_years.append(yr)
+        else:
+            year_rows[yr] = rows
         time.sleep(1)
+
+    # 證交所偶爾短暫連不上（12-25、12-30 整班失敗）：全部年份跑完後，只對失敗的年份隔 60 秒再試，最多 2 輪；
+    # 仍失敗才中止（保護舊檔的設計不變）。
+    for rnd in range(1, 3):
+        if not failed_years:
+            break
+        print(f"[INFO] Retry round {rnd} in 60s for years: {failed_years}")
+        time.sleep(60)
+        still = []
+        for yr in failed_years:
+            rows, err = fetch_year(yr, 2)
+            if rows is None:
+                print(f"[WARN] TWSE auction {yr} retry round {rnd} failed: {err}")
+                still.append(yr)
+            else:
+                year_rows[yr] = rows
+            time.sleep(1)
+        failed_years = still
+
+    for yr in years:
+        all_rows.extend(year_rows.get(yr, []))
 
     # CRITICAL: if any year failed, abort to avoid writing incomplete data
     if failed_years:
