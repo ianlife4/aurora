@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 11:02:35",
+  "updated_at": "2026-12-31 13:03:26",
   "summary": {
     "total": 612,
     "bidding": 0,
@@ -43,10 +43,10 @@
       "industry": "光電業",
       "emerging_price": 403.45,
       "financials": {
-        "eps": 1.96,
-        "revenue_growth": 120.27,
-        "gross_margin": 69.29,
-        "net_margin": 39.58,
+        "eps": 2.97,
+        "revenue_growth": 30.41,
+        "gross_margin": 77.42,
+        "net_margin": 46.92,
         "available": true
       },
       "recommendation": {
@@ -74,7 +74,7 @@
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 1.96 元（偏低）、營收成長 120.3%（高成長）、毛利率 69.3%（高毛利）",
+          "財務面：EPS 2.97 元（中等）、營收成長 30.4%（高成長）、毛利率 77.4%（高毛利）",
           "興櫃折扣比 -48.0%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 44／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 35 案，以得標均價買進、撥券日收盤報酬中位 +5.1%，正報酬 86%"
         ],
         "risk_notes": [],
@@ -26867,7 +26867,7 @@
       "min_bid_price": "101",
       "min_lot_unit": "1",
       "max_lot": "850",
-      "margin_pct": "50",
+      "margin_pct": "24",
       "process_fee": "400",
       "listing_date": "2023/10/27",
       "underwriter": "凱基",
@@ -28171,7 +28171,7 @@
       "qualified_qty": "34318",
       "min_win_price": "107.21",
       "max_win_price": "138.88",
-      "weighted_avg_price": "108.61",
+      "weighted_avg_price": "108\u000061",
       "actual_underwrite_price": "108.6100",
       "cancelled": "",
       "is_cb": true,
