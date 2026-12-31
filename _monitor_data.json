@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 15:36:26",
+  "updated_at": "2026-12-31 18:05:50",
   "summary": {
     "total": 612,
     "bidding": 0,
@@ -41,12 +41,12 @@
       "status": "upcoming",
       "category": "初上櫃",
       "industry": "光電業",
-      "emerging_price": 403.45,
+      "emerging_price": 358.56,
       "financials": {
-        "eps": 2.97,
-        "revenue_growth": 30.41,
-        "gross_margin": 77.42,
-        "net_margin": 46.92,
+        "eps": 1.96,
+        "revenue_growth": 120.27,
+        "gross_margin": 69.29,
+        "net_margin": 39.58,
         "available": true
       },
       "recommendation": {
@@ -60,32 +60,32 @@
           "label": "初上櫃歷史得標溢價統計（20%/35%/53%）"
         },
         "emerging_rec": {
-          "conservative": 330.83,
-          "moderate": 361.09,
-          "aggressive": 375.21,
+          "conservative": 294.02,
+          "moderate": 320.91,
+          "aggressive": 333.46,
           "discount_p25": 18.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.82,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 403.45,
-          "label": "興櫃價 $403.45，歷史中位折扣 -10.5%",
+          "emerging_price": 358.56,
+          "label": "興櫃價 $358.56，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
-          "財務面：EPS 2.97 元（中等）、營收成長 30.4%（高成長）、毛利率 77.4%（高毛利）",
-          "興櫃折扣比 -48.0%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 44／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 35 案，以得標均價買進、撥券日收盤報酬中位 +5.1%，正報酬 86%"
+          "財務面：EPS 1.96 元（偏低）、營收成長 120.3%（高成長）、毛利率 69.3%（高毛利）",
+          "興櫃折扣比 -41.4%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 100／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 66 案，以得標均價買進、撥券日收盤報酬中位 +6.8%，正報酬 80%"
         ],
         "risk_notes": [],
-        "discount_ratio": -47.95,
+        "discount_ratio": -41.43,
         "hist_premium_ref": {
           "p25": 20.0,
           "p50": 35.0,
           "p75": 53.0,
           "mean": 38.7
         },
-        "emerging_price": 403.45,
+        "emerging_price": 358.56,
         "conservative": 252.0,
         "moderate": 283.5,
         "aggressive": 321.3,
@@ -125,7 +125,7 @@
       "status": "upcoming",
       "category": "創新板",
       "industry": "半導體業",
-      "emerging_price": 67.38,
+      "emerging_price": 64.37,
       "financials": {
         "eps": 1.71,
         "revenue_growth": -17.91,
@@ -144,32 +144,32 @@
           "label": "創新板歷史得標溢價統計（18%/34%/50%）"
         },
         "emerging_rec": {
-          "conservative": 55.93,
-          "moderate": 60.31,
-          "aggressive": 62.66,
+          "conservative": 53.43,
+          "moderate": 57.61,
+          "aggressive": 59.86,
           "discount_p25": 17.0,
           "discount_p50": 10.5,
           "discount_p75": 7.0,
           "ratio_p25": 0.83,
           "ratio_p50": 0.895,
           "ratio_p75": 0.93,
-          "emerging_price": 67.38,
-          "label": "興櫃價 $67.38，歷史中位折扣 -10.5%",
+          "emerging_price": 64.37,
+          "label": "興櫃價 $64.37，歷史中位折扣 -10.5%",
           "below_min_bid": false
         },
         "reasons": [
           "財務面：EPS 1.71 元（偏低）、營收衰退 -17.9%、毛利率 59.4%（高毛利）",
-          "興櫃折扣比 -48.1%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 43／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 36 案，以得標均價買進、撥券日收盤報酬中位 +5.0%，正報酬 86%"
+          "興櫃折扣比 -45.6%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 59／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 44 案，以得標均價買進、撥券日收盤報酬中位 +5.2%，正報酬 80%"
         ],
         "risk_notes": [],
-        "discount_ratio": -48.06,
+        "discount_ratio": -45.63,
         "hist_premium_ref": {
           "p25": 18.0,
           "p50": 34.0,
           "p75": 50.0,
           "mean": 36.5
         },
-        "emerging_price": 67.38,
+        "emerging_price": 64.37,
         "conservative": 41.3,
         "moderate": 46.9,
         "aggressive": 52.5,
@@ -292,7 +292,6 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
-      "emerging_price": 372.6,
       "recommendation": {
         "base_rec": {
           "conservative": 368.0,
@@ -336,7 +335,9 @@
         "premium_conservative": 20.0,
         "premium_moderate": 35.0,
         "premium_aggressive": 53.0
-      }
+      },
+      "emerging_price": 372.6,
+      "_emerging_price_preserved": true
     },
     {
       "seq": "3",
