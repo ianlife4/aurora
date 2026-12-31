@@ -1,4 +1,5 @@
 {"keep_days":30,"changes":[
+{"date":"2026-12-31","seen":"2026-12-31","code":"7863","name":"中科物流","market":"tpex","apply":"115/10/29","from":"apply","to":"committee"},
 {"date":"2026-12-30","seen":"2026-12-30","code":"7892","name":"元鈦科","market":"twse","apply":"115/12/30","from":null,"to":"apply"},
 {"date":"2026-12-30","seen":"2026-12-30","code":"7415","name":"元澄半導體","market":"twse","apply":"115/12/30","from":null,"to":"apply"},
 {"date":"2026-12-29","seen":"2026-12-30","code":"7924","name":"TLC-KY","market":"twse","apply":"115/11/18","from":"apply","to":"committee"},
@@ -57,6 +58,5 @@
 {"date":"2026-12-02","seen":"2026-12-05","code":"7909","name":"鈺祥","market":"twse","apply":"115/10/06","from":"board","to":"approve"},
 {"date":"2026-12-02","seen":"2026-12-05","code":"7729","name":"仲恩生醫","market":"twse","apply":"115/09/02","from":"board","to":"approve"},
 {"date":"2026-12-04","seen":"2026-12-04","code":"6857","name":"宏碁智醫","market":"tpex","apply":"115/12/04","from":null,"to":"apply"},
-{"date":"2026-12-02","seen":"2026-12-03","code":"7808","name":"訊聯智藥","market":"twse","apply":"115/09/29","from":"board","to":"approve"},
-{"date":"2026-11-30","seen":"2026-11-30","code":"7889","name":"騰勢","market":"tpex","apply":"115/07/29","from":"approve","to":"listed"}
+{"date":"2026-12-02","seen":"2026-12-03","code":"7808","name":"訊聯智藥","market":"twse","apply":"115/09/29","from":"board","to":"approve"}
 ]}
