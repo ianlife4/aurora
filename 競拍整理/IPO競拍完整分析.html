@@ -3740,6 +3740,8 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     const tab = document.querySelector('.nav-tab[data-tab="monitor"]');
     if (tab && !tab.classList.contains('active')) tab.click();
     const go = () => {
+      // 處理過就把 #auc- 從網址拿掉 (不加歷史)：不然之後重新載入 (stock-dash 切回分頁) 又會被拉回這一案
+      try { if (location.hash === m[0]) history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
       const t = document.getElementById('auc-' + m[1]);
       if (!t) return;
       // 卡片比畫面高 (手機上的進行中卡片) 置中會把名稱捲出畫面 → 改對齊頂端
