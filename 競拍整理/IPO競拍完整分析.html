@@ -5184,7 +5184,8 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       }
       const stocks = bidData.stocks;
       const count = Object.keys(stocks).length;
-      statusEl.innerHTML = `✅ 已載入 <strong style="color:#4dd4ac;">${count}</strong> 檔 TWSA 開標統計表（更新於 ${bidData.updated_at || '-'}）`;
+      const lastOpen = Object.values(stocks).map(x => x.open_date || '').sort().pop() || '-';
+      statusEl.innerHTML = `✅ 已載入 <strong style="color:#4dd4ac;">${count}</strong> 檔 TWSA 開標統計表（開標日到 ${lastOpen}，更新於 ${bidData.updated_at || '-'}；之後的案子還沒補）`;
 
       sel.innerHTML = '<option value="">選擇個股...</option>';
       Object.entries(stocks)
