@@ -96,6 +96,71 @@ HIST_DISCOUNT_RATIO = {
     "創新板": {"p25": 0.83, "p50": 0.895, "p75": 0.93, "median_discount": -10.5},
 }
 
+# 2026-12-31 Duet 優化17 IPO-3：上面寫死的比例跟實際差很多（最低得標／興櫃價實際中位約 0.80）。
+# 改用「估價日以前已開標的最近 60 案」滾動算（不分類別：分類別回測沒有比較準）。
+# 回測 2022～2026 共 246 案：估最低得標平均誤差 16.1% → 8.5%、估加權平均 9.3% → 5.9%。
+# 樣本不足 20 案才退回上面的寫死比例，並標「樣本不足」。
+ROLL_N, ROLL_MIN = 60, 20
+ROLL_HIST = []          # [(開標日, 最低得標/興櫃價, 加權平均/興櫃價)]，main() 用前次輸出檔建
+ROLL_BT = {}            # 回測誤差 {'n', 'ape_min', 'ape_avg'}
+
+
+def _num(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except (ValueError, TypeError):
+        return None
+
+
+def _quantile(xs, q):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    k = (len(xs) - 1) * q
+    lo = int(k)
+    hi = min(lo + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
+
+
+def build_roll_hist(prev_auctions):
+    """用前次輸出的已結標 IPO 建滾動樣本，並算一次回測誤差。"""
+    rows = []
+    for a in prev_auctions:
+        if a.get("is_cb") or a.get("cancelled"):
+            continue
+        ep, mw, av = _num(a.get("emerging_price")), _num(a.get("min_win_price")), _num(a.get("weighted_avg_price"))
+        od = a.get("open_date") or ""
+        if ep and mw and av and ep > 0 and mw > 0 and od:
+            rows.append((od, mw / ep, av / ep))
+    rows.sort(key=lambda r: r[0])   # 只依開標日排；同日多案保持原順序（審查 12-31）
+    ROLL_HIST[:] = rows
+    e_min, e_avg = [], []
+    for i, (od, rm, ra) in enumerate(rows):
+        prior = [r for r in rows[:i] if r[0] < od][-ROLL_N:]
+        if len(prior) < ROLL_MIN:
+            continue
+        pm = _quantile([r[1] for r in prior], 0.5)
+        pa = _quantile([r[2] for r in prior], 0.5)
+        e_min.append(abs(pm / rm - 1) * 100)
+        e_avg.append(abs(pa / ra - 1) * 100)
+    ROLL_BT.clear()
+    if e_min:
+        ROLL_BT.update(n=len(e_min), ape_min=round(sum(e_min) / len(e_min), 1), ape_avg=round(sum(e_avg) / len(e_avg), 1))
+    print(f"  興櫃折扣滾動樣本 {len(rows)} 案，回測 {ROLL_BT}")
+
+
+def rolling_discount(entry):
+    """估價日（投標開始日，沒有就開標日）以前已開標的最近 60 案；不足 20 案回 None。"""
+    cutoff = entry.get("bid_start") or entry.get("open_date") or ""
+    prior = [r for r in ROLL_HIST if r[0] < cutoff][-ROLL_N:] if cutoff else []
+    if len(prior) < ROLL_MIN:
+        return None
+    rm = [r[1] for r in prior]
+    ra = [r[2] for r in prior]
+    return {"p25": _quantile(rm, 0.25), "p50": _quantile(rm, 0.5), "p75": _quantile(rm, 0.75),
+            "avg50": _quantile(ra, 0.5), "n": len(prior), "from": prior[0][0], "to": prior[-1][0]}
+
+
 # ============================================================
 # 1. Fetch TWSE Auction Data
 # ============================================================
@@ -880,7 +945,12 @@ def compute_recommendation(entry, emerging_price, financials):
         discount_ratio = (min_bid / emerging_price - 1) * 100
         rec["discount_ratio"] = round(discount_ratio, 2)
 
-        disc_stats = HIST_DISCOUNT_RATIO.get(category, HIST_DISCOUNT_RATIO["初上櫃"])
+        roll = rolling_discount(entry)
+        if roll:
+            disc_stats = {"p25": round(roll["p25"], 4), "p50": round(roll["p50"], 4), "p75": round(roll["p75"], 4),
+                          "median_discount": round((roll["p50"] - 1) * 100, 1)}
+        else:
+            disc_stats = HIST_DISCOUNT_RATIO.get(category, HIST_DISCOUNT_RATIO["初上櫃"])
 
         # P25 ratio = cheapest 25% of historical winning bids (deep discount, conservative)
         # P50 ratio = median (moderate)
@@ -904,6 +974,20 @@ def compute_recommendation(entry, emerging_price, financials):
             "label": f"興櫃價 ${emerging_price:,.2f}，歷史中位折扣 {disc_stats['median_discount']}%",
             "below_min_bid": cons_price < min_bid,  # flag if conservative is below min bid
         }
+        er = rec["emerging_rec"]
+        if roll:
+            er["est_min_win"] = round(emerging_price * roll["p50"], 2)
+            er["est_avg_win"] = round(emerging_price * roll["avg50"], 2)
+            er["sample_n"] = roll["n"]
+            er["sample_range"] = f"{roll['from']}~{roll['to']}"
+            if ROLL_BT:
+                er["ape_min"], er["ape_avg"], er["bt_n"] = ROLL_BT["ape_min"], ROLL_BT["ape_avg"], ROLL_BT["n"]
+            er["label"] = (f"興櫃價 ${emerging_price:,.2f}；近 {roll['n']} 案（{roll['from']}~{roll['to']}）中位："
+                           f"估計最低得標 ${er['est_min_win']:,.2f}（×{roll['p50']:.3f}）、估計加權平均 ${er['est_avg_win']:,.2f}（×{roll['avg50']:.3f}）"
+                           + (f"；回測平均誤差 {ROLL_BT['ape_min']}%／{ROLL_BT['ape_avg']}%（{ROLL_BT['n']} 案）" if ROLL_BT else ""))
+        else:
+            er["sample_short"] = True
+            er["label"] += "（樣本不足 20 案，用舊的固定比例）"
 
         # 折扣比說明：以前寫死「歷史正報酬率 >82% / 78% / 67% / 8%」沒有根據（IPO-4），拿掉；
         # 投標中的案子另由 discount_history_note() 補上「這案折扣在歷史排第幾、同區間實際報酬」
@@ -995,6 +1079,7 @@ def main():
                     _prev_data[akey(a)] = a
         except Exception:
             pass
+    build_roll_hist(list(_prev_data.values()))
     # 筆數保護：證交所回不完整（例如某年只回一部分）時不覆寫舊檔
     if _prev_data and len(auctions) < len(_prev_data) * 0.85:
         print(f"[ERROR] 競拍公告只有 {len(auctions)} 筆，前次 {len(_prev_data)} 筆，少太多，中止以保護現有資料")

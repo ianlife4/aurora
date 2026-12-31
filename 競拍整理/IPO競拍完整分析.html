@@ -4278,6 +4278,12 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
           '<div data-role="em-range-legend" style="display:none;"><span style="display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(90deg,rgba(240,109,138,.06),rgba(240,109,138,.28));margin-right:4px;vertical-align:middle;"></span>修正風險帶(&gt;日均)</div>' +
         '</div>';
 
+        // 2026-12-31 Duet 優化17 IPO-3：興櫃折扣法改用最近 60 案滾動比例，分開寫估計最低得標／加權平均＋樣本數＋回測誤差
+        const estNote = !emRec ? '' : (emRec.est_min_win
+          ? '<div style="margin-top:6px;font-size:.78em;color:var(--t2);text-align:center;line-height:1.6;">興櫃折扣法（以興櫃價 $' + fmtPrice(emRec.emerging_price) + ' 計，近 ' + emRec.sample_n + ' 案中位）：' +
+            '估計最低得標 <b>$' + fmtPrice(emRec.est_min_win) + '</b>、估計加權平均 <b>$' + fmtPrice(emRec.est_avg_win) + '</b>' +
+            (emRec.ape_min != null ? '<span style="color:var(--t3);">；回測平均誤差 ' + emRec.ape_min + '%／' + emRec.ape_avg + '%（' + emRec.bt_n + ' 案）</span>' : '') + '</div>'
+          : (emRec.sample_short ? '<div style="margin-top:6px;font-size:.78em;color:var(--t3);text-align:center;">興櫃折扣法：樣本不足 20 案，用舊的固定比例</div>' : ''));
         trackHtml = '<div style="margin:20px 0 8px;" data-role="track-section"' +
           ' data-min-bid="'+minBidVal+'"' +
           ' data-track-min="'+trackMin+'"' +
@@ -4292,6 +4298,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
             rightLabel +
           '</div>' +
           legend +
+          estNote +
           belowNote +
         '</div>';
       }
@@ -5534,7 +5541,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     if (!lines.length) { box.textContent = '得標機率：無資料'; return; }
     const td = 'padding:4px 8px;text-align:center;border-bottom:1px solid var(--bdr);';
     box.innerHTML =
-      '<div style="color:var(--t2);font-weight:bold;margin-bottom:4px;">得標機率回測（用現行參數重算歷史案件，建議價 ≥ 該案最低得標價即算得標）</div>' +
+      '<div style="color:var(--t2);font-weight:bold;margin-bottom:4px;">得標機率回測（底拍溢價法用現行參數；興櫃折扣法用各案當時的近 60 案滾動比例。建議價 ≥ 該案最低得標價即算得標）</div>' +
       '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:.92em;min-width:420px;">' +
       '<tr><th style="' + td + '">方法</th><th style="' + td + '">期間</th><th style="' + td + '">案件數</th><th style="' + td + '">保守 P25</th><th style="' + td + '">中性 P50</th><th style="' + td + '">積極 P75</th><th style="' + td + '">P50 比最低得標價高（中位）</th></tr>' +
       lines.map(r => { const s = r[2]; return '<tr><td style="' + td + '">' + r[0] + '</td><td style="' + td + '">' + r[1] + '<br><span style="font-size:.85em;">' + s.from + '~' + s.to + '</span></td><td style="' + td + '">' + s.n + '</td>' +
