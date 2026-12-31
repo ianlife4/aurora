@@ -3704,8 +3704,10 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       const compRatio = lotQty > 0 ? (qualQty / lotQty).toFixed(2) + 'x' : '-';
       // 已結標、沒有得標價、合格投標量 < 競拍量 = 流標（之後常會重新競拍，同一檔會出現兩列）；
       // 沒有得標價但投標量足夠 = 結果資料缺，不能標成流標
+      const isCancelled = String(a.cancelled || '').trim().toUpperCase() === 'Y';
       const failedTag = minWin > 0 ? ''
         : (lotQty > 0 && qualQty < lotQty) ? ' <span style="color:#f06d8a;font-size:.8em;">[流標]</span>'
+        : isCancelled ? ' <span style="color:#f06d8a;font-size:.8em;">[取消競拍]</span>'
         : ' <span style="color:var(--t3);font-size:.8em;">[無得標價]</span>';
       return '<tr'+aucAnchor(a)+'>' +
         '<td>'+a.open_date+'</td>' +
@@ -5450,6 +5452,11 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     const todayStr = `${yyyy}/${mm}/${dd}`;
     let changed = 0;
     data.auctions.forEach(a => {
+      // 2026-12-31 Duet: 證交所公告取消競價拍賣 (cancelled=Y) 一律當已結束，不列待開標、不算張數、不給試算
+      if (String(a.cancelled || '').trim().toUpperCase() === 'Y') {
+        if (a.status !== 'closed') { a.status = 'closed'; changed++; }
+        return;
+      }
       if (a.status === 'closed') return;  // 已結標不動
       const bs = a.bid_start || '', be = a.bid_end || '';
       let newStatus;

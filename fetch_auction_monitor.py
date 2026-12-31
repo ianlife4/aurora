@@ -250,6 +250,9 @@ def classify_status(entry):
 
     if has_result:
         return "closed"
+    # 2026-12-31 Duet: 證交所公告「取消競價拍賣」=Y（多半是合格投標量不足＝流標）→ 不再是待開標
+    if str(entry.get("cancelled") or "").strip().upper() == "Y":
+        return "closed"
     if bid_start and bid_end and bid_start <= today <= bid_end:
         return "bidding"
     if bid_start and today < bid_start:
