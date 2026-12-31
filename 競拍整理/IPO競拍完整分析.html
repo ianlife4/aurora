@@ -3653,6 +3653,15 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     // RAD-4 (2026-12-28): 掛牌雷達連進來用 #auc-<代號> 定位到該案卡片。同代號多場 (流標重拍) 時
     //   id 給第一個出現的: 進行中卡片優先, 其次已結標表最上面那列 (最新一場)
     const aucIds = new Set();
+    // SHELL-5 (2026-12-31 Duet 優化16): 嵌在 stock-dash 裡時，代號連到個股頁 /stock/代號 (開在最外層)；
+    //   直接開 GitHub Pages 時沒有個股頁，照舊純文字
+    let inDash = false;
+    try { inDash = window.parent !== window && /\/_frame\/ipo\//.test(location.pathname); } catch (e) {}
+    const codeLink = a => {
+      const c = String(a.code || '');
+      if (!inDash || a.is_cb || !/^[0-9]{4,6}$/.test(c)) return c;
+      return '<a href="/stock/' + c + '" target="_top" style="color:inherit;text-decoration:underline dotted;">' + c + '</a>';
+    };
     const aucAnchor = a => {
       if (a.is_cb || !a.code || aucIds.has(a.code)) return '';
       aucIds.add(a.code);
@@ -3668,7 +3677,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
         return '<div'+aucAnchor(a)+' style="background:var(--bg);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--bdr);border-left:5px solid '+borderColor+';">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
             '<div><span style="font-size:1.3em;font-weight:800;color:var(--t1);">'+a.name+'</span>' +
-            ' <span style="color:var(--t3);font-size:.9em;">('+a.code+')</span></div>' +
+            ' <span style="color:var(--t3);font-size:.9em;">('+codeLink(a)+')</span></div>' +
             statusBadge(a.status) +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:.9em;">' +
@@ -3712,7 +3721,7 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
       return '<tr'+aucAnchor(a)+'>' +
         '<td>'+a.open_date+'</td>' +
         '<td style="text-align:left;font-weight:600;">'+a.name+(a.is_cb?' <span style="color:var(--t3);font-size:.8em;">[CB]</span>':'')+failedTag+'</td>' +
-        '<td>'+a.code+'</td><td>'+a.market+'</td><td>'+a.issue_type+'</td>' +
+        '<td>'+codeLink(a)+'</td><td>'+a.market+'</td><td>'+a.issue_type+'</td>' +
         '<td>'+fmtNum(a.lot_qty)+'</td><td>'+fmtPrice(a.min_bid_price)+'</td>' +
         '<td>'+fmtPrice(a.min_win_price)+'</td><td>'+fmtPrice(a.max_win_price)+'</td>' +
         '<td style="font-weight:700;color:#f5b733;">'+fmtPrice(a.weighted_avg_price)+'</td>' +
@@ -3733,7 +3742,8 @@ if(tabId==='tab-compete') new Chart(document.getElementById('competeChart'), {
     const go = () => {
       const t = document.getElementById('auc-' + m[1]);
       if (!t) return;
-      t.scrollIntoView({ block: 'center' });
+      // 卡片比畫面高 (手機上的進行中卡片) 置中會把名稱捲出畫面 → 改對齊頂端
+      t.scrollIntoView({ block: t.offsetHeight > innerHeight * 0.8 ? 'start' : 'center' });
       t.style.outline = '3px solid #f5b733';
       t.style.outlineOffset = '2px';
       setTimeout(() => { t.style.outline = ''; t.style.outlineOffset = ''; }, 2600);
