@@ -396,12 +396,13 @@ def fetch_emerging_price(stock_code):
                 for table in data['tables']:
                     for row in table.get('data', []):
                         if str(row[0]).strip() == str(stock_code).strip():
-                            # row[2]=open, row[7]=close; may be '---' if suspended
-                            close_str = str(row[7]).replace(',', '').strip()
+                            # 2026-12-31 Duet 優化17 IPO-7：欄位是 0代號 1名稱 2收盤 3漲跌 4開盤 5最高 6最低 7均價。
+                            # 以前把 row[7]（均價）當收盤、row[2]（收盤）當開盤，上櫃價格大多不在 tick 上。
+                            close_str = str(row[2]).replace(',', '').strip()
                             if close_str and close_str != '---' and close_str != '0':
                                 return float(close_str)
                             # Try open price if close is suspended
-                            open_str = str(row[2]).replace(',', '').strip()
+                            open_str = str(row[4]).replace(',', '').strip()
                             if open_str and open_str != '---' and open_str != '0':
                                 return float(open_str)
         except Exception:
@@ -460,7 +461,7 @@ def fetch_bulk_prices_for_date(date_str, include_listed=False):
                     for row in table.get('data', []):
                         code = str(row[0]).strip()
                         if code and len(code) == 4 and code not in prices:
-                            close_str = str(row[7]).replace(',', '').strip()
+                            close_str = str(row[2]).replace(',', '').strip()   # 2=收盤（7 是均價，2026-12-31 IPO-7）
                             if close_str and close_str not in ('---', '0', ''):
                                 try:
                                     prices[code] = float(close_str)
