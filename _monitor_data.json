@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 13:03:26",
+  "updated_at": "2026-12-31 15:36:26",
   "summary": {
     "total": 612,
     "bidding": 0,
@@ -615,7 +615,8 @@
         "actual_premium": 1.9,
         "actual_min_premium": 0.0
       },
-      "listing_price": 21.33
+      "listing_price": 21.33,
+      "_listing_price_preserved": true
     },
     {
       "seq": "7",
@@ -699,7 +700,8 @@
         "actual_premium": 17.4,
         "actual_min_premium": 7.2
       },
-      "listing_price": 49.85
+      "listing_price": 49.85,
+      "_listing_price_preserved": true
     },
     {
       "seq": "8",
@@ -783,7 +785,8 @@
         "actual_premium": 29.9,
         "actual_min_premium": 21.4
       },
-      "listing_price": 37.64
+      "listing_price": 37.64,
+      "_listing_price_preserved": true
     },
     {
       "seq": "9",
@@ -26867,7 +26870,7 @@
       "min_bid_price": "101",
       "min_lot_unit": "1",
       "max_lot": "850",
-      "margin_pct": "24",
+      "margin_pct": "50",
       "process_fee": "400",
       "listing_date": "2023/10/27",
       "underwriter": "凱基",
@@ -28171,7 +28174,7 @@
       "qualified_qty": "34318",
       "min_win_price": "107.21",
       "max_win_price": "138.88",
-      "weighted_avg_price": "108\u000061",
+      "weighted_avg_price": "108.61",
       "actual_underwrite_price": "108.6100",
       "cancelled": "",
       "is_cb": true,
