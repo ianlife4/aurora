@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 18:05:50",
+  "updated_at": "2027-01-01 01:43:04",
   "summary": {
     "total": 612,
     "bidding": 0,
@@ -43,10 +43,10 @@
       "industry": "光電業",
       "emerging_price": 358.56,
       "financials": {
-        "eps": 1.96,
-        "revenue_growth": 120.27,
-        "gross_margin": 69.29,
-        "net_margin": 39.58,
+        "eps": 2.97,
+        "revenue_growth": 30.41,
+        "gross_margin": 77.42,
+        "net_margin": 46.92,
         "available": true
       },
       "recommendation": {
@@ -81,8 +81,8 @@
           "bt_n": 246
         },
         "reasons": [
-          "財務面：EPS 1.96 元（偏低）、營收成長 120.3%（高成長）、毛利率 69.3%（高毛利）",
-          "興櫃折扣比 -41.4%（底拍價比興櫃價低 41.4%）"
+          "財務面：EPS 2.97 元（中等）、營收成長 30.4%（高成長）、毛利率 77.4%（高毛利）",
+          "興櫃折扣比 -41.4%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 100／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 66 案，以得標均價買進、撥券日收盤報酬中位 +6.2%，正報酬 80%"
         ],
         "risk_notes": [],
         "discount_ratio": -41.43,
@@ -173,7 +173,7 @@
         },
         "reasons": [
           "財務面：EPS 1.71 元（偏低）、營收衰退 -17.9%、毛利率 59.4%（高毛利）",
-          "興櫃折扣比 -45.6%（底拍價比興櫃價低 45.6%）"
+          "興櫃折扣比 -45.6%：和 273 個已結標案（2022/02/10~2026/12/29）比，折扣排第 59／274（含本案，第 1 = 折扣最大）；折扣相近（±3 個百分點）的 44 案，以得標均價買進、撥券日收盤報酬中位 +4.2%，正報酬 77%"
         ],
         "risk_notes": [],
         "discount_ratio": -45.63,
@@ -313,6 +313,7 @@
       "status": "closed",
       "category": "初上櫃",
       "industry": "半導體業",
+      "emerging_price": 372.6,
       "recommendation": {
         "base_rec": {
           "conservative": 368.0,
@@ -363,9 +364,7 @@
         "premium_conservative": 20.0,
         "premium_moderate": 35.0,
         "premium_aggressive": 53.0
-      },
-      "emerging_price": 372.6,
-      "_emerging_price_preserved": true
+      }
     },
     {
       "seq": "3",
@@ -665,8 +664,7 @@
         "actual_premium": 1.9,
         "actual_min_premium": 0.0
       },
-      "listing_price": 21.6,
-      "_listing_price_preserved": true
+      "listing_price": 21.6
     },
     {
       "seq": "7",
@@ -757,8 +755,7 @@
         "actual_premium": 17.4,
         "actual_min_premium": 7.2
       },
-      "listing_price": 50.9,
-      "_listing_price_preserved": true
+      "listing_price": 50.9
     },
     {
       "seq": "8",
@@ -849,8 +846,7 @@
         "actual_premium": 29.9,
         "actual_min_premium": 21.4
       },
-      "listing_price": 37.15,
-      "_listing_price_preserved": true
+      "listing_price": 37.15
     },
     {
       "seq": "9",
