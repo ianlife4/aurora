@@ -354,8 +354,11 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 #issCards .iss-sec-h{display:flex;align-items:center;gap:8px;padding:13px 4px 7px;cursor:pointer;user-select:none}
 #issCards .iss-sec-dot{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
 #issCards .iss-sec-t{font-size:13px;font-weight:600;color:var(--txt)}
-#issCards .iss-more-row{padding:10px 14px;font-size:12px}.iss-more-row a{color:#60a5fa}
-.iss-sec-n{font-size:12px;color:var(--muted)}
+#issCards .iss-more-row{padding:10px 14px;font-size:12px}
+#issCards .iss-more-row a{color:#60a5fa}
+.bid-bias{margin:10px 0 2px;font-size:12.5px;line-height:1.6;color:#e0b96a}
+.bid-bias b{color:#fbbf24}
+#issCards .iss-sec-n{font-size:12px;color:var(--muted)}
 #issCards .iss-sec-body{border-top:1px solid var(--border-2,rgba(255,255,255,0.08))}
 #issCards .iss-row{display:grid;grid-template-columns:2.1fr 1.5fr .6fr 1.1fr .9fr;gap:14px;align-items:center;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--border-2,rgba(255,255,255,0.06));transition:background .1s}
 #issCards .iss-hd{padding:6px;cursor:default;font-size:12px;color:var(--muted)}
@@ -5702,6 +5705,42 @@ function getStockCloseBeforeBidStart(iss){
 }
 
 // 在 競拍清單 modal 內嵌「建議投標價」section (全部 CB 都顯示 — 歷史案件當回測用)
+// 近期偏差 (2027-01-01 使用者「加提醒」):最近開標的每一檔,倒回截標那天用 computeBidSuggestion 重算,跟實際最低得標價比。
+// 每一檔只看得到它截標前已開標的結果;只拿來提醒,不回頭影響三價。近 3 個月開標的,不到 8 檔就取最近 8 檔。
+function bidRecentBias(){
+  const iso=x=>/^\d{4}-\d\d-\d\d/.test(x||'')?x.slice(0,10):'', today=twTodayStr(), d=new Date(today+'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth()-3);
+  const from=d.toISOString().slice(0,10), all=state.auctions||[], ups=state.upcomingAuctions;
+  const done=all.filter(a=>iso(a.auctionDate)&&iso(a.auctionDate)<=today&&a.lowWinPrice>0&&a.avgWinPrice>0&&!a.priceBad&&a.closePrice>0&&a.convPrice>0)
+    .sort((a,b)=>iso(b.auctionDate).localeCompare(iso(a.auctionDate)));
+  const n3=done.filter(a=>iso(a.auctionDate)>=from).length, cases=done.slice(0,Math.max(n3,8));
+  const key=today+'|'+all.length+'|'+cases.map(a=>a.cbCode+':'+a.lowWinPrice+':'+a.closePrice+':'+a.convPrice).join();
+  if(bidRecentBias._k===key) return bidRecentBias._v;
+  const iss={}; (state.issuances||[]).forEach(i=>{ iss[i.cbCode]=i; });
+  const e=[];
+  try{
+    cases.forEach(a=>{
+      const i=iss[a.cbCode]||{}, cut=iso(a.closeDate)||iso(i.twseBidEnd)||iso(i.fmBidEndDate)||iso(a.auctionDate);
+      state.auctions=all.filter(x=>iso(x.auctionDate)&&iso(x.auctionDate)<cut&&x.cbCode!==a.cbCode);
+      state.upcomingAuctions=[{cbCode:a.cbCode,minBidPrice:a.minBidPrice}];
+      const r=computeBidSuggestion({cbCode:a.cbCode,stockCode:a.stockCode,scale:i.amount??a.scale,capital:a.capital,convPrice:a.convPrice,years:a.years,guarantee:a.guarantee,rating:a.rating,qty:a.auctionQty,industry:a.industry,theoryPrice:a.closePrice/a.convPrice*100});
+      if(r&&r.bids) e.push({diff:r.bids.conservative.price-a.lowWinPrice, date:iso(a.auctionDate)});
+    });
+  } finally { state.auctions=all; state.upcomingAuctions=ups; }
+  let v=null;
+  if(e.length){
+    const q=e.map(x=>x.diff).sort((a,b)=>a-b), m=q.length>>1, ds=e.map(x=>x.date).sort();
+    v={n:q.length, med:q.length%2?q[m]:(q[m-1]+q[m])/2, mae:q.reduce((a,b)=>a+Math.abs(b),0)/q.length, from:ds[0], to:ds[ds.length-1]};
+  }
+  bidRecentBias._k=key; bidRecentBias._v=v; return v;
+}
+// 提醒那一行。算不出來就不顯示,不能擋住建議價本身
+function bidBiasHtml(){
+  let v=null; try{ v=bidRecentBias(); }catch(err){ console.error('bidRecentBias',err); }
+  if(!v) return '';
+  const md=x=>+x.slice(5,7)+'/'+ +x.slice(8,10), m=Math.abs(v.med).toFixed(1);
+  const say=m==='0.0'?'跟最低得標價差不多（中位數差 0.0 元）':`比最低得標價<b>${v.med>0?'高':'低'} ${m} 元</b>（中位數）`;
+  return `<div class="bid-bias">近 ${v.n} 檔（${md(v.from)}～${md(v.to)} 開標）：保守價${say}，各檔平均差 ${v.mae.toFixed(1)} 元，僅供參考</div>`;
+}
 function buildBidSuggestionSection(r, overrideClose){
   if (!r) return '';
   // 詢圈案不靠競拍出價(由承銷商配售),不顯示「競拍建議價」section,避免多此一舉
@@ -6014,7 +6053,7 @@ function buildBidSuggestionSection(r, overrideClose){
         <span><span style="display:inline-block;width:14px;height:6px;background:#c44;opacity:0.4;vertical-align:middle"></span> 風險帶 (> 首日)</span>
         <span>● 建議 · ◆ 實得 · ▲ 首日 · ┊ 理論</span>
       </div>
-      ${bidCards}
+      ${bidCards}${b?bidBiasHtml():''}
       <div style="margin-top:10px;font-size:11px;color:#777;text-align:center">
         歷史得標區間 (n=${s.n}) — 最低 ${s.lowPriceMin?.toFixed(2)||'?'}~${s.lowPriceMean?.toFixed(2)||'?'} · 平均 ${s.avgPriceMean?.toFixed(2)||'?'} · 最高 ${s.highPriceMean?.toFixed(2)||'?'}~${s.highPriceMax?.toFixed(2)||'?'}
       </div>
@@ -6195,7 +6234,7 @@ function runDecision(){
       <div class="price">${b.price.toFixed(2)}<span class="currency">元</span></div>
       ${b.premium!=null?`<div class="premium ${b.premium>=0?'pos':'neg'}">溢價 ${(b.premium*100).toFixed(2)}%</div>`:`<div class="premium" style="color:var(--muted)">無法計算溢價</div>`}
       <div class="desc">${b.desc}</div></div>`).join('')}
-  </div>`;
+  </div>${csbResult&&csbResult.bids&&!csbResult.error?bidBiasHtml():''}`;
 
   const riskList=`<div class="dec-section">
     <div class="dec-section-head"><h3>⚠ 風險提示</h3><span class="meta">RISK FACTORS · ${risks.length}</span></div>
@@ -7594,7 +7633,7 @@ function renderBid(rebuild=true){
     ${planBar}
     <div class="bd-tickets" id="bd_ticketText">${bdTicketText(t,tk,res)}</div></div>`:(ps?`<div class="bd-card">${planBar}</div>`:'');
 
-  out.innerHTML=`<div class="bd-tiles">${tiles.map(x=>`<div><div class="l">${x.l}</div><div class="v" style="color:${x.c}">${x.v}<u>${x.u}</u></div><div class="s">${x.s}</div></div>`).join('')}</div><div class="bd-scroll">${ladder}</div><div class="bd-scroll">${scen}</div>${tickets}${bdChart(t,th,V,res)}`;
+  out.innerHTML=`<div class="bd-tiles">${tiles.map(x=>`<div><div class="l">${x.l}</div><div class="v" style="color:${x.c}">${x.v}<u>${x.u}</u></div><div class="s">${x.s}</div></div>`).join('')}</div>${BD.anch?bidBiasHtml():''}<div class="bd-scroll">${ladder}</div><div class="bd-scroll">${scen}</div>${tickets}${bdChart(t,th,V,res)}`;
   document.getElementById('bd_note').innerHTML=`<b>硬規則：</b>「全得標價款＋得標手續費＋處理費」永遠 ≤ 預算 × 動用比例（預設 80%）；五種分配模式（含手填）都會被夾在這條線內，程式配不出會違約交割的張數。<b>建議價（保守／平衡／積極）</b>預設＝原站決策助手 <code>computeBidSuggestion</code>，同演算法同資料；「現價」預設用決策助手同一個基準（投標開始前一交易日收盤），所以兩頁三價一模一樣；要看盤中價位切「改用即時價」或直接手填。<b>得標機率</b>＝近 5 年 ${BD.st.n} 檔中「最低得標溢價 ≤ 你出的溢價」的比例（P25 ${(BD.st.qp.p25*100).toFixed(1)}% · P50 ${(BD.st.qp.p50*100).toFixed(1)}% · P75 ${(BD.st.qp.p75*100).toFixed(1)}% · P90 ${(BD.st.qp.p90*100).toFixed(1)}%），只影響機率與期望值。<b>自動模式</b>：每檔算「得標機率 × （預期掛牌價 − 出價含手續費）」，只配期望為正的價位，每元期望獲利高的先塞、單檔最多 40%（不夠再放寬）。<b>預期掛牌價</b>預設＝理論價 × ${BD.st.listRatio.toFixed(2)}（近 5 年 ${BD.st.ratioN} 檔 CB 掛牌首日收盤 ÷ 理論價的中位數${BD.st.ratioQ?`，P25 ${BD.st.ratioQ[0].toFixed(2)} · P75 ${BD.st.ratioQ[1].toFixed(2)}`:''}）；投標前拉抬明顯的股票，切「生效日基準」用生效日收盤算理論價會保守很多。<b>投標日帳上要有</b>：截止日帳上必須有全部投標單的保證金＋處理費，差一塊全部作廢、處理費不退；同日多案請各自「存成投標計畫」，這裡會合計。開標後 T+2 補繳「價款 − 保證金 ＋ 得標手續費」，逾期沒入 50% 保證金。`;
   bdBind(t);
   bdPersist(t);
