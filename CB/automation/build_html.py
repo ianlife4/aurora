@@ -812,46 +812,81 @@ def _find_cbas_json():
     return max(found, key=os.path.getmtime)   # 取最新的那份
 
 
-def overlay_cbas_prices(data):
-    """2026-12-26 優化04 CB-1:競拍清單「現價/vs最低」改用 CBAS 報價彙整的 cb_price。
-    FinMind fetch_cb_market.py 只掛在已停用的 self_update.py (舊 CB Auto Update Daily),
-    cron_pulse 沒接,fm_* 從 2026-09-08 起就沒再寫入。這裡只覆蓋 SEED 的 fmClose/fmDate/fmVsLowWin
-    (不寫 DB);兩邊取日期較新的那個 (同一天用 CBAS),前端超過 5 個交易日會變灰。"""
+def cbas_prices():
+    """CBAS 報價彙整 → ({cb_code: (價格, 價格是哪天的收盤, 來源)}, 產出日, 檔案路徑);讀不到回 None。line_cb.py 也用這支。
+    2027-01-01:券商檔標的日期是「下一個交易日」,價格是前一個交易日的收盤 (拿母股價逐日對過:標 1/04 的是 12/31 收盤,
+    富邦還更慢一天) → 日期改成標示日的前一個交易日。"""
     path = _find_cbas_json()
     if not path:
         print('  [WARN] 找不到 cbas_data.json,現價維持 FinMind 舊值')
-        return
+        return None
     try:
         with open(path, 'r', encoding='utf-8') as f:
             cd = json.load(f)
     except Exception as e:
         print(f'  [WARN] cbas_data.json 讀取失敗 ({e}),現價維持 FinMind 舊值')
-        return
+        return None
     gen_date = (cd.get('generated_at') or '')[:10]
-    src_dates = {k: (v or {}).get('date') for k, v in (cd.get('sources') or {}).items()}
+    try:
+        import tw_calendar
+        hols = tw_calendar.holidays()
+        if not hols:          # 讀不到資料庫時是回空集合,不丟例外 → 假日會被當成交易日
+            raise RuntimeError('休市日是空的')
+    except Exception as e:
+        print(f'  [WARN] 交易日曆讀不到 ({e}),現價維持 FinMind')
+        return None
+    def last_trading(d):      # d 當天或之前最近的交易日 (假日產出的檔不能標成假日的價)
+        return d if tw_calendar.is_trading_day(d, hols) else tw_calendar.prev_trading_day(d, hols).isoformat()
+    def quote_day(d, br=None):         # 券商標示日 → 價格實際是哪天的收盤
+        for _ in range(2 if br == '富邦' else 1):      # 富邦標 1/04、12/28 的檔,母股價都對到前兩個交易日 (其他家是前一個)
+            d = tw_calendar.prev_trading_day(d, hols).isoformat()
+        return min(d, last_trading(gen_date)) if gen_date else d
+    src_dates = {}
+    for k, v in (cd.get('sources') or {}).items():
+        d = (v or {}).get('date')
+        try:
+            src_dates[k] = datetime.strptime(d, '%Y-%m-%d').strftime('%Y-%m-%d') if d else None
+        except (TypeError, ValueError):     # 檔名日期打錯 (11/31 之類) → 只有這一家不算
+            print(f'  [WARN] {k} 的報價日期看不懂: {d!r}')
     prices = {}   # cb_code -> (price, date, src)
     mu = cd.get('market_unquoted') or {}
     mu_date = mu.get('date')
     for it in mu.get('items') or []:
         p = try_float(it.get('cb_price'))
         if it.get('cb_code') and p and p > 0 and mu_date:
-            prices[str(it['cb_code']).strip()] = (p, mu_date, 'CB行情表')
+            prices[str(it['cb_code']).strip()] = (p, last_trading(mu_date), 'CB行情表')
     for b in cd.get('bonds') or []:
         p = try_float(b.get('cb_price'))
         code = str(b.get('cb_code') or '').strip()
         if not code or not p or p <= 0:
             continue
-        ds = [src_dates.get(br) for br in (b.get('brokers') or []) if src_dates.get(br)]
-        d = max(ds) if ds else gen_date
-        # 券商報價日常標下一個交易日 (例:週六產出、標週一),現價其實是最近收盤 → 不超過產出日
-        if gen_date and d and d > gen_date:
-            d = gen_date
-        if not d:
+        # 只看「報的就是這個價」的券商是哪天的檔,別家較新的日期不能拿來蓋
+        qs = [q for q in (b.get('quotes') or []) if abs((try_float(q.get('cb_price')) or 0) - p) < 1e-6]
+        # 單筆自己帶日期的 (手打的舊報價) 用它自己的日期,不能算成這次的收盤
+        ds = [last_trading(q['quoted_at'][:10]) if q.get('quoted_at') else quote_day(src_dates[q['broker']], q['broker'])
+              for q in qs if q.get('quoted_at') or src_dates.get(q.get('broker'))]
+        if not qs:
+            ds = [quote_day(src_dates[br], br) for br in (b.get('brokers') or []) if src_dates.get(br)]
+        if not ds:          # 不知道是哪天的價就不要拿來蓋 (以前會當成產檔那天)
             continue
+        d = max(ds)
         prev = prices.get(code)
         if prev and prev[1] > d:
             continue
         prices[code] = (p, d, 'CBAS')
+    return prices, gen_date, path
+
+
+def overlay_cbas_prices(data):
+    """2026-12-26 優化04 CB-1:競拍清單「現價/vs最低」改用 CBAS 報價彙整的 cb_price。
+    FinMind fetch_cb_market.py 只掛在已停用的 self_update.py (舊 CB Auto Update Daily),
+    cron_pulse 沒接,fm_* 從 2026-09-08 起就沒再寫入。這裡只覆蓋 SEED 的 fmClose/fmDate/fmVsLowWin
+    (不寫 DB);兩邊取日期較新的那個,前端超過 5 個交易日會變灰。
+    2027-01-01:同一天改用 FinMind 官方收盤 (以前用 CBAS,52 檔有 29 檔不是當天的價)。"""
+    got = cbas_prices()
+    if not got:
+        return
+    prices, gen_date, path = got
     n_over = n_keep = 0
     for a in data.get('auctions', []):
         hit = prices.get(str(a.get('cbCode') or '').strip())
@@ -860,8 +895,8 @@ def overlay_cbas_prices(data):
                 n_keep += 1
             continue
         p, d, src = hit
-        # FinMind (deep 每晚 fetch_cb_market) 比 CBAS 新就留 FinMind:CBAS 部分券商/行情表會停在幾天前
-        if a.get('fmDate') and str(a['fmDate'])[:10] > d:
+        # FinMind (deep 每晚 fetch_cb_market) 是官方收盤,同一天或比 CBAS 新就留 FinMind
+        if a.get('fmClose') is not None and a.get('fmDate') and str(a['fmDate'])[:10] >= d:
             n_keep += 1
             continue
         a['fmClose'] = p
@@ -877,7 +912,10 @@ def overlay_cbas_prices(data):
 
 def main():
     data = load_data()
-    overlay_cbas_prices(data)
+    try:
+        overlay_cbas_prices(data)
+    except Exception as e:      # 券商檔偶爾有怪日期/字串價,不能讓整頁產不出來
+        print(f'  [WARN] CBAS 現價覆蓋失敗 ({type(e).__name__}: {e}),現價維持 FinMind')
     cc = load_current_closes()
     data['currentCloses'] = cc['closes']
     data['currentClosesDate'] = cc['date']

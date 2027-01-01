@@ -163,7 +163,8 @@ def save_forecast(day, cases, keep_days=150):
     return fc
 
 
-WHERE = {'main': '主窗', 'hot': '隨時可能', 'late': '延後訂價', 'fold': '收在「另 N 檔」', 'upcoming': '即將進窗', 'pending': '只在候補池', None: '不在畫面'}
+# 用網頁上的段名 (2027-01-01 新排版)
+WHERE = {'main': '窗口內', 'hot': '下一批', 'late': '延後訂價', 'fold': '收在「另 N 檔」', 'upcoming': '已排定還沒進窗', 'pending': '只在「全部排隊中」', None: '不在畫面'}
 
 
 def judge(cb, t, fc, cal):
@@ -196,7 +197,7 @@ def judge(cb, t, fc, cal):
         why = ('整頁都找不到（還沒進資料庫，或被其他規則排除）' if first['w'] is None else
                '沒有生效日' if not t['eff'] else
                '流程停很久才突然訂價' if first['w'] == 'late' else
-               '生效後很快就訂價' if cal.diff(t['eff'], t['T']) < 5 else '還沒列進隨時可能')
+               '生效後很快就訂價' if cal.diff(t['eff'], t['T']) < 5 else '還沒列進「下一批」')
     return {'v': verdict, 'why': why, 'pts': {str(k): v for k, v in pts.items()}, 'T': t['T'].isoformat(), 'src': t['src'],
             'name': t['name'], 'kind': t['kind'], 'at': datetime.now().strftime('%Y-%m-%d')}
 

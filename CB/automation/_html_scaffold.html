@@ -94,12 +94,7 @@ main{padding:24px;max-width:1500px;margin:0 auto}
 .dim-plot .pbar{position:absolute;top:3px;bottom:3px;border-radius:2px;transition:width .35s cubic-bezier(.2,.8,.2,1),left .35s cubic-bezier(.2,.8,.2,1)}
 .dim-plot .over{position:absolute;top:1px;right:2px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;color:var(--red-2)}
 .dim-scalebar{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin:2px 0 6px;padding-left:135px}
-/* 訂價窗口候補池:桌機一排、窄螢幕橫向捲動(不然 0 檔在窗那天會在手機堆成 1700px) */
-.pw-pool{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border)}
-@media(max-width:820px){
-  .pw-pool{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:63%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-  .pw-pool>div{scroll-snap-align:start}
-}
+
 .bar-row .val{font-family:'JetBrains Mono',monospace;font-size:11px;text-align:right;font-weight:600;color:var(--txt)}
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
 .toolbar input[type="text"],.toolbar select,.toolbar input[type="search"]{padding:8px 12px;border:1px solid var(--border);background:var(--card);color:var(--txt);font-size:13px;border-radius:6px;transition:border-color .15s}
@@ -128,7 +123,30 @@ main{padding:24px;max-width:1500px;margin:0 auto}
 .xq-groups .xqg.on .dot{background:var(--xqg-c,#56d364);box-shadow:0 0 6px var(--xqg-c,#56d364)}
 .xq-groups .xqg:not(.on){text-decoration:line-through;opacity:.7}
 /* 已發行 快速篩選 chip (2026-10-07):顏色跟列上的標籤同一套,按下去=只看這類 */
-.iss-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-6px 0 14px;font-size:11.5px}
+@media(max-width:640px){#decision .field{min-width:0}#decision .field select{max-width:100%;width:100%}}
+.iss-tb{margin-bottom:10px}
+.iss-r2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.iss-xq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.iss-xq .ql{font-size:12px;color:var(--muted)}
+.iss-scope{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.iss-scope button{border:0;background:transparent;color:var(--txt-2);font:inherit;font-size:13px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.iss-scope button+button{border-left:1px solid var(--border)}
+.iss-scope button em{font-style:normal;font-size:11.5px;margin-left:5px;color:var(--muted)}
+.iss-scope button.on{background:var(--accent);color:#fff;font-weight:600}
+.iss-scope button.on em{color:#fff}
+.iss-more{position:relative}
+.iss-more>summary{list-style:none;cursor:pointer;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--card);font-size:13px;color:var(--txt);white-space:nowrap}
+.iss-more>summary::-webkit-details-marker{display:none}
+.iss-more>summary::after{content:"";display:inline-block;margin-left:8px;vertical-align:2px;border:4px solid transparent;border-top-color:var(--muted);border-bottom:0}
+.iss-more>summary em{font-style:normal;color:var(--accent-2);font-weight:600}
+.iss-more>div{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:330px;max-width:calc(100vw - 32px);padding:14px;background:var(--card-2,#141a26);border:1px solid var(--border-2);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.5);display:grid;gap:10px}
+.iss-more label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--txt-2)}
+.iss-more .iss-quick{margin:0}
+.bd-none{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:22px 20px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:13.5px;color:var(--txt-2)}
+.bd-none[hidden],.bd-wrap[hidden]{display:none}
+.bd-none b{font-size:16px;color:var(--txt)}
+.bd-none .btn{margin-left:auto}
+.iss-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:11.5px}
 .iss-quick:empty{display:none}
 .iss-quick .ql{color:var(--muted);font-size:11px}
 .iss-quick .qc{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;user-select:none;font-family:inherit;font-size:11.5px;line-height:1;transition:all .15s;white-space:nowrap}
@@ -139,7 +157,7 @@ main{padding:24px;max-width:1500px;margin:0 auto}
 .iss-quick .qsep{width:1px;height:16px;background:var(--border-2);margin:0 2px}
 .iss-quick .qclear{color:#f87171;background:transparent;border:1px dashed rgba(248,113,113,.5);border-radius:999px;padding:4px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;line-height:1}
 .iss-search{position:relative;display:inline-flex;align-items:center}
-.iss-search input{min-width:300px;padding-right:28px}
+.toolbar .iss-search input{min-width:230px;padding-right:28px}
 .iss-search #issSearchClear{position:absolute;right:6px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;padding:2px 4px;line-height:1}
 .iss-search #issSearchClear:hover{color:var(--txt)}
 .qf{cursor:pointer}
@@ -204,28 +222,6 @@ table.dt tbody tr:nth-child(even):hover{background:rgba(59,130,246,0.09)}
 .flash.err{background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.3);border-left-color:var(--red);color:var(--red-2)}
 .footer{margin-top:40px;padding:18px 0;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 /* === COMPARE === */
-.cmp-input{background:var(--card);border:1px solid var(--border);padding:20px;margin-bottom:18px;border-radius:10px}
-.cmp-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.cmp-toggle label{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border);background:var(--bg-2);cursor:pointer;font-size:12px;transition:all .15s;border-radius:16px;color:var(--txt-2)}
-.cmp-toggle label:hover{border-color:var(--border-2);color:var(--txt)}
-.cmp-toggle label.checked{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:var(--glow-blue)}
-.cmp-toggle input{display:none}
-.cmp-result{margin-top:14px;border:1px solid var(--border);background:var(--card);border-radius:10px;overflow:hidden}
-.cmp-result-head{padding:13px 18px;background:var(--card-2);color:var(--txt);display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--accent);flex-wrap:wrap}
-.cmp-result-head h3{font-family:'Inter','Noto Sans TC',sans-serif;font-size:15px;font-weight:600;color:var(--accent-2)}
-.cmp-result-head .meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-left:auto;text-transform:uppercase}
-table.cmp{width:100%;border-collapse:collapse;font-family:'Inter','Noto Sans TC',sans-serif;font-size:13px}
-table.cmp thead th{background:rgba(59,130,246,0.08);color:var(--accent-2);padding:10px 12px;font-weight:600;text-align:center;border-bottom:1px solid var(--accent);border-right:1px solid var(--border);white-space:nowrap;font-size:12px}
-table.cmp thead th:first-child{text-align:left;background:rgba(16,185,129,0.08);color:var(--green-2);width:200px}
-table.cmp thead th:last-child{border-right:none}
-table.cmp tbody td{padding:10px 12px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--txt-2)}
-table.cmp tbody td:last-child{border-right:none}
-table.cmp tbody td:first-child{font-family:'Inter','Noto Sans TC',sans-serif;font-size:13px;font-weight:500;background:rgba(16,185,129,0.04);color:var(--txt)}
-table.cmp tbody td.num{text-align:right;font-weight:600;color:var(--txt)}
-table.cmp tbody tr.allcb td:first-child{background:var(--card-2);font-style:italic;color:var(--muted)}
-table.cmp tbody tr.summary{background:rgba(239,68,68,0.06)}
-table.cmp tbody tr.summary td{font-weight:700;font-size:13.5px;border-top:1px solid var(--red);color:var(--txt)}
-table.cmp tbody tr.summary td:first-child{background:rgba(239,68,68,0.12);color:var(--red-2)}
 .badge-n{display:inline-block;background:rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:1px 6px;border-radius:8px;margin-left:6px;color:var(--muted);font-weight:500}
 /* === DECISION === */
 .dec-howto{background:linear-gradient(135deg,rgba(251,191,36,0.08) 0%,var(--card) 100%);border:1px solid rgba(251,191,36,0.25);padding:16px 20px;margin-bottom:18px;border-left:4px solid var(--yellow);border-radius:10px}
@@ -356,12 +352,23 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 }
 /* ── 已發行 卡片進度視圖 (法人系統風格) ── */
 #issCards .iss-sec-h{display:flex;align-items:center;gap:8px;padding:13px 4px 7px;cursor:pointer;user-select:none}
-#issCards .iss-ch{font-size:15px;color:var(--muted);transition:transform .15s}
 #issCards .iss-sec-dot{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
 #issCards .iss-sec-t{font-size:13px;font-weight:600;color:var(--txt)}
-#issCards .iss-sec-n{font-size:12px;color:var(--muted)}
+#issCards .iss-more-row{padding:10px 14px;font-size:12px}.iss-more-row a{color:#60a5fa}
+.iss-sec-n{font-size:12px;color:var(--muted)}
 #issCards .iss-sec-body{border-top:1px solid var(--border-2,rgba(255,255,255,0.08))}
-#issCards .iss-row{display:grid;grid-template-columns:1.7fr 2.1fr 0.7fr 0.85fr 1fr;gap:10px;align-items:center;padding:10px 6px;cursor:pointer;border-bottom:1px solid var(--border-2,rgba(255,255,255,0.06));transition:background .1s}
+#issCards .iss-row{display:grid;grid-template-columns:2.1fr 1.5fr .6fr 1.1fr .9fr;gap:14px;align-items:center;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--border-2,rgba(255,255,255,0.06));transition:background .1s}
+#issCards .iss-hd{padding:6px;cursor:default;font-size:12px;color:var(--muted)}
+#issCards .iss-hd:hover{background:none}
+#issCards .iss-hd>div:nth-child(n+3){text-align:right}
+#issCards .iss-c-price{line-height:1.35}
+.iss-est{color:#ffd54a;font-weight:600;font-family:'Inter','Noto Sans TC',sans-serif}
+.iss-est u{text-decoration:none;font-weight:500;font-size:.88em}
+.iss-est.na{color:var(--muted);font-weight:500}
+#issCards .iss-brk2{font-size:13px;color:var(--txt-2)}
+#issCards .iss-ch{width:0;height:0;margin:0 3px;border:5px solid transparent;border-top-color:var(--muted);border-bottom:0;transition:transform .15s}
+#issCards .iss-ch.c{transform:rotate(-90deg)}
+#issCards .iss-c-price .iss-sub{font-family:'Inter','Noto Sans TC',sans-serif}
 #issCards .iss-row:hover{background:rgba(255,255,255,0.03)}
 #issCards .iss-wd{opacity:0.45}
 #issCards .iss-code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
@@ -379,7 +386,7 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 #issCards .iss-unit{font-size:11px;color:var(--muted)}
 #issCards .iss-c-perf{text-align:right;font-size:12.5px}
 #issCards .iss-sub{font-size:11px;color:var(--muted)}
-@media(max-width:640px){#issCards .iss-row{grid-template-columns:1.4fr 1.6fr 0.9fr;gap:8px}#issCards .iss-c-num:nth-child(4),#issCards .iss-c-perf{display:none}}
+@media(max-width:640px){#issCards .iss-row{grid-template-columns:1.5fr 1fr 1.05fr;gap:8px}#issCards .iss-row>div:nth-child(3),#issCards .iss-row>div:nth-child(5){display:none}#issCards .iss-hd>div:nth-child(4){text-align:right}#issCards .iss-ms{flex-wrap:wrap;gap:0 7px}#issCards .iss-ms>*{white-space:nowrap}#issCards .iss-ms-d{white-space:normal;overflow-wrap:anywhere}}
 /* ═══ 投標分張器 (bid tab) — 2026-09-08 ═══ */
 .bd-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px;align-items:start}
 .bd-form{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -486,17 +493,6 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 .stat .ref{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px;margin-top:8px;line-height:1.4}
 .stat .ref s{text-decoration:none;color:#4a5364}
 .stat .spark{height:22px;width:100%;display:block;margin-top:8px}
-.dp-pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:22px}
-.dp-stn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .15s}
-.dp-stn:hover{border-color:var(--border-2)}
-.dp-stn.live{border-color:rgba(248,113,113,.45)}
-.dp-stn .sh{display:flex;align-items:baseline;gap:6px}
-.dp-stn .sh b{font-size:12px;font-weight:600;color:var(--txt-2);white-space:nowrap}
-.dp-stn .sh small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dp-stn .sh em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600;margin-left:auto;line-height:1}
-.dp-stn .rail{height:2px;background:var(--border-2);border-radius:2px;position:relative;overflow:hidden}
-.dp-stn .rail i{position:absolute;inset:0 auto 0 0;background:var(--accent);display:block}
-.dp-stn.live .rail i{background:var(--red)}
 .dp-cb{background:var(--card-2);border:1px solid var(--border);border-radius:5px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .dp-cb:hover{border-color:var(--accent)}
 .dp-cb .r1{display:flex;align-items:baseline;gap:6px;min-width:0}
@@ -507,8 +503,6 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 .dp-d0{background:var(--red);color:#1a0505}
 .dp-d1{background:rgba(251,191,36,.16);color:var(--yellow-2);border:1px solid rgba(251,191,36,.4)}
 .dp-d2{color:var(--muted);border:1px solid var(--border-2)}
-.dp-empty{font-family:'JetBrains Mono',monospace;font-size:10px;color:#3a4252;padding:8px 0;text-align:center;border:1px dashed var(--border);border-radius:5px}
-.dp-more{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--accent-2);text-align:right}
 .dp-rally{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;vertical-align:1px;white-space:nowrap}
 .dp-cb .r2.hero{color:var(--yellow-2)}
 .dp-cb .r2.hero b{color:var(--red-2);font-weight:600}
@@ -522,59 +516,65 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 .lw-track .tl{position:absolute;top:14px;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#3f4757;transform:translateX(-50%)}
 .lw-track .pin{position:absolute;top:7px;width:9px;height:9px;border-radius:50%;border:2px solid var(--bg);transform:translateX(-50%)}
 .lw-track .ov{position:absolute;right:0;top:-2px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted)}
-@media(max-width:900px){
-  .dp-pipe{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-  .dp-stn{scroll-snap-align:start}
-}
-/* 2026-12-30 Duet 優化15 CB-10:手機 (<=600px) 看板改單欄由上往下,不再左右滑;平板 600~900 照舊左右滑 */
-@media(max-width:600px){
-  .dp-pipe{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;overflow-x:visible;scroll-snap-type:none}
-}
 /* ═══ 訂價窗口軸線列 / 拉抬觀察精簡列 / 說明書摺疊 (2026-09-08 stage7) ═══ */
-.pw2-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b7280;margin-top:5px}
-.pw2-legend i{display:inline-block;width:16px;height:8px;border-radius:1px;vertical-align:-1px;margin-right:5px}
-.pw2-row{display:grid;grid-template-columns:210px minmax(0,1fr) 150px;align-items:center;gap:12px;padding:9px 14px;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}
-.pw2-row:hover{background:rgba(96,165,250,.05)}
-.pw2-who{display:flex;flex-direction:column;gap:3px;min-width:0}
-.pw2-who .l1{display:flex;align-items:baseline;gap:6px;min-width:0}
-.pw2-who .l1 code{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;color:#e5e7eb}
-.pw2-who .l1 b{font-size:12.5px;font-weight:500;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pw2-who .l1 .px{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#e5e7eb;white-space:nowrap}
-.pw2-who .l1 .px i{font-style:normal;font-size:9px;color:#6b7280;margin-left:3px}
-.pw2-who .l2{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.pw2-who .l2 s{text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b7280}
-.pw2-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.03em;padding:1px 5px;border-radius:2px;border:1px solid #243047;color:#a8b2c7;white-space:nowrap}
-.pw2-ax{position:relative;height:48px}
-.pw2-ax .pw2-line{position:absolute;left:0;right:0;top:28px;height:1px;background:#243047}
-.pw2-tick{position:absolute;top:24px;width:1px;height:9px;background:#243047}
-.pw2-tl{position:absolute;top:36px;font-family:'JetBrains Mono',monospace;font-size:9px;color:#3f4757;transform:translateX(-50%);white-space:nowrap}
-.pw2-now{position:absolute;top:2px;bottom:2px;width:1px;background:#fbbf24;opacity:.65}
-.pw2-band{position:absolute;top:24px;height:9px;border-radius:2px;border:1px solid}
-.pw2-band.est{border-style:dashed}
-.pw2-nd{position:absolute;top:28px;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid currentColor;background:#14110a}
-.pw2-nd.on{background:currentColor}
-.pw2-nd.T{width:9px;height:9px;box-shadow:0 0 0 2px #14110a}
-.pw2-nd.today{box-shadow:0 0 0 3px rgba(251,191,36,.35)}
-.pw2-nl{position:absolute;top:9px;font-family:'JetBrains Mono',monospace;font-size:9px;transform:translateX(-50%);white-space:nowrap;color:#6b7280}
-.pw2-pin{position:absolute;top:28px;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;border:2px solid #14110a}
-.pw2-pl{position:absolute;top:36px;font-family:'JetBrains Mono',monospace;font-size:9px;transform:translateX(-50%);white-space:nowrap}
-.pw2-clip{position:absolute;left:-2px;top:22px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b7280}
-.pw2-msg{position:absolute;left:0;right:0;top:12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#3a4252}
-.pw2-num{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.pw2-big{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;line-height:1}
-.pw2-big u{text-decoration:none;font-size:10px;font-weight:400;color:#6b7280;margin-left:4px}
-.pw2-chip{font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:1px 6px;border-radius:2px;border:1px solid #243047;color:#a8b2c7;white-space:nowrap}
-.pw2-st{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
-.pw2-sub{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8a8f98;white-space:nowrap}
-.pw-foot{display:flex;align-items:flex-start;gap:4px 10px;padding:7px 14px;font-size:11px}
-.pw-foot .k{min-width:104px;flex:none}
-.pw-foot .v{flex:1;min-width:0;line-height:1.75}
-.pw-foot .n{color:#6b7280;font-size:10px;line-height:1.5}
-.pw-grp i{font-style:normal;color:#8a8f98;margin-right:8px}
-.pw-more summary{cursor:pointer;color:#8a8f98;width:max-content;max-width:100%}
-.pw-more summary:hover{color:#cbd5e1}
-@media(max-width:640px){.pw-foot{flex-direction:column}}
-.pw2-rng{position:absolute;top:21px;height:2px;border-radius:1px;background:#e0a82e;opacity:.65}
+/* ═══ 訂價窗口 + 儀表板排版 (2027-01-01 重排) ═══ 內文 13px、次要 12px,不再用 9~10px 灰字 */
+.pz{border:1px solid var(--border-2);border-radius:12px;background:var(--card);margin-bottom:22px;overflow:hidden;font-variant-numeric:tabular-nums}
+.pz h3{font-size:17px;font-weight:700}.pz h4{font-size:14px;font-weight:600;white-space:nowrap}
+.pz em{font-style:normal;font-weight:700;font-size:14px;color:var(--accent-2)}
+.pz code{font-family:inherit;font-size:12px;color:#8b95aa;margin-left:6px}
+.pz-top{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card-2)}
+.pz-top p{font-size:14px;color:var(--txt-2);flex:1;min-width:0}.pz-top b.r{color:var(--red-2)}.pz-top b.y{color:var(--yellow)}
+.pz-top button{font-size:13px;color:var(--yellow-2);border:1px solid rgba(251,191,36,.4);border-radius:7px;padding:6px 12px;white-space:nowrap}
+.pz-top button:disabled{color:var(--muted);border-color:var(--border-2);cursor:default}
+.pz-sec{padding:14px 18px 16px;border-top:1px solid var(--border)}
+.pz-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.pz-h span{font-size:12px;color:#8b95aa;min-width:0}
+.pz-row{display:grid;grid-template-columns:200px 205px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--border);cursor:pointer}
+.pz-row:hover:not(.pz-hd){background:rgba(96,165,250,.05)}
+.pz-hd{border-top:0;padding:0 0 8px;cursor:default;font-size:12px;color:#8b95aa;align-items:end}
+.pz-who>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pz-who>div+div{margin-top:3px;font-size:12px;color:#8b95aa}
+.pz-who b{font-size:15px;font-weight:600}.pz-who code{margin-left:0;font-size:13px;color:var(--txt-2)}
+.pz-tag{font-style:normal;font-size:11px;line-height:1;padding:3px 5px;border-radius:4px;background:rgba(168,178,199,.12);color:var(--txt-2);white-space:nowrap}
+.pz-tag.x{background:rgba(251,191,36,.13);color:#f0c674}.pz-tag.c{background:rgba(96,165,250,.14);color:#9fc0ff}
+.pz-ans{display:flex;flex-direction:column;line-height:1.35}.pz-ans strong{font-size:18px;font-weight:700}.pz-ans u{text-decoration:none;font-size:13px;font-weight:500}
+.pz-ans span{font-size:13px;color:var(--txt-2)}.pz-ans small{font-size:12px;color:#8b95aa}
+.pz-ans.r strong{color:var(--red-2)}.pz-ans.y strong{color:var(--yellow)}.pz-ans.w strong{color:var(--txt-2)}
+.pz-cal{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.pz-dh{text-align:center;font-size:11px;line-height:1.3;color:#8b95aa;border-radius:6px;padding:3px 0;overflow:hidden;white-space:nowrap}.pz-dh b{display:block;font-size:13px;color:var(--txt);font-weight:600}
+.pz-dh.past,.pz-dh.past b{color:var(--muted)}.pz-dh.now,.pz-dh.nxt{background:rgba(59,130,246,.2);color:#9fc0ff}.pz-dh.now b,.pz-dh.nxt b{color:#fff}
+.pz-c{position:relative;height:38px;border-radius:6px;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.pz-c.win{background:rgba(248,113,113,.15);color:#fca5a5}.pz-c.win.key{background:rgba(248,113,113,.32);color:#fff}
+.pz-c.T{background:var(--red-2);color:#2a0606}.pz-c.T.est{background:rgba(248,113,113,.12);border:2px dashed var(--red-2);color:#fecaca}
+.pz-row.soon .win{background:rgba(251,191,36,.12);color:var(--yellow-2)}.pz-row.soon .win.key{background:rgba(251,191,36,.28);color:#fff}
+.pz-row.soon .T{background:var(--yellow);color:#241a02}.pz-row.soon .T.est{background:rgba(251,191,36,.1);border-color:var(--yellow);color:var(--yellow-2)}
+.pz-c.past{opacity:.55}.pz-c.may:after{content:'';position:absolute;left:5px;right:5px;bottom:3px;height:3px;border-radius:2px;background:var(--yellow)}
+.pz-c.any{background:repeating-linear-gradient(135deg,rgba(251,191,36,.2) 0 8px,rgba(251,191,36,.09) 8px 16px);color:var(--yellow-2)}
+.pz-dh i,.pz-c i{font-style:normal}
+.pz-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:#8b95aa;padding-top:10px;border-top:1px solid var(--border)}
+.pz-key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px}.pz-key .win{background:rgba(248,113,113,.15)}.pz-key .key{background:rgba(248,113,113,.4)}.pz-key .T{background:var(--red-2)}.pz-key .est{border:1.5px dashed var(--red-2)}.pz-key .may{height:3px;background:var(--yellow);vertical-align:3px}
+.pz-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pz-sub{display:flex;align-items:baseline;gap:7px;padding-bottom:6px;border-bottom:1px solid var(--border-2);font-size:12px;color:#8b95aa}.pz-sub b{font-size:13px;color:var(--txt-2)}.pz-sub em{font-size:13px}.pz-sub .r{margin-left:auto}
+.pz-li{display:grid;grid-template-columns:minmax(0,1fr) auto 108px;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}.pz-li:hover,.pz-t:hover{background:rgba(96,165,250,.06)}
+.pz .n{min-width:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}.pz .n b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.pz .n code{margin-left:0}
+.pz-li .s{color:#8b95aa;font-size:12px}.pz-li .d{text-align:right;color:var(--txt-2)}.pz-li.near .d{color:var(--yellow-2);font-weight:600}
+.pz-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pz-t{padding:8px 11px;border-radius:8px;background:rgba(255,255,255,.025);cursor:pointer;font-size:13px}.pz-t small{display:block;font-size:12px;color:#8b95aa;margin-top:2px}.pz-t small b{color:var(--txt)}
+.pz-none{font-size:13px;color:#8b95aa;padding:6px 0}.pz-none.big{text-align:center;padding:18px 0;font-size:14px}
+.pz-more>summary{cursor:pointer;font-size:12px;color:var(--accent-2);padding:8px 0;width:max-content}
+.pz-pool>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:12px;color:#8b95aa;list-style:none}.pz-pool>summary::before{content:'▸';color:var(--accent-2)}.pz-pool[open]>summary::before{content:'▾'}.pz-pool>summary b{color:var(--txt-2)}
+.pz-pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 28px;margin-top:14px}.pz-pl .pz-list{max-height:320px;overflow:auto}.pz-pl .pz-li{grid-template-columns:minmax(0,1fr) auto}
+/* 流水線:上面一條數字,下面只列有案子的階段 */
+.st-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--border-2);border-radius:12px;background:var(--card);margin-bottom:16px;overflow:hidden}
+.st-i{padding:10px 14px;cursor:pointer;border-left:1px solid var(--border);min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 10px}.st-i:first-child{border-left:0}.st-i:hover{background:rgba(96,165,250,.07)}
+.st-i em{grid-row:span 2;font-style:normal;font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.st-i b{font-size:13px;font-weight:600;white-space:nowrap}.st-i small{font-size:11.5px;color:#8b95aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:17px}
+.st-i b.solo{grid-row:span 2}.st-i.zero{opacity:.5}.st-i.live em,.st-i.live small{color:var(--red-2)}
+.st-rows{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}.st-rows h4{font-size:14px;font-weight:600;margin-bottom:8px}.st-rows h4 a{font-weight:400;font-size:12px;margin-left:10px;cursor:pointer}
+.st-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+@media(max-width:1000px){.pz-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}.pz-row .pz-cal{grid-column:1/-1}.pz-hd>div:not(.pz-cal){display:none}}
+@media(max-width:760px){.st-bar{grid-template-columns:repeat(3,minmax(0,1fr))}.st-i{padding:9px 10px;border-top:1px solid var(--border)}.st-i:nth-child(-n+3){border-top:0}.st-i:nth-child(4){border-left:0}.st-i em{font-size:20px}
+ .pz-2{grid-template-columns:minmax(0,1fr);gap:18px}.pz-sec,.pz-top{padding-left:12px;padding-right:12px}.pz-top{flex-wrap:wrap;gap:6px 12px}.pz-top p{order:3;flex-basis:100%}.pz-top button{margin-left:auto}
+ .pz-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pz-t .n{flex-wrap:wrap;gap:2px 5px}.pz-h{flex-wrap:wrap}.pz-ans strong{font-size:16px}
+ .pz-cal.wide{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.pz-cal.wide .past{display:none}
+ .pz-c{font-size:10.5px;height:34px}.pz-dh b{font-size:10.5px}.pz-dh{font-size:10px}.pz-dh i,.pz-c i{display:none}.st-i{gap:0 7px}.st-i b{font-size:12px}.pz-li{grid-template-columns:minmax(0,1fr) auto 92px;gap:8px}}
 .nc-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card)}
 .nc-row{display:grid;grid-template-columns:100px minmax(120px,1.1fr) minmax(170px,1.6fr) minmax(170px,1.4fr) 52px;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--border);font-size:11.5px;cursor:pointer}
 .nc-row:last-child{border-bottom:none}
@@ -597,8 +597,6 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 .pq-fold[open]>summary::before{content:'▾ '}
 .pq-fold[open]>summary{border-radius:8px 8px 0 0;border-bottom:none}
 @media(max-width:820px){
-  .pw2-row{grid-template-columns:1fr;gap:6px;padding:10px 12px}
-  .pw2-num{flex-direction:row;align-items:baseline;justify-content:space-between}
   .nc-row{grid-template-columns:90px 1fr 40px;row-gap:3px}
   .nc-meta,.nc-hero{grid-column:1/-1}
 }
@@ -703,8 +701,6 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
     <button data-tab="issuances">已發行<span class="badge" id="issCount">—</span></button>
     <button data-tab="bid">🧮 分張器</button>
     <button data-tab="list">競拍清單<span class="badge" id="listCount">—</span></button>
-    <button data-tab="compare">⚖ 比較分析</button>
-    <button data-tab="stocks">個股庫</button>
     <!-- 決策助手平常不直接點 (用戶 2026-10-04):它是儀表板/競拍清單「🎯 試算」鈕的落點 (gotoDecisionWithCb),
          所以退到工作分頁最後;頁面本身不能拿掉,試算鈕還要跳過來。 -->
     <button data-tab="decision">🎯 決策助手</button>
@@ -729,17 +725,19 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 <main>
 
 <section id="dashboard" class="tab-content active">
-  <div class="section-head"><span class="num">§ 01</span><h2>儀表板</h2><span class="desc">at a glance · auto-aggregated</span></div>
-  <div class="stat-grid" id="dashStats"></div>
-  <div id="pipeline" class="dp-pipe"></div>
+  <div class="section-head"><span class="num">§ 01</span><h2>儀表板</h2><span class="desc" id="dashToday"></span></div>
+  <div id="pipeline" class="st-bar"></div>
   <!-- 儀表板區塊順序 (用戶 2026-08-26 指定「1.4.2.3」):
          1 即將掛牌 watch → 4 新案戰報/TWSE 官方公告 → 2 訂價窗口 → 3 待下載說明書
        新案戰報連同它的 .subhead 標題列一起搬,不然標題會留在原地對不上內容。 -->
-  <div id="pricingWindow" style="display:none"></div>
+  <div id="pricingWindow" style="display:none;scroll-margin-top:70px"></div>
+  <div id="pipeRows" class="st-rows"></div>
   <div class="subhead"><h3>🔥 拉抬觀察</h3><span class="meta">同公司過去 CB 曾拉抬 ≥20% 的新案 · ⚡≥20 🔥≥30 🚀≥50 · 點列進 CB</span></div>
   <div id="newCaseAlerts"></div>
   <div id="listingWatch" style="display:none"></div>
   <details id="pqFold" class="pq-fold"><summary id="pqFoldSum">📋 待產條款卡</summary><div id="prospectusQueue" style="display:none"></div></details>
+  <div class="subhead"><h3>市場行情</h3><span class="meta">得標溢價、案量、得標價</span></div>
+  <div class="stat-grid" id="dashStats"></div>
   <div class="subhead"><h3>多維度切片</h3><span class="meta">PIVOT DIMENSIONS · CLICK 進清單篩選</span></div>
   <div class="dim-grid" id="dimGrid"></div>
   <div class="subhead"><h3>Top 12 產業 · 年度趨勢</h3><span class="meta">INDUSTRY · YEARLY</span></div>
@@ -750,7 +748,7 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 </section>
 
 <section id="decision" class="tab-content">
-  <div class="section-head"><span class="num">§ 02</span><h2>決策助手</h2><span class="desc">輸入新 CB 條件 → 推估投標策略</span></div>
+  <div class="section-head"><span class="num">§ 05</span><h2>決策助手</h2><span class="desc">輸入新 CB 條件 → 推估投標策略</span></div>
   <div class="dec-howto">
     <h4>🎯 怎麼用</h4>
     <ol>
@@ -800,7 +798,8 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 </section>
 
 <section id="bid" class="tab-content">
-  <div class="section-head"><span class="num">§ 02b</span><h2>投標分張器</h2><span class="desc" id="bd_headnote">給一筆預算、選一檔標的、決定價格階梯，自動把張數分到每一檔價格上 · 預算是硬上限</span></div>
+  <div class="section-head"><span class="num">§ 03</span><h2>投標分張器</h2><span class="desc" id="bd_headnote">給一筆預算、選一檔標的、決定價格階梯，自動把張數分到每一檔價格上 · 預算是硬上限</span></div>
+  <div class="bd-none" id="bd_none" hidden><b>目前沒有投標中的案</b><span id="bd_noneNext"></span><button class="btn" onclick="window._bdCustom=true;renderBid()">自己填數字試算</button></div>
   <div class="bd-wrap">
     <div class="bd-form" id="bd_form"></div>
     <div class="bd-out" id="bd_out"></div>
@@ -808,12 +807,12 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
   <div class="bd-note" id="bd_note"></div>
 </section>
 <section id="list" class="tab-content">
-  <div class="section-head"><span class="num">§ 03</span><h2>競拍清單</h2><span class="desc">all auctions · click row 查看</span></div>
+  <div class="section-head"><span class="num">§ 04</span><h2>競拍清單</h2><span class="desc">點一列看詳細</span></div>
   <div class="toolbar">
     <input type="text" id="searchBox" placeholder="搜尋 名稱 / 代號 / 產業 / 信評...">
     <select id="filterRating"><option value="">全部信評</option></select>
     <select id="filterIndustry"><option value="">全部產業</option></select>
-    <select id="filterYear"><option value="">全部年度</option></select>
+    <select id="filterYear"><option value="r5" selected>近 5 年</option><option value="">全部年度</option></select>
     <span class="grow"></span>
     <button class="btn btn-ghost" id="clearFilters">清除篩選</button>
     <button class="btn btn-primary" onclick="showTab('add')">＋ 新增</button>
@@ -824,11 +823,11 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
         <th data-sort="auctionDate">開標日</th>
         <th data-sort="name">證券</th>
         <th data-sort="cbCode">CB代號</th>
-        <th data-sort="method" title="詢圈 / 競拍">方式</th>
         <th data-sort="rating">信評</th>
         <th data-sort="scale" class="num">規模(億)</th>
         <th data-sort="convPrice" class="num">轉換價</th>
         <th data-sort="lowWinPrice" class="num">最低得標</th>
+        <th data-sort="avgWinPremium" class="num" title="平均得標價 ÷ 截標日理論價 − 1">得標溢價</th>
         <th data-sort="fmStockRallyPct" class="num" title="個股價差 = (上市日股價 - 確定專戶日股價) / 確定專戶日股價">個股漲%</th>
         <th data-sort="fmCbVs100" class="num" title="CB 上市首日 close - 100">CB-100</th>
         <th data-sort="fmClose" class="num" title="CB 現價:CBAS 報價彙整 cb_price,沒有才用 FinMind;超過 5 個交易日變灰">現價</th>
@@ -842,90 +841,32 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 </section>
 
 <section id="add" class="tab-content">
-  <div class="section-head"><span class="num">§ 04</span><h2>新增競拍紀錄</h2><span class="desc">輸入 4 碼股票代號自動帶入產業；CB 代號自動帶入發行條件</span></div>
+  <div class="section-head"><span class="num">§ 06</span><h2>新增競拍紀錄</h2><span class="desc">輸入 4 碼股票代號自動帶入產業；CB 代號自動帶入發行條件</span></div>
   <div id="addFormHost"></div>
 </section>
 
-<section id="compare" class="tab-content">
-  <div class="section-head"><span class="num">§ 05</span><h2>得標分析報告</h2><span class="desc">CB 競拍評估 · 多維度歷史平均</span></div>
-  <div class="cmp-input">
-    <h3 style="font-family:'Noto Serif TC',serif;font-size:16px;margin-bottom:6px">設定分析條件</h3>
-    <p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">從清單選一筆既有 CB → 條件全部自動帶入；或手動輸入評估新案。</p>
-    <div style="margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);font-weight:600">FROM EXISTING:</span>
-      <select id="cmpFromExisting" style="padding:6px 10px;border:1px solid var(--ink);background:var(--paper);min-width:320px;font-size:13px;flex:1;max-width:480px"></select>
-      <button class="btn btn-sm btn-ghost" id="cmpClearBtn">清空</button>
-    </div>
-    <div class="form-grid">
-      <div class="field"><label>發行規模 (億)</label><input type="number" step="any" id="cmp_scale"></div>
-      <div class="field"><label>股本 (億)</label><input type="number" step="any" id="cmp_capital"></div>
-      <div class="field"><label>轉換價 (元)</label><input type="number" step="any" id="cmp_convPrice"></div>
-      <div class="field"><label>年期</label><select id="cmp_years"><option value=""></option><option>3Y</option><option>5Y</option><option>7Y</option></select></div>
-      <div class="field"><label>擔保</label><select id="cmp_guarantee"><option value=""></option><option>NO</option><option>YES</option></select></div>
-      <div class="field"><label>TCRI 信評</label><select id="cmp_rating"><option value=""></option><option>TCRI2</option><option>TCRI3</option><option>TCRI4</option><option>TCRI5</option><option>TCRI6</option><option>TCRI7</option><option>TCRI8</option><option>TCRI9</option></select></div>
-      <div class="field"><label>競拍張數</label><input type="number" id="cmp_qty"></div>
-      <div class="field"><label>產業</label><select id="cmp_industry"></select></div>
-      <div class="field"><label>主辦券商</label><select id="cmp_broker"></select></div>
-    </div>
-    <div style="border-top:1px dashed var(--grid-d);padding-top:12px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">啟用比較條件</div>
-      <div class="cmp-toggle" id="cmpToggle">
-        <label><input type="checkbox" data-c="scale" checked>發行規模</label>
-        <label><input type="checkbox" data-c="convPrice" checked>轉換價格</label>
-        <label><input type="checkbox" data-c="combo" checked>年期+擔保+股本</label>
-        <label><input type="checkbox" data-c="rating" checked>TCRI 信評</label>
-        <label><input type="checkbox" data-c="qty" checked>競拍張數</label>
-        <label><input type="checkbox" data-c="industry">產業</label>
-        <label><input type="checkbox" data-c="broker">主辦券商</label>
-        <label style="border-left:2px solid var(--accent);margin-left:6px;padding-left:12px"><input type="checkbox" data-c="includeAllInAvg" checked>全部CB 計入平均</label>
-      </div>
-    </div>
-    <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button class="btn btn-primary" id="cmpRunBtn">執行得標分析</button>
-      <span style="font-size:11px;color:var(--muted);font-style:italic">改條件後請重新執行</span>
-    </div>
-  </div>
-  <div id="cmpResultHost"></div>
-</section>
-
 <section id="issuances" class="tab-content">
-  <div class="section-head"><span class="num">§ 06</span><h2>已發行 (issuance master)</h2><span class="desc">📨 送件詢圈/競拍 → 📋 董事會公告 → 已上市 (依流程進度排序)</span></div>
-  <div class="toolbar">
+  <div class="section-head"><span class="num">§ 02</span><h2>已發行</h2><span class="desc">點一列看詳細</span></div>
+  <div class="toolbar iss-tb">
     <span class="iss-search"><input type="text" id="issSearch" placeholder="搜尋 代碼 / 標的 / 股票 / 券商 / 標籤(歷拉、已開標…) / 動機 / 信評，空格=多條件" title="什麼都能搜：代碼、標的、股票代號或股名、券商、方式、信評、年期、發債動機、流程標籤 (送件競拍/董事會公告/已開標…)、拉抬標籤 (歷拉/強拉/極狂)、新案、狀態備註。&#10;空格分隔 = 同時符合 (例：競拍 強拉)。按 / 直接跳到這裡。"><button type="button" id="issSearchClear" title="清除搜尋" hidden>✕</button></span>
-    <select id="issFilterStage" title="依目前流程階段篩選">
-      <option value="">全部階段</option>
-      <option value="active_rally">🔥 進行中 + 有拉抬歷史 (重點看這個)</option>
-      <option value="active">⏳ 只看進行中 (送件+董事會)</option>
-      <option value="pending">📨 送件中 (詢圈/競拍)</option>
-      <option value="board">📋 董事會公告</option>
-      <option value="unlisted">🕒 未上市 (含送件+董事會+未定)</option>
-      <option value="listed">✅ 已上市</option>
-    </select>
-    <select id="issFilterMethod" title="只看詢圈或只看競拍">
-      <option value="">全部方式</option>
-      <option value="詢圈">🟧 只看詢圈</option>
-      <option value="競拍">🟦 只看競拍</option>
-    </select>
-    <select id="issFilterMotive" title="依發債動機篩選 — 錢拿去買料(押注需求) vs 還債(降槓桿),想像空間差很多">
-      <option value="">全部動機</option>
-      <option value="純擴產備料型">🏭 純擴產備料 (押注需求)</option>
-      <option value="純還債型">💸 純還債 (降槓桿)</option>
-      <option value="財務體質修復型">🩹 財務體質修復</option>
-      <option value="混合型">🔀 混合型</option>
-      <option value="_cheap_repay">⚠ 還低息債 (&lt;1.5%,恐為美化負債比)</option>
-    </select>
-    <select id="issFilterRating"><option value="">全部信評</option></select>
-    <select id="issFilterYears"><option value="">全部年期</option></select>
+    <span class="iss-scope" id="issScope"></span>
+    <select id="issFilterMethod" title="只看詢圈或只看競拍"><option value="">全部方式</option><option value="詢圈">詢圈</option><option value="競拍">競拍</option></select>
     <select id="issFilterBroker" title="依主辦承銷商篩選 (同一家的不同寫法已合併,括號裡的擔保銀行不算;數字 = 案件數)"><option value="">全部券商</option></select>
-    <button class="btn btn-sm" id="issResetSortBtn" title="回到「依流程進度」預設排序">↻ 依進度</button>
-    <button class="btn btn-sm" id="issViewToggle" title="切換 卡片進度視圖 / 傳統表格">🎯 進度視圖</button>
-    <span class="xq-groups" id="issXqGroups" title="勾選要匯出到 XQ 的階段 (點一下切換,畫線=不匯)"></span>
-    <button class="btn btn-sm btn-xq" id="issExportXqBtn" type="button" title="匯出 XQ 原生 .dsl (組合名「CB」) — 只匯左邊勾選階段的公司,同一公司多檔 CB 自動去重。&#10;重複匯入 XQ 會直接取代上次匯入的那一組,不會累積。">📥 匯出 XQ .dsl<span class="count-badge" id="issExportXqCount"></span></button>
+    <details class="iss-more" id="issMore"><summary>更多篩選<em id="issMoreN"></em></summary><div>
+      <label>信評<select id="issFilterRating"><option value="">全部信評</option></select></label>
+      <label>年期<select id="issFilterYears"><option value="">全部年期</option></select></label>
+      <label>發債動機</label><div class="iss-quick" id="issQuickMotive"></div>
+    </div></details>
     <span class="grow"></span>
-    <button class="btn" id="addIssBtn">＋ 新增</button>
+    <button class="btn btn-sm" id="issResetSortBtn" title="回到「依流程進度」預設排序" hidden>↻ 依進度排序</button>
+    <button class="btn btn-sm" id="issViewToggle" title="切換 卡片進度視圖 / 傳統表格">🎯 進度視圖</button>
+    <button class="btn btn-sm" id="addIssBtn">＋ 新增</button>
   </div>
-  <!-- 快速篩選 chip (2026-10-07 用戶「新增可以讓我按歷拉、強拉等等的鍵」):同一組內 = 或,不同組 = 且;列上的標籤也能點 -->
-  <div class="iss-quick" id="issQuick"></div>
+  <!-- 快速篩選 chip (2026-10-07 用戶「新增可以讓我按歷拉、強拉等等的鍵」):同一組內 = 或,不同組 = 且;列上的標籤也能點。
+       右邊是 XQ 匯出:它有自己的階段勾選,不受「進行中/已上市」切換影響 (2027-01-01 重排時保留原本匯出的檔數) -->
+  <div class="iss-r2"><div class="iss-quick" id="issQuick"></div>
+    <div class="iss-xq"><span class="ql">XQ 匯出</span><span class="xq-groups" id="issXqGroups" title="勾選要匯出到 XQ 的階段 (點一下切換,畫線=不匯)"></span>
+    <button class="btn btn-sm btn-xq" id="issExportXqBtn" type="button" title="匯出 XQ 原生 .dsl (組合名「CB」) — 只匯左邊勾選階段的公司,同一公司多檔 CB 自動去重。&#10;重複匯入 XQ 會直接取代上次匯入的那一組,不會累積。">📥 匯出 XQ .dsl<span class="count-badge" id="issExportXqCount"></span></button></div></div>
   <div class="table-wrap">
     <table class="dt" id="issTable">
       <thead><tr>
@@ -936,7 +877,7 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
         <th data-isort="amount" class="num">額度(億)</th>
         <th data-isort="years">年期</th>
         <th data-isort="broker">主辦券商</th>
-        <th data-isort="convPrice" class="num">轉換價</th>
+        <th data-isort="convPrice" class="num" title="還沒訂價的案子顯示預估訂價日">轉換價／預估訂價</th>
         <th data-isort="auctionPeriod">期間</th>
         <th data-isort="listDate">掛牌日</th>
         <th data-isort="fmStockRallyPct" class="num" title="個股價差 = (上市日股價 - 確定專戶日股價) / 確定專戶日股價">個股漲%</th>
@@ -950,24 +891,8 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
   <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)" id="issMeta"></div>
 </section>
 
-<section id="stocks" class="tab-content">
-  <div class="section-head"><span class="num">§ 07</span><h2>個股庫</h2><span class="desc">用於自動帶入產業 / 股本</span></div>
-  <div class="toolbar">
-    <input type="text" id="stockSearch" placeholder="搜尋 代碼 / 商品 / 產業...">
-    <span class="grow"></span>
-    <button class="btn" id="addStockBtn">＋ 新增個股</button>
-  </div>
-  <div class="table-wrap">
-    <table class="dt" id="stockTable">
-      <thead><tr><th>代碼</th><th>商品</th><th>產業</th><th>細產業</th><th>產業地位</th><th class="num">股本(億)</th><th>動作</th></tr></thead>
-      <tbody id="stockBody"></tbody>
-    </table>
-  </div>
-  <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)" id="stockMeta"></div>
-</section>
-
 <section id="data" class="tab-content">
-  <div class="section-head"><span class="num">§ 08</span><h2>匯入 ╱ 匯出</h2><span class="desc">backup &amp; restore · localStorage</span></div>
+  <div class="section-head"><span class="num">§ 07</span><h2>匯入 ╱ 匯出</h2><span class="desc">backup &amp; restore · localStorage</span></div>
   <div id="flashHost"></div>
   <div class="io-card"><h3>從資料庫重新載入 (覆蓋本地修改)</h3><p>把本地 localStorage 重設為 build_html.py 產生的 SEED 資料（資料庫的最新狀態）。本地手動編輯會遺失。</p><button class="btn btn-danger" id="resetBtn">重設為資料庫版本</button></div>
   <div class="io-card"><h3>匯出 JSON 備份</h3><p>下載目前 localStorage 的完整資料（含本地編輯）。</p><button class="btn btn-primary" id="exportJsonBtn">下載 JSON</button></div>
@@ -1033,7 +958,7 @@ const STORAGE_KEY = 'cb_data_v3';
 let state = {auctions:[], stocks:{}, issuances:[]};
 let sortBy='auctionDate', sortDir='desc';
 let issSortBy='progress', issSortDir='asc';  // 預設依流程進度 (送件→董事會→已上市)
-let editingId=null, cmpSourceRec=null;
+let editingId=null;
 
 const SCALE_BUCKETS=[[2,'<2億'],[5,'2~5億'],[10,'5~10億'],[15,'10~15億'],[20,'15~20億'],[30,'20~30億'],[50,'30~50億'],[Infinity,'>50億']];
 const PRICE_BUCKETS=[[25,'<25元'],[50,'25~50元'],[100,'50~100元'],[200,'100~200元'],[500,'200~500元'],[1000,'500~1000元'],[3000,'1000~3000元'],[Infinity,'>3000元']];
@@ -1079,12 +1004,12 @@ window.perfReport = () => {
 };
 // 延遲 wrap (等所有 functions declared 之後)
 setTimeout(() => {
-  const TARGETS = ['renderDashboard','renderList','renderIssuances','renderStocks','renderDecision',
+  const TARGETS = ['renderDashboard','renderList','renderIssuances','renderDecision',
     'renderNewCaseAlerts','openDetail','openIssDetail','showStockChart','runDecision',
     'computeBidSuggestion','renderInlineStockChart','renderMilestoneTimeline',
     'initMilestoneTimeline','buildBidSuggestionSection','buildBidSuggestionFromIssuance',
-    'saveStateDeferred','renderCompare','recordsView','filterAndShowList','drawYearlyChart',
-    'closeModal','editRecord','deleteRecord','renderAddForm','editStock'];
+    'saveStateDeferred','recordsView','filterAndShowList','drawYearlyChart',
+    'closeModal','editRecord','deleteRecord','renderAddForm'];
   let wrapped = 0;
   TARGETS.forEach(name => {
     if (typeof window[name] === 'function'){
@@ -1179,9 +1104,7 @@ function showTab(tab){
   if(tab==='bid')renderBid();
   if(tab==='list')renderList();
   if(tab==='add')renderAddForm();
-  if(tab==='compare')renderCompare();
   if(tab==='issuances')renderIssuances();
-  if(tab==='stocks')renderStocks();
   if(tab==='data')renderData();
   window.scrollTo(0,0);
 }
@@ -1401,22 +1324,22 @@ function renderPipeline(){
       ${planLine}
       <div class="r3"><a onclick="event.stopPropagation();gotoDecisionWithCb('${esc(x.cb)}')">🎯 試算</a>${inBid.has(String(x.cb))?`<a onclick="event.stopPropagation();gotoBidWithCb('${esc(x.cb)}')">🧮 分張</a>`:''}</div>
     </div>`;};
-  const pq=[...P.pqReady].sort((a,b)=>String(b.fmBoardDecisionDate||'').localeCompare(String(a.fmBoardDecisionDate||''))).slice(0,3).map(i=>({cb:String(i.cbCode),name:i.name||'',d:null,label:'董事會',date:i.fmBoardDecisionDate||''}));
+  const pq=[...P.pqReady].sort((a,b)=>String(b.fmBoardDecisionDate||'').localeCompare(String(a.fmBoardDecisionDate||''))).slice(0,5).map(i=>({cb:String(i.cbCode),name:i.name||'',d:null,label:'董事會',date:i.fmBoardDecisionDate||''}));
   const st=[
     {t:'說明書待讀',n:P.pqReady.length,sub:`／${P.pqAll.length} 已公告`,items:pq,go:'prospectusQueue',live:false},
-    {t:'訂價窗',n:P.pw.items,sub:[P.pw.pending?`候補 ${P.pw.pending}`:'',P.cands.length?`拉抬候選 ${P.cands.length}`:''].filter(Boolean).join(' · '),items:[...P.pwItems,...P.cands].slice(0,3),go:P.pw.items?'pricingWindow':'newCaseAlerts',live:P.pw.inWin>0},
-    {t:'即將開標',n:g.upcoming.length,sub:'投標未開始',items:g.upcoming.slice(0,3),go:'newCaseAlerts',live:false},
-    {t:'投標中',n:g.bidding.length,sub:g.bidding.filter(x=>x.d===0).length?`今日截止 ${g.bidding.filter(x=>x.d===0).length}`:'',items:g.bidding.slice(0,3),go:'newCaseAlerts',live:true},
-    {t:'待開標',n:g.awaiting.length,sub:'',items:g.awaiting.slice(0,3),go:'newCaseAlerts',live:false},
-    {t:'待掛牌',n:P.listing.length,sub:'已公告掛牌日',items:P.listing.slice(0,3),go:'listingWatch',live:false},
+    {t:'訂價窗',n:P.pw.items,sub:P.pw.hotNow?`下一批 ${P.pw.hotNow} 檔`:'',items:[],go:'pricingWindow',live:P.pw.inWin>0},
+    {t:'即將開標',n:g.upcoming.length,sub:'投標未開始',items:g.upcoming.slice(0,5),go:'newCaseAlerts',live:false},
+    {t:'投標中',n:g.bidding.length,sub:g.bidding.filter(x=>x.d===0).length?`今日截止 ${g.bidding.filter(x=>x.d===0).length}`:'',items:g.bidding.slice(0,5),go:'newCaseAlerts',live:true},
+    {t:'待開標',n:g.awaiting.length,sub:'',items:g.awaiting.slice(0,5),go:'newCaseAlerts',live:false},
+    {t:'待掛牌',n:P.listing.length,sub:'已公告掛牌日',items:P.listing.slice(0,5),go:'listingWatch',live:false},
   ];
-  const maxN=Math.max(1,...st.map(x=>x.n));
-  el.innerHTML=st.map(x=>`<div class="dp-stn${x.live&&x.n?' live':''}" onclick="var e=document.getElementById('${x.go}');if(e){e.scrollIntoView({behavior:'smooth',block:'start'});}" title="點擊跳到該區塊">
-    <div class="sh"><b>${x.t}</b><small>${x.sub}</small><em style="color:${x.live&&x.n?'var(--red-2)':x.n?'var(--txt)':'#39414f'}">${x.n}</em></div>
-    <div class="rail"><i style="width:${Math.round(x.n/maxN*100)}%"></i></div>
-    ${x.items.length?x.items.map(card).join(''):`<div class="dp-empty">${x.n?'點擊查看':'— 目前無 —'}</div>`}
-    ${x.n>x.items.length&&x.items.length?`<div class="dp-more">還有 ${x.n-x.items.length} 檔 →</div>`:''}
-  </div>`).join('');
+  // 2027-01-01 重排:上面一條只放六個階段的數字;下面只列「有案子」的階段,空的不佔版面。訂價窗有自己的大區塊,這裡不重複列
+  const jump=id=>`onclick="var e=document.getElementById('${id}');if(e){if(e.tagName==='DIV'&&e.closest('details'))e.closest('details').open=true;e.scrollIntoView({behavior:'smooth',block:'start'});}"`;
+  el.innerHTML=st.map(x=>`<div class="st-i${x.n?'':' zero'}${x.live&&x.n?' live':''}" ${jump(x.items.length?'st_'+x.t:x.go)}><em>${x.n}</em>${x.n&&x.sub?`<b>${x.t}</b><small>${x.sub}</small>`:`<b class="solo">${x.t}</b>`}</div>`).join('');
+  const rows=document.getElementById('pipeRows');
+  if(rows) rows.innerHTML=st.filter(x=>x.items.length).map(x=>`<div id="st_${x.t}" style="scroll-margin-top:70px"><h4>${x.t} ${x.n}${x.n>x.items.length?`<a ${jump(x.go)}>看全部 →</a>`:''}</h4><div class="st-cards">${x.items.map(card).join('')}</div></div>`).join('');
+  const dt=document.getElementById('dashToday');
+  if(dt){ const d=twTodayDate(), W='日一二三四五六', f=q=>`${q.getMonth()+1}/${q.getDate()}（${W[q.getDay()]}）`; dt.textContent=`今天 ${f(d)}`+(pwIsBiz(d)?'':` 休市，下個交易日 ${f(pwBizAdd(d,1))}`); }
 }
 function drawYearlyChart(recs){
   // 2026-09-08 重寫。舊版三個問題:
@@ -1479,6 +1402,7 @@ function filterAndShowList(key, val){
   if(key==='industry') document.getElementById('filterIndustry').value=val;
   else if(key==='rating') document.getElementById('filterRating').value=val;
   else document.getElementById('searchBox').value=val;
+  document.getElementById('filterYear').value='';
   renderList();
 }
 
@@ -4307,77 +4231,58 @@ function exportLwXq(){
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 200);
 }
-/* 訂價窗口列（2026-09-08 改成儀表板原型的軸線設計）：
-   左＝現股代號／CB 名／方式／評等／券商／昨收；中＝日曆日 −7～+14 的尺，T-5→T 畫成帶（在窗紅、5 營業日內琥珀、推估已過灰；確認實線、推估虛線），
-   四個節點已過實心／未到空心／今天發光，推估已過的案另插「事實日期針」；右＝大字「N 個收盤到 T」＋狀態 chip。 */
-function pwRowHtml(x,today){
-  const AX0=-7,AX1=14,AXR=AX1-AX0;
-  const dd=d=>Math.round((d-today)/86400000);
-  const ax=d=>Math.max(0,Math.min(100,(d-AX0)/AXR*100));
-  const inWin=x.tier==='window';
-  const col=x.overdue?'#6b7280':inWin?'#f87171':'#fbbf24';
-  const fill=x.overdue?'rgba(107,114,128,.18)':inWin?'rgba(248,113,113,.2)':'rgba(251,191,36,.18)';
-  const d5=dd(x.t5),dT=dd(x.T), near=dT-dd(x.t1)<=2;      // T-1 跟 T 只差一兩天:兩個標籤左右錯開,不疊字
-  let inner='<div class="pw2-band'+(x.confirmed?'':' est')+'" style="left:'+ax(d5).toFixed(1)+'%;width:'+Math.max(0,ax(dT)-ax(d5)).toFixed(1)+'%;background:'+fill+';border-color:'+col+'"></div>';
-  if(d5<AX0) inner+='<span class="pw2-clip">&#9666;</span>';
-  [['T-5',x.t5],['T-3',x.t3],['T-1',x.t1],['T',x.T]].forEach(([lb,dt])=>{const d=dd(dt); if(d<AX0||d>AX1)return; const on=d<=0,tod=d===0;
-    inner+='<div class="pw2-nd'+(on?' on':'')+(lb==='T'?' T':'')+(tod?' today':'')+'" style="left:'+ax(d).toFixed(1)+'%;color:'+col+'"></div>';
-    inner+='<div class="pw2-nl" style="left:'+ax(d).toFixed(1)+'%'+(near&&lb==='T-1'?';transform:translateX(-90%)':near&&lb==='T'&&ax(d)<85?';transform:translateX(-15%)':'')+(tod?';color:#fbbf24;font-weight:600':'')+'">'+(lb==='T'?(x.confirmed?'T '+pwMMDD(dt):'T&#8776;'+pwMMDD(dt)):lb)+'</div>';});
-  // 依專戶推估:T 的歷史區間 (專戶 +5~+8 交易日) 畫在帶子上方的細條
-  if(x.byAcct&&x.tLo&&x.tHi){const a=dd(x.tLo),b=dd(x.tHi); if(b>=AX0&&a<=AX1) inner+='<div class="pw2-rng" style="left:'+ax(a).toFixed(1)+'%;width:'+Math.max(0.8,ax(b)-ax(a)).toFixed(1)+'%" title="依專戶推估:T 多落在 '+pwMMDD(x.tLo)+'~'+pwMMDD(x.tHi)+'"></div>';}
-  let pin='';
-  if(x.overdue&&x.anchorDate){const ad=parseDate(x.anchorDate),d=dd(ad),nb=pwBizDiff(today,ad);const c=nb<=0?'#f87171':nb<=3?'#fbbf24':'#60a5fa';
-    if(d>=AX0&&d<=AX1) pin='<div class="pw2-pin" style="left:'+ax(d).toFixed(1)+'%;background:'+c+'"></div><div class="pw2-pl" style="left:'+ax(d).toFixed(1)+'%;color:'+c+'">'+esc(x.anchorLabel||'')+' '+pwMMDD(ad)+'</div>';}
-  const ticks=[-7,0,7,14].map(t=>'<div class="pw2-tick" style="left:'+ax(t)+'%"></div><div class="pw2-tl" style="left:'+ax(t)+'%">'+(t===0?'今天 '+pwMMDD(today):(t>0?'+':'')+t+'d')+'</div>').join('');
-  const axis='<div class="pw2-ax"><div class="pw2-line"></div>'+ticks+'<div class="pw2-now" style="left:'+ax(0)+'%"></div>'+inner+pin+'</div>';
-  let big,chip;
-  // 🔴 2026-10-18:這段以前是獨立的 if,後面那串 if/else 又無條件重寫 big/chip →
-  //    推估已過的列一律顯示成「≈-2 個收盤到 T / 在窗（推估）· 距 T -2 個交易日」,
-  //    「訂價待公告 · 開標 mm/dd」從來沒出現過。改成同一條 if/else 鏈 (見下方)。
-  const overdueBigChip=()=>{const nb=x.anchorDate?pwBizDiff(today,parseDate(x.anchorDate)):null;const c=(nb!=null&&nb<=1)?'#f87171':(nb!=null&&nb<=3)?'#fbbf24':'#e5e7eb';
-    big=nb!=null?'<span class="pw2-big" style="color:'+c+'">'+nb+'<u>個收盤到'+esc(x.anchorLabel||'')+'</u></span>':'<span class="pw2-big" style="color:#e5e7eb;font-size:15px">待公告</span>';
-    chip='<span class="pw2-chip" style="color:#f0b46a;border-color:rgba(240,150,60,.4)" title="訂價基準日為推估值，實際公告常晚數個營業日；投標/開標/掛牌尚未到，訂價公告仍在前面">訂價待公告'+(x.anchorLabel?' · '+esc(x.anchorLabel)+' '+pwMMDD(parseDate(x.anchorDate)):'')+'</span>';};
-  // 🔴 2026-09-28:舊版一律寫「今天 T-{dT}」,但 dT 只是「距 T 還有幾個交易日」,
-  //    不等於「今天就是 T-N 那個觀察日」。教師節那天畫面寫「今天 T-3」,而真正的 T-3 是 09/24,
-  //    今天根本沒開盤 — 正是用戶回報的那個困惑。改成照實說。
-  const pwTodayTag=()=>{
-    if(!pwIsBiz(today)) return '今天休市 · 距 T '+x.dT+' 個交易日';
-    return (x.dT===1||x.dT===3||x.dT===5)
-      ? '今天 T-'+x.dT+' · 收盤計入'
-      : '距 T '+x.dT+' 個交易日';
-  };
-  // 2026-10-18:狀態 chip 只放短狀態,「今天 T-N / 距 T N 個交易日」移到下一行小字 —
-  //   舊版整串塞在一個 nowrap chip (休市日 ~225px),右欄只有 150px,一直壓到軸線的 +14d 上。
-  let sub='';
-  if(x.waitXun){
-    // 圈購結束、推估 T 已過、還沒有轉換價 → 訂價延後 (或剛訂價還沒抓到),不下架
-    big='<span class="pw2-big" style="color:#e5e7eb;font-size:15px">待公告</span>';
-    chip='<span class="pw2-chip" style="color:#f0b46a;border-color:rgba(240,150,60,.4)" title="圈購結束後通常第 2 個營業日訂價;過了還沒有轉換價 = 訂價延後,或剛訂價還沒公告。歷史最晚到圈購後第 14 個營業日">圈購已結束 · 等訂價</span>';
-    sub='圈購迄 '+pwMMDD(parseDate(x.bidEnd))+' · 原估 T '+pwMMDD(x.T);}
-  else if(x.overdue) overdueBigChip();
-  else if(x.byAcct && x.isComp){big='<span class="pw2-big" style="color:#fbbf24;font-size:19px">隨時</span>';chip='<span class="pw2-chip">專戶已設 · 開標未公告</span>';}
-  else if(x.tier==='imminent'){big='<span class="pw2-big" style="color:#e5e7eb">'+(x.confirmed?'':'&#8776;')+x.dT+'<u>個收盤到 T</u></span>';chip='<span class="pw2-chip" style="color:#c99a4a;border-color:rgba(224,168,46,.4)">'+x.d5+'d 後進窗'+(x.byAcct?' · 依專戶':'')+'</span>';}
-  else if(!x.confirmed){big='<span class="pw2-big" style="color:#a8b2c7">&#8776;'+x.dT+'<u>個收盤到 T</u></span>';chip='<span class="pw2-chip">'+(x.byAcct?'依專戶推估 · 圈購未公告':'在窗（推估）')+'</span>';sub=pwTodayTag();}
-  else {const c=x.dT<=1?'#f87171':x.dT<=3?'#fbbf24':'#e5e7eb';big='<span class="pw2-big" style="color:'+c+'">'+x.dT+'<u>個收盤到 T</u></span>';chip='<span class="pw2-chip" style="color:#f87171;border-color:rgba(248,113,113,.4)">在窗</span>';sub=pwTodayTag();}
-  if(sub) chip+='<span class="pw2-sub">'+sub+'</span>';
-  // 依專戶的列多一行:T 的歷史區間 (專戶 +5~+8 交易日)
-  if(x.byAcct) chip+='<span class="pw2-sub" title="'+(x.isComp?'競拍專戶公告後多半 0~7 個交易日內訂價;證交所在訂價隔天才上稿,所以還沒公告 = 最快今天訂價':'圈購一公告就換成「圈購迄 +2 營業日」的準確 T;圈購還沒公告 = 最快也要再 3 個交易日才訂價')+'">專戶 '+pwMMDD(parseDate(x.acct))+(x.tOpen?' · T 最快 '+pwMMDD(x.tLo):' · T '+pwMMDD(x.tLo)+'~'+pwMMDD(x.tHi))+'</span>';
-  if(x.prelim!=null) chip+='<span class="pw2-sub" title="說明書稿本或券商檔的暫定轉換價,正式訂價後會變">暫定價 '+fmtN(x.prelim,2)+'</span>';
-  chip='<div class="pw2-st">'+chip+'</div>';
-  const mchip=x.mt==='方式未定'?'<span class="pw2-tag">方式未定</span>':x.isComp?'<span class="pw2-tag" style="color:#9fc0ff;border-color:rgba(96,165,250,.35)">競拍</span>':'<span class="pw2-tag" style="color:#f0c674;border-color:rgba(251,191,36,.35)">詢圈</span>';
-  return '<div class="pw2-row" onclick="openIssDetail(\''+esc(x.cb)+'\')">'
-    +'<div class="pw2-who"><div class="l1"><code>'+esc(x.stk)+'</code><b>'+esc(x.name)+'</b><span class="px">'+(x.last!=null?fmtN(x.last,x.last>=100?1:2)+'<i>昨收</i>':'')+'</span></div>'
-      +'<div class="l2">'+mchip+(x.rating?'<span class="pw2-tag">'+esc(x.rating)+'</span>':'')+(x.broker?'<s>'+esc(x.broker)+'</s>':'')+'</div></div>'
-    +axis
-    +'<div class="pw2-num">'+big+chip+'</div>'
-  +'</div>';
+/* 訂價窗口版面 (2027-01-01 重排,用戶:「不直覺,尤其是排版」):
+   每檔一列 = 名稱 → 哪天訂價 → 交易日曆格 (欄頭就是日期,T-5/T-3/T-1/訂價 直接落在那天的格子上)。
+   只畫交易日,休市日不佔格。helper 一律 pw 開頭 —— pricing_window_snapshot.js 靠這個字首把函式抓去 node 裡跑。 */
+function pwD(d){ return d?(d.getMonth()+1)+'/'+d.getDate():'—'; }
+function pwDW(d){ return d?pwD(d)+'<u>（'+'日一二三四五六'[d.getDay()]+'）</u>':'—'; }
+function pwNm(x){ return '<b>'+esc(x.name)+'</b><code>'+esc(x.stk)+'</code>'; }
+function pwTag(x){ return '<i class="pz-tag '+(x.isComp?'c':x.mt==='詢圈'?'x':'')+'">'+esc(x.mt)+'</i>'; }
+function pwOpen(x){ return ' onclick="openIssDetail(\''+esc(x.cb)+'\')"'; }
+function pwHead(t,n,note){ return '<div class="pz-h"><h4>'+t+'</h4><em>'+n+'</em><span>'+(note||'')+'</span></div>'; }
+// 一檔的答案:大字 = 哪天訂價,第二行 = 還有幾個交易日,第三行 = 憑什麼這樣說
+function pwAnswer(x,today){
+  const n=k=>k===0?'就是今天':k===1?'下一個交易日':'還有 '+k+' 個交易日', ac=x.acct?pwD(parseDate(x.acct)):'';
+  if(x.waitXun) return {c:'w',big:'等公告',cd:'圈購 '+pwD(parseDate(x.bidEnd))+' 已結束',why:'原估 '+pwD(x.T)+' 訂價，轉換價還沒出來'};
+  if(x.overdue){ const a=x.anchorDate?parseDate(x.anchorDate):null; return {c:'w',big:'等公告',cd:a?esc(x.anchorLabel)+' '+pwD(a)+'，'+n(pwBizDiff(today,a)):'訂價待公告',why:'原估 '+pwD(x.T)+' 訂價，通常晚幾天公告'}; }
+  if(x.byAcct&&x.isComp) return {c:'r',big:'隨時',cd:'多半在 '+pwD(x.tHi)+' 以前',why:'專戶 '+ac+' 已設，等開標公告'};
+  // tOpen = 專戶後已超過一般天數:只講得出最快哪天,後面沒有上限 (格子的黃線會一路畫到底)
+  if(x.byAcct) return {c:'r',big:'約 '+pwDW(x.T),cd:n(x.dT),why:'專戶 '+ac+' · '+(x.tOpen?'最快 '+pwD(x.tLo)+'，可能更晚':'可能 '+pwD(x.tLo)+'～'+pwD(x.tHi))};
+  return {c:x.tier==='window'?'r':'y',big:(x.confirmed?'':'約 ')+pwDW(x.T),cd:n(x.dT),why:x.confirmed?'訂價日已公告':x.isComp?'依投標日推算':'依圈購日推算'};
 }
-function pwEmptyRow(today, msg){
-  const AX0=-7,AX1=14,AXR=AX1-AX0, ax=d=>(d-AX0)/AXR*100;
-  const ticks=[-7,0,7,14].map(t=>'<div class="pw2-tick" style="left:'+ax(t)+'%"></div><div class="pw2-tl" style="left:'+ax(t)+'%">'+(t===0?'今天 '+pwMMDD(today):(t>0?'+':'')+t+'d')+'</div>').join('');
-  return '<div class="pw2-row"><div class="pw2-who"><div class="l1"><code style="color:#4b5563">—</code></div></div>'
-    +'<div class="pw2-ax"><div class="pw2-line"></div>'+ticks+'<div class="pw2-now" style="left:'+ax(0)+'%"></div><div class="pw2-msg">'+esc(msg||'— 今天沒有現股要盯 · 也沒有已排定的訂價日 —')+'</div></div>'
-    +'<div class="pw2-num"><span class="pw2-big" style="color:#39414f">0<u>檔在窗</u></span></div></div>';
+function pwCalendar(items,today){
+  const first=pwIsBiz(today)?today:pwBizAdd(today,1), lo=pwBizAdd(first,-5), hi=pwBizAdd(first,10);
+  let s=first,e=pwBizAdd(first,6);
+  items.forEach(x=>{ const z=x.byAcct&&x.tHi>x.T?x.tHi:x.T; if(x.t5<s) s=x.t5; if(z>e) e=z; });
+  if(s<lo) s=lo; if(e>hi) e=hi;
+  const days=[]; for(let d=s,k=0; d<=e&&k<20; d=pwBizAdd(d,1),k++) days.push(d);
+  const same=(a,b)=>a&&b&&+a===+b, isT=same(first,today), W='日一二三四五六', N=days.length;
+  // 手機格子超過 10 格就擠不下 → CSS 只留今天以後的 (.wide 用 --m 欄)
+  const cal='<div class="pz-cal'+(N>10?' wide':'')+'" style="--n:'+N+';--m:'+days.filter(d=>d>=first).length+'">';
+  const colCls=d=>(d<first?' past':'')+(same(d,first)?(isT?' now':' nxt'):'');
+  const head='<div class="pz-row pz-hd"><div>股票</div><div>哪天訂價</div>'+cal
+    +days.map(d=>'<span class="pz-dh'+colCls(d)+'"><b>'+pwD(d)+'</b>'+(same(d,first)?(isT?'今天':'下個<i>開盤</i>'):W[d.getDay()])+'</span>').join('')+'</div></div>';
+  return head+items.map(x=>{
+    const a=pwAnswer(x,today), vague=x.waitXun||x.overdue||(x.byAcct&&x.isComp), tone=x.tier==='window'?'':' soon';
+    let cells;
+    if(vague){
+      // 講不出哪一天的案:過去的窗口畫淡,從今天起拉一條「隨時可能」,不硬標某一天
+      const end=x.byAcct&&x.isComp?x.tHi:e, k0=days.findIndex(d=>d>=first);
+      let k1=days.length; for(let k=k0;k<N;k++) if(days[k]>end){ k1=Math.max(k0+1,k); break; }
+      cells=days.map((d,k)=>k>=k0&&k<k1?(k===k0?'<span class="pz-c any" style="grid-column:span '+(k1-k0)+'">隨時可能'+(x.byAcct?'訂價':'公告')+'</span>':'')
+        :'<span class="pz-c'+colCls(d)+(d>=x.t5&&d<=x.T?' win':'')+'">'+(same(d,x.T)?'原估':'')+'</span>').join('');
+    } else cells=days.map(d=>{
+      const may=x.byAcct&&d>=x.tLo&&(x.tOpen||d<=x.tHi), lb=same(d,x.T)?(x.confirmed?'':'<i>約</i>')+'訂價':same(d,x.t5)?'T-5':same(d,x.t3)?'T-3':same(d,x.t1)?'T-1':'';
+      const c=same(d,x.T)?' T'+(x.confirmed?'':' est'):d>=x.t5&&d<x.T?' win'+(lb?' key':''):'';
+      return '<span class="pz-c'+colCls(d)+c+(may?' may':'')+'">'+lb+'</span>';
+    }).join('');
+    const rb=typeof rallyBadge==='function'?rallyBadge(x.stk,x.cb):'';
+    return '<div class="pz-row'+tone+'"'+pwOpen(x)+'>'
+      +'<div class="pz-who"><div>'+pwNm(x)+'</div><div>'+pwTag(x)+(x.last!=null?'<span>收 '+fmtN(x.last,x.last>=100?1:2)+'</span>':'')+(x.rating?'<span>'+esc(x.rating)+'</span>':'')+(x.broker?'<span>'+esc(x.broker)+'</span>':'')+'</div>'
+        +(rb||x.prelim!=null?'<div>'+(rb||'')+(x.prelim!=null?'<span>暫定轉換價 '+fmtN(x.prelim,2)+'</span>':'')+'</div>':'')+'</div>'
+      +'<div class="pz-ans '+a.c+'"><strong>'+a.big+'</strong><span>'+a.cd+(x.tier==='imminent'?' · '+pwD(x.t5)+' 進窗':'')+'</span><small>'+a.why+'</small></div>'
+      +cal+cells+'</div></div>';
+  }).join('');
 }
 function renderPricingWindow(){
   const box=document.getElementById('pricingWindow');
@@ -4564,104 +4469,59 @@ function renderPricingWindow(){
                   .sort((a,b)=>(b.overdue?1:0)-(a.overdue?1:0) || a.dT-b.dT);
   // 「接下來即將進窗」(upcoming,依最近排) — 讓聯電一二這種還沒進窗、但已排定訂價日的案也看得到 (用戶 2026-07-13)
   const upNext=cand.filter(x=>x.tier==='upcoming').sort((a,b)=>a.d5-b.d5);
-  const upNextRow=(max)=>upNext.slice(0,max).map(x=>
-    '<span onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;white-space:nowrap"><b style="color:#f0c674">'+esc(x.stk)+' '+esc(x.name)+'</b> <span style="color:#8a8f98">'+(x.isComp?'競拍':'詢圈')+'</span> <span style="font-family:\'JetBrains Mono\',monospace;color:#c99a4a">'+pwMMDD(x.t5)+'進窗</span></span>'
-  ).join(' <span style="color:#4b4b4b">·</span> ');
-  // ── 頁腳:剛訂價 / 候補池 (三種狀態都會出現,不再有「整塊消失」) ──────
-  const pricedRow = justPriced.length
-    ? justPriced.sort((a,b)=>b.setDate.localeCompare(a.setDate)).slice(0,3).map(x=>
-        '<span onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;white-space:nowrap"><b style="color:#cfe3fa">'
-        +esc(x.stk)+' '+esc(x.name)+'</b> <span style="font-family:\'JetBrains Mono\',monospace;color:#9ca3af">轉換價 '
-        +fmtN(x.conv,2)+' ('+x.setDate.slice(5).replace('-','/')+')</span></span>'
-      ).join(' <span style="color:#4b4b4b">·</span> ')
-    : '<span style="color:#6b7280">近 5 營業日無新訂價公告</span>';
-  const BUCKET_ORDER=['董事會後待申報','待補日期','申報中 · 生效日未到','剛生效 ≤10 營業日','生效中 11~60 營業日','停滯 >60 營業日'];
-  const bmap={}; pending.forEach(x=>{ (bmap[x.bucket]=bmap[x.bucket]||[]).push(x); });
-  const poolCells = BUCKET_ORDER.filter(b=>bmap[b]).map(b=>{
-    const arr=bmap[b].sort((a,c)=>String(c.sortKey).localeCompare(String(a.sortKey)));
-    const tone = b.startsWith('剛生效') ? '#f0c674' : b.startsWith('停滯') ? '#6b7280' : '#9ca3af';
-    return '<div style="background:var(--card);padding:8px 11px;min-width:0">'
-      +'<div style="display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--txt-2)">'
-      +'<em style="font-style:normal;font-family:\'JetBrains Mono\',monospace;font-size:15px;font-weight:600;color:'+tone+'">'+arr.length+'</em>'+esc(b)+'</div>'
-      +'<ul style="list-style:none;margin-top:4px;display:flex;flex-direction:column;gap:2px">'
-      +arr.slice(0,3).map(x=>'<li onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
-        +'<b style="color:var(--txt-2);font-weight:500">'+esc(x.name)+'</b> '+esc(x.mt||'')+(x.eff?' 生效 '+x.eff.slice(2).replace(/-/g,'/'):(x.board?' 董 '+x.board.slice(5).replace('-','/'):''))+'</li>').join('')
-      +'</ul></div>';
-  }).join('');
-  const poolBlock = pending.length
-    ? '<div style="padding:7px 14px 5px;font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--muted);border-top:1px solid rgba(224,168,46,.15)">候補池 · '
-      +pending.length+' 檔已公告未訂價 · 這些案算不出訂價日(尚未排開標/圈購),但就是下一批會進窗的</div>'
-      +'<div class="pw-pool">'+poolCells+'</div>'
-    : '';
-  // 「訂價隨時可能」:已生效、圈購/開標都還沒公告。剛生效的 (歷史多半在這段訂價) 全部列出,生效較久的收在「另 N 檔」按一下展開。
-  const hotHi=x=>(x.mt==='競拍'?PWP.compEff:PWP.xunEff).hi;
-  const hotIn=x=>x.effBd!=null && x.effBd<=hotHi(x);
+  const more=(arr,f,label)=>arr.length?'<details class="pz-more"><summary>'+label.replace('N',arr.length)+'</summary><div class="pz-list">'+arr.map(f).join('')+'</div></details>':'';
+  const first=pwIsBiz(today)?today:pwBizAdd(today,1);
+  // ── 下一批:已生效、圈購/開標都還沒公告。剛生效的 (歷史多半在這段訂價) 全部列出,生效較久的收在「另 N 檔」按一下展開。
+  const hotP=x=>x.mt==='競拍'?PWP.compEff:PWP.xunEff;
+  const hotIn=x=>x.effBd!=null && x.effBd<=hotP(x).hi;
   hot.forEach(x=>{ x.fold=!hotIn(x); });                   // 收在「另 N 檔」裡的,對答案時不算看得到
-  hot.sort((a,b)=>(hotIn(b)?1:0)-(hotIn(a)?1:0) || a.effBd-b.effBd);
-  const chipHtml=(x,tag,col,tip)=>'<span onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;white-space:nowrap" title="'+tip+'">'
-      +'<b style="color:'+(col==='#8a8f98'?'#cbd5e1':col)+'">'+esc(x.stk)+' '+esc(x.name)+'</b> '
-      +'<span style="font-family:\'JetBrains Mono\',monospace;color:'+col+'">'+tag+'</span></span>';
-  const SEP=' <span style="color:#4b4b4b">·</span> ';
-  const hotChip=x=>{
-    const P=x.mt==='競拍'?PWP.compEff:PWP.xunEff, peak=hotIn(x)&&x.effBd>=P.lo-5;   // 生效後 lo 日最快訂價 → T-5 就是 lo-5
-    return chipHtml(x, (x.effBd<0?pwMMDD(parseDate(x.eff))+' 生效':x.effBd===0?'剛生效':'生效第 '+x.effBd+' 日')+(x.prelim!=null?' · 暫定 '+fmtN(x.prelim,2):''), peak?'#f0c674':'#8a8f98',
-      x.mt==='競拍'?'競拍已生效、開標日未排。證交所在訂價隔天才上稿,所以這檔隨時可能訂價'
-                   :'詢圈已生效、圈購未公告。多半生效後 '+P.lo+'~'+P.hi+' 個交易日訂價;T-5 常常就是專戶公告當天');
+  hot.sort((a,b)=>(hotIn(b)?1:0)-(hotIn(a)?1:0) || (hotIn(a)?b.effBd-a.effBd:a.effBd-b.effBd));   // 越快輪到的排越上面
+  const okD=String((typeof SEED!=='undefined'&&SEED&&SEED.twsaOkDate)||'').slice(0,10);
+  const hotRange=x=>{
+    const P=hotP(x), ef=x.eff?parseDate(x.eff):null, mx=(a,b)=>a<b?b:a;
+    // 詢圈圈購還沒公告 → 最快也要清單確認日 +3 個交易日 (跟主窗同一條規則);只用來寫日期,不決定顯不顯示
+    const fl=x.mt==='詢圈'&&okD?mx(first,pwBizAdd(okD<todayStr?parseDate(okD):today,3)):first;
+    x.rLo=ef&&hotIn(x)?mx(pwBizAdd(ef,P.lo),fl):null; x.rHi=x.rLo?mx(pwBizAdd(ef,P.hi),x.rLo):null;   // 已發行分頁的「預估訂價」也用這兩個
   };
-  const more=(arr,f,label)=>arr.length?'<details class="pw-more"><summary>'+label.replace('N',arr.length)+'</summary><div>'+arr.map(f).join(SEP)+'</div></details>':'';
+  hot.forEach(hotRange);
+  const hotRow=x=>{
+    const ef=x.eff?parseDate(x.eff):null, a=x.rLo, b=x.rHi, near=a&&pwBizDiff(today,a)<=5;
+    return '<div class="pz-li'+(near?' near':'')+'"'+pwOpen(x)+'><span class="n">'+pwNm(x)+(x.mt==='方式未定'?pwTag(x):'')+(x.prelim!=null?'<small>暫定 '+fmtN(x.prelim,2)+'</small>':'')+'</span>'
+      +'<span class="s">'+(x.effBd==null?'—':x.effBd<0?pwD(ef)+' 才生效':x.effBd===0?'剛生效':'生效第 '+x.effBd+' 天')+'</span>'
+      +'<span class="d">'+(a?(+a===+b?pwD(a):pwD(a)+'～'+pwD(b)):'超過一般時程')+'</span></div>';
+  };
   const hotNow=hot.filter(hotIn), hotOld=hot.filter(x=>!hotIn(x));
-  const grp=(mt,lb)=>{ const a=hotNow.filter(x=>mt?x.mt===mt:(x.mt!=='競拍'&&x.mt!=='詢圈')); return a.length?'<div class="pw-grp"><i>'+lb+' '+a.length+'</i>'+a.map(hotChip).join(SEP)+'</div>':''; };
-  const hotFoot = hot.length
-    ? '<div class="pw-foot" style="border-top:1px solid rgba(248,113,113,.18);background:rgba(248,113,113,.05)">'
-      +'<span class="k" style="color:#f0b46a;font-weight:600">訂價隨時可能:</span><div class="v">'
-      +(grp('詢圈','詢圈')+grp('競拍','競拍')+grp(null,'方式未定')||'<span style="color:#6b7280">目前沒有剛生效的案</span>')
-      +more(hotOld,hotChip,'另 N 檔生效較久')
-      +'<div class="n">已生效、圈購/開標還沒公告 · 歷史多在生效後 詢圈 '+PWP.xunEff.lo+'~'+PWP.xunEff.hi+'、競拍 '+PWP.compEff.lo+'~'+PWP.compEff.hi+' 個交易日訂價</div></div></div>'
-    : '';
+  const hotCol=(isC,lb,wait)=>{ const f=x=>(x.mt==='競拍')===isC, a=hotNow.filter(f), o=hotOld.filter(f);
+    return '<div><div class="pz-sub"><b>'+lb+'</b><em>'+a.length+'</em><span>'+wait+'</span><span class="r">多半訂價日</span></div>'
+      +(a.length?'<div class="pz-list">'+a.map(hotRow).join('')+'</div>':'<div class="pz-none">目前沒有剛生效的</div>')+more(o,hotRow,'另 N 檔生效較久')+'</div>'; };
+  const hotBlock=hot.length?'<div class="pz-sec">'+pwHead('下一批',hotNow.length,'已生效，還沒排日期。一公告就會搬到上面')
+    +'<div class="pz-2">'+hotCol(false,'詢圈','等專戶公告')+hotCol(true,'競拍','等專戶或開標公告')+'</div></div>':'';
+  const tile=(x,t)=>'<div class="pz-t"'+pwOpen(x)+'><span class="n">'+pwNm(x)+pwTag(x)+'</span><small>'+t+'</small></div>';
+  const tiles=(arr,f)=>'<div class="pz-tiles">'+arr.map(f).join('')+'</div>';
+  const upBlock=upNext.length?'<div class="pz-sec">'+pwHead('已排定，還沒進窗',upNext.length)+tiles(upNext,x=>tile(x,pwD(x.t5)+' 進窗 · '+(x.confirmed?'':'約 ')+pwD(x.T)+' 訂價'))+'</div>':'';
+  justPriced.sort((a,b)=>b.setDate.localeCompare(a.setDate)).forEach(x=>{ const i=(state.issuances||[]).find(y=>y.cbCode===x.cb), m=(i&&i.method)||''; x.isComp=m.includes('競拍'); x.mt=x.isComp?'競拍':m.includes('詢圈')?'詢圈':'方式未定'; });
+  const pricedBlock='<div class="pz-sec">'+pwHead('剛訂價',justPriced.length,'近 5 個交易日')
+    +(justPriced.length?tiles(justPriced,x=>tile(x,'轉換價 <b>'+fmtN(x.conv,2)+'</b> · '+pwD(parseDate(x.setDate)))):'<div class="pz-none">近 5 個交易日沒有新訂價</div>')+'</div>';
   // 「延後訂價」:專戶已設/圈購已結束很久還沒有轉換價 (多半展延募集期間)。以前這些會無聲消失 (神達一、時碩工業四、正瀚-創一)。
   late.sort((a,b)=>String(b.bidEnd||b.acct||'').localeCompare(String(a.bidEnd||a.acct||'')));
   late.forEach((x,k)=>{ x.fold=k>=8; });
-  const lateChip=x=>chipHtml(x, esc(x.mt)+(x.why==='prelim'?' 暫定價 '+fmtN(x.prelim,2)+' 待確認':x.why==='noprice'?' 已訂價 · 缺轉換價':x.why==='comp'?' 投標已結束 · 缺轉換價':x.why==='bid'?' 圈購 '+pwMMDD(parseDate(x.bidEnd))+' 已結束':' 專戶 '+pwMMDD(parseDate(x.acct))+' · 已 '+x.dAcc+' 天'), '#c99a4a',
-      x.why==='prelim'?'圈購已結束,目前只有說明書稿本或券商檔的暫定價,正式訂價還沒確認':x.why==='noprice'?'公告過訂價日,但還沒抓到轉換價':x.why==='comp'?'投標已結束,照理已訂價,但還沒抓到轉換價':x.why==='bid'?'圈購期間已過、還沒有轉換價,訂價延後 (常見原因:展延募集期間)。重新公告圈購或訂價後會自動回到主窗':'專戶已設很久還沒排圈購/開標,訂價延後。公告後會自動回到主窗');
-  const lateFoot = late.length
-    ? '<div class="pw-foot" style="border-top:1px solid rgba(224,168,46,.15);background:rgba(224,168,46,.04)">'
-      +'<span class="k" style="color:#c99a4a;font-weight:600">延後訂價:</span><div class="v">'
-      +late.slice(0,8).map(lateChip).join(SEP)+more(late.slice(8),lateChip,'另 N 檔')
-      +'<div class="n">流程走到一半停住 · 有轉換價、掛牌或撤回才會拿掉</div></div></div>'
-    : '';
-  const nextParts=[upNext.length?upNextRow(4):''].filter(Boolean);
-  const footRows = hotFoot+lateFoot
-    +'<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;border-top:1px solid rgba(224,168,46,.15);background:rgba(0,0,0,.15);font-size:11px">'
-      +'<span style="color:#8a8f98;min-width:104px">接下來即將進窗:</span>'
-      +(nextParts.length
-          ? nextParts.join(' <span style="color:#4b4b4b">·</span> ')
-          : '<span style="color:#6b7280">尚無已排定訂價日/開標日的案</span>')+'</div>'
-    +'<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;border-top:1px solid rgba(224,168,46,.12);background:rgba(0,0,0,.15);font-size:11px">'
-      +'<span style="color:#8a8f98;min-width:104px">近5營業日剛訂價:</span>'+pricedRow+'</div>';
+  const lateTile=x=>tile(x,x.why==='prelim'?'暫定價 '+fmtN(x.prelim,2)+'，等正式公告':x.why==='noprice'?'公告過訂價日，缺轉換價':x.why==='comp'?'投標已結束，缺轉換價'
+    :x.why==='bid'?'圈購 '+pwD(parseDate(x.bidEnd))+' 結束後沒動靜':'專戶 '+pwD(parseDate(x.acct))+' 後 '+x.dAcc+' 天沒動靜');
+  const lateBlock=late.length?'<div class="pz-sec">'+pwHead('延後訂價',late.length,'走到一半停住，有轉換價、掛牌或撤回才會拿掉')
+    +tiles(late.slice(0,8),lateTile)+(late.length>8?'<details class="pz-more"><summary>另 '+(late.length-8)+' 檔</summary>'+tiles(late.slice(8),lateTile)+'</details>':'')+'</div>':'';
+  // 候補池:算不出訂價日的全部案子。平常收成一行,點開看名單 (跟上面「下一批」「延後」是同一批案,這裡是總帳)
+  const BUCKET_ORDER=['董事會後待申報','待補日期','申報中 · 生效日未到','剛生效 ≤10 營業日','生效中 11~60 營業日','停滯 >60 營業日'];
+  const bmap={}; pending.forEach(x=>{ (bmap[x.bucket]=bmap[x.bucket]||[]).push(x); });
+  const bks=BUCKET_ORDER.filter(b=>bmap[b]);
+  const poolBlock=pending.length?'<details class="pz-sec pz-pool"><summary><h4>全部排隊中</h4><em>'+pending.length+'</em>'+bks.map(b=>'<span>'+esc(b.replace(/ 營業日$/,' 天'))+' <b>'+bmap[b].length+'</b></span>').join('')+'</summary>'
+    +'<div class="pz-pl">'+bks.map(b=>'<div><div class="pz-sub"><b>'+esc(b)+'</b><em>'+bmap[b].length+'</em></div><div class="pz-list">'
+      +bmap[b].sort((a,c)=>String(c.sortKey).localeCompare(String(a.sortKey))).map(x=>'<div class="pz-li"'+pwOpen(x)+'><span class="n">'+pwNm(x)+'</span><span class="d">'+(x.eff?'生效 '+x.eff.slice(2).replace(/-/g,'/'):x.board?'董事會 '+x.board.slice(2).replace(/-/g,'/'):'—')+'</span></div>').join('')+'</div></div>').join('')+'</div></details>':'';
 
-  if(items.length===0){
-    // 0 檔在窗:區塊位置、框色、XQ 鈕全部保留,只是把「為什麼是空的」講出來。
-    window._pwStocks=[];
-    window._pwStats={inWin:0,items:0,pending:pending.length,hot:hot.length}; window._pwItems=[];
-    box.innerHTML='<div style="border:1.5px solid rgba(224,168,46,.28);border-radius:10px;overflow:hidden;background:#14110a;margin-bottom:16px">'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(224,168,46,.2);background:#1c1810;flex-wrap:wrap;gap:6px">'
-        +'<div>'
-          +'<div style="display:flex;align-items:center;gap:6px;color:#f0c674;font-size:13.5px;font-weight:600">⏱ 訂價窗口 watch '
-          +'<span style="font-size:11px;padding:1px 7px;background:rgba(224,168,46,.18);color:#f0c674;border:1px solid rgba(224,168,46,.4);border-radius:4px;font-weight:600">0 檔在窗'
-          +(hotNow.length?' · 隨時可能 '+hotNow.length:'')+(pending.length?' · 候補 '+pending.length:'')+'</span></div>'
-          +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">'+(hotNow.length?'主窗沒有已排定的訂價日 · 下方「訂價隨時可能」的案要盯':'今天沒有現股要盯')+' · 轉換價收盤價窗口 T-5 / T-3 / T-1 · 進窗會自動出現在這裡</div>'
-        +'</div>'
-        +'<button onclick="exportPwXq()" disabled title="目前沒有進窗個股" style="display:flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(224,168,46,.25);color:#6b7280;font-size:11.5px;padding:5px 11px;border-radius:6px;cursor:default">📥 XQ 匯出</button>'
-      +'</div>'
-      +pwEmptyRow(today, hotNow.length?'— 主窗 0 檔 · 已生效未排圈購/開標的看下方「訂價隨時可能」 —':null)+footRows+poolBlock
-      +'</div>';
-    return;
-  }
   const seen=Object.create(null); const pw=[];
   items.forEach(x=>{ if(!seen[x.stk]){ seen[x.stk]=1; const nm=(state.stocks&&state.stocks[x.stk]&&state.stocks[x.stk].name)||''; pw.push({code:x.stk, name:nm||x.name}); } });
   window._pwStocks=pw;
   const nWin=items.filter(x=>x.tier==='window').length;
-  window._pwStats={inWin:nWin,items:items.length,pending:pending.length,hot:hot.length};
+  window._pwStats={inWin:nWin,items:items.length,pending:pending.length,hot:hot.length,hotNow:hotNow.length,late:late.length};
   window._pwItems=items.slice(0,3).map(x=>{
     const o={cb:String(x.cb),name:x.name,stk:x.stk}, any=x.byAcct&&x.isComp;      // 競拍專戶已設:隨時,不寫假的日期
     if(x.overdue) return Object.assign(o,{d:null,label:'訂價待公告',date:x.waitXun?'':formatDate(x.T)});
@@ -4669,22 +4529,16 @@ function renderPricingWindow(){
     if(x.tOpen) return Object.assign(o,{d:pwBizDiff(today,x.tLo),label:'訂價最快',date:formatDate(x.tLo)});
     return Object.assign(o,{d:x.dT,label:x.confirmed?'訂價':'訂價≈',date:formatDate(x.T)});
   });
-  // ⚠ 這裡不能用 toISOString() — x.T 是「本地午夜」的 Date,轉 UTC 會退成前一天
+  // ⚠ 上面不能用 toISOString() — x.T 是「本地午夜」的 Date,轉 UTC 會退成前一天
   //   (2026-09-28 實測:T=10/01 被寫成 09/30)。formatDate 才是取本地日期。
-  const rows=items.map(x=>pwRowHtml(x,today)).join('');
-  const badge = nWin>0 ? nWin+' 檔進窗' : items.length+' 檔即將';
-  box.style.display='';
-  box.innerHTML='<div style="border:1.5px solid rgba(224,168,46,.34);border-radius:10px;overflow:hidden;background:#14110a;margin-bottom:16px">'
-    +'<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(224,168,46,.2);background:#1c1810">'
-      +'<div>'
-        +'<div style="display:flex;align-items:center;gap:6px;color:#f0c674;font-size:13.5px;font-weight:600">⏱ 訂價窗口 watch <span style="font-size:11px;padding:1px 7px;background:#e0a82e;color:#241d0e;border-radius:4px;font-weight:600">'+badge+'</span></div>'
-        +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">轉換價收盤價窗口 · T‑5 / T‑3 / T‑1 · 這幾天現股收盤決定轉換價 · 點列進 CB</div>'
-        +'<div class="pw2-legend"><span><i style="background:rgba(248,113,113,.22);border:1px solid #f87171"></i>在窗</span><span><i style="background:rgba(251,191,36,.18);border:1px solid #fbbf24"></i>5 營業日內進窗</span><span><i style="background:rgba(107,114,128,.18);border:1px dashed #6b7280"></i>推估已過 · 待公告</span><span>實線＝訂價日已確認 · 虛線＝推估 · 尺＝日曆日 −7～+14</span>'+(items.some(x=>x.byAcct)?'<span><i style="height:3px;background:#e0a82e;opacity:.6"></i>依專戶推估的 T 區間（圈購未公告）</span>':'')+'</div>'
-      +'</div>'
-      +'<button onclick="exportPwXq()" style="display:flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(224,168,46,.53);color:#f0c674;font-size:11.5px;padding:5px 11px;border-radius:6px;cursor:pointer">📥 XQ 匯出</button>'
-    +'</div>'+rows
-    +footRows+poolBlock
-    +'</div>';
+  const nSoon=items.length-nWin;
+  box.innerHTML='<div class="pz">'
+    +'<div class="pz-top"><h3>訂價窗口</h3><p>'+(nWin?'<b class="r">'+nWin+' 檔在窗口內</b>':'現在沒有在窗口內的')+(nSoon?'、<b class="y">'+nSoon+' 檔快進窗</b>':'')+(hotNow.length?'，另有 '+hotNow.length+' 檔等公告':'')+'</p>'
+      +'<button onclick="exportPwXq()"'+(pw.length?'':' disabled title="目前沒有進窗個股"')+'>📥 XQ 匯出</button></div>'
+    +'<div class="pz-sec">'
+      +(items.length?pwCalendar(items,today)+'<div class="pz-key"><span><i class="win"></i>窗口期間</span><span><i class="key"></i>T-5、T-3、T-1 的收盤用來算轉換價</span><span><i class="T"></i>訂價日（已公告）</span><span><i class="est"></i>訂價日（推估）</span>'+(items.some(x=>x.byAcct&&!x.isComp)?'<span><i class="may"></i>可能訂價的日子（圈購還沒公告，用專戶日推估）</span>':'')+'</div>'
+        :'<div class="pz-none big">'+(hotNow.length?'目前沒有排定訂價日的案子，先看下面「下一批」':'今天沒有要盯的股票')+'</div>')+'</div>'
+    +upBlock+hotBlock+pricedBlock+lateBlock+poolBlock+'</div>';
 }
 function exportPwXq(){
   const stocks=(window._pwStocks||[]).filter(s=>/^\d{4}$/.test(s.code));
@@ -5069,6 +4923,13 @@ function renderNewCaseAlerts(){
 }
 
 /* ========== LIST ========== */
+// 規模:2026-05 起證交所建檔的競拍沒帶發行額 → 清單拿「已發行」的同一檔補顯示。
+//   只給清單看,不寫回 r.scale —— 建議投標價會用 r.scale 挑同規模的案,補了價格就會變,要另外驗過才能動。
+function listScale(r){
+  if(r.scale!=null) return r.scale;
+  if(!window._issAmt){ window._issAmt={}; (state.issuances||[]).forEach(i=>{ if(i.amount!=null) window._issAmt[String(i.cbCode)]=i.amount; }); }
+  return window._issAmt[String(r.cbCode)]??null;
+}
 function getFiltered(){
   const q=(document.getElementById('searchBox')?.value||'').trim().toLowerCase();
   const fr=document.getElementById('filterRating')?.value||'';
@@ -5078,8 +4939,9 @@ function getFiltered(){
   if(q) recs=recs.filter(r=>(r.name||'').toLowerCase().includes(q)||String(r.cbCode||'').includes(q)||String(r.stockCode||'').includes(q)||(r.industry||'').toLowerCase().includes(q)||(r.rating||'').toLowerCase().includes(q)||(r.broker||'').toLowerCase().includes(q));
   if(fr) recs=recs.filter(r=>r.rating===fr);
   if(fi) recs=recs.filter(r=>r.industry===fi);
-  if(fy) recs=recs.filter(r=>r.auctionDate?.startsWith(fy));
-  recs.sort((a,b)=>{let av=a[sortBy], bv=b[sortBy];
+  if(fy==='r5'){ if(!q){ const td=twTodayStr(), from=(+td.slice(0,4)-5)+td.slice(4); recs=recs.filter(r=>(r.auctionDate||'')>=from); } }   // 有打字搜尋時不限年份,舊案才找得到
+  else if(fy) recs=recs.filter(r=>r.auctionDate?.startsWith(fy));
+  recs.sort((a,b)=>{let av=sortBy==='scale'?listScale(a):a[sortBy], bv=sortBy==='scale'?listScale(b):b[sortBy];
     if(av==null) av=sortDir==='asc'?Infinity:-Infinity;
     if(bv==null) bv=sortDir==='asc'?Infinity:-Infinity;
     if(typeof av==='number'&&typeof bv==='number') return sortDir==='asc'?av-bv:bv-av;
@@ -5096,7 +4958,7 @@ function renderList(){
   const cur={fr:fr.value, fi:fi.value, fy:fy.value};
   fr.innerHTML='<option value="">全部信評</option>'+ratings.map(r=>`<option value="${esc(r)}"${r===cur.fr?' selected':''}>${esc(r)}</option>`).join('');
   fi.innerHTML='<option value="">全部產業</option>'+industries.map(r=>`<option value="${esc(r)}"${r===cur.fi?' selected':''}>${esc(r)}</option>`).join('');
-  fy.innerHTML='<option value="">全部年度</option>'+years.map(r=>`<option value="${esc(r)}"${r===cur.fy?' selected':''}>${esc(r)}</option>`).join('');
+  fy.innerHTML=`<option value="r5"${cur.fy==='r5'?' selected':''}>近 5 年</option><option value=""${cur.fy===''?' selected':''}>全部年度</option>`+years.map(r=>`<option value="${esc(r)}"${r===cur.fy?' selected':''}>${esc(r)}</option>`).join('');
   document.querySelectorAll('#dataTable th').forEach(th=>{th.classList.remove('sort-asc','sort-desc'); if(th.dataset.sort===sortBy) th.classList.add(sortDir==='asc'?'sort-asc':'sort-desc');});
   const filtered=getFiltered();
   // 效能: 老案多達 1200+,render 全部 ~1s,先 cap 200,點擴展再顯示全部
@@ -5110,13 +4972,6 @@ function renderList(){
   // 漲跌色 helper（紅漲綠跌）
   const colorPct = v => v == null ? '' : (v > 0 ? 'color:#f87171;font-weight:600' : (v < 0 ? 'color:#34d399' : ''));
   const signPct  = v => v != null && v > 0 ? '+' : '';
-  // 詢圈/競拍 tag 顏色
-  const methodTag = m => {
-    if (!m) return '—';
-    const c = m === '競拍' ? '#9fc0ff' : (m === '詢圈' ? '#f0c674' : '#9aa3b2');
-    const bg = m === '競拍' ? 'rgba(96,165,250,0.18)' : (m === '詢圈' ? 'rgba(251,191,36,0.18)' : '#eee');
-    return `<span class="tag" style="background:${bg};color:${c};font-size:11px;padding:1px 6px">${esc(m)}</span>`;
-  };
   tbody.innerHTML=capped.map(r=>{
     // FinMind 現價 + 漲跌色
     let fmHtml = '—';
@@ -5147,11 +5002,11 @@ function renderList(){
     <td>${esc(r.auctionDate||'')}</td>
     <td class="name">${esc(r.name||'')} ${r.isKY?'<span class="tag" style="background:#fff3d9">KY</span>':''}</td>
     <td>${esc(r.cbCode||'')}</td>
-    <td>${methodTag(r.method)}</td>
     <td>${r.rating?`<span class="tag tcri">${esc(r.rating)}</span>`:'—'}</td>
-    <td class="num">${fmtN(r.scale,1)}</td>
+    <td class="num">${fmtN(listScale(r),1)}</td>
     <td class="num">${fmtN(r.convPrice,2)}</td>
     <td class="num">${r.priceBad&&r.rawWin?`<span style="color:var(--red-2)" title="${esc(r.priceBad)}">⚠ ${fmtN(r.rawWin[0],2)}</span>`:fmtN(r.lowWinPrice,2)}</td>
+    <td class="num">${r.avgWinPremium==null||!isFinite(r.avgWinPremium)?'—':(r.avgWinPremium*100).toFixed(1)+'%'}</td>
     <td class="num">${stockRallyHtml}</td>
     <td class="num">${vs100Html}</td>
     <td class="num">${fmHtml}</td>
@@ -5262,7 +5117,7 @@ function openDetail(id){
     <div class="actions">
       <button class="btn btn-danger left" onclick="deleteRecord('${esc(id)}')">刪除此筆</button>
       <button class="btn" onclick="closeModal()">關閉</button>
-      <button class="btn" onclick="cmpFromRec('${esc(id)}')">用此筆做比較分析</button>
+      <button class="btn" onclick="decFromRec('${esc(id)}')">🎯 用這筆試算</button>
       <button class="btn btn-primary" onclick="editRecord('${esc(id)}')">編輯</button>
     </div>`;
   document.getElementById('modalBg').classList.add('open');
@@ -5294,20 +5149,14 @@ function editRecord(id){
   document.getElementById('modalTitle').textContent='編輯：'+(r.name||'');
   bindFormEvents(true);
 }
-function cmpFromRec(id){
-  const r=state.auctions.find(a=>a.id===id);
-  if(!r) return;
-  closeModal(); showTab('compare');
-  cmpSourceRec=r;
-  const sel=document.getElementById('cmpFromExisting'); if(sel) sel.value=r.id;
-  ['scale','capital','convPrice','years','guarantee','rating'].forEach(k=>document.getElementById('cmp_'+k).value=r[k]??'');
-  document.getElementById('cmp_qty').value=r.auctionQty??'';
-  document.getElementById('cmp_industry').value=r.industry??'';
-  document.getElementById('cmp_broker').value=r.broker??'';
-  runCompare();
+function decFromRec(id){
+  const r=state.auctions.find(a=>a.id===id); if(!r) return;
+  closeModal(); showTab('decision');
+  const sel=document.getElementById('dec_fromAuc'); if(!sel) return;
+  if(![...sel.options].some(o=>o.value===id)) sel.add(new Option(`${r.auctionDate||''} · ${r.name||''} · ${r.cbCode||''}`, id));   // 選單只列最近 500 筆
+  sel.value=id; sel.dispatchEvent(new Event('change'));
+  const sc=document.getElementById('dec_scale'); if(sc && !sc.value){ const s=listScale(r); if(s!=null) sc.value=s; }
 }
-
-/* ========== ADD/EDIT FORM ========== */
 function formHtml(r, isEdit){
   r=r||{};
   const f=(k,label,opts={})=>{const v=r[k]??''; const req=opts.required?'<span class="req">*</span>':''; const hint=`<div class="hint" id="hint_${k}">${opts.hint||''}</div>`;
@@ -5363,7 +5212,7 @@ function bindFormEvents(isEdit){
   if(sc) sc.addEventListener('input',()=>{const code=sc.value.trim(); const stk=state.stocks[code]; const h=document.getElementById('hint_stockCode');
     if(stk){h.className='hint found'; h.textContent=`✓ ${stk.name||''} · ${stk.industry||''}`;
       ['industry','subIndustry','position','capital'].forEach(k=>{const e=document.getElementById('fld_'+k); if(e&&!e.value) e.value=stk[k]??'';});}
-    else if(code){h.className='hint'; h.textContent='(個股庫無此代號)';}});
+    else if(code){h.className='hint'; h.textContent='(查不到這個代號)';}});
   const cb=document.getElementById('fld_cbCode');
   if(cb) cb.addEventListener('input',()=>{const code=cb.value.trim(); const iss=(state.issuances||[]).find(i=>i.cbCode===code); const h=document.getElementById('hint_cbCode');
     if(iss){h.className='hint found'; h.textContent=`✓ 已發行庫：${iss.name||''}`;
@@ -5388,28 +5237,7 @@ function saveForm(isEdit){
 }
 
 /* ========== COMPARE ========== */
-function renderCompare(){
-  const sel=document.getElementById('cmpFromExisting');
-  const recs=[...state.auctions].sort((a,b)=>(b.auctionDate||'').localeCompare(a.auctionDate||''));
-  sel.innerHTML='<option value="">— 選擇既有 CB 自動帶入 —</option>'+recs.map(r=>`<option value="${esc(r.id)}">${esc(r.auctionDate||'')} · ${esc(r.name||'')} · ${esc(r.cbCode||'')}</option>`).join('');
-  const inds=[...new Set(state.auctions.map(a=>a.industry).filter(Boolean))].sort();
-  const ind=document.getElementById('cmp_industry'); const ci=ind.value;
-  ind.innerHTML='<option value=""></option>'+inds.map(i=>`<option value="${esc(i)}"${i===ci?' selected':''}>${esc(i)}</option>`).join('');
-  const brs=[...new Set(state.auctions.map(a=>a.broker).filter(Boolean))].sort();
-  const br=document.getElementById('cmp_broker'); const cb=br.value;
-  br.innerHTML='<option value=""></option>'+brs.map(b=>`<option value="${esc(b)}"${b===cb?' selected':''}>${esc(b)}</option>`).join('');
-  document.querySelectorAll('#cmpToggle input').forEach(c=>{c.parentElement.classList.toggle('checked', c.checked);});
-}
-document.addEventListener('change', e=>{
-  if(e.target.matches('#cmpToggle input')) e.target.parentElement.classList.toggle('checked', e.target.checked);
-  if(e.target.id==='cmpFromExisting'){const id=e.target.value; if(!id){cmpSourceRec=null; return;} const r=state.auctions.find(a=>a.id===id); if(!r) return; cmpSourceRec=r;
-    ['scale','capital','convPrice','years','guarantee','rating'].forEach(k=>document.getElementById('cmp_'+k).value=r[k]??'');
-    document.getElementById('cmp_qty').value=r.auctionQty??''; document.getElementById('cmp_industry').value=r.industry??''; document.getElementById('cmp_broker').value=r.broker??'';
-  }
-});
 document.addEventListener('click', e=>{
-  if(e.target.id==='cmpClearBtn'){['cmp_scale','cmp_capital','cmp_convPrice','cmp_qty','cmp_years','cmp_guarantee','cmp_rating','cmp_industry','cmp_broker','cmpFromExisting'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';}); cmpSourceRec=null; document.getElementById('cmpResultHost').innerHTML='';}
-  if(e.target.id==='cmpRunBtn') runCompare();
   if(e.target.id==='issResetSortBtn'){ issSortBy='progress'; issSortDir='asc'; renderIssuances(); }
   if(e.target.id==='issViewToggle'){
     issViewMode = (issViewMode==='cards') ? 'table' : 'cards';
@@ -5418,43 +5246,6 @@ document.addEventListener('click', e=>{
     renderIssuances();
   }
 });
-
-function isToggled(c){const el=document.querySelector(`#cmpToggle input[data-c="${c}"]`); return el && el.checked;}
-function runCompare(){
-  const v=id=>document.getElementById(id).value;
-  const scale=parseFloat(v('cmp_scale')), capital=parseFloat(v('cmp_capital')), convPrice=parseFloat(v('cmp_convPrice')), qty=parseFloat(v('cmp_qty'));
-  const years=v('cmp_years'), guarantee=v('cmp_guarantee'), rating=v('cmp_rating'), industry=v('cmp_industry'), broker=v('cmp_broker');
-  const includeAll=isToggled('includeAllInAvg');
-  const all=recordsView();
-  const conditions=[];
-  if(isToggled('scale')&&!isNaN(scale)){const b=bucket(scale,SCALE_BUCKETS); conditions.push({label:`發行規模 ${b}`, agg:aggregate(all.filter(r=>r.scaleBucket===b))});}
-  if(isToggled('convPrice')&&!isNaN(convPrice)){const b=bucket(convPrice,PRICE_BUCKETS); conditions.push({label:`轉換價 ${convPrice}元`, agg:aggregate(all.filter(r=>r.convPriceBucket===b))});}
-  if(isToggled('combo')&&(years||guarantee||!isNaN(capital))){const cb=!isNaN(capital)?bucket(capital,SCALE_BUCKETS):null;
-    const m=all.filter(r=>(!years||r.years===years)&&(!guarantee||r.guarantee===guarantee)&&(cb===null||r.capitalBucket===cb));
-    const p=[]; if(years) p.push(years.replace('Y','年期')); if(guarantee) p.push(guarantee==='YES'?'擔保':'無擔保'); if(cb) p.push(`股本:${cb}`);
-    conditions.push({label:p.join('+')||'組合', agg:aggregate(m)});}
-  if(isToggled('rating')&&rating){conditions.push({label:rating, agg:aggregate(all.filter(r=>r.rating===rating))});}
-  if(isToggled('qty')&&!isNaN(qty)){const b=bucket(qty,QTY_BUCKETS); conditions.push({label:`${qty}張`, agg:aggregate(all.filter(r=>r.qtyBucket===b))});}
-  if(isToggled('industry')&&industry){conditions.push({label:industry, agg:aggregate(all.filter(r=>r.industry===industry))});}
-  if(isToggled('broker')&&broker){conditions.push({label:broker, agg:aggregate(all.filter(r=>r.broker===broker))});}
-  const allAgg=aggregate(all);
-  const summaryRows=[...conditions]; if(includeAll) summaryRows.push({label:'全部CB', agg:allAgg});
-  const validRows=summaryRows.filter(c=>c.agg && c.agg.count>0);
-  function avgF(f){const vs=validRows.map(c=>c.agg[f]).filter(v=>v!=null); return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null;}
-  const summary=validRows.length===0?null:{count:validRows.length, avgLow:avgF('avgLow'), avgLowP:avgF('avgLowP'), avgHigh:avgF('avgHigh'), avgHighP:avgF('avgHighP'), avgAvg:avgF('avgAvg'), avgAvgP:avgF('avgAvgP')};
-  if(conditions.length===0){document.getElementById('cmpResultHost').innerHTML=`<div style="padding:14px;background:#fff3d9;border-left:3px solid var(--gold);font-size:13px">⚠ 請至少輸入一個條件並啟用對應比較項目</div>`; return;}
-  const renderRow=(r,cls='')=>{const a=r.agg; if(!a||a.count===0) return `<tr class="${cls}"><td>${esc(r.label)}<span class="badge-n">n=0</span></td><td colspan="6" style="color:var(--muted);text-align:center">無資料</td></tr>`;
-    return `<tr class="${cls}"><td>${esc(r.label)}<span class="badge-n">n=${a.count}</span></td><td class="num">${fmtN(a.avgLow,2)}</td><td class="num ${pmClass(a.avgLowP)}">${fmtPct(a.avgLowP)}</td><td class="num">${fmtN(a.avgHigh,2)}</td><td class="num ${pmClass(a.avgHighP)}">${fmtPct(a.avgHighP)}</td><td class="num">${fmtN(a.avgAvg,2)}</td><td class="num ${pmClass(a.avgAvgP)}">${fmtPct(a.avgAvgP)}</td></tr>`;};
-  const targetTitle=cmpSourceRec?`${cmpSourceRec.name} (${cmpSourceRec.cbCode})`:'新案分析';
-  document.getElementById('cmpResultHost').innerHTML=`<div class="cmp-result">
-    <div class="cmp-result-head"><h3>得標分析</h3><span class="meta">TARGET: ${esc(targetTitle)}</span></div>
-    <table class="cmp"><thead><tr><th>分析條件</th><th>最低得標</th><th>最低溢價</th><th>最高得標</th><th>最高溢價</th><th>平均得標</th><th>平均溢價</th></tr></thead>
-    <tbody>${conditions.map(c=>renderRow(c)).join('')}${renderRow({label:'全部CB（基準）', agg:allAgg}, 'allcb')}
-    ${summary?`<tr class="summary"><td>以上條件平均<span class="badge-n">${summary.count} 列</span></td><td class="num">${fmtN(summary.avgLow,2)}</td><td class="num ${pmClass(summary.avgLowP)}">${fmtPct(summary.avgLowP)}</td><td class="num">${fmtN(summary.avgHigh,2)}</td><td class="num ${pmClass(summary.avgHighP)}">${fmtPct(summary.avgHighP)}</td><td class="num">${fmtN(summary.avgAvg,2)}</td><td class="num ${pmClass(summary.avgAvgP)}">${fmtPct(summary.avgAvgP)}</td></tr>`:''}
-    </tbody></table>
-    <div style="padding:12px 16px;background:rgba(176,136,64,0.06);font-size:11.5px;color:var(--muted);line-height:1.7"><strong style="color:var(--ink);font-family:'Noto Serif TC',serif">解讀：</strong>每一列是「歷史上符合該條件的所有 CB 平均得標數據」。最後一列把各條件${includeAll?'與全部CB':''}再平均，作為新案推估。</div>
-  </div>`;
-}
 
 /* ========== DECISION ASSISTANT ========== */
 function renderDecision(){
@@ -5680,7 +5471,7 @@ function lookupStockForDecision(code){
       ind.value=stk.industry;
     }
     updateDecHints();}
-  else if(code){h.className='hint'; h.textContent='(個股庫無此代號)';}
+  else if(code){h.className='hint'; h.textContent='(查不到這個代號)';}
   else h.textContent='';
   // 自動填截標收盤股價：當日收盤 (from 統一證 cache)
   const cp=document.getElementById('dec_closePrice');
@@ -5715,7 +5506,7 @@ function clearDecisionForm(){
   document.getElementById('dec_result').innerHTML='';
 }
 // ========== 共用建議價計算 (採用「得標分析」邏輯 — 多條件獨立 aggregate + 跨條件平均) ==========
-// 跟 runCompare() 邏輯一致: 對每維度獨立 filter → aggregate → 最後跨條件平均得 summary
+// 對每維度獨立 filter → aggregate → 最後跨條件平均得 summary
 // 用 absolute 得標價 (lowWinPrice/avgWinPrice/highWinPrice),不用 premium% × tp,避免 out-of-money 案算出股價區間
 function computeBidSuggestion(input){
   if(!input.convPrice) return {error:'missing-required'};
@@ -6481,10 +6272,11 @@ const ISS_QUICK=[
   {g:'stage',k:'priced',lab:'✅ 已開標·待上市',bg:'#d4edda',fg:'#155724',tip:'競拍已開標 / 詢圈已訂價,等掛牌'},
   {g:'stage',k:'board',lab:'📋 董事會',bg:'rgba(96,165,250,.3)',fg:'#9fc0ff',tip:'董事會剛決議,還沒申報生效'},
   {g:'stage',k:'new',lab:'🆕 7天內更新',bg:'#1769aa',fg:'#fff',tip:'近 7 天狀態有更新 (新案/專戶/轉換價…)'},
-  {g:'stage',k:'listed',lab:'已上市',bg:'#5b9bd5',fg:'#fff',tip:'已掛牌'},
   {g:'motive',k:'財務體質修復型',lab:'🩹 體質修復',bg:'#3d2020',fg:'#f0a0a0',tip:'發債動機:財務體質修復'},
   {g:'motive',k:'純擴產備料型',lab:'🏭 擴產備料',bg:'#123524',fg:'#4ade80',tip:'發債動機:純擴產備料 (押注需求)'},
   {g:'motive',k:'純還債型',lab:'💸 還債',bg:'#3a3212',fg:'#e0b96a',tip:'發債動機:純還債 (降槓桿)'},
+  {g:'motive',k:'混合型',lab:'🔀 混合',bg:'#2a2a2e',fg:'#c4c9d4',tip:'發債動機:混合型'},
+  {g:'motive',k:'_cheap_repay',lab:'⚠ 還低息債',bg:'#3d2020',fg:'#f08080',tip:'主要拿去還款，但要還的借款利率不到 1.5%，恐為美化負債比'},
 ];
 function issQuickGet(){
   const Q={rally:new Set(),stage:new Set(),motive:new Set()};
@@ -6496,31 +6288,39 @@ function issQuickToggle(g,k){ const Q=issQuickGet(); k=String(k); if(!Q[g]) retu
 function issQuickClear(){ issQuickSet({rally:new Set(),stage:new Set(),motive:new Set()}); renderIssuances(); }
 function issQuickMatch(r, g, k, ctx){
   if(g==='rally') return String(ctx.lvl[r.cbCode]||0)===k;
+  if(k==='_cheap_repay') return r.repayRateLo!=null && r.repayRateLo<1.5 && (r.repayPct||0)>=50;
   if(g==='motive') return (r.motiveType||'')===k;
   if(k==='new') return issIsNew(r);
   if(k==='acct'){ const l=(r.listDate||'').slice(0,10); return !!r.fmAccountSetupDate && !r.isWithdrawn && (!l||l==='未定'||l>=ctx.today); }
   return issStageKey(r, ctx.today)===k;
 }
 function renderIssQuick(){
-  const box=document.getElementById('issQuick'); if(!box) return;
+  const box=document.getElementById('issQuick'), mbox=document.getElementById('issQuickMotive'); if(!box||!mbox) return;
   const base=window._issQuickBase||[], Q=issQuickGet(), ctx={lvl:issRallyLevelMap(), today:twTodayStr()};
-  const any=Q.rally.size||Q.stage.size||Q.motive.size;
-  let html='<span class="ql">快速篩選</span>', lastG='';
-  ISS_QUICK.forEach(c=>{
-    if(lastG && c.g!==lastG) html+='<span class="qsep"></span>'; lastG=c.g;
-    const n=base.reduce((a,r)=>a+(issQuickMatch(r,c.g,c.k,ctx)?1:0),0), on=Q[c.g].has(c.k);
-    html+=`<button type="button" class="qc${on?' on':''}" data-n="${n}" style="--qc-bg:${c.bg};--qc-fg:${c.fg}" title="${esc(c.tip)}${on?'（再點一下取消）':''}" onclick="issQuickToggle('${c.g}','${c.k}')">${c.lab}<span class="n">${n}</span></button>`;
-  });
-  if(any) html+=`<button type="button" class="qclear" onclick="issQuickClear()">✕ 清除篩選</button>`;
-  box.innerHTML=html;
+  const chip=c=>{ const n=base.reduce((a,r)=>a+(issQuickMatch(r,c.g,c.k,ctx)?1:0),0), on=Q[c.g].has(c.k);
+    return `<button type="button" class="qc${on?' on':''}" data-n="${n}" style="--qc-bg:${c.bg};--qc-fg:${c.fg}" title="${esc(c.tip)}${on?'（再點一下取消）':''}" onclick="issQuickToggle('${c.g}','${c.k}')">${c.lab}<span class="n">${n}</span></button>`; };
+  const G=g=>ISS_QUICK.filter(c=>c.g===g).map(chip).join('');
+  const v=id=>document.getElementById(id)?.value||'', nMore=Q.motive.size+(v('issFilterRating')?1:0)+(v('issFilterYears')?1:0);
+  const any=Q.rally.size||Q.stage.size||nMore||v('issFilterMethod')||v('issFilterBroker');
+  box.innerHTML=G('rally')+'<span class="qsep"></span>'+G('stage')+(any?'<button type="button" class="qclear" onclick="issClearAll()">✕ 清除篩選</button>':'');
+  mbox.innerHTML=G('motive');
+  document.getElementById('issMoreN').textContent=nMore?' '+nMore:'';
+  const c=window._issScopeN||{live:0,listed:0,all:0}, cur=issScopeNow();
+  document.getElementById('issScope').innerHTML=[['live','進行中'],['listed','已上市'],['all','全部']].map(([k,l])=>`<button type="button" class="${k===cur?'on':''}" onclick="issScopeSet('${k}')">${l}<em>${c[k]}</em></button>`).join('');
 }
-function getFilteredIssuances(){
+function issClearAll(){ ['issFilterRating','issFilterYears','issFilterMethod','issFilterBroker'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; }); issQuickClear(); }
+// 進行中 / 已上市 / 全部。預設只看進行中 (不記住,每次打開都一樣);打字搜尋時自動看全部,舊案才找得到,搜尋中也可以再切
+let issScope='live', issScopeQ='all';
+function issScopeNow(){ return (document.getElementById('issSearch')?.value||'').trim() ? issScopeQ : issScope; }
+function issScopeSet(k){ if((document.getElementById('issSearch')?.value||'').trim()) issScopeQ=k; else issScope=k; window._issShowAll=false; renderIssuances(); }
+function issInScope(r,k){ if(k==='all') return true; const listed=issStageNum(r)===7; return k==='listed' ? listed : !listed && !r.isWithdrawn; }   // 已撤回只在「全部」
+document.addEventListener('click', e=>{ const d=document.getElementById('issMore'); if(d && d.open && e.target.isConnected && !d.contains(e.target)) d.open=false; });
+// forXq=true:給 XQ 匯出用,不套「進行中/已上市」切換 (匯出有自己的階段勾選)
+function getFilteredIssuances(forXq){
   const q=(document.getElementById('issSearch')?.value||'').trim().toLowerCase();
   const fr=document.getElementById('issFilterRating')?.value||'';
   const fy=document.getElementById('issFilterYears')?.value||'';
   const fm=document.getElementById('issFilterMethod')?.value||'';
-  const frh=document.getElementById('issFilterRallyHist')?.value||'';
-  const fs=document.getElementById('issFilterStage')?.value||'';
   let recs=(state.issuances||[]).slice();
   const _lvl=issRallyLevelMap(), _today=twTodayStr();
   if(q){
@@ -6538,67 +6338,13 @@ function getFilteredIssuances(){
   if(fm) recs=recs.filter(r=>r.method===fm);
   const fb=document.getElementById('issFilterBroker')?.value||'';
   if(fb) recs=recs.filter(r=>brokerCanon(r.broker)===fb);
-  // 發債動機 (classify_cb_motive 寫入 DB)。_cheap_repay = 還債型但要還的是低息債
-  // → 用 0% CB 換掉 <1.5% 的借款省不了息,真正目的多半是美化負債比/騰銀行額度
-  const fmo=document.getElementById('issFilterMotive')?.value||'';
-  if(fmo==='_cheap_repay'){
-    recs=recs.filter(r=>r.repayRateLo!=null && r.repayRateLo<1.5 && (r.repayPct||0)>=50);
-  } else if(fmo){
-    recs=recs.filter(r=>r.motiveType===fmo);
-  }
-  // 流程階段過濾
-  if(fs){
-    const tdy = twTodayStr();
-    // 預計算每股 stockCode 的拉抬樣本 (給 active_rally 用)
-    const sampMap = {};
-    (state.issuances||[]).forEach(i => {
-      if (!i.stockCode || i.fmStockRallyPct == null) return;
-      if (!sampMap[i.stockCode]) sampMap[i.stockCode] = [];
-      sampMap[i.stockCode].push({cb: i.cbCode, rally: i.fmStockRallyPct});
-    });
-    const hasRallyHist = (r) => {
-      if (!r.stockCode) return false;
-      const samps = sampMap[r.stockCode] || [];
-      const others = samps.filter(s => s.cb !== r.cbCode);
-      return others.some(s => s.rally >= 20);
-    };
-    recs = recs.filter(r => {
-      if (r.isWithdrawn) return false;
-      const eff = (r.effectiveDate || '').slice(0,10);
-      const board = (r.fmBoardDecisionDate || '').slice(0,10);
-      const list = (r.listDate || '').slice(0,10);
-      const future = !list || list === '未定' || list >= tdy;
-      const isPending = eff && future;
-      const isBoard = board && !eff && future;
-      const isListed = list && list < tdy && list !== '未定';
-      if (fs === 'active_rally') return (isPending || isBoard) && hasRallyHist(r);
-      if (fs === 'active')  return isPending || isBoard;
-      if (fs === 'pending') return isPending;
-      if (fs === 'board')   return isBoard;
-      if (fs === 'unlisted') return !isListed;
-      if (fs === 'listed')  return isListed;
-      return true;
-    });
-  }
-  if(frh){
-    // 預計算每股 stockCode 的 sample list
-    const sampMap = {};
-    (state.issuances||[]).forEach(i => {
-      if (!i.stockCode || i.fmStockRallyPct == null) return;
-      if (!sampMap[i.stockCode]) sampMap[i.stockCode] = [];
-      sampMap[i.stockCode].push({cb: i.cbCode, rally: i.fmStockRallyPct});
-    });
-    const threshold = frh === 'extreme' ? 50 : (frh === 'strong' ? 30 : 20);
-    // 篩選：同 stockCode 排除自己之後，其他 CB 至少有 1 筆 rally >= threshold
-    recs = recs.filter(r => {
-      if (!r.stockCode) return false;
-      const samps = sampMap[r.stockCode] || [];
-      const others = samps.filter(s => s.cb !== r.cbCode);
-      return others.some(s => s.rally >= threshold);
-    });
+  if(!forXq){
+    if(q!==window._issLastQ){ issScopeQ='all'; window._issLastQ=q; }   // 換一個詞就重新看全部
+    window._issScopeN={live:recs.filter(r=>issInScope(r,'live')).length, listed:recs.filter(r=>issInScope(r,'listed')).length, all:recs.length};
+    const sc=issScopeNow(); recs=recs.filter(r=>issInScope(r,sc));
+    window._issQuickBase = recs;
   }
   // 快速篩選 chip:同一組內「或」、不同組「且」。chip 上的數字用套用 chip 之前的集合算 (看得到按下去會剩幾檔)
-  window._issQuickBase = recs;
   const Q = issQuickGet();
   if (Q.rally.size || Q.stage.size || Q.motive.size){
     const ctx = {lvl:_lvl, today:_today};
@@ -6715,7 +6461,8 @@ function renderIssuances(){
   const hasCap = ordered.length > capped.length;
   document.getElementById('issCount').textContent=all.length;
   document.getElementById('issMeta').innerHTML=`共 ${all.length} 筆 · 顯示 ${capped.length} / ${filtered.length} 筆${hasCap ? ` <a href="javascript:void(0)" onclick="window._issShowAll=true;renderIssuances()" style="color:#4a90e2;margin-left:8px">顯示全部 →</a>` : ''}`;
-  if(typeof updateIssXqCount==='function') updateIssXqCount(filtered);
+  if(typeof updateIssXqCount==='function') updateIssXqCount();
+  { const rb=document.getElementById('issResetSortBtn'); if(rb) rb.hidden=issSortBy==='progress'; }
   try{ renderIssQuick(); }catch(e){ console.error('issQuick', e); }
   const tbody=document.getElementById('issBody');
   if(capped.length===0){
@@ -6810,10 +6557,11 @@ function renderIssuances(){
   const _tw=document.querySelector('#issuances .table-wrap'), _ic=document.getElementById('issCards');
   if (issViewMode === 'cards'){
     if(_tw)_tw.style.display='none'; if(_ic)_ic.style.display='';
-    renderIssCards(capped, {stageInfo, newBadge, rallyBadge, todayStr, colorPct, signPct});
+    renderIssCards(ordered, {cap:ROW_CAP_ISS, stageInfo, newBadge, rallyBadge, todayStr, colorPct, signPct});
     return;
   }
   if(_tw)_tw.style.display=''; if(_ic)_ic.style.display='none';
+  const _pm=issPriceMap();
   tbody.innerHTML=capped.map(r=>{
     const stockRallyHtml = r.fmStockRallyPct != null
       ? `<span style="${colorPct(r.fmStockRallyPct)}">${signPct(r.fmStockRallyPct)}${fmtN(r.fmStockRallyPct,1)}%</span>` : '—';
@@ -6833,7 +6581,7 @@ function renderIssuances(){
       <td class="num">${fmtN(r.amount,1)}</td>
       <td>${esc(r.years||'')}</td>
       <td>${esc(r.broker||'')}</td>
-      <td class="num">${fmtN(r.convPrice,2)}</td>
+      <td class="num">${issPriceHtml(r,_pm,true)}</td>
       <td>${esc(r.auctionPeriod||'')}</td>
       <td>${esc(r.listDate||'')}</td>
       <td class="num">${stockRallyHtml}</td>
@@ -6903,32 +6651,93 @@ function motiveChip(r){
   const qf = ISS_QUICK.some(c=>c.g==='motive'&&c.k===t) ? ` class="iss-chip qf" onclick="event.stopPropagation();issQuickToggle('motive','${esc(t)}')"` : ' class="iss-chip"';
   return `<span${qf} style="${d[1]}" title="${esc(r.motiveNote||t)}${qf.includes('onclick')?'&#10;（點一下只看同一種動機）':''}">${d[0]}${pct}</span>${cheap}`;
 }
+// 還沒訂價的案 → 預估訂價日。直接讀訂價窗口算好的結果 (window._pwAll),不另外推一套;申報中的用同一組「生效 → 訂價」天數
+function issPriceMap(){
+  if(!window._pwAll||window._pwDay!==twTodayStr()){ try{ renderPricingWindow(); window._pwDay=twTodayStr(); }catch(e){ console.error('issPriceMap', e); } }   // 換日要重算
+  const A=window._pwAll||{}, today=parseDate(twTodayStr()), m={}, rng=(a,b)=>pwD(a)+(+a===+b?'':'～'+pwD(b));
+  (A.hot||[]).forEach(x=>{ m[x.cb]=x.rLo?{k:+x.rLo,t:rng(x.rLo,x.rHi),n:'多半訂價日',pre:x.prelim}:{t:'未定',n:'超過一般時程',pre:x.prelim}; });
+  (A.late||[]).forEach(x=>{ m[x.cb]={late:1,t:'延後',n:x.why==='bid'?'圈購結束後沒動靜':x.why==='acct'?'專戶後沒動靜':'缺正式轉換價',pre:x.prelim}; });
+  (A.cand||[]).forEach(x=>{ const a=pwAnswer(x,today); m[x.cb]={k:+x.T,t:a.big,n:a.cd,pre:x.prelim}; });
+  const P=(typeof SEED!=='undefined'&&SEED&&SEED.pwParams)||{}, D={compEff:{lo:2,hi:17},xunEff:{lo:5,hi:15}};
+  (state.issuances||[]).forEach(r=>{ const ef=(r.effectiveDate||'').slice(0,10), mt=r.method||''; if(m[r.cbCode]||r.convPrice||!ef||ef<=twTodayStr()||!(mt.includes('競拍')||mt.includes('詢圈'))) return;
+    const k=mt.includes('競拍')?'compEff':'xunEff', p=P[k]||D[k], a=pwBizAdd(parseDate(ef),p.lo), b=pwBizAdd(parseDate(ef),p.hi); m[r.cbCode]={k:+a,t:rng(a,b),n:'多半訂價日'}; });
+  return m;
+}
+const issIsPrelim=(r,m)=>!!(r.convPrice && m[r.cbCode] && m[r.cbCode].pre!=null);   // 暫定轉換價,還沒正式訂價
+function issPriceHtml(r, m, inline){
+  const x=m[r.cbCode], pre=issIsPrelim(r,m);
+  if(r.convPrice && !pre) return inline?fmtN(r.convPrice,2):`${fmtN(r.convPrice,2)}<div class="iss-sub">轉換價</div>`;
+  if(!x) return '<span class="iss-sub">—</span>';
+  const n=x.n+(pre?`・暫定 ${fmtN(r.convPrice,2)}`:'');
+  return inline?`<span class="iss-est" title="${esc(n)}">${x.t}</span>`:`<span class="iss-est${x.k?'':' na'}">${x.t}</span><div class="iss-sub">${n}</div>`;
+}
+// 卡片視圖的分段:快輪到的在前。匯出 XQ 的四組 (ISS_GROUPS) 不變,這裡只把「規劃·審核」再拆細,九十幾檔擠一段看不出輪到誰
+const ISS_SECS=[
+  {key:'bidding', title:'已訂價，投標或等開標',   color:'#a78bfa'},
+  {key:'selling', title:'快訂價：專戶已設或圈購中', color:'#e0a82e'},
+  {key:'priced',  title:'已訂價，等掛牌',         color:'#4ade80'},
+  {key:'eff',     title:'已生效，等訂價',         color:'#8ab4f8'},
+  {key:'late',    title:'延後訂價，走到一半停住',  color:'#a07a3a'},
+  {key:'filed',   title:'申報中，還沒生效',       color:'#8a8f98'},
+  {key:'board',   title:'董事會通過，還沒申報',   color:'#8a8f98'},
+  {key:'nodate',  title:'日期待補，還不知道走到哪',   color:'#94a3b8'},
+  {key:'listed',  title:'已上市',                 color:'#5b9bd5'},
+  {key:'wd',      title:'已撤回',                 color:'#6b7280'},
+];
+// 競拍已訂價、還沒開標 → 投標中/等投標/等開標。轉換價一出 issStageNum 就是 6 (「已開標」),看不出正在投標 (2027-01-01)
+function issBidPhase(r){
+  if(!(r.method||'').includes('競拍') || !(r.convPrice>0)) return null;
+  const cb=String(r.cbCode), today=twTodayStr(), k=x=>(x||'').slice(0,10), d=x=>x?x.slice(5).replace('-','/'):'—';
+  if((state.auctions||[]).some(a=>String(a.cbCode)===cb&&a.avgWinPrice!=null)) return null;
+  const u=(state.upcomingAuctions||[]).find(x=>x&&!x.isCancelled&&String(x.cbCode)===cb)||{};
+  const bs=k(u.bidStart||r.twseBidStart||r.fmBidStartDate), be=k(u.bidEnd||r.twseBidEnd||r.fmBidEndDate), op=k(u.auctionDate||r.auctionDate), last=op||be;
+  if(!bs && !last) return {label:'已訂價',date:'等投標日程'};
+  if(last && last<today) return null;
+  return bs>today?{label:'等投標',date:`投標 ${d(bs)}～${d(be)}`}:be>=today?{label:'投標中',date:`${d(be)} 截止，${d(op)} 開標`}:{label:'等開標',date:`${d(op)} 開標`};
+}
+// 目前有沒有搜尋/篩選 (沒有就是空字串)
+function issFilterKey(){ const v=id=>(document.getElementById(id)?.value||'').trim(), Q=issQuickGet();
+  return [v('issSearch').toLowerCase(),v('issFilterRating'),v('issFilterYears'),v('issFilterMethod'),v('issFilterBroker'),...Q.rally,...Q.stage,...Q.motive].filter(Boolean).join('|'); }
 function renderIssCards(list, H){
   const box=document.getElementById('issCards'); if(!box) return;
-  const withStage=list.map(r=>({r, s:issStageNum(r)}));
-  const buckets={priced:[],selling:[],planning:[],listed:[]};
-  withStage.forEach(x=>{
-    if(x.r.isWithdrawn){ buckets.planning.push(x); return; }
-    buckets[issGroupKey(x.s)].push(x);
-  });
-  // 每區塊內按「里程碑事件日期」排序 (新→舊),無日期沉底 — 讓舊年度案 (如光寶科一 2025-12) 落到下面,不再 07 混 12 亂序
-  const msKey = (r,s) => { const k=x=>(x||'').slice(0,10);
-    return s>=7?k(r.listDate) : s===6?(k(r.fmConvPriceSetDate)||k(r.fmBidEndDate)||k(r.listDate))
-      : s===5?k(r.fmBidStartDate) : s===4?k(r.fmAccountSetupDate) : s===3?k(r.effectiveDate) : k(r.fmBoardDecisionDate); };
-  Object.values(buckets).forEach(arr => arr.sort((a,b)=> (msKey(b.r,b.s)||'').localeCompare(msKey(a.r,a.s)||'')));
-  let html='';
-  ISS_GROUPS.forEach(g=>{
-    const rows=buckets[g.key]; if(!rows.length) return;
-    const collapsed = (window._issSecCollapsed||{})[g.key];
+  const pm=issPriceMap(), today=twTodayStr(), k10=x=>(x||'').slice(0,10), dated=x=>/^\d{4}/.test(x||'')?k10(x):'9999';
+  // 暫定轉換價不算已訂價 → 退回它實際走到的階段 (跟訂價窗口同一個口徑)
+  const stageOf=r=>{ const s=issStageNum(r); return s===6&&issIsPrelim(r,pm) ? (r.fmBidStartDate?5:r.fmAccountSetupDate?4:3) : s; };
+  const buckets={}; ISS_SECS.forEach(g=>buckets[g.key]=[]);
+  list.forEach(r=>{ const s=stageOf(r), bp=s===6&&!r.isWithdrawn?issBidPhase(r):null;
+    buckets[r.isWithdrawn?'wd':s===7?'listed':bp?'bidding':s===6?'priced':(pm[r.cbCode]||{}).late?'late':s>=4?'selling':s===3?(k10(r.effectiveDate)>today?'filed':'eff'):s<1?'nodate':'board'].push({r,s,bp}); });
+  const est=x=>(pm[x.r.cbCode]||{}).k||Infinity, desc=f=>(a,b)=>f(b.r).localeCompare(f(a.r));
+  // 推估日只影響排序,不會讓任何一檔不見
+  const byEst=f=>(a,b)=>{ const p=est(a),q=est(b); return p!==q ? (p<q?-1:1) : desc(f)(a,b); };
+  buckets.selling.sort(byEst(r=>k10(r.fmBidStartDate||r.fmAccountSetupDate)));
+  buckets.late.sort(desc(r=>k10(r.fmBidStartDate||r.fmAccountSetupDate)));
+  buckets.eff.sort(byEst(r=>k10(r.effectiveDate)));
+  buckets.filed.sort((a,b)=>k10(a.r.effectiveDate).localeCompare(k10(b.r.effectiveDate)));
+  buckets.bidding.sort((a,b)=>dated(a.r.auctionDate||a.r.fmBidEndDate).localeCompare(dated(b.r.auctionDate||b.r.fmBidEndDate)));
+  buckets.priced.sort((a,b)=>dated(a.r.listDate).localeCompare(dated(b.r.listDate)));
+  buckets.board.sort(desc(r=>k10(r.fmBoardDecisionDate)));
+  buckets.listed.sort(desc(r=>k10(r.listDate)));
+  buckets.wd.sort(desc(r=>k10(r.fmBoardDecisionDate)));
+  // 手機一頁放不下 → 還早的兩段先收起來 (標題和檔數都在,點一下展開)
+  if(!window._issSecCollapsed) window._issSecCollapsed = innerWidth<640 ? {filed:true,board:true,nodate:true} : {};
+  // 有搜尋或套篩選 → 一律先攤開 (收合另外記,條件一變就重來),不然手機上搜到了卻像沒結果
+  const fkey=issFilterKey(); if(fkey!==window._issSecKey){ window._issSecKey=fkey; window._issSecColF={}; }
+  const col=window._issSecCur=fkey?window._issSecColF:window._issSecCollapsed;
+  let html='', left=H.cap==null?Infinity:H.cap;
+  ISS_SECS.forEach(g=>{
+    const all=buckets[g.key], rows=all.slice(0,left); if(!all.length) return;
+    left-=rows.length;      // 一次最多先畫 200 檔,但段標題寫的是全部檔數
+    const collapsed = col[g.key], L=g.key==='listed', more=all.length-rows.length;
     html+=`<div class="iss-sec">
       <div class="iss-sec-h" onclick="toggleIssSec('${g.key}')">
-        <span class="ti ti-chevron-down iss-ch" style="transform:${collapsed?'rotate(-90deg)':''}"></span>
+        <span class="iss-ch${collapsed?' c':''}"></span>
         <span class="iss-sec-dot" style="background:${g.color}"></span>
-        <span class="iss-sec-t">${g.title}</span><span class="iss-sec-n">${rows.length} 檔</span>
+        <span class="iss-sec-t">${g.title}</span><span class="iss-sec-n">${all.length} 檔${more&&rows.length?`，先列 ${rows.length} 檔`:''}</span>
       </div>
-      <div class="iss-sec-body" style="display:${collapsed?'none':''}">`;
-    rows.forEach(({r,s})=>{
-      const m=issMilestone(r,s);
+      <div class="iss-sec-body" style="display:${collapsed?'none':''}">
+      <div class="iss-row iss-hd"><div>標的</div><div>進度</div><div>規模</div><div>${L||g.key==='priced'||g.key==='bidding'?'轉換價':'預估訂價'}</div><div>${L?'CB 首日 − 100':'主辦券商'}</div></div>`;
+    rows.forEach(({r,s,bp})=>{
+      const m=bp||issMilestone(r,s);
       let seg='';
       for(let i=1;i<=7;i++) seg+=`<span class="iss-seg" style="background:${i<=s?g.color:'rgba(255,255,255,0.12)'}"></span>`;
       const methodBg = (r.method||'').includes('競拍')?'background:#1f3b6e;color:#9fc0ff':((r.method||'').includes('詢圈')?'background:#4a3a1a;color:#e0b96a':'background:#333;color:#aaa');
@@ -6938,10 +6747,10 @@ function renderIssCards(list, H){
       const rally=H.rallyBadge(r);
       const perfHtml = r.fmCbVs100!=null
         ? `<span style="${H.colorPct(r.fmCbVs100)};font-weight:600">${H.signPct(r.fmCbVs100)}${fmtN(r.fmCbVs100,2)}</span><div class="iss-sub">CB首日 ${fmtN(r.fmCbFirstClose,1)}</div>`
-        : `<span class="iss-sub">待上市</span>`;
+        : L ? `<span class="iss-sub">—</span>` : `<span class="iss-brk2">${esc(r.broker||'—')}</span>`;
       html+=`<div class="iss-row${r.isWithdrawn?' iss-wd':''}" onclick="openIssDetail('${esc(r.cbCode)}')">
         <div class="iss-c-name">
-          <div class="iss-code">${esc(r.cbCode||'')}${r.broker?` <span class="iss-brk">· ${esc(r.broker)}</span>`:''}</div>
+          <div class="iss-code">${esc(r.cbCode||'')}${L&&r.broker?` <span class="iss-brk">· ${esc(r.broker)}</span>`:''}</div>
           <div class="iss-nm-line">
             <span class="iss-nm">${esc(r.name||'')}</span>
             ${r.method?`<span class="iss-chip" style="${methodBg}">${esc(r.method)}</span>`:''}
@@ -6954,17 +6763,18 @@ function renderIssCards(list, H){
           <div class="iss-ms"><span style="color:${g.color};font-weight:600">${esc(m.label)}</span><span class="iss-ms-d">${esc(m.date)}</span></div>
         </div>
         <div class="iss-c-num">${fmtN(r.amount,1)}<span class="iss-unit">億</span></div>
-        <div class="iss-c-num" style="${r.convPrice?'':'color:var(--muted)'}">${r.convPrice?fmtN(r.convPrice,2):'—'}</div>
+        <div class="iss-c-num iss-c-price">${L?fmtN(r.convPrice,2):issPriceHtml(r,pm)}</div>
         <div class="iss-c-perf">${perfHtml}</div>
       </div>`;
     });
+    if(more) html+=`<div class="iss-more-row"><a href="javascript:void(0)" onclick="window._issShowAll=true;renderIssuances()">還有 ${more} 檔，顯示全部</a></div>`;
     html+=`</div></div>`;
   });
   box.innerHTML=html || `<div class="empty" style="padding:30px;text-align:center;color:var(--muted)">無資料</div>`;
 }
 function toggleIssSec(key){
-  window._issSecCollapsed=window._issSecCollapsed||{};
-  window._issSecCollapsed[key]=!window._issSecCollapsed[key];
+  const C=window._issSecCur||(window._issSecCur=window._issSecCollapsed=window._issSecCollapsed||{});
+  C[key]=!C[key];
   renderIssuances();
 }
 // 擔保銀行 (2026-11-12 用戶:「濱川七只顯示 TCRI7,看不出台新銀行擔保」)
@@ -7073,64 +6883,6 @@ function openIssDetail(code){
 }
 
 /* ========== STOCKS ========== */
-function renderStocks(){
-  const q=(document.getElementById('stockSearch')?.value||'').trim().toLowerCase();
-  const all=Object.entries(state.stocks).map(([code,s])=>({code,...s}));
-  let filtered=all;
-  if(q) filtered=all.filter(s=>s.code.toLowerCase().includes(q)||(s.name||'').toLowerCase().includes(q)||(s.industry||'').toLowerCase().includes(q)||(s.subIndustry||'').toLowerCase().includes(q));
-  filtered.sort((a,b)=>a.code.localeCompare(b.code));
-  // 效能 cap (1878 筆全 render ~1s,先 200 筆)
-  const ROW_CAP_STK = window._stkShowAll || q ? Infinity : 200;
-  const capped = filtered.slice(0, ROW_CAP_STK);
-  const hasCap = filtered.length > capped.length;
-  document.getElementById('stockMeta').innerHTML=`共 ${all.length} 檔 · 顯示 ${capped.length} / ${filtered.length} 檔${hasCap ? ` <a href="javascript:void(0)" onclick="window._stkShowAll=true;renderStocks()" style="color:#4a90e2;margin-left:8px">顯示全部 →</a>` : ''}`;
-  const body=document.getElementById('stockBody');
-  if(capped.length===0){body.innerHTML='<tr><td colspan="7" class="empty">無資料</td></tr>'; return;}
-  body.innerHTML=capped.map(s=>`<tr><td><strong>${esc(s.code)}</strong></td><td class="name">${esc(s.name||'')}</td><td>${esc(s.industry||'')}</td>
-    <td style="white-space:normal;max-width:280px">${esc(s.subIndustry||'')}</td>
-    <td style="white-space:normal;max-width:260px">${esc(s.position||'')}</td>
-    <td class="num">${s.capital==null?'—':fmtN(s.capital,2)}</td>
-    <td><button class="btn btn-sm" onclick="editStock('${esc(s.code)}')">編輯</button></td></tr>`).join('');
-}
-function editStock(code){
-  const s=state.stocks[code]||{};
-  document.getElementById('modalTitle').textContent=`編輯個股 ${code}`;
-  document.getElementById('modalMeta').textContent='';
-  document.getElementById('modalBody').innerHTML=`<div class="form-grid">
-    <div class="field"><label>代碼</label><input id="sk_code" value="${esc(code)}" disabled></div>
-    <div class="field"><label>商品</label><input id="sk_name" value="${esc(s.name||'')}"></div>
-    <div class="field"><label>產業</label><input id="sk_industry" value="${esc(s.industry||'')}"></div>
-    <div class="field"><label>細產業</label><input id="sk_subIndustry" value="${esc(s.subIndustry||'')}"></div>
-    <div class="field"><label>產業地位</label><input id="sk_position" value="${esc(s.position||'')}"></div>
-    <div class="field"><label>股本(億)</label><input type="number" step="any" id="sk_capital" value="${s.capital??''}"></div>
-  </div>
-  <div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveStock('${esc(code)}',false)">儲存</button></div>`;
-  document.getElementById('modalBg').classList.add('open');
-}
-function newStock(){
-  document.getElementById('modalTitle').textContent='新增個股'; document.getElementById('modalMeta').textContent='';
-  document.getElementById('modalBody').innerHTML=`<div class="form-grid">
-    <div class="field"><label>代碼 *</label><input id="sk_code" placeholder="例 2330"></div>
-    <div class="field"><label>商品 *</label><input id="sk_name"></div>
-    <div class="field"><label>產業</label><input id="sk_industry"></div>
-    <div class="field"><label>細產業</label><input id="sk_subIndustry"></div>
-    <div class="field"><label>產業地位</label><input id="sk_position"></div>
-    <div class="field"><label>股本(億)</label><input type="number" step="any" id="sk_capital"></div>
-  </div>
-  <div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveStock(null,true)">新增</button></div>`;
-  document.getElementById('modalBg').classList.add('open');
-}
-function saveStock(orig, isNew){
-  const code=document.getElementById('sk_code').value.trim();
-  if(!code){alert('代碼不可空白'); return;}
-  if(isNew && state.stocks[code]){alert('此代碼已存在'); return;}
-  state.stocks[code]={name:document.getElementById('sk_name').value.trim()||null, industry:document.getElementById('sk_industry').value.trim()||null,
-    subIndustry:document.getElementById('sk_subIndustry').value.trim()||null, position:document.getElementById('sk_position').value.trim()||null,
-    capital:document.getElementById('sk_capital').value?Number(document.getElementById('sk_capital').value):null,
-    related:state.stocks[orig]?.related??null, alliance:null};
-  saveState(); closeModal(); renderStocks();
-}
-
 /* ========== DATA TAB ========== */
 function renderData(){
   const sz=(localStorage.getItem(STORAGE_KEY)||'').length;
@@ -7145,7 +6897,6 @@ function flash(msg, isErr){
 /* ========== EVENT BINDINGS ========== */
 document.addEventListener('input', e=>{
   if(e.target.id==='searchBox') renderList();
-  if(e.target.id==='stockSearch') renderStocks();
   if(e.target.id==='issSearch'){ window._issShowAll=false; const c=document.getElementById('issSearchClear'); if(c) c.hidden=!e.target.value; renderIssuances(); }
 });
 // 已發行搜尋:✕ 清除、按 / 直接跳到搜尋框 (2026-10-07)
@@ -7158,7 +6909,7 @@ document.addEventListener('keydown', e=>{
 });
 document.addEventListener('change', e=>{
   if(['filterRating','filterIndustry','filterYear'].includes(e.target.id)) renderList();
-  if(['issFilterRating','issFilterYears','issFilterMethod','issFilterRallyHist','issFilterStage','issFilterMotive','issFilterBroker'].includes(e.target.id)) renderIssuances();
+  if(['issFilterRating','issFilterYears','issFilterMethod','issFilterBroker'].includes(e.target.id)) renderIssuances();
 });
 document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>showTab(btn.dataset.tab)));
 document.querySelectorAll('#dataTable th').forEach(th=>th.addEventListener('click',()=>{
@@ -7169,9 +6920,8 @@ document.querySelectorAll('#issTable th').forEach(th=>th.addEventListener('click
 }));
 
 document.getElementById('clearFilters').addEventListener('click',()=>{
-  ['searchBox','filterRating','filterIndustry','filterYear'].forEach(id=>document.getElementById(id).value=''); renderList();
+  ['searchBox','filterRating','filterIndustry'].forEach(id=>document.getElementById(id).value=''); document.getElementById('filterYear').value='r5'; renderList();
 });
-document.getElementById('addStockBtn').addEventListener('click', newStock);
 
 document.getElementById('exportJsonBtn').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
@@ -7316,7 +7066,7 @@ document.getElementById('issXqGroups').addEventListener('click', e => {
 issXqGroupsRender();
 
 function getIssXqStocks(filtered){
-  const recs0 = filtered || (typeof getFilteredIssuances==='function' ? getFilteredIssuances() : (state.issuances||[]));
+  const recs0 = filtered || (typeof getFilteredIssuances==='function' ? getFilteredIssuances(true) : (state.issuances||[]));
   const sel = issXqGroupsGet();
   const recs = recs0.filter(r => sel.has(issGroupKey(issStageNum(r))));
   const stripBondSuffix = name => String(name||'').replace(/[一二三四五六七八九十拾]+(?=(?:-?KY)?$)/, '').trim();
@@ -7358,14 +7108,13 @@ document.getElementById('issExportXqBtn').addEventListener('click', () => {
   }
   const dsl = buildXqDsl(coded);
   const blob = new Blob([dsl], {type:'application/octet-stream'});
-  const stage = document.getElementById('issFilterStage')?.value || '';
-  // 檔名帶勾選的階段 (全勾=全部),再帶上方「階段」下拉 (有選才帶),一看檔名就知道這包是哪幾組
+  // 檔名帶勾選的階段 (全勾=全部),一看檔名就知道這包是哪幾組
   const grpTag = selGroups.size === ISS_XQ_ALL_KEYS.length ? '全部'
     : ISS_GROUPS.filter(g=>selGroups.has(g.key)).map(g=>g.title.split('·')[0].trim()).join('+');
   const today = new Date(Date.now() + 8*3600*1000).toISOString().slice(0,10);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `XQ自選股_CB_${grpTag}${stage ? '_'+stage : ''}_${today}.dsl`;
+  a.download = `XQ自選股_CB_${grpTag}_${today}.dsl`;
   document.body.appendChild(a); a.click();
   setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 200);
 });
@@ -7765,6 +7514,11 @@ function bdChart(t,th,V,res){
 function renderBid(rebuild=true){
   const form=document.getElementById('bd_form'),out=document.getElementById('bd_out');if(!form||!out)return;
   if(rebuild||!BD.targets.length){BD.targets=bdTargets();if(BD.tcb){const i=BD.targets.findIndex(x=>String(x.cb)===BD.tcb);if(i>=0)BD.t=i;else{BD.t=0;bdResetTarget();bdLoadPlanRows(bdT());}}if(BD.t>=BD.targets.length)BD.t=0;}
+  // 2027-01-01:沒有投標中/即將開標的案時,以前會直接秀一組「自訂」的示範數字,容易誤會成某一檔 → 先講清楚,要試算再按
+  { const none=BD.targets.every(x=>x.cb==='custom'), hide=none&&!window._bdCustom, el=document.getElementById('bd_none');
+    if(el) el.hidden=!hide;
+    document.querySelector('#bid .bd-wrap').hidden=hide; document.getElementById('bd_note').hidden=hide;
+    if(hide){ const s=document.getElementById('bd_noneNext'); if(s) s.textContent='證交所一公告競拍日程，這裡就會自動出現那一檔。'; document.getElementById('bd_headnote').textContent=''; return; } }
   if(!BD.st)BD.st=bdBuildStats();
   if(!BD.restored){ BD.restored=true; bdPrunePlans(); if(!bdRestore()) bdLoadPlanRows(bdT()); }   // 重載後把上次的畫面／存檔計畫拿回來
   const t=bdT(); BD.tcb=String(t.cb);
