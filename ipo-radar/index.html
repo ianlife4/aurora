@@ -424,6 +424,24 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
 }).catch(e=>{
   $("#tb").innerHTML='<tr><td colspan="11"><div class="loading">資料載入失敗：'+esc(e.message)+'</div></td></tr>';
 });
+// SHELL-5 (2027-01-01 Duet 優化16): 嵌在 stock-dash 裡時，主表與「即將掛牌」的代號點了到個股頁 /stock/代號（開在最外層）。
+//   「變動」清單的代號按鈕本來是「在下表搜尋」，不動；直接開 GitHub Pages 照舊純文字。
+(function(){
+  let inDash=false;
+  try{inDash=window.parent!==window&&/\/(_frame\/)?radar\//.test(location.pathname);}catch(e){}
+  if(!inDash)return;
+  const st=document.createElement("style");
+  st.textContent="td.code,#soon .code{cursor:pointer;text-decoration:underline dotted}td.code:hover,#soon .code:hover{color:var(--t1,#fff)}";
+  document.head.appendChild(st);
+  document.addEventListener("click",ev=>{
+    const el=ev.target.closest&&ev.target.closest(".code");
+    if(!el||el.closest(".pick")||!(el.matches("td.code")||el.closest("#soon")))return;
+    const c=(el.textContent||"").trim();
+    if(!/^[0-9]{4,6}[A-Z]?$/.test(c))return;
+    ev.preventDefault();
+    try{window.top.location.href="/stock/"+c;}catch(e){window.open("/stock/"+c,"_top");}
+  });
+})();
 </script>
 </body>
 </html>
