@@ -526,6 +526,10 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
   .dp-pipe{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   .dp-stn{scroll-snap-align:start}
 }
+/* 2026-12-30 Duet 優化15 CB-10:手機 (<=600px) 看板改單欄由上往下,不再左右滑;平板 600~900 照舊左右滑 */
+@media(max-width:600px){
+  .dp-pipe{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;overflow-x:visible;scroll-snap-type:none}
+}
 /* ═══ 訂價窗口軸線列 / 拉抬觀察精簡列 / 說明書摺疊 (2026-09-08 stage7) ═══ */
 .pw2-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:10px;color:#6b7280;margin-top:5px}
 .pw2-legend i{display:inline-block;width:16px;height:8px;border-radius:1px;vertical-align:-1px;margin-right:5px}
@@ -562,6 +566,14 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
 .pw2-chip{font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:1px 6px;border-radius:2px;border:1px solid #243047;color:#a8b2c7;white-space:nowrap}
 .pw2-st{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
 .pw2-sub{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8a8f98;white-space:nowrap}
+.pw-foot{display:flex;align-items:flex-start;gap:4px 10px;padding:7px 14px;font-size:11px}
+.pw-foot .k{min-width:104px;flex:none}
+.pw-foot .v{flex:1;min-width:0;line-height:1.75}
+.pw-foot .n{color:#6b7280;font-size:10px;line-height:1.5}
+.pw-grp i{font-style:normal;color:#8a8f98;margin-right:8px}
+.pw-more summary{cursor:pointer;color:#8a8f98;width:max-content;max-width:100%}
+.pw-more summary:hover{color:#cbd5e1}
+@media(max-width:640px){.pw-foot{flex-direction:column}}
 .pw2-rng{position:absolute;top:21px;height:2px;border-radius:1px;background:#e0a82e;opacity:.65}
 .nc-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card)}
 .nc-row{display:grid;grid-template-columns:100px minmax(120px,1.1fr) minmax(170px,1.6fr) minmax(170px,1.4fr) 52px;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--border);font-size:11.5px;cursor:pointer}
@@ -819,7 +831,7 @@ details.analysis-section>summary .btn-force-analyze{margin-left:6px}
         <th data-sort="lowWinPrice" class="num">最低得標</th>
         <th data-sort="fmStockRallyPct" class="num" title="個股價差 = (上市日股價 - 確定專戶日股價) / 確定專戶日股價">個股漲%</th>
         <th data-sort="fmCbVs100" class="num" title="CB 上市首日 close - 100">CB-100</th>
-        <th data-sort="fmClose" class="num" title="FinMind 二級市場最新 CB 收盤價">現價</th>
+        <th data-sort="fmClose" class="num" title="CB 現價:CBAS 報價彙整 cb_price,沒有才用 FinMind;超過 5 個交易日變灰">現價</th>
         <th data-sort="fmVsLowWin" class="num" title="現價對最低得標價的獲利率">vs最低</th>
         <th data-sort="industry">產業</th>
       </tr></thead>
@@ -1238,7 +1250,7 @@ function renderDashboard(){
   const bLo = qtl(sampleP,0.25) ?? 0, bHi = qtl(sampleP,0.75) ?? 0.2;   // 全樣本常態區
   const rawHi = qtl(allMed,0.95) ?? 0.2;
   const S_HI = Math.max(0.20, Math.ceil(rawHi*1.1*20)/20);              // 共用尺規上限 (0.05 進位)
-  const S_LO = Math.min(0, Math.floor(Math.min(...allMed,0)*20)/20);
+  const S_LO = Math.max(-0.05, Math.min(0, Math.floor(Math.min(...allMed,0)*20)/20));   // 2026-12-29 CB-5：下限最多 -5%，壞值不再把尺拉到 -100%
   const sx = v => Math.max(0, Math.min(100, (v-S_LO)/(S_HI-S_LO)*100));
 
   document.getElementById('dimGrid').innerHTML=dimData.map(({d,agg})=>{
@@ -1247,7 +1259,7 @@ function renderDashboard(){
     const rows=agg.map(a=>{
       const v=a.medAvgP;
       if(v==null) return `<div class="dim-row"><div class="lbl" title="${esc(a.key)}">${esc(a.key)}</div><div class="cnt">${a.count}</div><div class="dim-plot"></div><div class="val" style="color:var(--muted)">—</div></div>`;
-      const over=v>S_HI, cv=Math.max(S_LO,Math.min(S_HI,v)), px=sx(cv);
+      const over=v>S_HI, under=v<S_LO, cv=Math.max(S_LO,Math.min(S_HI,v)), px=sx(cv);
       const col = v>bHi ? 'var(--red-2)' : v<bLo ? 'var(--green-2)' : '#7f92ad';
       const l=Math.min(z,px), w=Math.abs(px-z);
       return `<div class="dim-row" onclick="filterAndShowList('${d.fk}',${JSON.stringify(a.key)})">
@@ -1258,21 +1270,21 @@ function renderDashboard(){
           <span class="cbar" style="width:${(a.count/maxC*100).toFixed(1)}%"></span>
           <span class="zero" style="left:${z.toFixed(1)}%"></span>
           <span class="pbar" style="left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${col}"></span>
-          ${over?`<span class="over">&#9656;</span>`:''}
+          ${over?`<span class="over">&#9656;</span>`:''}${under?`<span class="over" style="left:0;right:auto">&#9666;</span>`:''}
         </div>
         <div class="val" style="color:${col}">${(v*100).toFixed(1)}%</div>
       </div>`;
     }).join('');
     return `<div class="card"><h3>${d.title}<span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);font-weight:500;margin-left:6px">${agg.length} groups</span></h3>
       <div class="sub">得標溢價中位數 · 六張卡共用同一把尺 · 灰底長度=檔數</div>
-      <div class="dim-scalebar"><span>${(S_LO*100).toFixed(0)}%</span><span>0</span><span>${(S_HI*100).toFixed(0)}%${allMed.some(v=>v>S_HI)?' &#9656;':''}</span></div>
+      <div class="dim-scalebar"><span>${allMed.some(v=>v<S_LO)?'&#9666; ':''}${(S_LO*100).toFixed(0)}%</span><span>0</span><span>${(S_HI*100).toFixed(0)}%${allMed.some(v=>v>S_HI)?' &#9656;':''}</span></div>
       <div>${rows}</div></div>`;
   }).join('') + `<div class="card" style="grid-column:1/-1;padding:10px 14px">
       <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);line-height:1.7">
         尺規 ${(S_LO*100).toFixed(0)}% ~ ${(S_HI*100).toFixed(0)}%,六張卡共用 → 長度可以互相比。
         <span style="display:inline-block;width:14px;height:8px;background:rgba(59,130,246,0.10);vertical-align:-1px;margin:0 4px"></span>藍帶 = 全樣本常態區 ${(bLo*100).toFixed(1)}% ~ ${(bHi*100).toFixed(1)}% (P25~P75)。
         <span style="color:var(--red-2)">紅 = 高於常態(偏貴)</span> · <span style="color:var(--green-2)">綠 = 低於常態(偏便宜)</span> · <span style="color:#7f92ad">灰藍 = 常態內</span>。
-        &#9656; = 超出尺規上限。用中位數不用平均,因為 2005-09 舊制樣本會把平均拉爆。
+        &#9656; = 超出尺規上限，&#9666; = 低於下限（數字照實寫在右邊）。用中位數不用平均,因為 2005-09 舊制樣本會把平均拉爆。
       </div></div>`;
 
   let indAgg=groupAggregate(recs, r=>r.industry).sort((a,b)=>b.count-a.count).slice(0,12);
@@ -1346,10 +1358,24 @@ function renderDashStats(recs){
   const inMgmt=P.pqReady.length+g.bidding.length+g.awaiting.length+g.upcoming.length+P.pw.items+P.listing.length;
   const urgent=[...g.bidding,...g.upcoming,...g.awaiting,...P.listing].filter(x=>x.d!=null&&x.d>=0).sort((a,b)=>a.d-b.d)[0];
   const last10=ymed.filter(x=>x.y>='2010').slice(-10);
+  // 2026-12-29 Duet 優化15 CB-11：年初今年樣本 <5 檔時，1/1 起卡片會變空白／只剩 0 檔；改看近 12 個月並寫出期間
+  const curPrem=(byY[Y]||[]).map(r=>r.avgWinPremium).filter(v=>v!=null&&!isNaN(v));
+  const roll=curPrem.length<5;
+  const d12=new Date(twTodayDate()); d12.setFullYear(d12.getFullYear()-1);
+  const from12=`${d12.getFullYear()}-${String(d12.getMonth()+1).padStart(2,'0')}-${String(d12.getDate()).padStart(2,'0')}`;
+  const d24=new Date(d12); d24.setFullYear(d24.getFullYear()-1);
+  const from24=`${d24.getFullYear()}-${String(d24.getMonth()+1).padStart(2,'0')}-${String(d24.getDate()).padStart(2,'0')}`;
+  const r12=recs.filter(r=>{const a=(r.auctionDate||'').slice(0,10);return a>from12&&a<=todayStr;});
+  const r12p=recs.filter(r=>{const a=(r.auctionDate||'').slice(0,10);return a>from24&&a<=from12;}).length;
+  const m12=med(r12.map(r=>r.avgWinPremium));
+  const per12=`${from12.slice(2).replace(/-/g,'/')}–${todayStr.slice(2).replace(/-/g,'/')}`;
   const tiles=[
-    {lb:'今年得標溢價',tag:Y+' 中位數',big:cur?(cur.m*100).toFixed(1):'—',u:'%',col:'var(--red-2)',
+    roll?{lb:'近12個月得標溢價',tag:per12+' 中位數',big:m12!=null?(m12*100).toFixed(1):'—',u:'%',col:'var(--red-2)',
+     ref:[`${Y} 年才 ${curPrem.length} 檔，先看近 12 個月（${r12.length} 檔）`,recent.length?`近5年 ${(Math.min(...recent)*100).toFixed(1)} – ${(Math.max(...recent)*100).toFixed(1)}%`:''],sp:last10.map(x=>x.m)}
+    :{lb:'今年得標溢價',tag:Y+' 中位數',big:cur?(cur.m*100).toFixed(1):'—',u:'%',col:'var(--red-2)',
      ref:[recent.length?`近5年 ${(Math.min(...recent)*100).toFixed(1)} – ${(Math.max(...recent)*100).toFixed(1)}%`:'',`<s>全期平均 ${(allMean*100).toFixed(1)}%（含 05–09 舊制）</s>`],sp:last10.map(x=>x.m)},
-    {lb:'今年競拍案量',tag:Y,big:String(ytd),u:'檔',col:'var(--txt)',ref:[`去年同期 ${lastYtd} 檔`,`全期 ${recs.length.toLocaleString()} 檔 · ${years.length} 年`],sp:last10.map(x=>x.n)},
+    roll?{lb:'近12個月競拍案量',tag:per12,big:String(r12.length),u:'檔',col:'var(--txt)',ref:[`${Y} 年至今 ${ytd} 檔（去年同期 ${lastYtd} 檔）`,`前 12 個月 ${r12p} 檔`],sp:last10.map(x=>x.n)}
+    :{lb:'今年競拍案量',tag:Y,big:String(ytd),u:'檔',col:'var(--txt)',ref:[`去年同期 ${lastYtd} 檔`,`全期 ${recs.length.toLocaleString()} 檔 · ${years.length} 年`],sp:last10.map(x=>x.n)},
     {lb:'平均得標價',tag:'全期',big:avgPrice.toFixed(2),u:'元',col:'var(--txt)',ref:[`高於面額 ${((avgPrice/100-1)*100).toFixed(1)}%`,`近5年 ${avg5.toFixed(2)} 元`],sp:null},
     {lb:'在管中案件',tag:'今日',big:String(inMgmt),u:'檔',col:'var(--yellow-2)',
      ref:[`說明書 ${P.pqReady.length} · 訂價窗 ${P.pw.items}${P.pw.pending?'(+'+P.pw.pending+')':''} · 投標 ${g.bidding.length} · 待掛 ${P.listing.length}`,urgent?`最急 D-${urgent.d} ${esc(urgent.name)} ${urgent.label}`:'今天沒有截止'],sp:null}
@@ -3961,6 +3987,13 @@ function pwBizAdd(date, n){
   while(cnt!==n){ d.setDate(d.getDate()+step); if(++guard>3000) break; if(pwIsBiz(d)) cnt+=step; }
   return d;
 }
+// 優化04 CB-1:現價日期距今超過 5 個交易日 → 變灰 (台灣時區今天)
+function fmIsStale(iso){
+  const d=parseDate((iso||'').slice(0,10)); if(!d) return false;
+  const t=parseDate(twTodayStr()); if(!t || d>=t) return false;
+  if((t-d)/86400000 > 20) return true;   // 舊資料 (FinMind 停在 2010 年代的) 不逐日數,省時間
+  const n=pwBizDiff(d, t); return n!=null && n>5;
+}
 function pwBizDiff(a,b){
   if(!a||!b) return null;
   const B=formatDate(b); if(formatDate(a)===B) return 0;
@@ -4284,12 +4317,12 @@ function pwRowHtml(x,today){
   const inWin=x.tier==='window';
   const col=x.overdue?'#6b7280':inWin?'#f87171':'#fbbf24';
   const fill=x.overdue?'rgba(107,114,128,.18)':inWin?'rgba(248,113,113,.2)':'rgba(251,191,36,.18)';
-  const d5=dd(x.t5),dT=dd(x.T);
+  const d5=dd(x.t5),dT=dd(x.T), near=dT-dd(x.t1)<=2;      // T-1 跟 T 只差一兩天:兩個標籤左右錯開,不疊字
   let inner='<div class="pw2-band'+(x.confirmed?'':' est')+'" style="left:'+ax(d5).toFixed(1)+'%;width:'+Math.max(0,ax(dT)-ax(d5)).toFixed(1)+'%;background:'+fill+';border-color:'+col+'"></div>';
   if(d5<AX0) inner+='<span class="pw2-clip">&#9666;</span>';
   [['T-5',x.t5],['T-3',x.t3],['T-1',x.t1],['T',x.T]].forEach(([lb,dt])=>{const d=dd(dt); if(d<AX0||d>AX1)return; const on=d<=0,tod=d===0;
     inner+='<div class="pw2-nd'+(on?' on':'')+(lb==='T'?' T':'')+(tod?' today':'')+'" style="left:'+ax(d).toFixed(1)+'%;color:'+col+'"></div>';
-    inner+='<div class="pw2-nl" style="left:'+ax(d).toFixed(1)+'%'+(tod?';color:#fbbf24;font-weight:600':'')+'">'+(lb==='T'?(x.confirmed?'T '+pwMMDD(dt):'T&#8776;'+pwMMDD(dt)):lb)+'</div>';});
+    inner+='<div class="pw2-nl" style="left:'+ax(d).toFixed(1)+'%'+(near&&lb==='T-1'?';transform:translateX(-90%)':near&&lb==='T'&&ax(d)<85?';transform:translateX(-15%)':'')+(tod?';color:#fbbf24;font-weight:600':'')+'">'+(lb==='T'?(x.confirmed?'T '+pwMMDD(dt):'T&#8776;'+pwMMDD(dt)):lb)+'</div>';});
   // 依專戶推估:T 的歷史區間 (專戶 +5~+8 交易日) 畫在帶子上方的細條
   if(x.byAcct&&x.tLo&&x.tHi){const a=dd(x.tLo),b=dd(x.tHi); if(b>=AX0&&a<=AX1) inner+='<div class="pw2-rng" style="left:'+ax(a).toFixed(1)+'%;width:'+Math.max(0.8,ax(b)-ax(a)).toFixed(1)+'%" title="依專戶推估:T 多落在 '+pwMMDD(x.tLo)+'~'+pwMMDD(x.tHi)+'"></div>';}
   let pin='';
@@ -4316,19 +4349,22 @@ function pwRowHtml(x,today){
   // 2026-10-18:狀態 chip 只放短狀態,「今天 T-N / 距 T N 個交易日」移到下一行小字 —
   //   舊版整串塞在一個 nowrap chip (休市日 ~225px),右欄只有 150px,一直壓到軸線的 +14d 上。
   let sub='';
-  if(x.byAcct && x.overdue){
-    // 推估 T 已過、圈購/轉換價都還沒公告 (專戶 21 日內) → 不下架,講清楚在等什麼
+  if(x.waitXun){
+    // 圈購結束、推估 T 已過、還沒有轉換價 → 訂價延後 (或剛訂價還沒抓到),不下架
     big='<span class="pw2-big" style="color:#e5e7eb;font-size:15px">待公告</span>';
-    chip='<span class="pw2-chip" style="color:#f0b46a;border-color:rgba(240,150,60,.4)" title="依專戶推估的訂價日已過,但圈購期間/轉換價都還沒公告。專戶 21 天內都保留">推估已過 · 等圈購/訂價公告</span>';}
+    chip='<span class="pw2-chip" style="color:#f0b46a;border-color:rgba(240,150,60,.4)" title="圈購結束後通常第 2 個營業日訂價;過了還沒有轉換價 = 訂價延後,或剛訂價還沒公告。歷史最晚到圈購後第 14 個營業日">圈購已結束 · 等訂價</span>';
+    sub='圈購迄 '+pwMMDD(parseDate(x.bidEnd))+' · 原估 T '+pwMMDD(x.T);}
   else if(x.overdue) overdueBigChip();
+  else if(x.byAcct && x.isComp){big='<span class="pw2-big" style="color:#fbbf24;font-size:19px">隨時</span>';chip='<span class="pw2-chip">專戶已設 · 開標未公告</span>';}
   else if(x.tier==='imminent'){big='<span class="pw2-big" style="color:#e5e7eb">'+(x.confirmed?'':'&#8776;')+x.dT+'<u>個收盤到 T</u></span>';chip='<span class="pw2-chip" style="color:#c99a4a;border-color:rgba(224,168,46,.4)">'+x.d5+'d 後進窗'+(x.byAcct?' · 依專戶':'')+'</span>';}
   else if(!x.confirmed){big='<span class="pw2-big" style="color:#a8b2c7">&#8776;'+x.dT+'<u>個收盤到 T</u></span>';chip='<span class="pw2-chip">'+(x.byAcct?'依專戶推估 · 圈購未公告':'在窗（推估）')+'</span>';sub=pwTodayTag();}
   else {const c=x.dT<=1?'#f87171':x.dT<=3?'#fbbf24':'#e5e7eb';big='<span class="pw2-big" style="color:'+c+'">'+x.dT+'<u>個收盤到 T</u></span>';chip='<span class="pw2-chip" style="color:#f87171;border-color:rgba(248,113,113,.4)">在窗</span>';sub=pwTodayTag();}
   if(sub) chip+='<span class="pw2-sub">'+sub+'</span>';
   // 依專戶的列多一行:T 的歷史區間 (專戶 +5~+8 交易日)
-  if(x.byAcct) chip+='<span class="pw2-sub" title="TWSA 圈購一公告就換成「圈購迄 +2 營業日」的準確 T;轉換價一公告就移到「近5營業日剛訂價」">專戶 '+pwMMDD(parseDate(x.acct))+' · T '+pwMMDD(x.tLo)+'~'+pwMMDD(x.tHi)+'</span>';
+  if(x.byAcct) chip+='<span class="pw2-sub" title="'+(x.isComp?'競拍專戶公告後多半 0~7 個交易日內訂價;證交所在訂價隔天才上稿,所以還沒公告 = 最快今天訂價':'圈購一公告就換成「圈購迄 +2 營業日」的準確 T;圈購還沒公告 = 最快也要再 3 個交易日才訂價')+'">專戶 '+pwMMDD(parseDate(x.acct))+(x.tOpen?' · T 最快 '+pwMMDD(x.tLo):' · T '+pwMMDD(x.tLo)+'~'+pwMMDD(x.tHi))+'</span>';
+  if(x.prelim!=null) chip+='<span class="pw2-sub" title="說明書稿本或券商檔的暫定轉換價,正式訂價後會變">暫定價 '+fmtN(x.prelim,2)+'</span>';
   chip='<div class="pw2-st">'+chip+'</div>';
-  const mchip=x.isComp?'<span class="pw2-tag" style="color:#9fc0ff;border-color:rgba(96,165,250,.35)">競拍</span>':'<span class="pw2-tag" style="color:#f0c674;border-color:rgba(251,191,36,.35)">詢圈</span>';
+  const mchip=x.mt==='方式未定'?'<span class="pw2-tag">方式未定</span>':x.isComp?'<span class="pw2-tag" style="color:#9fc0ff;border-color:rgba(96,165,250,.35)">競拍</span>':'<span class="pw2-tag" style="color:#f0c674;border-color:rgba(251,191,36,.35)">詢圈</span>';
   return '<div class="pw2-row" onclick="openIssDetail(\''+esc(x.cb)+'\')">'
     +'<div class="pw2-who"><div class="l1"><code>'+esc(x.stk)+'</code><b>'+esc(x.name)+'</b><span class="px">'+(x.last!=null?fmtN(x.last,x.last>=100?1:2)+'<i>昨收</i>':'')+'</span></div>'
       +'<div class="l2">'+mchip+(x.rating?'<span class="pw2-tag">'+esc(x.rating)+'</span>':'')+(x.broker?'<s>'+esc(x.broker)+'</s>':'')+'</div></div>'
@@ -4368,8 +4404,18 @@ function renderPricingWindow(){
   //      轉換價一公告就移到「近5營業日剛訂價」。
   //   ② 競拍 已生效 + 開標未排 → 「訂價隨時可能」列。證交所的競拍公告是 T 之後 1~2 個交易日才上稿,
   //      主窗永遠晚一步;歷史 生效→T 中位 9 (P25 4 / P75 12 / P90 29),專戶→T 中位 1 (專戶一出幾乎就是隔天訂價)。
-  const PW_ACCT_T=6, PW_ACCT_LO=5, PW_ACCT_HI=8, PW_ACCT_LIFE=21, PW_COMP_HOT_MAX=30;
-  const hot=[];            // 競拍 已生效未排開標 → 訂價隨時可能
+  // 2027-01-01 改版 (用戶:「定價抓的時間不太對、或者沒有及時抓到」)。用 2026-06 起 1,017 版線上頁面逐日重播 90 檔對答案:
+  //   ① 詢圈圈購迄 +2 一過、轉換價還沒出就整檔下架 (華新科晚 8 日、廣閎科晚 14 日、增你強五、聯策、辛耘、華建五) → 改成留著等訂價;
+  //   ② 詢圈要等專戶 (= T-5 當天才公告) 才出現,47 檔有 27 檔 T-5 看不到 → 已生效就先列「訂價隨時可能」;
+  //   ③ 競拍專戶→T 中位 2 日,九成 8 日內 → 專戶一出就進主窗;④ 推估 T 不准落在過去 (見 floor)。
+  //   參數由 pricing_window_check.calibrate() 每次 build 從近 8 個月實績重算 (SEED.pwParams),缺了才用這裡的預設。
+  const PWP=Object.assign({xunAcct:{lo:4,t:5,hi:8}, compAcct:{lo:0,t:2,hi:7}, xunEff:{lo:5,t:6,hi:15}, compEff:{lo:2,t:8,hi:17}},
+                          (typeof SEED!=='undefined'&&SEED&&SEED.pwParams)||{});
+  const PW_ACCT_LIFE=21;   // 詢圈 專戶後幾個日曆日內留主窗;超過 → 「延後訂價」列 (不消失)
+  const PW_EFF_AHEAD=3;    // 幾個交易日內要生效的案,先列進「訂價隨時可能」
+  const PW_XUN_WAIT=15;    // 詢圈 圈購結束後幾個交易日內留主窗 (歷史最晚 14)
+  const hot=[];            // 已生效、還沒排圈購/開標 → 訂價隨時可能
+  const late=[];           // 專戶已設/圈購已結束很久還沒訂價 → 延後訂價 (多半展延募集),留到轉換價/掛牌/撤回才下架
   const aucMap={};
   (state.upcomingAuctions||[]).forEach(u=>{ if(u && !u.isCancelled && u.cbCode && u.auctionDate) aucMap[u.cbCode]=(u.auctionDate||'').slice(0,10); });
   const uaMap={};          // 2026-10-26:競拍 T 改用投標起 −3,要拿 TWSE 的 bidStart (每輪整表重寫,改期會跟著變)
@@ -4378,9 +4424,14 @@ function renderPricingWindow(){
   (state.issuances||[]).forEach(i=>{
     if(!i.stockCode) return;
     if(i.isLegacy || i.isWithdrawn) return;
-    if(i.convPrice){
-      // 已訂價 → 不進窗口清單,但近 5 營業日剛訂價的留一筆給頁腳
-      const sd=(i.fmConvPriceSetDate||'').slice(0,10);
+    // 訂價前的暫定價 (說明書稿本/券商檔) 不算已訂價 — 東聯互動一 (稿本 177,實際 163.5)、立誠一 (64→69.5) 因此整檔沒進過窗口。
+    //   圈購迄 +2 (= 該訂價的那天) 過了還沒被權威來源確認 → 改列「延後訂價」標暫定價待確認,不能只憑推估日就讓它消失。
+    const prelim=!!i.convPrice && !!i.convUnconfirmed && !i.fmConvPriceSetDate && !i.fmConvPriceAnchorDate && !uaMap[i.cbCode];
+    const prelimPast=prelim && !!i.fmBidEndDate && pwBizAdd(parseDate(i.fmBidEndDate),2)<today;
+    if(i.convPrice && !prelim){
+      // 已訂價 → 不進窗口清單,但近 5 營業日剛訂價的留一筆給頁腳。
+      //   多數詢圈只有「訂價基準日」(B05 說明書) 沒有 MOPS 訂價公告日 → 兩個都看 (矽科宏晟一 12/31 訂價,舊版寫「無新訂價公告」)
+      const sd=(i.fmConvPriceSetDate||i.fmConvPriceAnchorDate||'').slice(0,10);
       if(sd && sd<=todayStr && pwBizDiff(parseDate(sd),today)<=5)
         justPriced.push({cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), conv:i.convPrice, setDate:sd});
       return;
@@ -4389,8 +4440,8 @@ function renderPricingWindow(){
     const listD=pwEffDate((i.listDate||'').slice(0,10));    // 撥券日撞休市 → 順延 (2026-10-26)
     if(listD && listD!=='未定' && listD<todayStr) return;     // 掛牌日已過
     const method=i.method||'';
-    const isComp=method.includes('競拍'), isXun=method.includes('詢圈');
-    if(!isComp && !isXun) return;
+    const isComp=method.includes('競拍'), isXun=method.includes('詢圈'), mt=isComp?'競拍':isXun?'詢圈':'方式未定';
+    // 方式還沒登錄的案 (威剛九、十銓五當時就是空白) 以前直接丟掉 → 已生效/專戶已設的照樣列出來
     // 訂價基準日 T:優先用已知訂價日 (確定),否則依方式推估
     //   詢圈:圈購截止 +2 營業日 (訂價在圈購後;實際日曆,颱風日跳過 — 2024 三個颱風案全吻合)
     //   競拍:投標起 −3 營業日 (2026-10-26 起;公會時程 T−7 約定書/T−4 投標起;只跳預排假日),沒投標起才退回 開標 −7
@@ -4407,7 +4458,7 @@ function renderPricingWindow(){
       else { const bd=pwBizDiff(parseDate(eff),today);
              bucket = bd<=10 ? '剛生效 ≤10 營業日' : bd<=60 ? '生效中 11~60 營業日' : '停滯 >60 營業日';
              ord = bd<=10 ? 2 : bd<=60 ? 3 : 4; }
-      pending.push({cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), isComp,
+      pending.push({cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), isComp, mt,
         broker:i.broker||'', rating:i.rating||i.tcri||'', eff:eff||null, board:board||null,
         bucket, ord, why, sortKey:(eff||board||'')});
     };
@@ -4416,17 +4467,44 @@ function renderPricingWindow(){
     const acct=(i.fmAccountSetupDate||'').slice(0,10);
     const dAcc=(acct && acct<=todayStr) ? Math.round((today-parseDate(acct))/86400000) : null;
     const acctLive = dAcc!=null && dAcc>=0 && dAcc<=PW_ACCT_LIFE;
-    // 競拍:專戶後通常隔天就訂價 (中位 1 交易日),超過 21 天還沒排開標是異常延遲,但案子還活著 → 留 60 天並標出來 (映興二 10/12 專戶)
-    const acctLiveComp = dAcc!=null && dAcc>=0 && dAcc<=60;
-    let byAcct=false, tLo=null, tHi=null;
+    // 負數 = 幾個交易日後生效。競拍最快生效後 2 日就訂價 (T-5 在生效【前】3 日),所以 3 日內要生效的也先列
+    const effBd = eff ? pwBizDiff(parseDate(eff),today) : null;
+    const base={cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), isComp, mt, eff:eff||null, effBd, acct:dAcc!=null?acct:null, dAcc,
+                prelim:prelim?i.convPrice:null};
+    const pushHot =()=>{ hot.push(base); };
+    const pushLate=(why)=>{ late.push(Object.assign({why},base)); };
+    if(prelimPast){ pushLate('prelim'); return; }
+    // 沒有圈購/投標日可用時:專戶還新 → 主窗推估;專戶舊了 → 延後訂價列;只有生效日 → 訂價隨時可能。三者都進候補池計數,誰都不會無聲消失。
+    //   floor = 「今天還沒看到公告」本身就是資訊:詢圈公告都在圈購開始當天才登 → T 最快是今天 +3;
+    //   競拍公告在 T 的隔天才上稿 → 今天還沒公告,T 最早就是今天。推估日因此不會再掉到過去。
+    let byAcct=false, tLo=null, tHi=null, tOpen=false, waitXun=false;
+    const byAcctT=(P,floorN)=>{
+      // floorN=3 (詢圈):圈購起→T 是 3 或 4 個交易日 → 最快 = 清單最後確認日 +3、點估計 +4。清單沒更新就從舊日期起算,不會硬往後推。
+      const a=parseDate(acct), mx=(x,y)=>x<y?y:x, soon=pwIsBiz(today)?today:pwBizAdd(today,1);
+      const okD=String((typeof SEED!=='undefined'&&SEED&&SEED.twsaOkDate)||'').slice(0,10);
+      const from=!okD?null:(okD<todayStr?parseDate(okD):today), useF=floorN>0&&from;
+      const fl=useF?mx(soon,pwBizAdd(from,floorN)):soon;
+      T=mx(pwBizAdd(a,P.t),useF?mx(soon,pwBizAdd(from,floorN+1)):soon); tLo=mx(pwBizAdd(a,P.lo),fl); tHi=mx(pwBizAdd(a,P.hi),T); tOpen=pwBizAdd(a,P.hi)<T; byAcct=true;   // tOpen:已超過歷史上限,只講得出最快哪天
+    };
+    const noSched=(why)=>{
+      pushPending(why);
+      if(dAcc!=null) pushLate('acct'); else if(effBd!=null && effBd>=-PW_EFF_AHEAD) pushHot();
+    };
     if(isXun){
-      if(i.fmBidEndDate) T=pwBizAdd(parseDate(i.fmBidEndDate),2);
+      if(confirmed){ /* 已有訂價日:不要被圈購推估蓋掉 */ }
+      else if(i.fmBidEndDate) T=pwBizAdd(parseDate(i.fmBidEndDate),2);
       else if(i.fmBidStartDate) T=pwBizAdd(parseDate(i.fmBidStartDate),3);
-      else if(!confirmed && acctLive){
-        const a=parseDate(acct);
-        T=pwBizAdd(a,PW_ACCT_T); tLo=pwBizAdd(a,PW_ACCT_LO); tHi=pwBizAdd(a,PW_ACCT_HI); byAcct=true;
+      else if(!confirmed && acctLive) byAcctT(PWP.xunAcct,3);
+      else if(!confirmed){ noSched('圈購期間未定'); return; }
+      // 圈購結束、推估 T 已過、轉換價還沒出:訂價延後 (或剛訂價還沒抓到) → 留主窗;太久 → 延後訂價列
+      if(!confirmed && !byAcct && T && T<today){
+        const nb=pwBizDiff(parseDate(i.fmBidEndDate||i.fmBidStartDate),today);
+        if(nb<=PW_XUN_WAIT) waitXun=true;
+        else { pushPending('圈購已結束未訂價'); pushLate('bid'); late[late.length-1].bidEnd=(i.fmBidEndDate||i.fmBidStartDate).slice(0,10); return; }
       }
-      else if(!confirmed){ pushPending('圈購期間未定'); return; }
+    } else if(!isComp) {
+      if(!confirmed && acctLive) byAcctT(PWP.xunAcct,0);
+      else if(!confirmed){ noSched('發行方式未登錄'); return; }
     } else if(!confirmed) {
       // 2026-10-26:競拍 T 改用【投標起 −3 營業日】(公會承銷時程:T−7 申報約定書 / T−4 投標起 / T 開標;DB 16 案有 14 案吻合)。
       //   舊的「開標 −7」在投標期間夾颱風、或公會另外改期 (2024-10 山陀兒多案集中到 10/08) 時差 1~3 天,只留作沒有投標起日時的退路。
@@ -4436,17 +4514,11 @@ function renderPricingWindow(){
       const bidStart=((ua&&ua.bidStart)||i.twseBidStart||i.fmBidStartDate||'').slice(0,10);
       const openDay=(aucMap[i.cbCode]||i.auctionDate||i.twseAuctionDate||'').slice(0,10);
       if(!bidStart && !openDay){
-        pushPending('尚未排開標日');
-        // 已生效 ≤30 交易日,或專戶已設 (≤21 日曆日) → 訂價隨時可能
-        const effBd = (eff && eff<=todayStr) ? pwBizDiff(parseDate(eff),today) : null;
-        if(acctLiveComp || (effBd!=null && effBd<=PW_COMP_HOT_MAX)){
-          const accT = acctLiveComp ? pwBizAdd(parseDate(acct),1) : null;   // 專戶→T 中位 1 交易日
-          hot.push({cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), eff:eff||null, effBd,
-            acct:acctLiveComp?acct:null, dAcc, accT, accPast: accT ? pwBizDiff(today,accT)<0 : false});
-        }
-        return;
+        // 專戶後 hi 個交易日內 → 主窗 (T 從今天起隨時);更久 → 延後訂價列
+        if(dAcc!=null && pwBizDiff(parseDate(acct),today)<=PWP.compAcct.hi+1) byAcctT(PWP.compAcct,0);
+        else { noSched('尚未排開標日'); return; }
       }
-      T = bidStart ? pwBizAddPlanned(parseDate(bidStart),-3) : pwBizAddPlanned(parseDate(openDay),-7);
+      else T = bidStart ? pwBizAddPlanned(parseDate(bidStart),-3) : pwBizAddPlanned(parseDate(openDay),-7);
     }
     if(!T){ pushPending('日期不足,無法推估'); return; }
     const t5=pwBizAdd(T,-5), t3=pwBizAdd(T,-3), t1=pwBizAdd(T,-1);
@@ -4465,9 +4537,9 @@ function renderPricingWindow(){
     //    就代表訂價公告一定還在前面 → 留著。三個都過了才真的下架。
     //    這同時滿足「不要無故消失」與「不要累積殭屍」:事件真的結束了就會自動消失。
     const _fut = d => { const s=(d||'').slice(0,10); return s && s!=='未定' && s>=todayStr; };
-    // 依專戶推估的詢圈:事實日期 = 專戶 +21 日曆日 (acctLive),推估 T 過了也不下架 → 顯示「推估已過 · 等圈購公告」
-    const stillLive = byAcct || _fut(i.fmBidEndDate) || _fut(aucMap[i.cbCode]) || _fut(i.auctionDate) || _fut(pwEffDate(i.listDate));
-    if(dT!=null && dT<0 && !stillLive) return;               // 推估過期【且】事實上也結束了 → 下架
+    const stillLive = byAcct || waitXun || _fut(i.fmBidEndDate) || _fut(aucMap[i.cbCode]) || _fut(i.auctionDate) || _fut(pwEffDate(i.listDate));
+    // 推估過期【且】事實上也結束了 → 離開主窗;但還沒有轉換價 = 資料缺漏,列到「延後訂價」讓人看得到,不無聲消失
+    if(dT!=null && dT<0 && !stillLive){ pushLate(confirmed?'noprice':'comp'); return; }
 
     let tier;
     if(dT!=null && dT<0) tier='window';                      // 推估過期但案子還活著 → 訂價隨時會出,最優先
@@ -4478,14 +4550,16 @@ function renderPricingWindow(){
     // anchor = 還沒到的那個事實日期,用來取代失效的「T-5/T-3/T-1」說明
     const _anchor = [[i.fmBidEndDate,'投標截止'],[aucMap[i.cbCode]||i.auctionDate,'開標'],[pwEffDate(i.listDate),'掛牌']]
                       .filter(([d])=>_fut(d)).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))[0] || null;
-    cand.push({cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), isComp, confirmed,
+    cand.push({cb:i.cbCode, name:i.name||'', stk:String(i.stockCode), isComp, mt, confirmed,
       broker:i.broker||'', rating:i.rating||i.tcri||'', T,t5,t3,t1,dT,d5,tier,last,
       overdue:(dT!=null && dT<0), anchorDate:_anchor?String(_anchor[0]).slice(0,10):null,
-      anchorLabel:_anchor?_anchor[1]:null, byAcct, acct:byAcct?acct:null, tLo, tHi});
+      anchorLabel:_anchor?_anchor[1]:null, byAcct, acct:byAcct?acct:null, tLo, tHi, tOpen, waitXun,
+      bidEnd:(i.fmBidEndDate||i.fmBidStartDate||'').slice(0,10), prelim:prelim?i.convPrice:null});
   });
   // 依【距訂價日還有幾個營業日】由近到遠排 (用戶 2026-08-19:「需要時間越近降冪排列」)。
   // 不再先按 tier 分群 — 最急的那檔就該在最上面,不管它算 window 還是 imminent。
   // overdue (推估已過但案子還活著 → 訂價隨時會出) 排最前,其餘依距訂價日近→遠。
+  window._pwAll={cand,hot,late,pending,justPriced};     // pricing_window_check 每天記錄預測、對答案用
   const items=cand.filter(x=>x.tier==='window'||x.tier==='imminent')
                   .sort((a,b)=>(b.overdue?1:0)-(a.overdue?1:0) || a.dT-b.dT);
   // 「接下來即將進窗」(upcoming,依最近排) — 讓聯電一二這種還沒進窗、但已排定訂價日的案也看得到 (用戶 2026-07-13)
@@ -4511,7 +4585,7 @@ function renderPricingWindow(){
       +'<em style="font-style:normal;font-family:\'JetBrains Mono\',monospace;font-size:15px;font-weight:600;color:'+tone+'">'+arr.length+'</em>'+esc(b)+'</div>'
       +'<ul style="list-style:none;margin-top:4px;display:flex;flex-direction:column;gap:2px">'
       +arr.slice(0,3).map(x=>'<li onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'
-        +'<b style="color:var(--txt-2);font-weight:500">'+esc(x.name)+'</b> '+(x.isComp?'競拍':'詢圈')+(x.eff?' 生效 '+x.eff.slice(2).replace(/-/g,'/'):(x.board?' 董 '+x.board.slice(5).replace('-','/'):''))+'</li>').join('')
+        +'<b style="color:var(--txt-2);font-weight:500">'+esc(x.name)+'</b> '+esc(x.mt||'')+(x.eff?' 生效 '+x.eff.slice(2).replace(/-/g,'/'):(x.board?' 董 '+x.board.slice(5).replace('-','/'):''))+'</li>').join('')
       +'</ul></div>';
   }).join('');
   const poolBlock = pending.length
@@ -4519,29 +4593,44 @@ function renderPricingWindow(){
       +pending.length+' 檔已公告未訂價 · 這些案算不出訂價日(尚未排開標/圈購),但就是下一批會進窗的</div>'
       +'<div class="pw-pool">'+poolCells+'</div>'
     : '';
-  // 「訂價隨時可能」:競拍 已生效、開標未排。排序 = 專戶已設 (隔日就可能訂價) → 生效第 4~12 日 (歷史高峰) → 其他
-  const hotRank=x=> x.acct ? 0 : (x.effBd!=null && x.effBd>=4 && x.effBd<=12) ? 1 : (x.effBd!=null && x.effBd<4) ? 2 : 3;
-  hot.sort((a,b)=>hotRank(a)-hotRank(b) || (a.acct&&b.acct ? b.acct.localeCompare(a.acct) : (a.effBd!=null?a.effBd:99)-(b.effBd!=null?b.effBd:99)));
-  const hotRow=(max)=>hot.slice(0,max).map(x=>{
-    const r=hotRank(x);
-    let tag, col;
-    if(x.acct){ col='#f87171';
-      tag='專戶 '+pwMMDD(parseDate(x.acct))+(x.dAcc>21 ? ' · 已 '+x.dAcc+' 天沒排開標 (異常延遲)'
-            : (x.accPast?' · 可能已訂價·等公告':' · T≈'+pwMMDD(x.accT))); }
-    else { col = r===1 ? '#f0c674' : r===2 ? '#c99a4a' : '#8a8f98';
-      tag='生效第 '+x.effBd+' 日'+(r===1?' · 高峰區':''); }
-    return '<span onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;white-space:nowrap" title="競拍已生效、開標日未排。證交所競拍公告多在訂價基準日之後 1~2 個交易日才上稿,所以這類案主窗會晚一步。歷史:生效後 4~12 交易日訂價 (中位 9),專戶公告後中位 1 個交易日就訂價">'
-      +'<b style="color:'+(r<=1?'#f0c674':'#cbd5e1')+'">'+esc(x.stk)+' '+esc(x.name)+'</b> '
+  // 「訂價隨時可能」:已生效、圈購/開標都還沒公告。剛生效的 (歷史多半在這段訂價) 全部列出,生效較久的收在「另 N 檔」按一下展開。
+  const hotHi=x=>(x.mt==='競拍'?PWP.compEff:PWP.xunEff).hi;
+  const hotIn=x=>x.effBd!=null && x.effBd<=hotHi(x);
+  hot.forEach(x=>{ x.fold=!hotIn(x); });                   // 收在「另 N 檔」裡的,對答案時不算看得到
+  hot.sort((a,b)=>(hotIn(b)?1:0)-(hotIn(a)?1:0) || a.effBd-b.effBd);
+  const chipHtml=(x,tag,col,tip)=>'<span onclick="openIssDetail(\''+esc(x.cb)+'\')" style="cursor:pointer;white-space:nowrap" title="'+tip+'">'
+      +'<b style="color:'+(col==='#8a8f98'?'#cbd5e1':col)+'">'+esc(x.stk)+' '+esc(x.name)+'</b> '
       +'<span style="font-family:\'JetBrains Mono\',monospace;color:'+col+'">'+tag+'</span></span>';
-  }).join(' <span style="color:#4b4b4b">·</span> ');
+  const SEP=' <span style="color:#4b4b4b">·</span> ';
+  const hotChip=x=>{
+    const P=x.mt==='競拍'?PWP.compEff:PWP.xunEff, peak=hotIn(x)&&x.effBd>=P.lo-5;   // 生效後 lo 日最快訂價 → T-5 就是 lo-5
+    return chipHtml(x, (x.effBd<0?pwMMDD(parseDate(x.eff))+' 生效':x.effBd===0?'剛生效':'生效第 '+x.effBd+' 日')+(x.prelim!=null?' · 暫定 '+fmtN(x.prelim,2):''), peak?'#f0c674':'#8a8f98',
+      x.mt==='競拍'?'競拍已生效、開標日未排。證交所在訂價隔天才上稿,所以這檔隨時可能訂價'
+                   :'詢圈已生效、圈購未公告。多半生效後 '+P.lo+'~'+P.hi+' 個交易日訂價;T-5 常常就是專戶公告當天');
+  };
+  const more=(arr,f,label)=>arr.length?'<details class="pw-more"><summary>'+label.replace('N',arr.length)+'</summary><div>'+arr.map(f).join(SEP)+'</div></details>':'';
+  const hotNow=hot.filter(hotIn), hotOld=hot.filter(x=>!hotIn(x));
+  const grp=(mt,lb)=>{ const a=hotNow.filter(x=>mt?x.mt===mt:(x.mt!=='競拍'&&x.mt!=='詢圈')); return a.length?'<div class="pw-grp"><i>'+lb+' '+a.length+'</i>'+a.map(hotChip).join(SEP)+'</div>':''; };
   const hotFoot = hot.length
-    ? '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;border-top:1px solid rgba(248,113,113,.18);background:rgba(248,113,113,.05);font-size:11px">'
-      +'<span style="color:#f0b46a;min-width:104px;font-weight:600">訂價隨時可能:</span>'
-      +hotRow(6)+(hot.length>6?' <span style="color:#6b7280">…另 '+(hot.length-6)+' 檔</span>':'')
-      +' <span style="color:#6b7280;font-size:10px">(競拍已生效、開標未排 · 證交所在訂價後 1~2 日才公告 · 歷史生效後 4~12 交易日訂價)</span></div>'
+    ? '<div class="pw-foot" style="border-top:1px solid rgba(248,113,113,.18);background:rgba(248,113,113,.05)">'
+      +'<span class="k" style="color:#f0b46a;font-weight:600">訂價隨時可能:</span><div class="v">'
+      +(grp('詢圈','詢圈')+grp('競拍','競拍')+grp(null,'方式未定')||'<span style="color:#6b7280">目前沒有剛生效的案</span>')
+      +more(hotOld,hotChip,'另 N 檔生效較久')
+      +'<div class="n">已生效、圈購/開標還沒公告 · 歷史多在生效後 詢圈 '+PWP.xunEff.lo+'~'+PWP.xunEff.hi+'、競拍 '+PWP.compEff.lo+'~'+PWP.compEff.hi+' 個交易日訂價</div></div></div>'
+    : '';
+  // 「延後訂價」:專戶已設/圈購已結束很久還沒有轉換價 (多半展延募集期間)。以前這些會無聲消失 (神達一、時碩工業四、正瀚-創一)。
+  late.sort((a,b)=>String(b.bidEnd||b.acct||'').localeCompare(String(a.bidEnd||a.acct||'')));
+  late.forEach((x,k)=>{ x.fold=k>=8; });
+  const lateChip=x=>chipHtml(x, esc(x.mt)+(x.why==='prelim'?' 暫定價 '+fmtN(x.prelim,2)+' 待確認':x.why==='noprice'?' 已訂價 · 缺轉換價':x.why==='comp'?' 投標已結束 · 缺轉換價':x.why==='bid'?' 圈購 '+pwMMDD(parseDate(x.bidEnd))+' 已結束':' 專戶 '+pwMMDD(parseDate(x.acct))+' · 已 '+x.dAcc+' 天'), '#c99a4a',
+      x.why==='prelim'?'圈購已結束,目前只有說明書稿本或券商檔的暫定價,正式訂價還沒確認':x.why==='noprice'?'公告過訂價日,但還沒抓到轉換價':x.why==='comp'?'投標已結束,照理已訂價,但還沒抓到轉換價':x.why==='bid'?'圈購期間已過、還沒有轉換價,訂價延後 (常見原因:展延募集期間)。重新公告圈購或訂價後會自動回到主窗':'專戶已設很久還沒排圈購/開標,訂價延後。公告後會自動回到主窗');
+  const lateFoot = late.length
+    ? '<div class="pw-foot" style="border-top:1px solid rgba(224,168,46,.15);background:rgba(224,168,46,.04)">'
+      +'<span class="k" style="color:#c99a4a;font-weight:600">延後訂價:</span><div class="v">'
+      +late.slice(0,8).map(lateChip).join(SEP)+more(late.slice(8),lateChip,'另 N 檔')
+      +'<div class="n">流程走到一半停住 · 有轉換價、掛牌或撤回才會拿掉</div></div></div>'
     : '';
   const nextParts=[upNext.length?upNextRow(4):''].filter(Boolean);
-  const footRows = hotFoot
+  const footRows = hotFoot+lateFoot
     +'<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;border-top:1px solid rgba(224,168,46,.15);background:rgba(0,0,0,.15);font-size:11px">'
       +'<span style="color:#8a8f98;min-width:104px">接下來即將進窗:</span>'
       +(nextParts.length
@@ -4559,12 +4648,12 @@ function renderPricingWindow(){
         +'<div>'
           +'<div style="display:flex;align-items:center;gap:6px;color:#f0c674;font-size:13.5px;font-weight:600">⏱ 訂價窗口 watch '
           +'<span style="font-size:11px;padding:1px 7px;background:rgba(224,168,46,.18);color:#f0c674;border:1px solid rgba(224,168,46,.4);border-radius:4px;font-weight:600">0 檔在窗'
-          +(hot.length?' · 隨時可能 '+hot.length:'')+(pending.length?' · 候補 '+pending.length:'')+'</span></div>'
-          +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">'+(hot.length?'主窗沒有已排定的訂價日 · 下方「訂價隨時可能」的競拍案要盯':'今天沒有現股要盯')+' · 轉換價收盤價窗口 T-5 / T-3 / T-1 · 進窗會自動出現在這裡</div>'
+          +(hotNow.length?' · 隨時可能 '+hotNow.length:'')+(pending.length?' · 候補 '+pending.length:'')+'</span></div>'
+          +'<div style="font-size:11px;color:#9ca3af;margin-top:2px">'+(hotNow.length?'主窗沒有已排定的訂價日 · 下方「訂價隨時可能」的案要盯':'今天沒有現股要盯')+' · 轉換價收盤價窗口 T-5 / T-3 / T-1 · 進窗會自動出現在這裡</div>'
         +'</div>'
         +'<button onclick="exportPwXq()" disabled title="目前沒有進窗個股" style="display:flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(224,168,46,.25);color:#6b7280;font-size:11.5px;padding:5px 11px;border-radius:6px;cursor:default">📥 XQ 匯出</button>'
       +'</div>'
-      +pwEmptyRow(today, hot.length?'— 主窗 0 檔 · 競拍已生效未排開標的看下方「訂價隨時可能」 —':null)+footRows+poolBlock
+      +pwEmptyRow(today, hotNow.length?'— 主窗 0 檔 · 已生效未排圈購/開標的看下方「訂價隨時可能」 —':null)+footRows+poolBlock
       +'</div>';
     return;
   }
@@ -4573,7 +4662,13 @@ function renderPricingWindow(){
   window._pwStocks=pw;
   const nWin=items.filter(x=>x.tier==='window').length;
   window._pwStats={inWin:nWin,items:items.length,pending:pending.length,hot:hot.length};
-  window._pwItems=items.slice(0,3).map(x=>({cb:String(x.cb),name:x.name,stk:x.stk,d:(x.dT!=null&&!x.overdue)?x.dT:null,label:x.overdue?'訂價待公告':(x.confirmed?'訂價':'訂價≈'),date:x.T?formatDate(x.T):''}));
+  window._pwItems=items.slice(0,3).map(x=>{
+    const o={cb:String(x.cb),name:x.name,stk:x.stk}, any=x.byAcct&&x.isComp;      // 競拍專戶已設:隨時,不寫假的日期
+    if(x.overdue) return Object.assign(o,{d:null,label:'訂價待公告',date:x.waitXun?'':formatDate(x.T)});
+    if(any) return Object.assign(o,{d:null,label:'訂價隨時',date:''});
+    if(x.tOpen) return Object.assign(o,{d:pwBizDiff(today,x.tLo),label:'訂價最快',date:formatDate(x.tLo)});
+    return Object.assign(o,{d:x.dT,label:x.confirmed?'訂價':'訂價≈',date:formatDate(x.T)});
+  });
   // ⚠ 這裡不能用 toISOString() — x.T 是「本地午夜」的 Date,轉 UTC 會退成前一天
   //   (2026-09-28 實測:T=10/01 被寫成 09/30)。formatDate 才是取本地日期。
   const rows=items.map(x=>pwRowHtml(x,today)).join('');
@@ -5030,12 +5125,13 @@ function renderList(){
       const chgSign  = r.fmChange > 0 ? '+' : '';
       const chgTxt   = (r.fmChange != null && r.fmChange !== 0) ? `<small style="${chgColor};font-size:10.5px">  ${chgSign}${fmtN(r.fmChange,2)}</small>` : '';
       const dateTxt  = r.fmDate ? `<small style="color:var(--muted);font-size:10px;display:block">${esc((r.fmDate||'').slice(5))}</small>` : '';
-      fmHtml = `<span style="font-weight:600">${fmtN(r.fmClose,2)}</span>${chgTxt}${dateTxt}`;
+      const fmStale  = fmIsStale(r.fmDate);
+      fmHtml = `<span style="font-weight:600${fmStale?';opacity:.45':''}" title="${fmStale?'超過 5 個交易日沒更新 · ':''}來源 ${esc(r.fmPriceSrc||'FinMind')} · ${esc(r.fmDate||'')}">${fmtN(r.fmClose,2)}</span>${chgTxt}${dateTxt}`;
     }
     // vs 最低得標
     let vsLowHtml = '—';
     if(r.fmVsLowWin != null){
-      vsLowHtml = `<span style="${colorPct(r.fmVsLowWin)}">${signPct(r.fmVsLowWin)}${fmtN(r.fmVsLowWin,1)}%</span>`;
+      vsLowHtml = `<span style="${colorPct(r.fmVsLowWin)}${fmIsStale(r.fmDate)?';opacity:.45':''}">${signPct(r.fmVsLowWin)}${fmtN(r.fmVsLowWin,1)}%</span>`;
     }
     // 個股漲%（eff_date → listing_date）
     let stockRallyHtml = '—';
@@ -5055,7 +5151,7 @@ function renderList(){
     <td>${r.rating?`<span class="tag tcri">${esc(r.rating)}</span>`:'—'}</td>
     <td class="num">${fmtN(r.scale,1)}</td>
     <td class="num">${fmtN(r.convPrice,2)}</td>
-    <td class="num">${fmtN(r.lowWinPrice,2)}</td>
+    <td class="num">${r.priceBad&&r.rawWin?`<span style="color:var(--red-2)" title="${esc(r.priceBad)}">⚠ ${fmtN(r.rawWin[0],2)}</span>`:fmtN(r.lowWinPrice,2)}</td>
     <td class="num">${stockRallyHtml}</td>
     <td class="num">${vs100Html}</td>
     <td class="num">${fmHtml}</td>
@@ -5146,7 +5242,7 @@ function openDetail(id){
     const rangeAll = (r.fmAllHigh != null && r.fmAllLow != null) ? `${fmtN(r.fmAllLow,2)} ~ ${fmtN(r.fmAllHigh,2)}` : '—';
     fmSection = `
     <div style="margin:18px 0 8px;padding:10px 12px;background:#f7f5ee;border-left:3px solid var(--accent);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);font-weight:600">
-      📈 FINMIND CB 二級市場 · 截至 ${esc(r.fmDate||'')} · 累計 ${fmtInt(r.fmTradeDays)||'?'} 個成交日
+      📈 CB 二級市場 · 現價來源 ${esc(r.fmPriceSrc||'FinMind')} 截至 ${esc(r.fmDate||'')}${r.fmPriceSrc?' · 區間/成交日為 FinMind 舊資料':''} · 累計 ${fmtInt(r.fmTradeDays)||'?'} 個成交日
     </div>
     <div class="detail-grid">
       ${cellRaw('CB 現價', closeHtml)}${cellRaw('成交張數', fmtInt(r.fmVolume))}${cellRaw('vs最低得標', vsLowHtml)}${cellRaw('30日區間', range30)}
@@ -5162,7 +5258,7 @@ function openDetail(id){
       ${cell('最低得標',r.lowWinPrice)}${cell('最低溢價',fmtPct(d.lowWinPremium))}${cell('最高得標',r.highWinPrice)}${cell('最高溢價',fmtPct(d.highWinPremium))}
       ${cell('平均得標',r.avgWinPrice)}${cell('平均溢價',fmtPct(d.avgWinPremium))}${cell('掛牌後最高',r.postHigh)}${cell('掛牌後最低',r.postLow)}
       ${cell('產業',r.industry)}${cell('細產業',r.subIndustry)}${cell('產業地位',r.position)}${cell('得標總金額',fmtInt(r.totalAmount))}
-    </div>${stockPriceCard}${buildBidSuggestionSection(r)}${timelineSection}${inlineChartSection}${premiumSection}${fmSection}${companyHistorySection}
+    </div>${r.priceBad&&r.rawWin?`<div style="margin:8px 0;padding:8px 10px;border:1px solid var(--red-2);border-radius:6px;color:var(--red-2);font-size:12.5px">⚠ ${esc(r.priceBad)}：原始資料 最低 ${fmtN(r.rawWin[0],2)}／平均 ${fmtN(r.rawWin[1],2)}／最高 ${fmtN(r.rawWin[2],2)}（2026-12-30 起頁面標出，待對來源修正）</div>`:''}${stockPriceCard}${buildBidSuggestionSection(r)}${timelineSection}${inlineChartSection}${premiumSection}${fmSection}${companyHistorySection}
     <div class="actions">
       <button class="btn btn-danger left" onclick="deleteRecord('${esc(id)}')">刪除此筆</button>
       <button class="btn" onclick="closeModal()">關閉</button>

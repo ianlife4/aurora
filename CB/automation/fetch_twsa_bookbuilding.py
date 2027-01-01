@@ -42,6 +42,8 @@ ZH_NUM = '一二三四五六七八九十'
 # 方式衝突的落地檔:這支 (source=twsa) 與 backfill_primary_dates (source=fubon) 各寫自己那段,
 # audit_cb_coverage 夜間讀出來發 TG。只報不改的衝突放這裡,改寫過的不放 (改完就不衝突了)。
 CONFLICTS_PATH = HERE / 'logs' / 'method_conflicts.json'
+TWSA_OK_MARKER = HERE / 'logs' / 'twsa_ok.marker'
+PAGE_OK = {}      # {年: 頁面確實是那一年的詢圈清單}
 # 用戶明給的時程/方式 (memory 手填值保護),方式永遠不自動改寫
 MANUAL_PROTECTED = {'23031', '23032'}
 # 公司全名 (證交所/櫃買 OpenAPI 公司基本資料,同 fill_missing_stocks 補股本那三支)。
@@ -76,6 +78,9 @@ def fetch_bookbuilding(year_ce):
     }
     r1 = s.post(URL, data=data, timeout=25, verify=False)
     r1.encoding = 'utf-8'
+    # 0 筆時分得出「真的還沒有公告」(1 月初) 和「沒讀到」:頁面要真的停在這一年 + 詢圈
+    PAGE_OK[year_ce] = bool(re.search(rf'<option selected="selected" value="{year_ce}"', r1.text)
+                            and re.search(r'value="BookBuilding"[^>]*checked', r1.text))
     return parse_table(r1.text)
 
 
@@ -476,6 +481,12 @@ def main():
 
     matched, updated, skipped = match_and_update(all_rows, dry_run=args.dry_run,
                                                  trusted=bool(all_rows) and not failed)
+    # 清單完整讀到的時間 → 訂價窗口用「這天為止圈購都還沒公告」推最快訂價日 (build_html → SEED.twsaOkDate);抓不到就停在舊日期
+    if all_rows and not failed and all(PAGE_OK.get(y) for y in years) and not args.dry_run and not args.year:
+        try:
+            TWSA_OK_MARKER.write_text(f'{datetime.now():%Y-%m-%d %H:%M:%S}\n', encoding='utf-8')
+        except OSError as e:
+            print(f'  [WARN] twsa_ok.marker 寫入失敗: {e}')
     print(f"\n=== 對到在途詢圈 CB: {len(matched)} 檔 ({'DRY-RUN 不寫' if args.dry_run else f'更新 {updated} 檔, {len(skipped)} 檔已有值跳過'}) ===")
     for cb, co, twco, bs, be, price in matched:
         print(f"  {cb} {co[:8]:<9} ← [{twco[:18]}] 圈購 {bs}~{be}  價 {price}")

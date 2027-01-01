@@ -352,6 +352,8 @@ def load_data():
             # 轉換價定價日 (MOPS 重大訊息 第 53 款公告)
             'fmConvPriceSetDate':    get('fm_conv_price_set_date'),     # 事實發生日 (公告當天)
             'fmConvPriceAnchorDate': get('fm_conv_price_anchor_date'),  # 訂定基準日 (個股 close 樣本截止日)
+            # 還沒掛牌、轉換價只是稿本/券商檔的暫定值 → 訂價窗口不能當成「已訂價」(2027-01-01 東聯互動一、立誠一)
+            'convUnconfirmed':       _conv_unconfirmed(r, get),
         }
         issued_by_cb[cb] = {
             'conv_price': try_float(r['conv_price']),
@@ -456,11 +458,11 @@ def load_data():
         _lp = r['low_premium']  if 'low_premium'  in r.keys() else None
         _hp = r['high_premium'] if 'high_premium' in r.keys() else None
         _ap = r['avg_premium']  if 'avg_premium'  in r.keys() else None
-        if (avg is None or avg == 0) and _tp_pre and _ap is not None:
+        if (avg is None or avg == 0) and _tp_pre and _ap is not None and _ap > -0.5:   # 2026-12-29：壞溢價(≤-50%)不反推
             avg = round(_tp_pre * (1 + _ap), 2)
-        if (low is None or low == 0) and _tp_pre and _lp is not None:
+        if (low is None or low == 0) and _tp_pre and _lp is not None and _lp > -0.5:
             low = round(_tp_pre * (1 + _lp), 2)
-        if (high is None or high == 0) and _tp_pre and _hp is not None:
+        if (high is None or high == 0) and _tp_pre and _hp is not None and _hp > -0.5:
             high = round(_tp_pre * (1 + _hp), 2)
         # auctions 多欄位 fallback 到 issued (同 cb_code) — 給新案 rating/term 補齊
         # conv_price 上方已優先用 iss.conv_price,不用再 fallback
@@ -479,6 +481,48 @@ def load_data():
         avg_prem  = r['avg_premium']  if 'avg_premium'  in keys else None
         post_high = r['post_high']    if 'post_high'    in keys else None
         post_low  = r['post_low']     if 'post_low'     in keys else None
+        # 2026-12-29 Duet 優化15 CB-5/CB-6：DB 的 *_premium 有壞值（今皓二 30112 三個都是 -1.0、
+        #   台灣大五 30455 avg -0.9896、閎康一 35871 最低得標 0 → -1.0）。只有存值 ≤-50% 或缺值時
+        #   才用 得標價/理論價-1 現場重算；得標價 ≤0 視為缺值（不進統計）。只改頁面，不寫 DB。
+        if low is not None and low <= 0:
+            low = None
+        if high is not None and high <= 0:
+            high = None
+        if avg is not None and avg <= 0:
+            avg = None
+        # 2026-12-30 Duet 優化15 CB-6：最低≤平均≤最高不成立（30237、66162、45691 三筆，疑似欄位對調）→
+        #   三個得標價與溢價都當缺值、不進任何統計；原值放 rawWin、priceBad 寫原因，頁面用紅字顯示。只改頁面，不寫 DB。
+        price_bad, raw_win = None, None
+        _eps = 1e-9
+        if ((low is not None and avg is not None and low > avg + _eps) or
+                (avg is not None and high is not None and avg > high + _eps) or
+                (low is not None and high is not None and low > high + _eps)):
+            raw_win = [low, avg, high]
+            price_bad = '得標價順序不合（最低≤平均≤最高不成立），不進統計'
+            low = avg = high = None
+        try:
+            _tp = float(theory_price) if theory_price is not None else None
+        except (TypeError, ValueError):
+            _tp = None
+        def _prem(px, stored):
+            try:
+                pxf = float(px) if px is not None else None
+            except (TypeError, ValueError):
+                pxf = None
+            if pxf is None or pxf <= 0:
+                return None if (stored is not None and stored <= -0.5) else stored
+            if stored is None or stored > -0.5:     # 正常存值與缺值照舊（有些舊案理論價欄和當初算溢價用的不同，不重算、不補）
+                return stored
+            # 存值 ≤-50%（不可能是真的競拍結果）→ 有理論價就現場重算，沒有就當缺值
+            if _tp and _tp > 0:
+                v = pxf / _tp - 1
+                return v if v > -0.5 else None
+            return None
+        low_prem  = _prem(low, low_prem)
+        high_prem = _prem(high, high_prem)
+        avg_prem  = _prem(avg, avg_prem)
+        if price_bad:
+            low_prem = high_prem = avg_prem = None
 
         # FinMind CB 二級市場 (fetch_cb_market.py 寫入)
         fm_latest_date     = r['fm_latest_date']     if 'fm_latest_date'     in keys else None
@@ -522,6 +566,8 @@ def load_data():
             'highWinPremium': high_prem,
             'avgWinPrice': avg,
             'avgWinPremium': avg_prem,
+            'priceBad': price_bad,
+            'rawWin': raw_win,
             'postHigh': post_high,
             'postLow': post_low,
             'postClose': None,
@@ -598,6 +644,18 @@ def load_data():
 
     conn.close()
     return {'auctions': auctions, 'stocks': stocks, 'issuances': issuances, 'upcomingAuctions': upcoming}
+
+
+def _conv_unconfirmed(r, get):
+    """True = 還沒掛牌、且轉換價是未經權威來源確認的暫定值;其他回 None (strip_empty_fields 會拿掉,不佔 SEED)。"""
+    ld = str(r['listing_date'] or '')[:10]
+    if not r['conv_price'] or (ld[:4].isdigit() and ld <= datetime.now().strftime('%Y-%m-%d')):
+        return None
+    try:
+        import db as _db
+        return _db.conv_unconfirmed(get('note'), get('fm_conv_price_set_date'), r['conv_price']) or None
+    except Exception:
+        return None
 
 
 def load_current_closes():
@@ -739,8 +797,87 @@ def strip_empty_fields(data):
     return data
 
 
+def _find_cbas_json():
+    """CBAS 報價彙整 (cbas_data.json) 的位置:本機在 stock-dash,雲端 GHA 在 aurora repo 的 CB/。"""
+    cands = [
+        os.environ.get('CBAS_JSON'),
+        os.path.join(os.path.dirname(OUT_PATH), 'cbas_data.json'),            # aurora repo CB/ (雲端重建)
+        os.path.join(HERE, '..', 'cbas_data.json'),
+        r'C:\Users\J.Chun\Desktop\stock-dash\ipo\CB\cbas_data.json',         # 本機 aurora clone
+        r'C:\Users\J.Chun\Desktop\stock-dash\cbas-template\cbas_data.json',  # 本機 CBAS build 產出
+    ]
+    found = [p for p in cands if p and os.path.exists(p)]
+    if not found:
+        return None
+    return max(found, key=os.path.getmtime)   # 取最新的那份
+
+
+def overlay_cbas_prices(data):
+    """2026-12-26 優化04 CB-1:競拍清單「現價/vs最低」改用 CBAS 報價彙整的 cb_price。
+    FinMind fetch_cb_market.py 只掛在已停用的 self_update.py (舊 CB Auto Update Daily),
+    cron_pulse 沒接,fm_* 從 2026-09-08 起就沒再寫入。這裡只覆蓋 SEED 的 fmClose/fmDate/fmVsLowWin
+    (不寫 DB);兩邊取日期較新的那個 (同一天用 CBAS),前端超過 5 個交易日會變灰。"""
+    path = _find_cbas_json()
+    if not path:
+        print('  [WARN] 找不到 cbas_data.json,現價維持 FinMind 舊值')
+        return
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            cd = json.load(f)
+    except Exception as e:
+        print(f'  [WARN] cbas_data.json 讀取失敗 ({e}),現價維持 FinMind 舊值')
+        return
+    gen_date = (cd.get('generated_at') or '')[:10]
+    src_dates = {k: (v or {}).get('date') for k, v in (cd.get('sources') or {}).items()}
+    prices = {}   # cb_code -> (price, date, src)
+    mu = cd.get('market_unquoted') or {}
+    mu_date = mu.get('date')
+    for it in mu.get('items') or []:
+        p = try_float(it.get('cb_price'))
+        if it.get('cb_code') and p and p > 0 and mu_date:
+            prices[str(it['cb_code']).strip()] = (p, mu_date, 'CB行情表')
+    for b in cd.get('bonds') or []:
+        p = try_float(b.get('cb_price'))
+        code = str(b.get('cb_code') or '').strip()
+        if not code or not p or p <= 0:
+            continue
+        ds = [src_dates.get(br) for br in (b.get('brokers') or []) if src_dates.get(br)]
+        d = max(ds) if ds else gen_date
+        # 券商報價日常標下一個交易日 (例:週六產出、標週一),現價其實是最近收盤 → 不超過產出日
+        if gen_date and d and d > gen_date:
+            d = gen_date
+        if not d:
+            continue
+        prev = prices.get(code)
+        if prev and prev[1] > d:
+            continue
+        prices[code] = (p, d, 'CBAS')
+    n_over = n_keep = 0
+    for a in data.get('auctions', []):
+        hit = prices.get(str(a.get('cbCode') or '').strip())
+        if not hit:
+            if a.get('fmClose') is not None:
+                n_keep += 1
+            continue
+        p, d, src = hit
+        # FinMind (deep 每晚 fetch_cb_market) 比 CBAS 新就留 FinMind:CBAS 部分券商/行情表會停在幾天前
+        if a.get('fmDate') and str(a['fmDate'])[:10] > d:
+            n_keep += 1
+            continue
+        a['fmClose'] = p
+        a['fmDate'] = d
+        a['fmChange'] = None       # CBAS 沒有單日漲跌,不能混用 FinMind 舊的
+        a['fmPriceSrc'] = src
+        low = try_float(a.get('lowWinPrice'))
+        a['fmVsLowWin'] = round((p / low - 1) * 100, 2) if low and low > 0 else None
+        n_over += 1
+    print(f'  CBAS 現價: {n_over} 筆改用 {os.path.basename(path)} ({gen_date}),'
+          f'{n_keep} 筆用 FinMind (沒有 CBAS 報價或 FinMind 較新)')
+
+
 def main():
     data = load_data()
+    overlay_cbas_prices(data)
     cc = load_current_closes()
     data['currentCloses'] = cc['closes']
     data['currentClosesDate'] = cc['date']
@@ -781,6 +918,23 @@ def main():
     except Exception as e:
         data['holidays'] = []
         print(f'  [WARN] 假日表載入失敗 ({e}) — 營業日計算會退化成只跳週末')
+    # 訂價窗口的推估天數:用近 8 個月實際訂價日自動校正 (pricing_window_check.calibrate);失敗就不帶,前端用內建預設
+    try:
+        import pricing_window_check as _pwc
+        _c = sqlite3.connect(f'file:{_pwc.DB.as_posix()}?mode=ro', uri=True, timeout=30)
+        try:
+            data['pwParams'] = _pwc.calibrate(_c)
+        finally:
+            _c.close()
+        print('  訂價推估參數: ' + ', '.join(f"{k} {v['lo']}/{v['t']}/{v['hi']} (n={v['n']},{v['src']})" for k, v in data['pwParams'].items()))
+    except Exception as e:
+        print(f'  [WARN] 訂價推估參數校正失敗 ({e}) → 前端用內建預設')
+    # 公會圈購清單最後一次完整讀到的日期 (fetch_twsa_bookbuilding 寫);沒有就不帶 → 前端不做「圈購還沒公告」的往後推
+    try:
+        with open(os.path.join(HERE, 'logs', 'twsa_ok.marker'), encoding='utf-8') as _f:
+            data['twsaOkDate'] = datetime.strptime(_f.read(10), '%Y-%m-%d').strftime('%Y-%m-%d')
+    except (OSError, ValueError):
+        pass
     seed_json = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 
     # 載入分離的 HTML scaffold (避免單檔 Python 過大)
