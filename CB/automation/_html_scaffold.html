@@ -7707,7 +7707,18 @@ function bdBind(t){
   press(g('bd_loadplan'),()=>{bdLoadPlanRows(t);renderBid(false);});
 }
 
+// 網址帶 #cb=82552 → 直接打開那一檔;#bid=82552 → 打開分張器並選那一檔 (不在投標中就改開那一檔的詳細視窗)。LINE 卡片的按鈕用 (2027-01-01)
+function openFromHash(){
+  const m=/^#(cb|bid)=(\d{4,7})$/.exec(location.hash||''); if(!m) return;
+  const cb=m[2];
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}      // 用過就拿掉:重新整理不會把分張器手改的價格洗掉,同一個連結也能再點
+  if(m[1]==='bid' && bdTargets().some(t=>String(t.cb)===cb)){ closeModal(); gotoBidWithCb(cb); return; }
+  if((state.issuances||[]).some(i=>i.cbCode===cb)){ openIssDetail(cb); return; }
+  const a=(state.auctions||[]).find(x=>x.cbCode===cb); if(a) openDetail(a.id);
+}
+window.addEventListener('hashchange', openFromHash);
 showTab('dashboard');
+try{ openFromHash(); }catch(e){ console.error('openFromHash', e); }
 </script>
 </body>
 </html>
