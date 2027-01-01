@@ -37,7 +37,6 @@ CLOUDFLARED = Path(r'C:\Users\J.Chun\AppData\Local\Microsoft\WinGet\Packages\Clo
 SERVE_PORT = 8767
 
 WORKER_BASE = 'https://stock-dash.ian-4k.workers.dev'
-REGISTER_TOKEN = 'xdZC4rryB3zwyl2gvEnu17DXuc7JcNOa'  # 對應 worker secret CB_TUNNEL_REGISTER_TOKEN
 
 # 開啟對應的 dashboard URL 而不是本機（這樣可以驗證 tunnel 通了）
 DASHBOARD_URL = f'{WORKER_BASE}/cb/'
@@ -72,10 +71,32 @@ def stream_reader(name: str, proc: subprocess.Popen, on_line=None):
     return t
 
 
+def register_token():
+    """通道登記金鑰 (對應 worker secret CB_TUNNEL_REGISTER_TOKEN)。
+    2027-01-01 起放在 tunnel_register_token.txt、不進 git:舊的寫死在這裡,跟著副本推到公開 repo,已換掉作廢。"""
+    try:
+        t = (HERE / 'tunnel_register_token.txt').read_text(encoding='utf-8').strip()
+    except OSError:
+        t = ''
+    if not t:
+        raise RuntimeError('讀不到 tunnel_register_token.txt (通道登記金鑰)')
+    return t
+
+
+def _hide(e, tok):
+    """錯誤訊息會帶整串網址,寫進 log 前把金鑰遮掉。"""
+    return str(e).replace(quote(tok), '***').replace(tok, '***') if tok else str(e)
+
+
 def register_tunnel(public_url: str) -> bool:
+    try:
+        tok = register_token()
+    except RuntimeError as e:
+        log(f'register error: {e}')
+        return False
     target = (
         f'{WORKER_BASE}/api/tunnel-register'
-        f'?token={quote(REGISTER_TOKEN)}'
+        f'?token={quote(tok)}'
         f'&url={quote(public_url)}'
     )
     try:
@@ -85,7 +106,7 @@ def register_tunnel(public_url: str) -> bool:
         log(f'register -> HTTP {r.status_code}: {r.text[:200]}')
         return r.status_code == 200
     except Exception as e:
-        log(f'register error: {e}')
+        log(f'register error: {_hide(e, tok)}')
         return False
 
 

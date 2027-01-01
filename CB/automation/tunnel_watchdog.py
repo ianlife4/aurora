@@ -37,7 +37,6 @@ import requests
 HERE = Path(__file__).parent
 SERVE_PORT = 8767
 WORKER_BASE = 'https://stock-dash.ian-4k.workers.dev'
-REGISTER_TOKEN = 'xdZC4rryB3zwyl2gvEnu17DXuc7JcNOa'   # 同 start_with_tunnel.py
 LOG_PATH = HERE / 'tunnel_watchdog.log'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0'
 
@@ -102,6 +101,23 @@ def tunnel_ok(url):
         return False
 
 
+def register_token():
+    """通道登記金鑰 (對應 worker secret CB_TUNNEL_REGISTER_TOKEN)。
+    2027-01-01 起放在 tunnel_register_token.txt、不進 git:舊的寫死在這裡,跟著副本推到公開 repo,已換掉作廢。"""
+    try:
+        t = (HERE / 'tunnel_register_token.txt').read_text(encoding='utf-8').strip()
+    except OSError:
+        t = ''
+    if not t:
+        raise RuntimeError('讀不到 tunnel_register_token.txt (通道登記金鑰)')
+    return t
+
+
+def _hide(e, tok):
+    """錯誤訊息會帶整串網址,寫進 log 前把金鑰遮掉。"""
+    return str(e).replace(quote(tok), '***').replace(tok, '***') if tok else str(e)
+
+
 def reregister(url):
     """重新註冊到 worker 續期。
 
@@ -113,13 +129,15 @@ def reregister(url):
     """
     if not url:
         return False
+    tok = ''
     try:
+        tok = register_token()
         target = (f'{WORKER_BASE}/api/tunnel-register'
-                  f'?token={quote(REGISTER_TOKEN)}&url={quote(url)}')
+                  f'?token={quote(tok)}&url={quote(url)}')
         r = requests.post(target, timeout=15, headers={'User-Agent': UA})
         return r.status_code == 200
     except Exception as e:
-        log(f'  [WARN] 續期失敗: {e}')
+        log(f'  [WARN] 續期失敗: {_hide(e, tok)}')
         return False
 
 

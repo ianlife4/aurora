@@ -15,6 +15,9 @@ CB/automation/finmind_token.txt
 CB/automation/anthropic_token.txt
 CB/automation/token.json
 CB/automation/credentials.json
+CB/automation/shioaji_key.txt
+CB/automation/tg_config.txt
+CB/automation/tunnel_register_token.txt
 CB/automation/*.log
 CB/automation/downloads/
 CB/automation/unisec_closes_cache.json
