@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01 18:01:12",
+  "generated_at": "2027-01-02 18:01:07",
   "sources": {
     "富邦": {
       "file": "富邦CB選擇權報價及資料表_20270104.xlsx",
@@ -19019,8 +19019,8 @@
           "expiration": "2028-06-22",
           "quoted_at": "2026-07-15",
           "_manual": true,
-          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (170 天前,權利金/利率可能已變動)",
-          "manual_days": 170,
+          "note": "手動補 · 統一證 CBAS交易 2026-07-15 (171 天前,權利金/利率可能已變動)",
+          "manual_days": 171,
           "maturity_date": "2029-07-02",
           "issue_size_lots": 7999.0,
           "outstanding_ratio": 0.999875,
